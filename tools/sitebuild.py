@@ -272,6 +272,28 @@ def corrected(playlists):
     return [undoubled(p) for p in out]
 
 
+def upcoming_fixed(p):
+    """The corrections.json "rows" fixes for a playlist that hasn't aired yet (so an added clip shows in Upcoming too)."""
+    try:
+        with open(CORRECTIONS, encoding="utf-8") as fh:
+            c = json.load(fh)
+    except FileNotFoundError:
+        return p
+    f = {tuple(e["from"]): e["to"] for e in c.get("rows", []) if e["date"] == p["date"]}
+    if not f:
+        return p
+    rows = []
+    for r in p["rows"]:
+        to = f.get(tuple((r + ["", "", ""])[:3]))
+        if to is None:
+            rows.append(r)
+        elif to and isinstance(to[0], list):
+            rows.extend(list(x) for x in to)
+        else:
+            rows.append(list(to))
+    return dict(p, rows=rows)
+
+
 def undoubled(p):
     """Some ABC pages list the whole night two or three times over (the same block pasted again, same times):
     keep one copy. Only when every copy is identical and at least 6 rows long."""
@@ -434,7 +456,7 @@ def build(d, out_dir=ROOT):
         if p["date"] <= today:
             continue
         rr = []
-        for r in p["rows"]:
+        for r in upcoming_fixed(p)["rows"]:
             c = clean_row(r)
             if c:
                 rank, a = split_rank(c[0])
