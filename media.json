@@ -1,5 +1,5 @@
 {
- "saved": "2026-11-28T15:22:03.260Z",
+ "saved": "2026-11-29T02:12:26.258Z",
  "media": {
   "9abb18780994": {
    "artist": "The Jackson 5",
@@ -3859,6 +3859,15 @@
    "aspect": "4:3-in-16:9",
    "burned": true,
    "verified": true
+  },
+  "f4545bca12da": {
+   "artist": "Christie Allen",
+   "title": "Magic Rhythm",
+   "yt": "_kw380LMZMk",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/b8/47/cb/b847cb3a-a354-e490-5a13-da2e0875bb2b/5054197238826.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3-in-16:9",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -6407,6 +6416,12 @@
    "yr": 1977,
    "g": [
     "Rock"
+   ]
+  },
+  "f4545bca12da": {
+   "yr": 1979,
+   "g": [
+    "Pop"
    ]
   }
  },
