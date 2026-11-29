@@ -1,5 +1,5 @@
 {
- "saved": "2026-11-29T02:17:51.053Z",
+ "saved": "2026-11-29T02:19:41.079Z",
  "media": {
   "9abb18780994": {
    "artist": "The Jackson 5",
@@ -3877,6 +3877,15 @@
    "aspect": "4:3-in-16:9",
    "burned": true,
    "verified": true
+  },
+  "647fa3df5208": {
+   "artist": "Little River Band",
+   "title": "Curiosity (Killed The Cat)",
+   "yt": "57AeVVi48xw",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/ca/71/37/ca7137e7-4640-175f-ccd6-ec31ff216821/22UM1IM08581.rgb.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -6437,6 +6446,12 @@
    "yr": 1975,
    "g": [
     "R&B"
+   ]
+  },
+  "647fa3df5208": {
+   "yr": 1975,
+   "g": [
+    "Rock"
    ]
   }
  },
