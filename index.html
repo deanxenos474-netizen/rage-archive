@@ -1421,9 +1421,11 @@ ol.steps a { color: var(--accent) }
     function ytPause() { P.want = false; setLoading(false); clearTimeout(P.stall); if (P.yt && P.ytReady) P.yt.pauseVideo(); setPlaying(false); }
     shield.onclick = () => {
       if (!pmsg.hidden) { problem(""); if (P.kind === "yt") return ytPlay(); }   // the message is up: a click means try again
-      if (P.kind === "yt") P.want ? ytPause() : ytPlay();
-      else if (P.kind === "vimeo") P.want ? vmPause() : vmPlay();
-      else if (P.kind === "video") v.paused || v.ended ? (setLoading(true), v.play().catch(() => setLoading(false))) : v.pause();
+      // played to the end and pressed again: back to the clip's start time, not the video's 0:00
+      const st = +P.m.start || 0;
+      if (P.kind === "yt") { if (!P.want && P.endFired) { try { P.yt.seekTo(st, true); } catch {} P.lastT = st; P.realT = st; P.seekGrace = performance.now() + 2500; } P.want ? ytPause() : ytPlay(); }
+      else if (P.kind === "vimeo") { if (!P.want && P.endFired && P.vm) { P.vt = st; P.vtAt = performance.now(); P.vm.setCurrentTime(st).catch(() => {}); P.endFired = false; } P.want ? vmPause() : vmPlay(); }
+      else if (P.kind === "video") { if (v.ended || P.endFired) { v.currentTime = st; P.endFired = false; } v.paused || v.ended ? (setLoading(true), v.play().catch(() => setLoading(false))) : v.pause(); }
     };
     v.addEventListener("error", () => { if (P.kind === "video" && v.getAttribute("src")) { problem("This video file couldn't be played."); reportBroken(P.song, P.m.video, `Video file: couldn't be played (error ${v.error && v.error.code})`); } });
 
@@ -1561,6 +1563,8 @@ ol.steps a { color: var(--accent) }
     P.iv = setInterval(() => {
       if (P.stop) return; frame(); ytSync(); fadeSync(); if (DEBUG) debugShow();
       if (P.kind === "video" && P.m.end && !P.endFired && v.currentTime >= +P.m.end) { P.endFired = true; v.pause(); setPlaying(false); opts.onEnded?.(); }   // stop time reached
+      // YouTube keeps to the stop time only on the first play from the cue: after a replay or a seek back, stop it here
+      if (P.kind === "yt" && P.m.end && P.want && !P.endFired && P.started && ytNow() >= +P.m.end) { P.endFired = true; P.want = false; try { P.yt.pauseVideo(); } catch {} setPlaying(false); showPoster(true); opts.onEnded?.(); }
     }, 150);     // keeps going when the tab is in the background
     /* Ads: YouTube plays an ad first on some videos (the owner's choice). While it runs, YouTube still calls the video
        "not started" but time moves. Then the player gets out of the way: no cover, no cropping, no logo, clicks go
