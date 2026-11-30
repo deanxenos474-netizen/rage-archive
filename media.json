@@ -1,5 +1,5 @@
 {
- "saved": "2026-11-30T10:51:05.744Z",
+ "saved": "2026-11-30T11:06:31.398Z",
  "media": {
   "9abb18780994": {
    "artist": "The Jackson 5",
@@ -3922,6 +3922,15 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "cc85f1e51802": {
+   "artist": "Russell Morris",
+   "title": "The Real Thing",
+   "yt": "etfNw4X2_gU",
+   "cover": "https://i.discogs.com/vcA_7-0T9FuejIbvpek8IXu7As_PW1uhExz6nuD14y0/rs:fit/g:sm/q:90/h:590/w:593/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ4NTcw/MjktMTM3ODY0NTk5/OS03OTY5LmpwZWc.jpeg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -6504,6 +6513,12 @@
   },
   "70ec595ba1a3": {
    "yr": 1979,
+   "g": [
+    "Rock"
+   ]
+  },
+  "cc85f1e51802": {
+   "yr": 1969,
    "g": [
     "Rock"
    ]
