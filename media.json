@@ -1,5 +1,5 @@
 {
- "saved": "2026-11-30T16:18:55.718Z",
+ "saved": "2026-11-30T16:21:35.098Z",
  "media": {
   "9abb18780994": {
    "artist": "The Jackson 5",
@@ -4122,6 +4122,15 @@
    "aspect": "4:3-blur",
    "logoAt": 8,
    "start": 4.75,
+   "verified": true
+  },
+  "1b5ee49dd029": {
+   "artist": "Squeeze",
+   "title": "Interviewed on Countdown, 1979",
+   "yt": "7_DIypsAeYU",
+   "cover": "https://cdn.iview.abc.net.au/thumbs/544/X0_60fe4b361bd4b_1920.jpg",
+   "aspect": "4:3-blur",
+   "burned": true,
    "verified": true
   }
  },
