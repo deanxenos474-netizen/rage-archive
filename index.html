@@ -461,7 +461,7 @@ ol.steps a { color: var(--accent) }
           <option value="4:3">4:3 (YouTube shows black bars at the sides)</option>
           <option value="4:3-in-16:9">4:3 inside a 16:9 video (bars built into the video)</option>
           <option value="4:3-stretched">4:3 stretched to fill a 16:9 video (people look too wide)</option>
-          <option value="4:3-blur">4:3 inside a 16:9 video with blurry copies at the sides</option>
+          <option value="4:3-blur">4:3 inside a 16:9 video with blurry copies or a channel logo at the sides (sides blacked out)</option>
           <option value="5:3">5:3 (YouTube shows very narrow black bars at the sides)</option>
           <option value="16:10">16:10 (YouTube shows narrow black bars at the sides)</option>
           <option value="3:2">3:2 (YouTube shows narrow black bars at the sides)</option>
@@ -1469,7 +1469,7 @@ ol.steps a { color: var(--accent) }
       if (ifr) ifr.style.transform = squeeze;
       v.style.transform = P.kind === "video" ? squeeze : "";
       v.style.objectFit = P.kind === "video" && zoom ? "cover" : "";
-      // a 4:3 picture with blurred copies filling the sides of a 16:9 video: black out the sides (the picture itself isn't cut)
+      // a 4:3 picture with blurred copies (or a channel logo, e.g. ABC TV) in the sides of a 16:9 video: black out the sides (the picture itself isn't cut)
       const blur = shape === "4:3-blur" && !wrap.classList.contains("admode");
       const side = (cw - ch * 4 / 3) / 2;   // width of each blurred strip
       if (ifr) ifr.style.clipPath = blur ? `inset(0 ${side}px 0 ${side}px)` : "";
