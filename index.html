@@ -1289,9 +1289,11 @@ ol.steps a { color: var(--accent) }
      Timing from the same clips: logo fades in over 0.55s, fades out 3.75-4.25s after it starts;
      the caption appears 7.35s after the logo and is gone 16.75s after it (both fade, like the logo). */
   const GEO = {
-    // 4:3 measured from a real 4:3 broadcast (Led Zeppelin, Immigrant Song): logo and caption overlaid pixel for pixel
-    "4:3":  { W: 1440, logo: { x: 139, y: 823.4, width: 423.2, height: 155 },
-              l1: { x: 135.6, y: 909, size: 69.3, sx: 0.775 }, l2: { x: 134.8, y: 974, size: 54.7, sx: 0.947 } },
+    // 4:3 pillarboxed in today's 16:9 broadcast, measured 1 Dec 2026 off air (Daryl Braithwaite, You're My World
+    // (Countdown, 1974), Molly Meldrum Tribute, 28 Nov 2026): rage uses its 16:9 logo and caption sizes, set inside the
+    // picture. (The older measurement, from Led Zeppelin's Immigrant Song, was ~13% smaller with a relatively wide title.)
+    "4:3":  { W: 1440, logo: { x: 124, y: 826, width: 486, height: 174 },
+              l1: { x: 149, y: 884, size: 77.1, sx: 0.79 }, l2: { x: 146, y: 959.5, size: 58.8, sx: 0.944 } },
     // logo re-measured 21 Nov 2026 from two more 16:9 broadcasts (colours span x 198-651, y 838-988): it was ~6% too narrow and ~13% too short
     "16:9": { W: 1920, logo: { x: 180, y: 828, width: 486, height: 174 },
               l1: { x: 195, y: 886, size: 77.1, sx: 0.79 },  l2: { x: 197, y: 965.5, size: 58.8, sx: 0.944 } },
