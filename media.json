@@ -1,5 +1,5 @@
 {
- "saved": "2026-11-30T15:21:42.575Z",
+ "saved": "2026-11-30T15:30:45.832Z",
  "media": {
   "9abb18780994": {
    "artist": "The Jackson 5",
@@ -4075,6 +4075,15 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/dd/86/92/dd86925d-484d-8ee7-3985-ef3264214269/602527644264.jpg/3000x3000bb-100.jpg",
    "aspect": "4:3-in-16:9",
    "logoAt": 8,
+   "verified": true
+  },
+  "36a71259b6a8": {
+   "artist": "Van Halen",
+   "title": "Interviewed On Countdown, 1978",
+   "yt": "lZPtaXDmoW0",
+   "cover": "https://cdn.iview.abc.net.au/thumbs/544/X0_60fe4b361bd4b_1920.jpg",
+   "aspect": "4:3",
+   "burned": true,
    "verified": true
   }
  },
