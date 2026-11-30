@@ -1,5 +1,5 @@
 {
- "saved": "2026-11-30T13:58:28.278Z",
+ "saved": "2026-11-30T14:05:26.954Z",
  "media": {
   "9abb18780994": {
    "artist": "The Jackson 5",
@@ -4012,6 +4012,15 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "6e77d51d3a88": {
+   "artist": "Supernaut",
+   "title": "I Like It Both Ways",
+   "yt": "i5Aw3KVOGsY",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3e/a8/b3/3ea8b310-3ad9-cbeb-46ed-5f017472a782/TI168301_cover.jpg/2400x2400bb-100.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -6629,6 +6638,12 @@
    "yr": 1976,
    "g": [
     "Pop"
+   ]
+  },
+  "6e77d51d3a88": {
+   "yr": 1976,
+   "g": [
+    "Rock"
    ]
   }
  },
