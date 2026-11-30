@@ -1,5 +1,5 @@
 {
- "saved": "2026-11-30T11:51:36.663Z",
+ "saved": "2026-11-30T11:58:54.794Z",
  "media": {
   "9abb18780994": {
    "artist": "The Jackson 5",
@@ -3946,6 +3946,15 @@
    "title": "Smiley",
    "yt": "MfFtE01xRPs",
    "cover": "https://i.discogs.com/igLKzYt7MpwTeK9hSofFBaZWIipGx0izwXORckV4aUU/rs:fit/g:sm/q:90/h:600/w:590/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzODEz/MjIyLTE1NjE2ODcw/ODItMjA1OC5qcGVn.jpeg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
+  },
+  "78a4d0edcbcd": {
+   "artist": "GTK",
+   "title": "Ian Meldrum interview, 1971",
+   "yt": "kfatK2EHha4",
+   "cover": "https://m.media-amazon.com/images/M/MV5BNzQwYTg1YWMtOTYwYi00ZGUwLTk4ZWItODc0MDVlMGViZWM1XkEyXkFqcGc@._V1_.jpg",
    "aspect": "4:3",
    "burned": true,
    "verified": true
