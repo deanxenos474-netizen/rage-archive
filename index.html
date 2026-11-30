@@ -224,6 +224,13 @@ ol.tracks .tr.noart { grid-template-columns: 34px minmax(0, 1fr) auto }
 .player .fsb { transition: opacity .2s }
 .player.playing .fsb { opacity: 0 }
 .player.playing:hover .fsb, .player .fsb:focus-visible { opacity: 1 }
+/* seek bar: only the part of the video that's the clip (its start to stop time), times counted from the clip's start */
+.player .seek { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 22px 12px 8px; background: linear-gradient(transparent, rgb(0 0 0 / .65)); color: #fff; font: 500 12px/1 var(--mono); font-variant-numeric: tabular-nums; transition: opacity .2s }
+.player .seek input { flex: 1; min-width: 0; margin: 0; accent-color: #fff; cursor: pointer; height: 18px }
+.player.playing .seek { opacity: 0 }
+.player.playing:hover .seek, .player .seek:focus-within { opacity: 1 }
+.player .seek[hidden], .player.admode .seek { display: none }
+.player:fullscreen .seek, .player.fakefs .seek { padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)); padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)) }
 .pmsg { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; gap: 10px; padding: 20px; text-align: center; color: #fff; background: rgb(0 0 0 / .78); font: 500 14px/1.4 var(--body) }
 .pmsg p { margin: 0; max-width: 40ch }
 .pmsg a, .pmsg button { color: #fff; justify-self: center; border: 1px solid rgb(255 255 255 / .5); border-radius: 8px; padding: 6px 12px; text-decoration: none; font: inherit; background: none; cursor: pointer }
@@ -1341,7 +1348,7 @@ ol.steps a { color: var(--accent) }
       <svg class="ov" aria-hidden="true"><defs><filter id="${fid}" x="-5%" y="-20%" width="120%" height="175%"><feMorphology in="SourceAlpha" operator="dilate" radius="0.7" result="o"/><feOffset in="o" dx="0.65" dy="1.02" result="s1"/><feOffset in="o" dx="1.30" dy="2.05" result="s2"/><feOffset in="o" dx="1.95" dy="3.07" result="s3"/><feOffset in="o" dx="2.60" dy="4.10" result="s4"/><feOffset in="o" dx="3.25" dy="5.12" result="s5"/><feOffset in="o" dx="3.90" dy="6.15" result="s6"/><feOffset in="o" dx="4.55" dy="7.17" result="s7"/><feOffset in="o" dx="5.20" dy="8.20" result="s8"/><feMerge result="m"><feMergeNode in="o"/><feMergeNode in="s1"/><feMergeNode in="s2"/><feMergeNode in="s3"/><feMergeNode in="s4"/><feMergeNode in="s5"/><feMergeNode in="s6"/><feMergeNode in="s7"/><feMergeNode in="s8"/></feMerge><feFlood flood-color="#000"/><feComposite in2="m" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
         <filter id="${fid}L" x="-5%" y="-5%" width="115%" height="125%"></filter><image href="rage-logo.png" opacity="0" preserveAspectRatio="none" filter="url(#${fid}L)"/><g class="tfg" opacity="0" filter="url(#${fid}L)"><svg class="tf" viewBox="69 21 1533 408" preserveAspectRatio="none" overflow="visible"><path d="M 140 68 L 108 292 Q 104 304 122 302 Q 175 292 222 222 M 72 132 L 222 110 M 382 114 C 425 116 440 160 428 205 C 414 262 360 300 312 302 C 270 303 255 268 264 228 C 275 170 330 112 382 114 Z M 502 124 L 458 428 M 494 196 C 515 155 560 120 600 122 C 632 124 642 160 630 200 C 615 250 565 292 520 296 C 505 297 497 292 492 286 M 896 300 L 926 92 C 934 50 955 28 985 26 C 1003 25 1015 34 1020 46 M 873 152 L 1008 126 M 1024 298 L 1046 168 M 1072 58 L 1064 82 M 1128 298 L 1158 92 C 1166 50 1187 28 1217 26 C 1235 25 1247 34 1252 46 M 1105 152 L 1240 128 M 1326 68 L 1300 285 Q 1298 300 1316 298 Q 1365 290 1410 228 M 1255 136 L 1398 112 M 1444 124 L 1510.4 333 M 1604 124 C 1578 196 1545 288 1508 338 C 1484 370 1458 386 1432 385 C 1414 384 1403 375 1401 362" fill="none" stroke="#ebebeb" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg></g><g class="capg" opacity="0" filter="url(#${fid})"><text class="l0"></text><text class="l1"></text><text class="l2"></text></g></svg>
       <button class="shield" type="button" aria-label="Play"><span class="bigplay"></span></button>
-      <button class="fsb" type="button">Fullscreen</button><div class="pmsg" hidden></div></div>`;
+      <button class="fsb" type="button">Fullscreen</button><div class="seek" hidden><span class="sk-t">0:00</span><input type="range" min="0" max="1" step="0.1" value="0" aria-label="Seek"><span class="sk-d">0:00</span></div><div class="pmsg" hidden></div></div>`;
     const wrap = host.querySelector(".player"), svg = wrap.querySelector("svg"), ytbox = wrap.querySelector(".ytbox:not(.vmbox)"), vmbox = wrap.querySelector(".vmbox"), v = wrap.querySelector("video");
     const img = svg.querySelector("image"), capg = svg.querySelector(".capg"), l1 = svg.querySelector(".l1"), l2 = svg.querySelector(".l2"), l0 = svg.querySelector(".l0"), tfa = svg.querySelector(".tf"), tfg = svg.querySelector(".tfg");
     const P = { stop: false, raf: 0, iv: 0, yt: null, ytReady: false, kind: null, m: {}, L: 8.2, pending: null, noSpare: new Set() };
@@ -1518,7 +1525,38 @@ ol.steps a { color: var(--accent) }
       const co = t < c0 ? 0 : t < c0 + .55 ? (t - c0) / .55 : t < c1 - .5 ? 1 : t < c1 ? (c1 - t) / .5 : 0;
       capg.setAttribute("opacity", co.toFixed(3));
     }
-    const loop = () => { if (P.stop) return; frame(); fadeSync(); P.raf = requestAnimationFrame(loop); };
+    /* seek bar: the clip runs from its start time (or 0) to its stop time (or the video's end); dragging jumps there */
+    const seekEl = wrap.querySelector(".seek"), sk = seekEl.querySelector("input"), skT = seekEl.querySelector(".sk-t"), skD = seekEl.querySelector(".sk-d");
+    const mmss = x => { x = Math.max(0, Math.floor(x)); return `${Math.floor(x / 60)}:${String(x % 60).padStart(2, "0")}`; };
+    function clipRange() {
+      let dur = 0;
+      try { dur = P.kind === "yt" ? (P.yt && P.ytReady && !P.fresh ? P.yt.getDuration() : 0) : P.kind === "video" ? v.duration : P.kind === "vimeo" ? P.vdur : 0; } catch {}
+      const lo = +P.m.start || 0, hi = +P.m.end || dur || 0;
+      return Number.isFinite(hi) && hi > lo + 0.5 ? [lo, hi] : null;
+    }
+    function seekSync() {
+      const r = P.m.bare ? null : clipRange();   // not on the titles, bumpers and cards
+      seekEl.hidden = !r; if (!r) return;
+      const [lo, hi] = r; skD.textContent = mmss(hi - lo);
+      if (P.dragging) return;
+      const t = Math.max(lo, Math.min(hi, now()));
+      sk.max = (hi - lo).toFixed(1); sk.value = (t - lo).toFixed(1); skT.textContent = mmss(t - lo);
+    }
+    function seekTo(x, final) {
+      const r = clipRange(); if (!r) return;
+      const [lo, hi] = r, t = Math.max(lo, Math.min(hi - 0.25, lo + x)), ended = P.endFired || (P.kind === "video" && v.ended);
+      P.endFired = false; P.seekGrace = performance.now() + 2500;   // a jump isn't an ad starting
+      if (P.kind === "yt" && P.yt && P.ytReady) { P.lastT = t; P.realT = t; try { P.yt.seekTo(t, !!final); } catch {} if (final) showPoster(false); }
+      else if (P.kind === "video") { v.currentTime = t; if (final) showPoster(false); }
+      else if (P.kind === "vimeo" && P.vm) { P.vt = t; P.vtAt = performance.now(); P.vm.setCurrentTime(t).catch(() => {}); if (final) showPoster(false); }
+      // moved back after it had finished: play on from there
+      if (final && ended) { if (P.kind === "yt") ytPlay(); else if (P.kind === "video") v.play().catch(() => {}); else if (P.kind === "vimeo") vmPlay(); }
+    }
+    sk.addEventListener("input", () => { P.dragging = true; skT.textContent = mmss(+sk.value); clearTimeout(P.skTimer); P.skTimer = setTimeout(() => seekTo(+sk.value, false), 120); });
+    sk.addEventListener("change", () => { clearTimeout(P.skTimer); seekTo(+sk.value, true); P.dragging = false; });
+    sk.addEventListener("pointerup", () => { if (P.dragging) { clearTimeout(P.skTimer); seekTo(+sk.value, true); P.dragging = false; } });
+    for (const ev of ["click", "dblclick", "pointerdown"]) seekEl.addEventListener(ev, e => e.stopPropagation());
+    const loop = () => { if (P.stop) return; frame(); fadeSync(); seekSync(); P.raf = requestAnimationFrame(loop); };
     loop();
     P.iv = setInterval(() => {
       if (P.stop) return; frame(); ytSync(); fadeSync(); if (DEBUG) debugShow();
@@ -1556,7 +1594,7 @@ ol.steps a { color: var(--accent) }
       if (st === 1) {
         P.started = true; setAd(false);
         if (P.want && !wrap.classList.contains("playing")) { setPlaying(true); revealSoon(); problem(""); wrap.classList.remove("paused"); }
-      } else if (P.want && st !== 2 && st !== 0 && st !== 5 && P.playOnCue == null && (adTime || negLong || !P.started && st !== 3 && performance.now() - (P.askAt || 0) > 1500)) setAd(true);
+      } else if (P.want && st !== 2 && st !== 0 && st !== 5 && P.playOnCue == null && performance.now() > (P.seekGrace || 0) && (adTime || negLong || !P.started && st !== 3 && performance.now() - (P.askAt || 0) > 1500)) setAd(true);
       /* an ad: time moves, or YouTube goes back to "not started" after loading, or (some ads report nothing useful)
          the video still hasn't started 1.5s after play was asked for: then step aside and show whatever YouTube shows.
          Not while YouTube is just loading ("buffering", time still): a slow start isn't an ad, and taking it for one
@@ -1606,7 +1644,7 @@ ol.steps a { color: var(--accent) }
       P.chart = song.rank && song.chart && !(m && (m.bare || m.burned)) ? +song.rank : 0; l0.textContent = P.chart ? `NO.${P.chart}` : "";
       img.setAttribute("opacity", "0"); capg.setAttribute("opacity", "0"); tfg.setAttribute("opacity", "0");
       P.reveal = null; setPlaying(false); setLoading(!!autoplay); showPoster(false); problem(""); wrap.classList.remove("paused"); wrap.classList.toggle("yt", !!P.m.yt);
-      P.want = !!autoplay; P.endFired = false; P.lastT = null; P.movN = 0; P.realT = null; P.vol = null; P.fresh = true; P.sawBuf = false; P.started = false; P.negAt = null; P.askAt = performance.now(); P.nudges = 0; P.nudgeAt = 0; P.loadNo = (P.loadNo || 0) + 1; setAd(false);   // fresh: ignore "ended" until this video has started loading
+      P.want = !!autoplay; P.endFired = false; P.dragging = false; P.vdur = 0; P.seekGrace = 0; P.lastT = null; P.movN = 0; P.realT = null; P.vol = null; P.fresh = true; P.sawBuf = false; P.started = false; P.negAt = null; P.askAt = performance.now(); P.nudges = 0; P.nudgeAt = 0; P.loadNo = (P.loadNo || 0) + 1; setAd(false);   // fresh: ignore "ended" until this video has started loading
       const vm = !P.m.yt && vmId(P.m.video);
       if (P.sp && !spareSame(P.sp, P.m) && P.m.yt) spareDrop();
       if (!vm) vmStop();
@@ -1660,6 +1698,7 @@ ol.steps a { color: var(--accent) }
         if (P.stop || token !== P.vmToken || early || !P.vm) return;
         // always from the start (or the clip's start time): the player is kept between videos, so the same video opened
         // again would otherwise carry on from where it was left, and Vimeo itself can remember a viewer's place
+        P.vm.getDuration().then(d => { if (token === P.vmToken) P.vdur = d; }).catch(() => {});
         const seek = P.vm.setCurrentTime(+P.m.start || 0);
         if (autoplay) seek.then(() => P.vm.play()).catch(vmFail);
       };
@@ -1684,6 +1723,8 @@ ol.steps a { color: var(--accent) }
         on("bufferend", () => setLoading(false));
         on("ended", () => { if (P.endFired) return; P.endFired = true; P.vPlaying = false; P.want = false; setPlaying(false); showPoster(true); opts.onEnded?.(); });
         on("error", e => { vmFail(e); opts.onError?.(); });
+        on("loaded", () => { P.vm.getDuration().then(d => { P.vdur = d; }).catch(() => {}); });
+        on("durationchange", d => { if (d.duration) P.vdur = d.duration; });
         return P.vm.ready().then(() => { layout(); });
       });
       P.vmWait.then(go, e => { if (!P.vm) P.vmCued = null, vmbox.innerHTML = `<div class="vload">Vimeo didn't load. Check your connection and try again.</div>`; fail(e); });
