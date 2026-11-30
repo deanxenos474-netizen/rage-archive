@@ -1,5 +1,5 @@
 {
- "saved": "2026-11-30T11:58:54.794Z",
+ "saved": "2026-11-30T12:06:17.276Z",
  "media": {
   "9abb18780994": {
    "artist": "The Jackson 5",
@@ -3954,6 +3954,15 @@
    "artist": "GTK",
    "title": "Ian Meldrum interview, 1971",
    "yt": "kfatK2EHha4",
+   "cover": "https://m.media-amazon.com/images/M/MV5BNzQwYTg1YWMtOTYwYi00ZGUwLTk4ZWItODc0MDVlMGViZWM1XkEyXkFqcGc@._V1_.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
+  },
+  "ec203ec5b5ce": {
+   "artist": "GTK",
+   "title": "Ian Meldrum interview, 1974",
+   "yt": "_Fa1CtE9j1U",
    "cover": "https://m.media-amazon.com/images/M/MV5BNzQwYTg1YWMtOTYwYi00ZGUwLTk4ZWItODc0MDVlMGViZWM1XkEyXkFqcGc@._V1_.jpg",
    "aspect": "4:3",
    "burned": true,
