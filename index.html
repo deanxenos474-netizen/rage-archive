@@ -1365,7 +1365,7 @@ ol.steps a { color: var(--accent) }
       dbg.textContent = `dbg2  ${P.kind}  want ${!!P.want}  started ${!!P.started}\nstate ${st}  time ${ct}  loaded ${lf}\n${since}s since play  retried ${!!P.retried}\n` + dbgLog.join("\n");
     }
 
-    function setPlaying(on) { wrap.classList.toggle("playing", on); if (on) wrap.classList.remove("loading"); shield.setAttribute("aria-label", on ? "Pause" : "Play"); }
+    function setPlaying(on) { if (on) P.begun = true; wrap.classList.toggle("playing", on); if (on) wrap.classList.remove("loading"); shield.setAttribute("aria-label", on ? "Pause" : "Play"); }
     const setLoading = on => wrap.classList.toggle("loading", on);   // pressed play, video not moving yet: show a spinner
     // covers YouTube's own title/thumbnail screen before it starts and its suggestions screen after it ends
     function showPoster(on, black) {
@@ -1535,7 +1535,7 @@ ol.steps a { color: var(--accent) }
       return Number.isFinite(hi) && hi > lo + 0.5 ? [lo, hi] : null;
     }
     function seekSync() {
-      const r = P.m.bare ? null : clipRange();   // not on the titles, bumpers and cards
+      const r = P.m.bare || !P.begun ? null : clipRange();   // not on the titles, bumpers and cards, nor over the cover before it first plays
       seekEl.hidden = !r; if (!r) return;
       const [lo, hi] = r; skD.textContent = mmss(hi - lo);
       if (P.dragging) return;
@@ -1644,7 +1644,7 @@ ol.steps a { color: var(--accent) }
       P.chart = song.rank && song.chart && !(m && (m.bare || m.burned)) ? +song.rank : 0; l0.textContent = P.chart ? `NO.${P.chart}` : "";
       img.setAttribute("opacity", "0"); capg.setAttribute("opacity", "0"); tfg.setAttribute("opacity", "0");
       P.reveal = null; setPlaying(false); setLoading(!!autoplay); showPoster(false); problem(""); wrap.classList.remove("paused"); wrap.classList.toggle("yt", !!P.m.yt);
-      P.want = !!autoplay; P.endFired = false; P.dragging = false; P.vdur = 0; P.seekGrace = 0; P.lastT = null; P.movN = 0; P.realT = null; P.vol = null; P.fresh = true; P.sawBuf = false; P.started = false; P.negAt = null; P.askAt = performance.now(); P.nudges = 0; P.nudgeAt = 0; P.loadNo = (P.loadNo || 0) + 1; setAd(false);   // fresh: ignore "ended" until this video has started loading
+      P.want = !!autoplay; P.endFired = false; P.dragging = false; P.begun = false; P.vdur = 0; P.seekGrace = 0; P.lastT = null; P.movN = 0; P.realT = null; P.vol = null; P.fresh = true; P.sawBuf = false; P.started = false; P.negAt = null; P.askAt = performance.now(); P.nudges = 0; P.nudgeAt = 0; P.loadNo = (P.loadNo || 0) + 1; setAd(false);   // fresh: ignore "ended" until this video has started loading
       const vm = !P.m.yt && vmId(P.m.video);
       if (P.sp && !spareSame(P.sp, P.m) && P.m.yt) spareDrop();
       if (!vm) vmStop();
