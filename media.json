@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T14:31:27.361Z",
+ "saved": "2026-12-01T14:35:16.216Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3519,6 +3519,15 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c7/3f/b2/c73fb2c3-9672-e594-6326-273efafe2a63/825646416134.jpg/1425x1425bb-100.jpg",
    "aspect": "4:3",
    "logoAt": 8,
+   "verified": true
+  },
+  "8dac98f45598": {
+   "artist": "Spandau Ballet",
+   "title": "Interview on Countdown, 1981",
+   "yt": "KpOrMFw-0DY",
+   "cover": "https://cdn.iview.abc.net.au/thumbs/544/X0_60fe4b361bd4b_1920.jpg",
+   "aspect": "4:3",
+   "burned": true,
    "verified": true
   }
  },
