@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -1740,6 +1741,8 @@ ol.steps a { color: var(--accent) }
       });
       P.vmWait.then(go, e => { if (!P.vm) P.vmCued = null, vmbox.innerHTML = `<div class="vload">Vimeo didn't load. Check your connection and try again.</div>`; fail(e); });
     }
+    // YouTube's privacy-enhanced player: it doesn't show the uploader's end screen cards (tested 2 Dec 2026 on Faded Roses)
+    const YT_HOST = "https://www.youtube-nocookie.com";
     const YT_VARS = { autoplay: 0, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, cc_load_policy: 0 };
     /* builds the YouTube player. Called as soon as a video is needed, or early by prepare() so the player is already
        built (with the next video cued, never playing) while a titles clip runs; that removes a few seconds of waiting. */
@@ -1753,7 +1756,7 @@ ol.steps a { color: var(--accent) }
                loaded into that same player */
             P.ySlot = wrap.querySelector(".yslot:not(.spare)"); P.sSlot = wrap.querySelector(".yslot.spare");
             P.yt = new YT.Player(wrap.querySelector(".ytel"), {
-              videoId: YT_BOOT, width: "100%", height: "100%", playerVars: YT_VARS,
+              videoId: YT_BOOT, width: "100%", height: "100%", host: YT_HOST, playerVars: YT_VARS,
               events: {
                 onReady: () => {
                   P.ytReady = true; const p = P.pending; layout(); P.askAt = performance.now();   // the wait for an ad counts from here
@@ -1813,7 +1816,7 @@ ol.steps a { color: var(--accent) }
       P.sp = { id: m.yt, start: m.start, end: m.end, st: "wait" };
       if (!P.spare) {
         const el = P.sSlot.querySelector(".ytel2");
-        P.spare = new YT.Player(el, { videoId: YT_BOOT, width: "100%", height: "100%", playerVars: YT_VARS,
+        P.spare = new YT.Player(el, { videoId: YT_BOOT, width: "100%", height: "100%", host: YT_HOST, playerVars: YT_VARS,
           events: { onReady: () => { P.spareApi = true; spareCue(); }, onStateChange: ytState, onError: ytErr } });
       } else spareCue();
     }
