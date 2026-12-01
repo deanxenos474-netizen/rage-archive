@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T11:13:32.370Z",
+ "saved": "2026-12-01T11:14:41.460Z",
  "media": {
   "1e6706454f7a": {
    "artist": "The Jackson 5",
@@ -17,52 +17,6 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
-  },
-  "c28a605100b7": {
-   "artist": "Mariah Carey - Live",
-   "title": "I'll Be There",
-   "yt": "UIt3dx4an9c",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/dd/1e/32/dd1e3206-7f59-6744-c461-d29e723a9961/074645275826.jpg/3713x3713bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 10,
-   "ads": true
-  },
-  "9a53ae0d9323": {
-   "artist": "Weird Al Yankovic",
-   "title": "Eat It",
-   "video": "https://vimeo.com/802657626",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music117/v4/b2/cc/9c/b2cc9c36-1c8b-14b9-f251-a5ff60b30e95/614223200422.jpg/1500x1500bb-100.jpg",
-   "aspect": "4:3-in-16:9",
-   "logoAt": 12,
-   "verified": true
-  },
-  "c41007b5430e": {
-   "artist": "Weird Al Yankovic",
-   "title": "Fat",
-   "yt": "gH5UMjMoTVI",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/76/08/65/76086567-c0bb-b948-14c4-7b80ec462e2d/614223200729.jpg/1534x1534bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 10,
-   "verified": true,
-   "ads": true
-  },
-  "042730b16a3a": {
-   "artist": "Fall Out Boy",
-   "title": "Beat It",
-   "yt": "sk8Pb17pcQI",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/8b/11/7c/8b117c71-5fc3-4f2d-37f2-061970cbf418/00602517643352.rgb.jpg/900x893bb-100.jpg",
-   "logoAt": 10,
-   "verified": true,
-   "ads": true
-  },
-  "354deb6bb5e9": {
-   "artist": "Alien Ant Farm",
-   "title": "Smooth Criminal",
-   "yt": "CDl9ZMfj6aE",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/30/26/6b/30266b6b-7fb8-6261-5232-d989b3a5d7b9/26UMGIM78349.rgb.jpg/3000x3000bb-100.jpg",
-   "logoAt": 10,
-   "verified": true,
-   "ads": true
   },
   "4b61e1bccc60": {
    "artist": "Space Invadas",
@@ -3788,22 +3742,9 @@
   "f1ae6b07d440": {
    "a": "Mariah Carey - Live"
   },
-  "c28a605100b7": {
-   "a": "Mariah Carey - Live",
-   "yr": 1992,
-   "g": [
-    "Pop"
-   ]
-  },
   "b1f003214c32": {
    "a": "The Pogues ft. Kirsty MacColl",
    "yr": 1988,
-   "g": [
-    "Rock"
-   ]
-  },
-  "354deb6bb5e9": {
-   "yr": 2001,
    "g": [
     "Rock"
    ]
@@ -3836,12 +3777,6 @@
    "yr": 1993,
    "g": [
     "R&B"
-   ]
-  },
-  "042730b16a3a": {
-   "yr": 2008,
-   "g": [
-    "Rock"
    ]
   },
   "3ce6ce67259e": {
@@ -4024,18 +3959,6 @@
    "yr": 1985,
    "g": [
     "Rock"
-   ]
-  },
-  "9a53ae0d9323": {
-   "yr": 1984,
-   "g": [
-    "Rock"
-   ]
-  },
-  "c41007b5430e": {
-   "yr": 1988,
-   "g": [
-    "Pop"
    ]
   },
   "4468cb0878c4": {
