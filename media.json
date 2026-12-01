@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T11:07:06.024Z",
+ "saved": "2026-12-01T11:09:16.373Z",
  "media": {
   "1e6706454f7a": {
    "artist": "The Jackson 5",
@@ -17,89 +17,6 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
-  },
-  "d58cc1f47f89": {
-   "artist": "Michael Jackson",
-   "title": "Bad",
-   "yt": "F0FKl0S_pYE",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d5/5f/28/d55f28f4-610c-ee81-dc16-a01cda46bbc4/886443546264.jpg/3698x3698bb-100.jpg",
-   "aspect": "4:3",
-   "verified": true
-  },
-  "f5f742fd8d4c": {
-   "artist": "Michael Jackson",
-   "title": "The Way You Make Me Feel",
-   "yt": "0cue5YvgXUA",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d5/5f/28/d55f28f4-610c-ee81-dc16-a01cda46bbc4/886443546264.jpg/3698x3698bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 7,
-   "verified": true
-  },
-  "b68d1f9a37f9": {
-   "artist": "Michael Jackson",
-   "title": "Man In The Mirror",
-   "yt": "5UQDfv2oyIs",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d5/5f/28/d55f28f4-610c-ee81-dc16-a01cda46bbc4/886443546264.jpg/3698x3698bb-100.jpg",
-   "aspect": "4:3-in-16:9",
-   "logoAt": 7,
-   "verified": true
-  },
-  "92614db03d5a": {
-   "artist": "Michael Jackson",
-   "title": "Dirty Diana",
-   "yt": "U_bRd7ki_jA",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d5/5f/28/d55f28f4-610c-ee81-dc16-a01cda46bbc4/886443546264.jpg/3698x3698bb-100.jpg",
-   "aspect": "4:3-in-16:9",
-   "logoAt": 10,
-   "verified": true
-  },
-  "f03eed233de8": {
-   "artist": "Michael Jackson",
-   "title": "Another Part Of Me",
-   "yt": "GA2FefyqSOs",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d5/5f/28/d55f28f4-610c-ee81-dc16-a01cda46bbc4/886443546264.jpg/3698x3698bb-100.jpg",
-   "aspect": "4:3-stretched",
-   "logoAt": 10,
-   "verified": true
-  },
-  "0c1d1e8a671e": {
-   "artist": "Michael Jackson",
-   "title": "Smooth Criminal",
-   "yt": "IocjToVHHLQ",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d5/5f/28/d55f28f4-610c-ee81-dc16-a01cda46bbc4/886443546264.jpg/3698x3698bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 7,
-   "verified": true
-  },
-  "dca576ebf4c4": {
-   "artist": "The Jacksons",
-   "title": "2300 Jackson St",
-   "yt": "n6dsIUvxgUg",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d0/6e/9e/d06e9eeb-f03e-e9ea-d781-99353e3ff936/886449196654.jpg/3000x3000bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 7,
-   "verified": true,
-   "ads": true
-  },
-  "e2cbd2b789de": {
-   "artist": "Michael Jackson",
-   "title": "Leave Me Alone",
-   "yt": "crbFmpezO4A",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d5/5f/28/d55f28f4-610c-ee81-dc16-a01cda46bbc4/886443546264.jpg/3698x3698bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 7,
-   "verified": true,
-   "ads": true
-  },
-  "0c0fed4e7107": {
-   "artist": "Michael Jackson",
-   "title": "Liberian Girl",
-   "yt": "f3V-7DEAgdc",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d5/5f/28/d55f28f4-610c-ee81-dc16-a01cda46bbc4/886443546264.jpg/3698x3698bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 7,
-   "verified": true,
-   "ads": true
   },
   "a64cdac3aa96": {
    "artist": "Michael Jackson",
@@ -446,17 +363,6 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/e3/6a/0f/mzi.wbfzujhc.jpg/1500x1500bb-100.jpg",
    "logoAt": 11,
    "verified": true
-  },
-  "ca31e772e417": {
-   "artist": "Michael Jackson - Live",
-   "title": "Human Nature/Heartbreak Hotel",
-   "yt": "727qOg-JdJY",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music60/v4/1d/97/97/1d979741-4be8-ee54-f8c9-786b5a80a504/dj.jfdyezcm.jpg/1409x1409bb-100.jpg",
-   "aspect": "4:3-in-16:9",
-   "logoAt": 7,
-   "burned": true,
-   "verified": true,
-   "lowq": true
   },
   "2c6b010ea372": {
    "artist": "Red Riders",
@@ -4078,13 +3984,6 @@
     "Pop"
    ]
   },
-  "ca31e772e417": {
-   "a": "Michael Jackson - Live",
-   "yr": 1984,
-   "g": [
-    "Pop"
-   ]
-  },
   "b1f003214c32": {
    "a": "The Pogues ft. Kirsty MacColl",
    "yr": 1988,
@@ -4220,18 +4119,6 @@
     "Pop"
    ]
   },
-  "f03eed233de8": {
-   "yr": 1987,
-   "g": [
-    "Pop"
-   ]
-  },
-  "d58cc1f47f89": {
-   "yr": 1987,
-   "g": [
-    "Pop"
-   ]
-  },
   "befba79ba38e": {
    "yr": 2010,
    "g": [
@@ -4266,12 +4153,6 @@
    "yr": 2001,
    "g": [
     "Pop"
-   ]
-  },
-  "92614db03d5a": {
-   "yr": 1987,
-   "g": [
-    "Rock"
    ]
   },
   "979ca73ef5f5": {
@@ -4322,24 +4203,6 @@
     "R&B"
    ]
   },
-  "e2cbd2b789de": {
-   "yr": 1987,
-   "g": [
-    "Pop"
-   ]
-  },
-  "0c0fed4e7107": {
-   "yr": 1987,
-   "g": [
-    "Pop"
-   ]
-  },
-  "b68d1f9a37f9": {
-   "yr": 1987,
-   "g": [
-    "Pop"
-   ]
-  },
   "9d2032f9acd7": {
    "yr": 1991,
    "g": [
@@ -4352,20 +4215,8 @@
     "R&B"
    ]
   },
-  "0c1d1e8a671e": {
-   "yr": 1987,
-   "g": [
-    "Pop"
-   ]
-  },
   "9209008eeaec": {
    "yr": 1995,
-   "g": [
-    "Pop"
-   ]
-  },
-  "f5f742fd8d4c": {
-   "yr": 1987,
    "g": [
     "Pop"
    ]
@@ -4458,12 +4309,6 @@
    "yr": 2009,
    "g": [
     "Hip-Hop"
-   ]
-  },
-  "dca576ebf4c4": {
-   "yr": 1989,
-   "g": [
-    "R&B"
    ]
   },
   "13b8dd1ae074": {
