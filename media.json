@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T16:36:43.269Z",
+ "saved": "2026-12-01T16:40:31.996Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3643,6 +3643,15 @@
    "title": "Holiday",
    "yt": "JF4yccEeuVo",
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m09/d19/h20/mzi.ykiinwgl.jpg/1447x1435bb-100.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
+  },
+  "065be253cd8a": {
+   "artist": "Bronski Beat",
+   "title": "Interviewed on Countdown, 1984 (Part One)",
+   "yt": "8kM6PwaKifU",
+   "cover": "https://cdn.iview.abc.net.au/thumbs/544/X0_60fe4b361bd4b_1920.jpg",
    "aspect": "4:3",
    "burned": true,
    "verified": true
