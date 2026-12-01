@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T15:39:48.498Z",
+ "saved": "2026-12-01T15:46:07.882Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3582,6 +3582,13 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "88f05e7acd8d": {
+   "artist": "Joe Dolce",
+   "title": "Shaddup Your Face",
+   "yt": "GaTKAASKwpI",
+   "aspect": "4:3-blur",
+   "start": 2
   }
  },
  "merges": {
