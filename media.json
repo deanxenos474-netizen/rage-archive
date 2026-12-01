@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T12:06:35.306Z",
+ "saved": "2026-12-01T12:15:46.178Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3442,6 +3442,15 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "bb30331c20d4": {
+   "artist": "Tubeway Army",
+   "title": "Are 'Friends' Electric?",
+   "yt": "3NrkGk_Odso",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/c0/89/a9/c089a977-548d-da89-a601-0f0eb050ee9f/607618000707.png/4000x4000bb-100.jpg",
+   "aspect": "4:3-in-16:9",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -5658,6 +5667,12 @@
    "yr": 1981,
    "g": [
     "Rock"
+   ]
+  },
+  "bb30331c20d4": {
+   "yr": 1979,
+   "g": [
+    "Electronic"
    ]
   }
  },
