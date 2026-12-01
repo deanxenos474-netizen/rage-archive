@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T15:51:46.673Z",
+ "saved": "2026-12-01T15:52:59.495Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3601,6 +3601,15 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "9aafeb224ed5": {
+   "artist": "Hot Chocolate",
+   "title": "It Started With A Kiss (Live on Countdown, 1982)",
+   "yt": "7rlSAvlIImk",
+   "cover": "https://www.sanity.com.au/media/Images/fullimage/424152/SDC_2349847_2018-26-1--00-16-16.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -5878,6 +5887,12 @@
   },
   "88f05e7acd8d": {
    "yr": 1980,
+   "g": [
+    "Pop"
+   ]
+  },
+  "9aafeb224ed5": {
+   "yr": 1982,
    "g": [
     "Pop"
    ]
