@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T14:45:46.505Z",
+ "saved": "2026-12-01T14:50:22.620Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3535,6 +3535,15 @@
    "title": "Superstition",
    "yt": "p9Xm7WV8pbo",
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/62/61/61/626161c0-f4d7-e6ff-8586-768340ef278f/00602537002382.rgb.jpg/1500x1500bb-100.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
+  },
+  "80bdce0fcdec": {
+   "artist": "Stevie Wonder",
+   "title": "Interviewed on Countdown, 1981",
+   "yt": "3cLky5fMxOs",
+   "cover": "https://cdn.iview.abc.net.au/thumbs/544/X0_60fe4b361bd4b_1920.jpg",
    "aspect": "4:3",
    "burned": true,
    "verified": true
