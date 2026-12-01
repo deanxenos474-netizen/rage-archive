@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T16:40:31.996Z",
+ "saved": "2026-12-01T16:41:52.502Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3655,6 +3655,15 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "fad96deabdf4": {
+   "artist": "Mi-Sex",
+   "title": "Blue Day (Live On Countdown, 1984)",
+   "yt": "SKZUg1dFfDw",
+   "cover": "https://www.sanity.com.au/media/Images/fullimage/424152/SDC_2349847_2018-26-1--00-16-16.jpg",
+   "aspect": "4:3-in-16:9",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -5958,6 +5967,12 @@
    "yr": 1983,
    "g": [
     "Pop"
+   ]
+  },
+  "fad96deabdf4": {
+   "yr": 1984,
+   "g": [
+    "Rock"
    ]
   }
  },
