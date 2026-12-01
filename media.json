@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T11:55:53.367Z",
+ "saved": "2026-12-01T11:56:21.389Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3431,6 +3431,7 @@
    "cover": "https://www.sanity.com.au/media/Images/fullimage/424152/SDC_2349847_2018-26-1--00-16-16.jpg",
    "aspect": "4:3",
    "start": 10.1,
+   "burned": true,
    "verified": true
   }
  },
