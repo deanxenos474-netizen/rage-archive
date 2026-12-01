@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T11:11:29.314Z",
+ "saved": "2026-12-01T11:13:32.370Z",
  "media": {
   "1e6706454f7a": {
    "artist": "The Jackson 5",
@@ -16,102 +16,6 @@
    "cover": "https://cdn.iview.abc.net.au/thumbs/544/X0_60fe4b361bd4b_1920.jpg",
    "aspect": "4:3",
    "burned": true,
-   "verified": true
-  },
-  "0b58020ce542": {
-   "artist": "Michael Jackson",
-   "title": "Scream",
-   "yt": "srE0BSKosTc",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c5/8d/b1/c58db1f1-0249-7a52-b58c-6f4eb145b06a/884977149166.jpg/1380x1380bb-100.jpg",
-   "aspect": "4:3-in-16:9",
-   "logoAt": 16,
-   "verified": true
-  },
-  "95b20fd97279": {
-   "artist": "Michael Jackson",
-   "title": "Childhood",
-   "yt": "H81w1IsE_Cc",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c5/8d/b1/c58db1f1-0249-7a52-b58c-6f4eb145b06a/884977149166.jpg/1380x1380bb-100.jpg",
-   "logoAt": 7,
-   "verified": true
-  },
-  "3eeb24572021": {
-   "artist": "Michael Jackson",
-   "title": "You Are Not Alone",
-   "yt": "1bcj6bt39zE",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c5/8d/b1/c58db1f1-0249-7a52-b58c-6f4eb145b06a/884977149166.jpg/1380x1380bb-100.jpg",
-   "aspect": "4:3-in-16:9",
-   "logoAt": 7,
-   "verified": true
-  },
-  "979ca73ef5f5": {
-   "artist": "Michael Jackson",
-   "title": "Earth Song",
-   "yt": "oBmnCbNmg0Q",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c5/8d/b1/c58db1f1-0249-7a52-b58c-6f4eb145b06a/884977149166.jpg/1380x1380bb-100.jpg",
-   "aspect": "4:3-in-16:9",
-   "logoAt": 7,
-   "verified": true
-  },
-  "8f0199015c9b": {
-   "artist": "Michael Jackson",
-   "title": "They Don't Care About Us",
-   "yt": "QNJL6nfu__Q",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c5/8d/b1/c58db1f1-0249-7a52-b58c-6f4eb145b06a/884977149166.jpg/1380x1380bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 7,
-   "ads": true
-  },
-  "9209008eeaec": {
-   "artist": "Michael Jackson",
-   "title": "Stranger In Moscow",
-   "yt": "J9-hyzLSDNs",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c5/8d/b1/c58db1f1-0249-7a52-b58c-6f4eb145b06a/884977149166.jpg/1380x1380bb-100.jpg",
-   "logoAt": 7,
-   "verified": true
-  },
-  "43927d64e60b": {
-   "artist": "3T featuring Michael Jackson",
-   "title": "Why",
-   "yt": "AWRWn9QXzHk",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/88/0e/c7/880ec7fa-a044-f02d-95b6-9567b4be8eb9/dj.jdlrmrsu.jpg/600x600bb-100.jpg",
-   "aspect": "4:3-in-16:9",
-   "logoAt": 10,
-   "verified": true
-  },
-  "5671f59f8329": {
-   "artist": "Michael Jackson",
-   "title": "Blood On The Dance Floor",
-   "yt": "3hc0OjHB5kU",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/f8/e7/00/f8e700ab-5827-86bf-a21a-2a8ec7a59050/dj.ydzammsx.jpg/1410x1410bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 7
-  },
-  "905aaf7de28c": {
-   "artist": "Michael Jackson",
-   "title": "Ghosts",
-   "yt": "9DhJRQ8ka34",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/f8/e7/00/f8e700ab-5827-86bf-a21a-2a8ec7a59050/dj.ydzammsx.jpg/1410x1410bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 7,
-   "verified": true
-  },
-  "19135dcb9186": {
-   "artist": "Michael Jackson",
-   "title": "You Rock My World",
-   "yt": "g4tpuu-Up90",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/dc/02/ef/dc02eff2-027c-a468-7d7b-aa9404e74f1a/mzi.mgytcnob.jpg/600x600bb-100.jpg",
-   "logoAt": 24,
-   "verified": true,
-   "ads": true
-  },
-  "6f0ce4269034": {
-   "artist": "Michael Jackson",
-   "title": "Cry (You Can Change The World)",
-   "yt": "Gnck_0oCrCc",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/dc/02/ef/dc02eff2-027c-a468-7d7b-aa9404e74f1a/mzi.mgytcnob.jpg/600x600bb-100.jpg",
-   "aspect": "2.20:1",
-   "logoAt": 7,
    "verified": true
   },
   "c28a605100b7": {
@@ -3898,12 +3802,6 @@
     "Rock"
    ]
   },
-  "43927d64e60b": {
-   "yr": 1995,
-   "g": [
-    "R&B"
-   ]
-  },
   "354deb6bb5e9": {
    "yr": 2001,
    "g": [
@@ -4038,56 +3936,8 @@
     "Pop"
    ]
   },
-  "5671f59f8329": {
-   "yr": 1997,
-   "g": [
-    "R&B"
-   ]
-  },
-  "95b20fd97279": {
-   "yr": 1995,
-   "g": [
-    "Pop"
-   ]
-  },
-  "6f0ce4269034": {
-   "yr": 2001,
-   "g": [
-    "Pop"
-   ]
-  },
-  "979ca73ef5f5": {
-   "yr": 1995,
-   "g": [
-    "Pop"
-   ]
-  },
-  "905aaf7de28c": {
-   "yr": 1997,
-   "g": [
-    "R&B"
-   ]
-  },
   "c1db1429a05c": {
    "yr": 2010,
-   "g": [
-    "R&B"
-   ]
-  },
-  "0b58020ce542": {
-   "yr": 1995,
-   "g": [
-    "R&B"
-   ]
-  },
-  "9209008eeaec": {
-   "yr": 1995,
-   "g": [
-    "Pop"
-   ]
-  },
-  "8f0199015c9b": {
-   "yr": 1995,
    "g": [
     "R&B"
    ]
@@ -4096,18 +3946,6 @@
    "yr": 2009,
    "g": [
     "Pop"
-   ]
-  },
-  "3eeb24572021": {
-   "yr": 1995,
-   "g": [
-    "R&B"
-   ]
-  },
-  "19135dcb9186": {
-   "yr": 2001,
-   "g": [
-    "R&B"
    ]
   },
   "2232e5eb9cae": {
