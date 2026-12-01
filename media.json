@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T11:14:41.460Z",
+ "saved": "2026-12-01T11:15:59.210Z",
  "media": {
   "1e6706454f7a": {
    "artist": "The Jackson 5",
@@ -18,31 +18,6 @@
    "burned": true,
    "verified": true
   },
-  "4b61e1bccc60": {
-   "artist": "Space Invadas",
-   "title": "Original",
-   "yt": "KptSrssBUjA",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/5a/02/3f/5a023f25-adfc-9e32-87e9-00451d835567/cover.jpg/4000x4000bb-100.jpg",
-   "logoAt": 7,
-   "verified": true
-  },
-  "11184c2b5256": {
-   "artist": "Major Lazer featuring Santigold & MR Lexx",
-   "title": "Hold the Line",
-   "yt": "558F1EaxH8c",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/78/69/4d/78694d4b-e171-2543-fddd-ab6ac032085f/1842.jpg/2969x3000bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 10,
-   "verified": true
-  },
-  "6f4d827aa958": {
-   "artist": "Mos Def",
-   "title": "Casa Bey",
-   "yt": "y_iWlcEqSQc",
-   "cover": "https://img.apmcdn.org/f94e380c99781ce6cad4d8a6fdeb6d21814275ba/uncropped/0a10da-20120821-mos-def-ecstatic.jpg",
-   "logoAt": 7,
-   "verified": true
-  },
   "b19cf6bf14d7": {
    "artist": "Michael Jackson",
    "title": "Ben",
@@ -50,49 +25,6 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/8c/45/7d/8c457ddb-685c-ea0a-9d39-190a5e7e0e03/00602537386840.rgb.jpg/1423x1411bb-100.jpg",
    "aspect": "4:3",
    "logoAt": 7,
-   "verified": true
-  },
-  "abec7d04a4a8": {
-   "artist": "Jack Ladder",
-   "title": "The Barber's Son",
-   "yt": "Z5TtSrBN0Yg",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music2/v4/c0/88/89/c088894d-a54d-6367-a7e1-3b063d273a5e/859714375436_cover.jpg/1600x1600bb-100.jpg",
-   "aspect": "2.20:1",
-   "logoAt": 10,
-   "verified": true
-  },
-  "f1c0a5ba6f5a": {
-   "artist": "Kisschasy",
-   "title": "Generation Why",
-   "yt": "EFxUJ9A4HRk",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/c6/a0/a7/c6a0a719-cbaa-abb9-82cf-aaab6d7626cb/00602527111988.rgb.jpg/1417x1417bb-100.jpg",
-   "aspect": "2.20:1",
-   "logoAt": 10,
-   "verified": true
-  },
-  "c4be39761d7b": {
-   "artist": "Lissy Trullie",
-   "title": "Boy Boy",
-   "yt": "Us6IoGXIvhk",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/11/31/9d/11319dcb-ab8b-f40a-c1b4-524ac1c4bcaf/cover.jpg/1565x1400bb-100.jpg",
-   "logoAt": 7,
-   "verified": true
-  },
-  "2348478fb73e": {
-   "artist": "Animal Collective",
-   "title": "Summertime Clothes",
-   "yt": "GxhaRgJUMl8",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/64/79/67/64796709-9482-2221-b1b7-64cdbe1b99f2/dj.fuppzyzi.jpg/3000x3000bb-100.jpg",
-   "logoAt": 7,
-   "verified": true
-  },
-  "be64a9c5c101": {
-   "artist": "Here We Go Magic",
-   "title": "Fangela",
-   "yt": "cpxZvQsQH8Y",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/3c/2b/33/3c2b338f-a192-0b75-dccc-d047b58f9e9a/mzi.mztsmjvl.jpg/900x900bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 10,
    "verified": true
   },
   "4ee2628bdb02": {
@@ -3749,12 +3681,6 @@
     "Rock"
    ]
   },
-  "2348478fb73e": {
-   "yr": 2009,
-   "g": [
-    "Indie"
-   ]
-  },
   "2f53a926ac62": {
    "yr": 1981,
    "g": [
@@ -3803,18 +3729,6 @@
     "Rock"
    ]
   },
-  "be64a9c5c101": {
-   "yr": 2009,
-   "g": [
-    "Indie"
-   ]
-  },
-  "abec7d04a4a8": {
-   "yr": 2008,
-   "g": [
-    "Indie"
-   ]
-  },
   "7e30462ca0fe": {
    "yr": 1982,
    "g": [
@@ -3827,31 +3741,15 @@
     "Indie"
    ]
   },
-  "f1c0a5ba6f5a": {
-   "yr": 2009,
-   "g": [
-    "Rock"
-   ]
-  },
   "6ffa4467baeb": {
    "yr": 2009,
    "g": [
     "Pop"
    ]
   },
-  "c4be39761d7b": {
-   "yr": 2009,
-   "g": [
-    "Indie"
-   ]
-  },
   "11184c2b5256": {
    "a": "Major Lazer ft. Santigold & Mr. Lexx",
-   "t": "Hold The Line",
-   "yr": 2009,
-   "g": [
-    "Electronic"
-   ]
+   "t": "Hold The Line"
   },
   "f59f306dde64": {
    "yr": 2014,
@@ -3895,12 +3793,6 @@
     "Pop"
    ]
   },
-  "6f4d827aa958": {
-   "yr": 2009,
-   "g": [
-    "Hip-Hop"
-   ]
-  },
   "4ee2628bdb02": {
    "yr": 2009,
    "g": [
@@ -3923,12 +3815,6 @@
    "yr": 2007,
    "g": [
     "Indie"
-   ]
-  },
-  "4b61e1bccc60": {
-   "yr": 2009,
-   "g": [
-    "Hip-Hop"
    ]
   },
   "13b8dd1ae074": {
