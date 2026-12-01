@@ -1,0 +1,863 @@
+{
+ "_about": "rage's 'In Memory Of' cards for tribute specials. sp: matched against the special's name, which must also say Tribute, Vale or Remembers (or the broadcast's date is in also); match: artist names that start that person's part of a show with several parts (a show that is only the tribute starts with the card). born null = not found yet (owner's call); no card is made until it's filled in. Cards: python -X utf8 tools/memorial_card.py --all",
+ "people": [
+  {
+   "name": "MICHAEL SHRIMPTON",
+   "born": null,
+   "died": 2016,
+   "sp": "Michael Shrimpton",
+   "match": "SHRIMPTON",
+   "card": null,
+   "title": "Michael Shrimpton"
+  },
+  {
+   "name": "RAY THOMAS",
+   "born": 1941,
+   "died": 2018,
+   "sp": "Ray Thomas",
+   "match": "MOODY BLUES|RAY THOMAS",
+   "card": "clips/memorial/ray-thomas.mp4",
+   "title": "Ray Thomas"
+  },
+  {
+   "name": "DOLORES O'RIORDAN",
+   "born": 1971,
+   "died": 2018,
+   "sp": "Dolores O'Riordan",
+   "match": "CRANBERRIES|DOLORES",
+   "card": "clips/memorial/dolores-oriordan.mp4",
+   "title": "Dolores O'Riordan"
+  },
+  {
+   "name": "AVICII",
+   "born": 1989,
+   "died": 2018,
+   "sp": "Avicii",
+   "match": "AVICII",
+   "card": "clips/memorial/avicii.mp4",
+   "title": "Avicii"
+  },
+  {
+   "name": "BRIAN HOOPER",
+   "born": null,
+   "died": 2018,
+   "sp": "Brian Hopper|Brian Hooper",
+   "match": "BEASTS OF BOURBON|BRIAN HOOPER",
+   "card": null,
+   "title": "Brian Hooper"
+  },
+  {
+   "name": "PAUL GRAY",
+   "born": 1963,
+   "died": 2018,
+   "sp": "Paul Gray",
+   "match": "WA WA NEE|PAUL GRAY",
+   "card": "clips/memorial/paul-gray.mp4",
+   "title": "Paul Gray"
+  },
+  {
+   "name": "ARETHA FRANKLIN",
+   "born": 1942,
+   "died": 2018,
+   "sp": "Aretha Franklin",
+   "match": "ARETHA",
+   "card": "clips/memorial/aretha-franklin.mp4",
+   "title": "Aretha Franklin"
+  },
+  {
+   "name": "SPENCER P. JONES",
+   "born": 1956,
+   "died": 2018,
+   "sp": "Spencer P\\. Jones",
+   "match": "SPENCER (P\\.? )?JONES|BEASTS OF BOURBON|JOHNNYS",
+   "card": "clips/memorial/spencer-p-jones.mp4",
+   "title": "Spencer P. Jones"
+  },
+  {
+   "name": "CONWAY SAVAGE",
+   "born": 1960,
+   "died": 2018,
+   "sp": "Conway Savage",
+   "match": "CONWAY SAVAGE|BAD SEEDS|NICK CAVE",
+   "card": "clips/memorial/conway-savage.mp4",
+   "title": "Conway Savage"
+  },
+  {
+   "name": "MAC MILLER",
+   "born": 1992,
+   "died": 2018,
+   "sp": "Mac Miller",
+   "match": "MAC MILLER",
+   "card": "clips/memorial/mac-miller.mp4",
+   "title": "Mac Miller"
+  },
+  {
+   "name": "MARK HOLLIS",
+   "born": 1955,
+   "died": 2019,
+   "sp": "Mark Hollis",
+   "match": "TALK TALK|MARK HOLLIS",
+   "card": "clips/memorial/mark-hollis.mp4",
+   "title": "Mark Hollis"
+  },
+  {
+   "name": "KEITH FLINT",
+   "born": 1969,
+   "died": 2019,
+   "sp": "Keith Flint",
+   "match": "PRODIGY|KEITH FLINT",
+   "card": "clips/memorial/keith-flint.mp4",
+   "title": "Keith Flint"
+  },
+  {
+   "name": "RIC OCASEK",
+   "born": 1944,
+   "died": 2019,
+   "sp": "Ric Ocasek",
+   "match": "\\bCARS\\b|OCASEK",
+   "card": "clips/memorial/ric-ocasek.mp4",
+   "title": "Ric Ocasek"
+  },
+  {
+   "name": "EDDIE MONEY",
+   "born": 1949,
+   "died": 2019,
+   "sp": "Eddie Money",
+   "match": "EDDIE MONEY",
+   "card": "clips/memorial/eddie-money.mp4",
+   "title": "Eddie Money"
+  },
+  {
+   "name": "ANDREW 'GREEDY' SMITH",
+   "born": 1956,
+   "died": 2019,
+   "sp": "Greedy",
+   "match": "MENTAL AS ANYTHING|GREEDY",
+   "card": "clips/memorial/andrew-greedy-smith.mp4",
+   "title": "Andrew 'Greedy' Smith"
+  },
+  {
+   "name": "MARIE FREDRIKSSON",
+   "born": 1958,
+   "died": 2019,
+   "sp": "Marie Fredriksson",
+   "match": "ROXETTE|FREDRIKSSON",
+   "card": "clips/memorial/marie-fredriksson.mp4",
+   "title": "Marie Fredriksson"
+  },
+  {
+   "name": "STUART 'CHET' FRASER",
+   "born": null,
+   "died": 2019,
+   "sp": "Chet' Fraser",
+   "match": "NOISEWORKS|FRASER",
+   "card": null,
+   "title": "Stuart 'Chet' Fraser"
+  },
+  {
+   "name": "ANDY GILL",
+   "born": 1956,
+   "died": 2020,
+   "sp": "Andy Gill",
+   "match": "GANG OF FOUR|ANDY GILL",
+   "card": "clips/memorial/andy-gill.mp4",
+   "title": "Andy Gill"
+  },
+  {
+   "name": "ANDREW WEATHERALL",
+   "born": 1963,
+   "died": 2020,
+   "sp": "Andrew Weatherall",
+   "match": "WEATHERALL|SABRES OF PARADISE|TWO LONE SWORDSMEN",
+   "card": "clips/memorial/andrew-weatherall.mp4",
+   "title": "Andrew Weatherall"
+  },
+  {
+   "name": "KENNY ROGERS",
+   "born": 1938,
+   "died": 2020,
+   "sp": "Kenny Rogers",
+   "match": "KENNY ROGERS",
+   "card": "clips/memorial/kenny-rogers.mp4",
+   "title": "Kenny Rogers"
+  },
+  {
+   "name": "ADAM SCHLESINGER",
+   "born": 1967,
+   "died": 2020,
+   "sp": "Adam Schlesinger",
+   "match": "FOUNTAINS OF WAYNE|SCHLESINGER",
+   "card": "clips/memorial/adam-schlesinger.mp4",
+   "title": "Adam Schlesinger"
+  },
+  {
+   "name": "BILL WITHERS",
+   "born": 1938,
+   "died": 2020,
+   "sp": "Bill Withers",
+   "match": "BILL WITHERS",
+   "card": "clips/memorial/bill-withers.mp4",
+   "title": "Bill Withers"
+  },
+  {
+   "name": "FLORIAN SCHNEIDER",
+   "born": 1947,
+   "died": 2020,
+   "sp": "Florian Schneider",
+   "match": "KRAFTWERK",
+   "card": "clips/memorial/florian-schneider.mp4",
+   "title": "Florian Schneider"
+  },
+  {
+   "name": "DAVE GREENFIELD",
+   "born": 1949,
+   "died": 2020,
+   "sp": "Dave Greenfield",
+   "match": "STRANGLERS",
+   "card": "clips/memorial/dave-greenfield.mp4",
+   "title": "Dave Greenfield"
+  },
+  {
+   "name": "LITTLE RICHARD",
+   "born": 1932,
+   "died": 2020,
+   "sp": "Little Richard",
+   "match": "LITTLE RICHARD",
+   "card": "clips/memorial/little-richard.mp4",
+   "title": "Little Richard"
+  },
+  {
+   "name": "RICHARD LANE",
+   "born": null,
+   "died": 2020,
+   "sp": "Richard Lane",
+   "match": "\\bSTEMS\\b",
+   "card": null,
+   "title": "Richard Lane"
+  },
+  {
+   "name": "BONNIE POINTER",
+   "born": 1950,
+   "died": 2020,
+   "sp": "Bonnie Pointer",
+   "match": "POINTER",
+   "card": "clips/memorial/bonnie-pointer.mp4",
+   "title": "Bonnie Pointer"
+  },
+  {
+   "name": "RUPERT HINE",
+   "born": 1947,
+   "died": 2020,
+   "sp": "Rupert Hine",
+   "match": "RUPERT HINE|QUANTUM JUMP",
+   "card": "clips/memorial/rupert-hine.mp4",
+   "title": "Rupert Hine"
+  },
+  {
+   "name": "STEVE PRIEST",
+   "born": 1948,
+   "died": 2020,
+   "sp": "Steve Priest",
+   "match": "\\bSWEET\\b",
+   "card": "clips/memorial/steve-priest.mp4",
+   "title": "Steve Priest"
+  },
+  {
+   "name": "DON MARTIN",
+   "born": null,
+   "died": 2020,
+   "sp": "Don Martin",
+   "match": "MI-SEX",
+   "card": null,
+   "title": "Don Martin"
+  },
+  {
+   "name": "MAX MERRITT",
+   "born": 1941,
+   "died": 2020,
+   "sp": "Max Merritt",
+   "match": "MAX MERRITT",
+   "card": "clips/memorial/max-merritt.mp4",
+   "title": "Max Merritt"
+  },
+  {
+   "name": "HELEN REDDY",
+   "born": 1941,
+   "died": 2020,
+   "sp": "Helen Reddy",
+   "match": "HELEN REDDY",
+   "card": "clips/memorial/helen-reddy.mp4",
+   "title": "Helen Reddy"
+  },
+  {
+   "name": "EDDIE VAN HALEN",
+   "born": 1955,
+   "died": 2020,
+   "sp": "Eddie Van Halen",
+   "match": "VAN HALEN",
+   "card": "clips/memorial/eddie-van-halen.mp4",
+   "title": "Eddie Van Halen"
+  },
+  {
+   "name": "RONNIE PEEL",
+   "born": 1946,
+   "died": 2020,
+   "sp": "Ronnie Peel",
+   "match": "PEEL|LA DE DA|ROCKWELL",
+   "card": "clips/memorial/ronnie-peel.mp4",
+   "title": "Ronnie Peel"
+  },
+  {
+   "name": "BONES HILLMAN",
+   "born": 1958,
+   "died": 2020,
+   "sp": "Bones Hillman",
+   "match": "MIDNIGHT OIL|HILLMAN|SWINGERS",
+   "card": "clips/memorial/bones-hillman.mp4",
+   "title": "Bones Hillman"
+  },
+  {
+   "name": "SOPHIE",
+   "born": 1986,
+   "died": 2021,
+   "sp": "SOPHIE",
+   "match": "^SOPHIE",
+   "card": "clips/memorial/sophie.mp4",
+   "title": "SOPHIE"
+  },
+  {
+   "name": "MICHAEL GUDINSKI",
+   "born": 1952,
+   "died": 2021,
+   "sp": "Michael Gudinski",
+   "match": "GUDINSKI",
+   "card": "clips/memorial/michael-gudinski.mp4",
+   "title": "Michael Gudinski"
+  },
+  {
+   "name": "DOUG PARKINSON",
+   "born": 1946,
+   "died": 2021,
+   "sp": "Doug Parkinson",
+   "match": "PARKINSON|QUESTIONS|FANNY ADAMS",
+   "card": "clips/memorial/doug-parkinson.mp4",
+   "title": "Doug Parkinson"
+  },
+  {
+   "name": "DAPHNE CAMF",
+   "born": null,
+   "died": 2021,
+   "sp": "Daphn(i)?e Camf",
+   "match": "NO ZU|RAT VS POSSUM|\\bSAD\\b",
+   "card": null,
+   "title": "Daphne Camf"
+  },
+  {
+   "name": "QUINDON TARVER",
+   "born": 1982,
+   "died": 2021,
+   "sp": "Quindon Tarver",
+   "match": "QUINDON",
+   "card": "clips/memorial/quindon-tarver.mp4",
+   "title": "Quindon Tarver"
+  },
+  {
+   "name": "DMX",
+   "born": 1970,
+   "died": 2021,
+   "sp": "DMX",
+   "match": "^DMX",
+   "card": "clips/memorial/dmx.mp4",
+   "title": "DMX"
+  },
+  {
+   "name": "TONY POLA",
+   "born": null,
+   "died": 2021,
+   "sp": "Tony Pola",
+   "match": "BEASTS OF BOURBON|SURREALISTS|THE BEASTS",
+   "card": null,
+   "title": "Tony Pola"
+  },
+  {
+   "name": "JIM STEINMAN",
+   "born": 1947,
+   "died": 2021,
+   "sp": "Jim Steinman",
+   "match": "STEINMAN|MEAT LOAF|PANDORA'S BOX",
+   "card": "clips/memorial/jim-steinman.mp4",
+   "title": "Jim Steinman"
+  },
+  {
+   "name": "LES McKEOWN",
+   "born": 1955,
+   "died": 2021,
+   "sp": "Les McKeown",
+   "match": "BAY CITY ROLLERS|MCKEOWN",
+   "card": "clips/memorial/les-mckeown.mp4",
+   "title": "Les McKeown"
+  },
+  {
+   "name": "ANITA LANE",
+   "born": 1960,
+   "died": 2021,
+   "sp": "Anita Lane",
+   "match": "ANITA LANE|BIRTHDAY PARTY",
+   "card": "clips/memorial/anita-lane.mp4",
+   "title": "Anita Lane"
+  },
+  {
+   "name": "NICK WEAVER",
+   "born": null,
+   "died": 2021,
+   "sp": "Nick Weaver",
+   "match": "DEEP SEA ARCADE|TAMBOURINE GIRLS",
+   "card": null,
+   "title": "Nick Weaver"
+  },
+  {
+   "name": "GLENN WHEATLEY",
+   "born": 1948,
+   "died": 2022,
+   "sp": "Glenn Wheatley",
+   "match": "WHEATLEY|MASTERS APPRENTICES",
+   "card": "clips/memorial/glenn-wheatley.mp4",
+   "title": "Glenn Wheatley"
+  },
+  {
+   "name": "MARK LANEGAN",
+   "born": 1964,
+   "died": 2022,
+   "sp": "Mark Lanegan",
+   "match": "LANEGAN|SCREAMING TREES",
+   "card": "clips/memorial/mark-lanegan.mp4",
+   "title": "Mark Lanegan"
+  },
+  {
+   "name": "TAYLOR HAWKINS",
+   "born": 1972,
+   "died": 2022,
+   "sp": "Taylor Hawkins",
+   "match": "FOO FIGHTERS|HAWKINS",
+   "card": "clips/memorial/taylor-hawkins.mp4",
+   "title": "Taylor Hawkins"
+  },
+  {
+   "name": "CHRIS BAILEY",
+   "born": 1956,
+   "died": 2022,
+   "sp": "Chris Bailey",
+   "match": "\\bSAINTS\\b|CHRIS BAILEY",
+   "card": "clips/memorial/chris-bailey.mp4",
+   "title": "Chris Bailey"
+  },
+  {
+   "name": "ANDY FLETCHER",
+   "born": 1961,
+   "died": 2022,
+   "sp": "Andy Fletcher",
+   "match": "DEPECHE MODE",
+   "card": "clips/memorial/andy-fletcher.mp4",
+   "title": "Andy Fletcher"
+  },
+  {
+   "name": "ARCHIE ROACH",
+   "born": 1956,
+   "died": 2022,
+   "sp": "Archie Roach",
+   "match": "ARCHIE ROACH",
+   "card": "clips/memorial/archie-roach.mp4",
+   "title": "Archie Roach"
+  },
+  {
+   "name": "OLIVIA NEWTON-JOHN",
+   "born": 1948,
+   "died": 2022,
+   "sp": "Olivia New(to)?wn(-| )John",
+   "match": "NEWTON.JOHN",
+   "card": "clips/memorial/olivia-newton-john.mp4",
+   "title": "Olivia Newton-John"
+  },
+  {
+   "name": "CHRISTINE McVIE",
+   "born": 1943,
+   "died": 2022,
+   "sp": "Christine McVie",
+   "match": "FLEETWOOD MAC|MCVIE",
+   "card": "clips/memorial/christine-mcvie.mp4",
+   "title": "Christine McVie"
+  },
+  {
+   "name": "RYUICHI SAKAMOTO",
+   "born": 1952,
+   "died": 2023,
+   "sp": "Ryuichi Sakamoto",
+   "match": "SAKAMOTO|YELLOW MAGIC",
+   "card": "clips/memorial/ryuichi-sakamoto.mp4",
+   "title": "Ryuichi Sakamoto"
+  },
+  {
+   "name": "GORDON LIGHTFOOT",
+   "born": 1938,
+   "died": 2023,
+   "sp": "Gordon Lightfoot",
+   "match": "LIGHTFOOT",
+   "card": "clips/memorial/gordon-lightfoot.mp4",
+   "title": "Gordon Lightfoot"
+  },
+  {
+   "name": "BRODERICK SMITH",
+   "born": 1948,
+   "died": 2023,
+   "sp": "Broderick Smith",
+   "match": "BRODERICK|CARSON|DINGOES",
+   "card": "clips/memorial/broderick-smith.mp4",
+   "title": "Broderick Smith"
+  },
+  {
+   "name": "TINA TURNER",
+   "born": 1939,
+   "died": 2023,
+   "sp": "Tina Turner",
+   "match": "TINA TURNER",
+   "card": "clips/memorial/tina-turner.mp4",
+   "title": "Tina Turner"
+  },
+  {
+   "name": "ANDY ROURKE",
+   "born": 1964,
+   "died": 2023,
+   "sp": "Andy Rourke",
+   "match": "\\bSMITHS\\b",
+   "card": "clips/memorial/andy-rourke.mp4",
+   "title": "Andy Rourke"
+  },
+  {
+   "name": "RON S. PENO",
+   "born": 1955,
+   "died": 2023,
+   "sp": "Ron S\\. Peno",
+   "match": "DIED PRETTY|PENO",
+   "card": "clips/memorial/ron-s-peno.mp4",
+   "title": "Ron S. Peno"
+  },
+  {
+   "name": "SHANE MacGOWAN",
+   "born": 1957,
+   "died": 2023,
+   "sp": "Shane MacGowan",
+   "match": "POGUES|MACGOWAN",
+   "card": "clips/memorial/shane-macgowan.mp4",
+   "title": "Shane MacGowan"
+  },
+  {
+   "name": "COLA BOYY",
+   "born": 1990,
+   "died": 2024,
+   "sp": "Cola Boyy",
+   "match": "COLA BOYY",
+   "card": "clips/memorial/cola-boyy.mp4",
+   "title": "Cola Boyy"
+  },
+  {
+   "name": "CHRIS CROSS",
+   "born": 1952,
+   "died": 2024,
+   "sp": "Chris Cross",
+   "match": "ULTRAVOX|CHRIS CROSS",
+   "card": "clips/memorial/chris-cross.mp4",
+   "title": "Chris Cross"
+  },
+  {
+   "name": "IGNATIUS JONES",
+   "born": 1957,
+   "died": 2024,
+   "sp": "Ignatius Jones",
+   "match": "JIMMY (AND|&) THE BOYS|IGNATIUS",
+   "card": "clips/memorial/ignatius-jones.mp4",
+   "title": "Ignatius Jones"
+  },
+  {
+   "name": "STEVE ALBINI",
+   "born": 1962,
+   "died": 2024,
+   "sp": "Steve Albini",
+   "match": "BIG BLACK|SHELLAC|ALBINI",
+   "card": "clips/memorial/steve-albini.mp4",
+   "title": "Steve Albini"
+  },
+  {
+   "name": "FRED NOONAN",
+   "born": null,
+   "died": 2024,
+   "sp": "Fred Noonan",
+   "match": "SIX FT HICK",
+   "card": null,
+   "title": "Fred Noonan"
+  },
+  {
+   "name": "JOHN MAYALL",
+   "born": 1933,
+   "died": 2024,
+   "sp": "John Mayall",
+   "match": "MAYALL",
+   "card": "clips/memorial/john-mayall.mp4",
+   "title": "John Mayall"
+  },
+  {
+   "name": "MARK MOFFATT",
+   "born": 1949,
+   "died": 2024,
+   "sp": "Mark Moffatt",
+   "match": "MOFFATT",
+   "card": "clips/memorial/mark-moffatt.mp4",
+   "title": "Mark Moffatt"
+  },
+  {
+   "name": "OLLIE OLSEN",
+   "born": 1958,
+   "died": 2024,
+   "sp": "Ollie Olsen",
+   "match": "OLSEN|MAX Q|WHIRLYWIRLD",
+   "card": "clips/memorial/ollie-olsen.mp4",
+   "title": "Ollie Olsen"
+  },
+  {
+   "name": "LIAM PAYNE",
+   "born": 1993,
+   "died": 2024,
+   "sp": "Liam Payne",
+   "match": "LIAM PAYNE|ONE DIRECTION",
+   "card": "clips/memorial/liam-payne.mp4",
+   "title": "Liam Payne"
+  },
+  {
+   "name": "QUINCY JONES",
+   "born": 1933,
+   "died": 2024,
+   "sp": "Quincy Jones",
+   "match": "QUINCY JONES",
+   "card": "clips/memorial/quincy-jones.mp4",
+   "title": "Quincy Jones"
+  },
+  {
+   "name": "DAVID LYNCH",
+   "born": 1946,
+   "died": 2025,
+   "sp": "David Lynch",
+   "match": "LYNCH",
+   "card": "clips/memorial/david-lynch.mp4",
+   "title": "David Lynch"
+  },
+  {
+   "name": "MARIANNE FAITHFULL",
+   "born": 1946,
+   "died": 2025,
+   "sp": "Marianne Faithful",
+   "match": "FAITHFUL",
+   "card": "clips/memorial/marianne-faithfull.mp4",
+   "title": "Marianne Faithfull"
+  },
+  {
+   "name": "ROBERTA FLACK",
+   "born": 1937,
+   "died": 2025,
+   "sp": "Roberta Flack",
+   "match": "ROBERTA FLACK",
+   "card": "clips/memorial/roberta-flack.mp4",
+   "title": "Roberta Flack"
+  },
+  {
+   "name": "BRIAN WILSON",
+   "born": 1942,
+   "died": 2025,
+   "sp": "Brian Wilson",
+   "match": "BRIAN WILSON|BEACH BOYS",
+   "card": "clips/memorial/brian-wilson.mp4",
+   "title": "Brian Wilson"
+  },
+  {
+   "name": "OZZY OSBOURNE",
+   "born": 1948,
+   "died": 2025,
+   "sp": "Ozzy Osbourne",
+   "match": "OZZY|BLACK SABBATH",
+   "card": "clips/memorial/ozzy-osbourne.mp4",
+   "title": "Ozzy Osbourne"
+  },
+  {
+   "name": "RICK DAVIES",
+   "born": 1944,
+   "died": 2025,
+   "sp": "Rick Davies",
+   "match": "SUPERTRAMP",
+   "card": "clips/memorial/rick-davies.mp4",
+   "title": "Rick Davies"
+  },
+  {
+   "name": "ACE FREHLEY",
+   "born": 1951,
+   "died": 2025,
+   "sp": "Ace Frehley",
+   "match": "KISS|FREHLEY",
+   "card": "clips/memorial/ace-frehley.mp4",
+   "title": "Ace Frehley"
+  },
+  {
+   "name": "JIMMY CLIFF",
+   "born": 1944,
+   "died": 2025,
+   "sp": "Jimmy Cliff",
+   "match": "JIMMY CLIFF",
+   "card": "clips/memorial/jimmy-cliff.mp4",
+   "title": "Jimmy Cliff"
+  },
+  {
+   "name": "BOB 'BONGO' STARKIE",
+   "born": 1952,
+   "died": 2025,
+   "sp": "Starkie",
+   "match": "SKYHOOKS",
+   "card": "clips/memorial/bob-bongo-starkie.mp4",
+   "title": "Bob 'Bongo' Starkie"
+  },
+  {
+   "name": "ROB HIRST",
+   "born": 1955,
+   "died": 2026,
+   "sp": "Rob Hirst",
+   "match": "MIDNIGHT OIL|HIRST|GHOSTWRITERS",
+   "card": "clips/memorial/rob-hirst.mp4",
+   "title": "Rob Hirst"
+  },
+  {
+   "name": "BERNIE LYNCH",
+   "born": null,
+   "died": 2026,
+   "sp": "Bernie Lynch",
+   "match": "EUROGLIDERS",
+   "card": null,
+   "title": "Bernie Lynch"
+  },
+  {
+   "name": "JAMES VALENTINE",
+   "born": 1961,
+   "died": 2026,
+   "sp": "James Valentine",
+   "match": "\\bMODELS\\b|ABSENT FRIENDS",
+   "card": "clips/memorial/james-valentine.mp4",
+   "title": "James Valentine"
+  },
+  {
+   "name": "DENNIS LOCORRIERE",
+   "born": 1949,
+   "died": 2026,
+   "sp": "Dennis Locorriere",
+   "match": "DR\\.? HOOK",
+   "card": "clips/memorial/dennis-locorriere.mp4",
+   "title": "Dennis Locorriere"
+  },
+  {
+   "name": "PETER ARCHER",
+   "born": null,
+   "died": 2026,
+   "sp": "Peter Archer",
+   "match": "^CROW\\b",
+   "card": null,
+   "title": "Peter Archer"
+  },
+  {
+   "name": "OLIVER TREE",
+   "born": 1993,
+   "died": 2026,
+   "sp": "Oliver Tree",
+   "match": "OLIVER TREE",
+   "card": "clips/memorial/oliver-tree.mp4",
+   "title": "Oliver Tree"
+  },
+  {
+   "name": "VICTOR WILLIS",
+   "born": 1951,
+   "died": 2026,
+   "sp": "Victor Willis",
+   "match": "VILLAGE PEOPLE",
+   "card": "clips/memorial/victor-willis.mp4",
+   "title": "Victor Willis"
+  },
+  {
+   "name": "BONNIE TYLER",
+   "born": 1951,
+   "died": 2026,
+   "sp": "Bonnie Tyler",
+   "match": "BONNIE TYLER",
+   "card": "clips/memorial/bonnie-tyler.mp4",
+   "title": "Bonnie Tyler"
+  },
+  {
+   "name": "BILL ODDIE",
+   "born": 1941,
+   "died": 2026,
+   "sp": "Bill Oddie",
+   "match": "ODDIE|GOODIES",
+   "card": "clips/memorial/bill-oddie.mp4",
+   "title": "Bill Oddie"
+  },
+  {
+   "name": "WILLIAM ORBIT",
+   "born": 1956,
+   "died": 2026,
+   "sp": "William Orbit",
+   "match": "ORBIT",
+   "card": "clips/memorial/william-orbit.mp4",
+   "title": "William Orbit"
+  },
+  {
+   "name": "DOLLY PARTON",
+   "born": 1946,
+   "died": 2026,
+   "sp": "Dolly Parton",
+   "match": "DOLLY PARTON",
+   "card": "clips/memorial/dolly-parton.mp4",
+   "title": "Dolly Parton",
+   "also": [
+    20260901
+   ]
+  },
+  {
+   "name": "ANGRY ANDERSON",
+   "born": 1947,
+   "died": 2026,
+   "sp": "Angry Anderson",
+   "match": "ROSE TATTOO|ANGRY ANDERSON",
+   "card": "clips/memorial/angry-anderson.mp4",
+   "title": "Angry Anderson"
+  },
+  {
+   "name": "RAY TINTORI",
+   "born": 1983,
+   "died": 2026,
+   "sp": "Ray Tintori",
+   "match": "TINTORI",
+   "card": "clips/memorial/ray-tintori.mp4",
+   "title": "Ray Tintori"
+  },
+  {
+   "name": "JORDAN BRUNOLI",
+   "born": null,
+   "died": 2026,
+   "sp": "Jordan Brunoli",
+   "match": "^BUGS\\b",
+   "card": null,
+   "title": "Jordan Brunoli"
+  },
+  {
+   "name": "IAN 'MOLLY' MELDRUM",
+   "born": 1943,
+   "died": 2026,
+   "sp": "Molly Meldrum",
+   "match": "MELDRUM",
+   "card": "clips/memorial/ian-molly-meldrum.mp4",
+   "title": "Ian 'Molly' Meldrum"
+  }
+ ]
+}

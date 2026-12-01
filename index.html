@@ -1993,14 +1993,26 @@ ol.steps a { color: var(--accent) }
   const SPECIAL_CARD = "clips/Rage%20Special%20Logo.mp4";
   // rage's charts clip: on a Charts night it plays after the titles too (after the SPECIAL card if the night has both)
   const CHARTS_CARD = "clips/Rage%20Charts%20Clip%201.mp4";
-  // rage's "In memory of Ian 'Molly' Meldrum 1942–2026" card opens the Molly Meldrum Tribute (owner's report, Nov 2026):
-  // it plays just before the tribute's first Meldrum clip. When the broadcast starts with the tribute that's straight
-  // after the titles (and the SPECIAL card); in a longer block (the 28 Nov VAULT morning) it's where the tribute begins
-  const MOLLY_CARD = "clips/Rage%20Morning%20Block%20Clip%201.mp4";
-  const isMolly = b => /molly meldrum tribute/i.test(b.sp || "");
-  const mollyAt = (b, songs) => isMolly(b) ? Math.max(0, songs.findIndex(it => /meldrum/i.test(it.a + " " + it.t))) : -1;
-  const CARDS = { special: { video: SPECIAL_CARD, t: "Special" }, charts: { video: CHARTS_CARD, t: "Charts" },
-    molly: { video: MOLLY_CARD, t: "In memory of Ian 'Molly' Meldrum" } };
+  // rage's "In Memory Of / NAME / born - died" card opens every tribute (owner's report, Nov 2026). The cards are made
+  // by tools/memorial_card.py from data/tributes.json (laid out from the Molly Meldrum one rage aired). A show that is
+  // only the tribute starts with it, straight after the titles (and the SPECIAL card); in a show with other parts
+  // (two or three tributes, a guest programmer, the VAULT) it plays just before that person's first clip
+  const CARDS = { special: { video: SPECIAL_CARD, t: "Special" }, charts: { video: CHARTS_CARD, t: "Charts" } };
+  let TRIBUTES = [];
+  fetch("data/tributes.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null)
+    .then(d => { if (d) TRIBUTES = d.people.filter(p => p.card && p.born); });
+  const TRIBUTE_WORD = /tribute|\bvale\b|remembers/i;
+  function tributeCards(b, songs) {   // [{ at: song position, video, t }]
+    const sp = b.sp || "", alone = sp.split(/,|&|\+|\band\b/i).length === 1, out = [];
+    for (const p of TRIBUTES) {
+      try {
+        if (!new RegExp(p.sp, "i").test(sp) || !(TRIBUTE_WORD.test(sp) || (p.also || []).includes(+b.date))) continue;
+        const re = new RegExp(p.match, "i"), at = alone ? 0 : songs.findIndex(it => re.test(it.a + " " + it.t));
+        if (at >= 0) out.push({ at, video: p.card, t: `In memory of ${p.title}` });
+      } catch {}
+    }
+    return out.sort((x, y) => x.at - y.at);
+  }
   const isSpecialNight = b => !!b.kind && /special/i.test(b.sp || "");
   const canPlay = it => it.bumper ? true : hasVideo(it);
   const tvThumb = it => it.bumper ? '<span class="thumb bumper" aria-hidden="true"><img src="rage-logo.png" alt=""></span>' : thumbHTML(it.sid, it.a);
@@ -2016,14 +2028,14 @@ ol.steps a { color: var(--accent) }
     // intros for this broadcast, by position in the running order (items[k] is song k-1)
     const allIntros = up ? {} : effective("intros"), intros = {};
     songs.forEach((it, p) => { const x = allIntros[introKey(b, p)]; if (x && x.sid === it.sid && (x.yt || x.video)) intros[p + 1] = x; });
-    const molly = mollyAt(b, songs);   // mid-broadcast: the card plays as that song's intro (unless it has one already)
-    if (molly > 0 && !intros[molly + 1]) intros[molly + 1] = { video: MOLLY_CARD, card: true };
+    const tribs = tributeCards(b, songs);   // mid-broadcast: a card plays as that song's intro (unless it has one already)
+    for (const c of tribs) if (c.at > 0 && !intros[c.at + 1]) intros[c.at + 1] = { video: c.video, card: true, t: c.t };
     const playable = items.map((it, k) => canPlay(it) || intros[k] ? k : -1).filter(k => k >= 0);
     $("tv-title").textContent = b.sp || b.title || "Playlist";
     $("tv-sub").textContent = `${up ? "Upcoming · " : ""}${dow(b.date)} ${fmtDate(b.date)} · ${nv} of ${songs.length} songs have videos`;
-    $("tv-queue").innerHTML = items.map((it, k) => `<li><button data-k="${k}"${!it.bumper && it.kind === "clip" ? ' class="noart"' : ""}${canPlay(it) || intros[k] ? "" : " disabled"}>${tvThumb(it)}<span class="t"><span class="a">${esc(it.a)}</span><span class="s">${esc(it.t)}${intros[k] ? (intros[k].card ? " · after the In memory card" : " · with intro") : ""}${canPlay(it) ? "" : " · no video yet"}</span></span></button></li>`).join("");
+    $("tv-queue").innerHTML = items.map((it, k) => `<li><button data-k="${k}"${!it.bumper && it.kind === "clip" ? ' class="noart"' : ""}${canPlay(it) || intros[k] ? "" : " disabled"}>${tvThumb(it)}<span class="t"><span class="a">${esc(it.a)}</span><span class="s">${esc(it.t)}${intros[k] ? (intros[k].card ? " · after the In Memory Of card" : " · with intro") : ""}${canPlay(it) ? "" : " · no video yet"}</span></span></button></li>`).join("");
     if (tv) tv.player.pause();
-    tv = { items, cards: [isSpecialNight(b) && "special", isCharts(b) && "charts", molly === 0 && "molly"].filter(Boolean), card: 0, playable, nsongs: songs.length, nv, pos: 0, sting: false, nSting: 0, intros, inIntro: false, player: tvPlayerGet() };
+    tv = { items, cards: [isSpecialNight(b) && CARDS.special, isCharts(b) && CARDS.charts, ...tribs.filter(c => c.at === 0)].filter(Boolean), card: 0, playable, nsongs: songs.length, nv, pos: 0, sting: false, nSting: 0, intros, inIntro: false, player: tvPlayerGet() };
     $("tv-fs").textContent = "⛶ Fullscreen";
     if (!$("tv").open) $("tv").showModal();
     play(0, true);
@@ -2056,7 +2068,7 @@ ol.steps a { color: var(--accent) }
   }
   // the cards after the opening titles (SPECIAL, Charts), one after another
   function playCard() {
-    const c = CARDS[tv.cards[tv.card++]], nx = tv.items[tv.playable[tv.pos + 1]];
+    const c = tv.cards[tv.card++], nx = tv.items[tv.playable[tv.pos + 1]];
     tv.sting = true;   // plays and steps like a bumper: Next = the first song, Previous = the titles again
     tv.player.load({ video: c.video, bare: true }, { a: "", t: "" }, true);
     if (!tv.intros[tv.playable[tv.pos + 1]]) tv.player.prepare(mediaFor(nx.sid));
@@ -2081,7 +2093,7 @@ ol.steps a { color: var(--accent) }
       // get the next thing ready: the second part while the first part or the bumper plays, else the song
       if (stage < 3 && intro.then) tv.player.prepare(introMedia(intro.then, intro.logo));
       else if (hasVideo(it)) tv.player.prepare(mediaFor(it.sid));
-      $("tv-now").innerHTML = `${intro.card ? "rage – In memory of Ian 'Molly' Meldrum" : stage === 2 ? "rage" : intro.then ? `Intro, part ${stage === 3 ? 2 : 1} of 2` : "Intro"}<small>Then: ${esc(it.a)} – ${esc(it.t)}</small>`;
+      $("tv-now").innerHTML = `${intro.card ? `rage – ${esc(intro.t)}` : stage === 2 ? "rage" : intro.then ? `Intro, part ${stage === 3 ? 2 : 1} of 2` : "Intro"}<small>Then: ${esc(it.a)} – ${esc(it.t)}</small>`;
       $("tv-prev").disabled = tv.pos === 0; $("tv-next").disabled = false; $("tv-song").disabled = it.i == null;
       document.querySelectorAll("#tv-queue button").forEach(bt => bt.setAttribute("aria-current", String(+bt.dataset.k === k)));
       document.querySelector(`#tv-queue button[data-k="${k}"]`)?.scrollIntoView({ block: "nearest" });
