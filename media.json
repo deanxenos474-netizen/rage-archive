@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T11:56:21.389Z",
+ "saved": "2026-12-01T12:06:35.306Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3433,6 +3433,15 @@
    "start": 10.1,
    "burned": true,
    "verified": true
+  },
+  "b70fd67944e1": {
+   "artist": "Jimmy & The Boys",
+   "title": "Mirror Mirror (Live On Countdown, 1981)",
+   "yt": "msdPPMOwiKM",
+   "cover": "https://www.sanity.com.au/media/Images/fullimage/424152/SDC_2349847_2018-26-1--00-16-16.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -5641,6 +5650,12 @@
   },
   "c38cc1c86656": {
    "yr": 1979,
+   "g": [
+    "Rock"
+   ]
+  },
+  "b70fd67944e1": {
+   "yr": 1981,
    "g": [
     "Rock"
    ]
