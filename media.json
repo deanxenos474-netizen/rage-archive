@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T16:45:45.665Z",
+ "saved": "2026-12-01T16:48:35.200Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3662,6 +3662,15 @@
    "yt": "SKZUg1dFfDw",
    "cover": "https://www.sanity.com.au/media/Images/fullimage/424152/SDC_2349847_2018-26-1--00-16-16.jpg",
    "aspect": "4:3-in-16:9",
+   "burned": true,
+   "verified": true
+  },
+  "b45f13052ff7": {
+   "artist": "Maurice White",
+   "title": "Interview on Countdown, October 15th, 1985 pt. 1",
+   "yt": "nNtsnIzaj7w",
+   "cover": "https://cdn.iview.abc.net.au/thumbs/544/X0_60fe4b361bd4b_1920.jpg",
+   "aspect": "4:3",
    "burned": true,
    "verified": true
   }
