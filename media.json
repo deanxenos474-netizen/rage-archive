@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T16:48:35.200Z",
+ "saved": "2026-12-01T16:50:44.579Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3673,6 +3673,15 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "2827df426897": {
+   "artist": "Earth, Wind & Fire",
+   "title": "Let's Groove",
+   "yt": "Lrle0x_DHBM",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Features125/v4/ca/f8/29/caf82937-caba-e739-79b1-fe53a673dd53/dj.vikfvxxi.jpg/1500x1500bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -5986,6 +5995,12 @@
   },
   "b45f13052ff7": {
    "a": "Maurice White"
+  },
+  "2827df426897": {
+   "yr": 1981,
+   "g": [
+    "R&B"
+   ]
   }
  },
  "includes": {
