@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T11:02:34.195Z",
+ "saved": "2026-12-01T11:04:20.113Z",
  "media": {
   "1e6706454f7a": {
    "artist": "The Jackson 5",
@@ -16,55 +16,6 @@
    "cover": "https://cdn.iview.abc.net.au/thumbs/544/X0_60fe4b361bd4b_1920.jpg",
    "aspect": "4:3",
    "burned": true,
-   "verified": true
-  },
-  "bc119b212978": {
-   "artist": "Michael Jackson",
-   "title": "Don't Stop 'Til You Get Enough",
-   "yt": "yURRmWtbTbo",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0c/fe/a3/0cfea324-57c1-d530-5248-9bb591bbd7bf/074643574525.jpg/1500x1500bb-100.jpg",
-   "aspect": "4:3-in-16:9",
-   "logoAt": 7,
-   "verified": true,
-   "ads": true
-  },
-  "99e7e184dffa": {
-   "artist": "Michael Jackson",
-   "title": "Rock With You",
-   "yt": "5X-Mrc2l1d0",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0c/fe/a3/0cfea324-57c1-d530-5248-9bb591bbd7bf/074643574525.jpg/1500x1500bb-100.jpg",
-   "aspect": "4:3-in-16:9",
-   "logoAt": 7,
-   "verified": true,
-   "ads": true
-  },
-  "8404c667e8cd": {
-   "artist": "Michael Jackson",
-   "title": "She's Out Of My Life",
-   "yt": "6DQJPL9Yuq0",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0c/fe/a3/0cfea324-57c1-d530-5248-9bb591bbd7bf/074643574525.jpg/1500x1500bb-100.jpg",
-   "aspect": "4:3-in-16:9",
-   "logoAt": 10,
-   "verified": true,
-   "ads": true
-  },
-  "35ce5e3fdbbe": {
-   "artist": "Countdown - 23rd March 1980",
-   "title": "Molly Meldrum interviews Michael Jackson",
-   "yt": "fKoLuMDOTc0",
-   "cover": "https://cdn.iview.abc.net.au/thumbs/544/X0_60fe4b361bd4b_1920.jpg",
-   "aspect": "4:3",
-   "burned": true,
-   "verified": true,
-   "lowq": true
-  },
-  "fc85949d95d8": {
-   "artist": "The Jacksons",
-   "title": "Can You Feel It",
-   "yt": "EeMd9X6txwQ",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/99/1a/37/991a3783-6b5b-f1bc-3fed-61f59a449368/886448990178.jpg/3000x3000bb-100.jpg",
-   "aspect": "4:3-in-16:9",
-   "logoAt": 21,
    "verified": true
   },
   "0b25a59258fe": {
@@ -2822,16 +2773,6 @@
    "burned": true,
    "verified": true
   },
-  "6e3bcbe473ea": {
-   "artist": "Michael Jackson",
-   "title": "Off The Wall",
-   "yt": "vhwKwEiq70I",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0c/fe/a3/0cfea324-57c1-d530-5248-9bb591bbd7bf/074643574525.jpg/1500x1500bb-100.jpg",
-   "aspect": "4:3",
-   "burned": true,
-   "verified": true,
-   "lowq": true
-  },
   "80c8141719d3": {
    "artist": "Devo - Live On Countdown",
    "title": "Whip It",
@@ -4464,12 +4405,6 @@
     "Rock"
    ]
   },
-  "bc119b212978": {
-   "yr": 1979,
-   "g": [
-    "R&B"
-   ]
-  },
   "979ca73ef5f5": {
    "yr": 1995,
    "g": [
@@ -4542,22 +4477,10 @@
     "R&B"
    ]
   },
-  "99e7e184dffa": {
-   "yr": 1979,
-   "g": [
-    "R&B"
-   ]
-  },
   "0b58020ce542": {
    "yr": 1995,
    "g": [
     "R&B"
-   ]
-  },
-  "8404c667e8cd": {
-   "yr": 1979,
-   "g": [
-    "Pop"
    ]
   },
   "0c1d1e8a671e": {
@@ -4700,12 +4623,6 @@
   },
   "56d11ec1d094": {
    "yr": 1989,
-   "g": [
-    "R&B"
-   ]
-  },
-  "fc85949d95d8": {
-   "yr": 1980,
    "g": [
     "R&B"
    ]
@@ -6058,12 +5975,6 @@
    "yr": 1981,
    "g": [
     "Rock"
-   ]
-  },
-  "6e3bcbe473ea": {
-   "yr": 1979,
-   "g": [
-    "R&B"
    ]
   },
   "80c8141719d3": {
