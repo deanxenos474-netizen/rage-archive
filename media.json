@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T11:09:16.373Z",
+ "saved": "2026-12-01T11:11:29.314Z",
  "media": {
   "1e6706454f7a": {
    "artist": "The Jackson 5",
@@ -16,99 +16,6 @@
    "cover": "https://cdn.iview.abc.net.au/thumbs/544/X0_60fe4b361bd4b_1920.jpg",
    "aspect": "4:3",
    "burned": true,
-   "verified": true
-  },
-  "a64cdac3aa96": {
-   "artist": "Michael Jackson",
-   "title": "Black Or White",
-   "yt": "pTFE8cirkdQ",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/cf/68/f9/cf68f9d4-e395-9ced-3e50-8cf7f1f9d3e0/884977307832.jpg/1500x1500bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 10,
-   "verified": true
-  },
-  "9d2032f9acd7": {
-   "artist": "Michael Jackson",
-   "title": "Remember The Time",
-   "yt": "eDw-jAp38Kg",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/cf/68/f9/cf68f9d4-e395-9ced-3e50-8cf7f1f9d3e0/884977307832.jpg/1500x1500bb-100.jpg",
-   "logoAt": 25,
-   "verified": true,
-   "ads": true
-  },
-  "83272493262b": {
-   "artist": "Michael Jackson",
-   "title": "In The Closet",
-   "yt": "4qLY0vbrT8Q",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/cf/68/f9/cf68f9d4-e395-9ced-3e50-8cf7f1f9d3e0/884977307832.jpg/1500x1500bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 10,
-   "verified": true
-  },
-  "38019f8af42b": {
-   "artist": "Michael Jackson",
-   "title": "Who Is It",
-   "yt": "PfrV_6yWbEg",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/cf/68/f9/cf68f9d4-e395-9ced-3e50-8cf7f1f9d3e0/884977307832.jpg/1500x1500bb-100.jpg",
-   "logoAt": 7,
-   "verified": true,
-   "ads": true
-  },
-  "60c0832cdda6": {
-   "artist": "Michael Jackson featuring Heavy D",
-   "title": "Jam",
-   "yt": "JbHI1yI1Ndk",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/cf/68/f9/cf68f9d4-e395-9ced-3e50-8cf7f1f9d3e0/884977307832.jpg/1500x1500bb-100.jpg",
-   "aspect": "5:3",
-   "logoAt": 19,
-   "verified": true,
-   "ads": true
-  },
-  "5985fef9eb02": {
-   "artist": "Michael Jackson",
-   "title": "Heal The World",
-   "yt": "BWf-eARnf6U",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/cf/68/f9/cf68f9d4-e395-9ced-3e50-8cf7f1f9d3e0/884977307832.jpg/1500x1500bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 7,
-   "verified": true,
-   "ads": true
-  },
-  "95477e1c9d94": {
-   "artist": "Michael Jackson",
-   "title": "Give In To Me",
-   "yt": "LJ7qXHjxj_0",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/cf/68/f9/cf68f9d4-e395-9ced-3e50-8cf7f1f9d3e0/884977307832.jpg/1500x1500bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 7,
-   "verified": true
-  },
-  "a12fdb970a9c": {
-   "artist": "Michael Jackson",
-   "title": "Will You Be There",
-   "yt": "jQY_QL_wvQU",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/cf/68/f9/cf68f9d4-e395-9ced-3e50-8cf7f1f9d3e0/884977307832.jpg/1500x1500bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 12,
-   "verified": true,
-   "ads": true
-  },
-  "23368673999b": {
-   "artist": "Michael Jackson",
-   "title": "Gone Too Soon",
-   "yt": "bIoazk1Fkik",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/cf/68/f9/cf68f9d4-e395-9ced-3e50-8cf7f1f9d3e0/884977307832.jpg/1500x1500bb-100.jpg",
-   "aspect": "4:3-in-16:9",
-   "logoAt": 10,
-   "verified": true
-  },
-  "15f131d741fe": {
-   "artist": "Michael Jackson",
-   "title": "History",
-   "yt": "RYtNndSd4DE",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c5/8d/b1/c58db1f1-0249-7a52-b58c-6f4eb145b06a/884977149166.jpg/1380x1380bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 7,
    "verified": true
   },
   "0b58020ce542": {
@@ -4131,12 +4038,6 @@
     "Pop"
    ]
   },
-  "a64cdac3aa96": {
-   "yr": 1991,
-   "g": [
-    "Rock"
-   ]
-  },
   "5671f59f8329": {
    "yr": 1997,
    "g": [
@@ -4167,44 +4068,8 @@
     "R&B"
    ]
   },
-  "95477e1c9d94": {
-   "yr": 1991,
-   "g": [
-    "Rock"
-   ]
-  },
-  "23368673999b": {
-   "yr": 1991,
-   "g": [
-    "Pop"
-   ]
-  },
-  "5985fef9eb02": {
-   "yr": 1991,
-   "g": [
-    "Pop"
-   ]
-  },
-  "15f131d741fe": {
-   "yr": 1995,
-   "g": [
-    "Electronic"
-   ]
-  },
   "c1db1429a05c": {
    "yr": 2010,
-   "g": [
-    "R&B"
-   ]
-  },
-  "83272493262b": {
-   "yr": 1991,
-   "g": [
-    "R&B"
-   ]
-  },
-  "9d2032f9acd7": {
-   "yr": 1991,
    "g": [
     "R&B"
    ]
@@ -4233,18 +4098,6 @@
     "Pop"
    ]
   },
-  "38019f8af42b": {
-   "yr": 1991,
-   "g": [
-    "R&B"
-   ]
-  },
-  "a12fdb970a9c": {
-   "yr": 1991,
-   "g": [
-    "Pop"
-   ]
-  },
   "3eeb24572021": {
    "yr": 1995,
    "g": [
@@ -4267,12 +4120,6 @@
    "yr": 2010,
    "g": [
     "Pop"
-   ]
-  },
-  "60c0832cdda6": {
-   "yr": 1991,
-   "g": [
-    "R&B"
    ]
   },
   "6f4d827aa958": {
