@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T12:30:32.585Z",
+ "saved": "2026-12-01T12:33:41.838Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3455,7 +3455,11 @@
   "0879ed52d8ee": {
    "artist": "Olivia Newton-John",
    "title": "Xanadu",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d5/55/61/d555618e-eed3-108c-97f5-122dd19000e5/06UMGIM04228.rgb.jpg/1402x1402bb-100.jpg"
+   "yt": "YX4bwvuRJF0",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d5/55/61/d555618e-eed3-108c-97f5-122dd19000e5/06UMGIM04228.rgb.jpg/1402x1402bb-100.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   },
   "3ad7ff427eb9": {
    "artist": "Molly Meldrum",
