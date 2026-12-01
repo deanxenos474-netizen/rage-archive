@@ -179,6 +179,7 @@ dialog::backdrop { background: rgb(5 6 14 / .6) }
 .player .ytbox.behind { position: absolute; inset: 0; z-index: -1; pointer-events: none; aspect-ratio: auto; max-height: none }
 /* a second YouTube player that gets the next video of a broadcast ready out of sight, so it starts with no wait */
 .ytbox .yslot.spare { z-index: 0; pointer-events: none }
+.player.bw:not(.admode) .ytbox iframe, .player.bw video { filter: grayscale(1) }   /* rage showed it in black and white */
 .ytbox iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; border: 0; background: #000 }
 .player:fullscreen, .player.fakefs { border-radius: 0; display: grid; place-items: center; width: 100vw; height: 100vh }
 .player.fakefs { position: fixed; inset: 0; z-index: 1000; height: 100dvh }   /* phones without real fullscreen (iPhone) */
@@ -483,6 +484,7 @@ ol.steps a { color: var(--accent) }
       <label class="f" for="f-burned" style="text-transform:none;letter-spacing:0;font:13px/1.35 var(--body);align-items:flex-start"><input type="checkbox" id="f-burned" style="margin-top:2px"> The rage logo and caption are already in this video (recorded off air), so don't add them</label>
       <label class="f" for="f-verified" style="text-transform:none;letter-spacing:0;font:13px/1.35 var(--body);align-items:flex-start"><input type="checkbox" id="f-verified" style="margin-top:2px"> Confirmed: this is the exact clip rage showed (shows "✓ Verified" in the song window and hides the "Wrong video?" button)</label>
       <label class="f" for="f-lowq" style="text-transform:none;letter-spacing:0;font:13px/1.35 var(--body);align-items:flex-start"><input type="checkbox" id="f-lowq" style="margin-top:2px"> Low quality: shows a note in the song window asking for a better copy</label>
+      <label class="f" for="f-bw" style="text-transform:none;letter-spacing:0;font:13px/1.35 var(--body);align-items:flex-start"><input type="checkbox" id="f-bw" style="margin-top:2px"> Black and white: rage showed this in black and white, so play this colour copy in black and white</label>
       <div class="actions"><button class="btn primary" id="ed-save">Save</button><button class="btn danger" id="ed-clear">Remove video &amp; cover</button></div>
       <p class="hint">Pick the shape that matches what you see, so the logo and caption sit inside the picture.</p>
     </section>
@@ -1647,7 +1649,7 @@ ol.steps a { color: var(--accent) }
       l1.textContent = (song.a || "").toUpperCase().replace(/\b(FT|FEAT)(\.|(?= ))/g, m => m.toLowerCase()); l2.textContent = song.t || ""; P.noArt = song.kind === "clip";
       P.chart = song.rank && song.chart && !(m && (m.bare || m.burned)) ? +song.rank : 0; l0.textContent = P.chart ? `NO.${P.chart}` : "";
       img.setAttribute("opacity", "0"); capg.setAttribute("opacity", "0"); tfg.setAttribute("opacity", "0");
-      P.reveal = null; setPlaying(false); setLoading(!!autoplay); showPoster(false); problem(""); wrap.classList.remove("paused"); wrap.classList.toggle("yt", !!P.m.yt);
+      P.reveal = null; setPlaying(false); setLoading(!!autoplay); showPoster(false); problem(""); wrap.classList.remove("paused"); wrap.classList.toggle("yt", !!P.m.yt); wrap.classList.toggle("bw", !!P.m.bw);
       P.want = !!autoplay; P.endFired = false; P.dragging = false; P.begun = false; P.vdur = 0; P.seekGrace = 0; P.lastT = null; P.movN = 0; P.realT = null; P.vol = null; P.fresh = true; P.sawBuf = false; P.started = false; P.negAt = null; P.askAt = performance.now(); P.nudges = 0; P.nudgeAt = 0; P.loadNo = (P.loadNo || 0) + 1; setAd(false);   // fresh: ignore "ended" until this video has started loading
       const vm = !P.m.yt && vmId(P.m.video);
       if (P.sp && !spareSame(P.sp, P.m) && P.m.yt) spareDrop();
@@ -1942,7 +1944,7 @@ ol.steps a { color: var(--accent) }
     const letter = esc((sortKey(s.a)[0] || "#").toUpperCase());
     if (src && src === m.cover) { if (cov.dataset.full !== src || !cov.firstChild) { cov.dataset.full = src; cov.innerHTML = coverFirst(src, letter); fullShow(cov); } }
     else { delete cov.dataset.full; cov.innerHTML = src ? `<img src="${esc(src)}" alt="" onerror="this.remove()">` : letter; }
-    const key = JSON.stringify([s.id, m.yt, m.video, m.aspect, m.logoAt, m.start, m.end, m.fade, m.fadeIn, m.burned, s.kind, m.cover]);
+    const key = JSON.stringify([s.id, m.yt, m.video, m.aspect, m.logoAt, m.start, m.end, m.fade, m.fadeIn, m.burned, m.bw, s.kind, m.cover]);
     if (songKey !== key) {           // don't restart a playing video when nothing about it changed
       songKey = key;
       // one song player for the whole visit (like RageAgain's): each song's video is loaded into it, so it starts fast
@@ -1965,7 +1967,7 @@ ol.steps a { color: var(--accent) }
       $("f-aspect").value = m.aspect || "16:9";
       $("f-start").value = m.start || ""; $("f-end").value = m.end || ""; $("f-fade").value = m.fade || ""; $("f-fadein").value = m.fadeIn || "";
       $("f-logo").value = m.logoAt != null ? m.logoAt : 8.2;
-      $("f-burned").checked = !!m.burned; $("f-logo").disabled = !!m.burned; $("f-verified").checked = !!m.verified; $("f-lowq").checked = !!m.lowq;
+      $("f-burned").checked = !!m.burned; $("f-logo").disabled = !!m.burned; $("f-verified").checked = !!m.verified; $("f-lowq").checked = !!m.lowq; $("f-bw").checked = !!m.bw;
     }
   }
   $("dlg").addEventListener("close", () => { if ($("dlg").open) return; if (songPlayer) songPlayer.pause(); songKey = ""; });   // kept (paused) for the next song
@@ -2180,7 +2182,7 @@ ol.steps a { color: var(--accent) }
     if (fi && (id || direct)) entry.fadeIn = fi;
     if ($("f-burned").checked) entry.burned = true;
     if ($("f-verified").checked) entry.verified = true;
-    if ($("f-lowq").checked) entry.lowq = true;
+    if ($("f-lowq").checked) entry.lowq = true; if ($("f-bw").checked) entry.bw = true;
     drafts.media[s.id] = (entry.yt || entry.video || entry.cover) ? entry : null;
     saveDrafts(); refreshAll();
     status("Saved. Click Publish at the bottom to put it live for everyone.", "ok");
