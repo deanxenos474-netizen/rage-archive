@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T12:15:46.178Z",
+ "saved": "2026-12-01T12:20:51.542Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3451,6 +3451,11 @@
    "aspect": "4:3-in-16:9",
    "logoAt": 8,
    "verified": true
+  },
+  "0879ed52d8ee": {
+   "artist": "Olivia Newton-John",
+   "title": "Xanadu",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d5/55/61/d555618e-eed3-108c-97f5-122dd19000e5/06UMGIM04228.rgb.jpg/1402x1402bb-100.jpg"
   }
  },
  "merges": {
@@ -5673,6 +5678,12 @@
    "yr": 1979,
    "g": [
     "Electronic"
+   ]
+  },
+  "0879ed52d8ee": {
+   "yr": 1980,
+   "g": [
+    "Pop"
    ]
   }
  },
