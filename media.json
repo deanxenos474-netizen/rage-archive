@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T14:03:35.819Z",
+ "saved": "2026-12-01T14:13:07.914Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3477,6 +3477,17 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "b70c76f4926b": {
+   "artist": "Michael Hutchence",
+   "title": "Interviewed On Countdown, 1981",
+   "yt": "J8feh5tCM-M",
+   "cover": "https://cdn.iview.abc.net.au/thumbs/544/X0_60fe4b361bd4b_1920.jpg",
+   "aspect": "3:2-in-16:9",
+   "logoAt": 8,
+   "start": 2.5,
+   "end": 94.5,
+   "verified": true
   }
  },
  "merges": {
@@ -5714,6 +5725,9 @@
    "g": [
     "Rock"
    ]
+  },
+  "b70c76f4926b": {
+   "a": "Michael Hutchence from INXS"
   }
  },
  "includes": {
