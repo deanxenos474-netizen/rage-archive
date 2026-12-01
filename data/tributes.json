@@ -858,6 +858,15 @@
    "match": "MELDRUM",
    "card": "clips/memorial/ian-molly-meldrum.mp4",
    "title": "Ian 'Molly' Meldrum"
+  },
+  {
+   "name": "ANDY TAYLOR",
+   "born": 1961,
+   "died": 2026,
+   "sp": "Andy Taylor",
+   "match": "DURAN DURAN|ANDY TAYLOR|POWER STATION",
+   "card": "clips/memorial/andy-taylor.mp4",
+   "title": "Andy Taylor"
   }
  ]
 }
