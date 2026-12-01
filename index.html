@@ -1487,7 +1487,9 @@ ol.steps a { color: var(--accent) }
       v.style.objectFit = P.kind === "video" && zoom ? "cover" : "";
       // a 4:3 picture with blurred copies (or a channel logo, e.g. ABC TV) in the sides of a 16:9 video: black out the sides (the picture itself isn't cut)
       const blur = shape === "4:3-blur" && !wrap.classList.contains("admode");
-      const side = (cw - ch * 4 / 3) / 2;   // width of each blurred strip
+      // width of each blurred strip, plus 1.25% of the frame: the sharp picture in these uploads is a little narrower
+      // than true 4:3 (938-950 of 960 px, measured on all six), which left a sliver of blur showing at its edges
+      const side = (cw - ch * 4 / 3) / 2 + cw * 0.0125;
       if (ifr) ifr.style.clipPath = blur ? `inset(0 ${side}px 0 ${side}px)` : "";
       v.style.clipPath = P.kind === "video" && blur ? `inset(0 ${(bw - cw) / 2 + side}px 0 ${(bw - cw) / 2 + side}px)` : "";
       let x = el.offsetLeft + (bw - cw) / 2, y = el.offsetTop + (bh - ch) / 2, w = cw, h = ch;
