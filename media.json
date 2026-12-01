@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T11:19:14.317Z",
+ "saved": "2026-12-01T11:23:52.065Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -2596,15 +2596,6 @@
    "burned": true,
    "verified": true
   },
-  "e15df95eb4fe": {
-   "artist": "AC/DC",
-   "title": "Dirty Deeds Done Dirt Cheap",
-   "yt": "iJDc3TbZPkU",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/51/b1/f7/51b1f7d1-f157-39b1-f850-e08e5206ff63/886443673489.jpg/1425x1425bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 8,
-   "verified": true
-  },
   "5609e1faa0fd": {
    "artist": "Diiv",
    "title": "Trillions",
@@ -3445,8 +3436,7 @@
   "b469adf07267": "c7606dd8e048",
   "8b3e31367365": "016100327b02",
   "9ed5f8dfdc75": "d2f85e4c4533",
-  "dce2f0d31762": "0b74c71ae172",
-  "f76a2ca28651": "e15df95eb4fe"
+  "dce2f0d31762": "0b74c71ae172"
  },
  "edits": {
   "7f9c6325842c": {
@@ -5111,12 +5101,6 @@
   },
   "b72e10d8b9e7": {
    "yr": 1985,
-   "g": [
-    "Rock"
-   ]
-  },
-  "e15df95eb4fe": {
-   "yr": 1976,
    "g": [
     "Rock"
    ]
