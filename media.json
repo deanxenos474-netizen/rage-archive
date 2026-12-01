@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T15:28:34.493Z",
+ "saved": "2026-12-01T15:39:48.498Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3572,6 +3572,15 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/35/b8/5a/35b85a59-cf8a-d42b-bec9-bde1130fdad9/4050538426687.jpg/3600x3600bb-100.jpg",
    "aspect": "2.20:1",
    "logoAt": 41,
+   "verified": true
+  },
+  "0a4c13579a9a": {
+   "artist": "David Byrne from Talking Heads",
+   "title": "Interviewed on Countdown, 1981",
+   "yt": "yT7-4o1adTs",
+   "cover": "https://cdn.iview.abc.net.au/thumbs/544/X0_60fe4b361bd4b_1920.jpg",
+   "aspect": "4:3",
+   "burned": true,
    "verified": true
   }
  },
