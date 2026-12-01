@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T11:02:03.598Z",
+ "saved": "2026-12-01T11:02:34.195Z",
  "media": {
   "1e6706454f7a": {
    "artist": "The Jackson 5",
@@ -8,25 +8,6 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/58/9d/da/589ddad7-0d0d-18fb-b7f7-bf601683ed83/00602527407609.rgb.jpg/1500x1500bb-100.jpg",
    "aspect": "4:3",
    "verified": true
-  },
-  "14d0ea524138": {
-   "artist": "The Jacksons",
-   "title": "Blame It On The Boogie",
-   "yt": "gvGDCEnoVzk",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/8e/24/32/8e2432a5-ee81-267b-22e3-7f072448ea21/886448947806.jpg/3000x3000bb-100.jpg",
-   "aspect": "4:3-in-16:9",
-   "logoAt": 8,
-   "verified": true
-  },
-  "6cf903731905": {
-   "artist": "Jackson 5 - 1974",
-   "title": "Interview with Randy Jackson",
-   "yt": "33DeJtcJAAk",
-   "cover": "https://cdn.iview.abc.net.au/thumbs/544/X0_60fe4b361bd4b_1920.jpg",
-   "aspect": "4:3",
-   "burned": true,
-   "verified": true,
-   "lowq": true
   },
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4719,12 +4700,6 @@
   },
   "56d11ec1d094": {
    "yr": 1989,
-   "g": [
-    "R&B"
-   ]
-  },
-  "14d0ea524138": {
-   "yr": 1978,
    "g": [
     "R&B"
    ]
