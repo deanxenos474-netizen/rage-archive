@@ -147,11 +147,11 @@
   },
   {
    "name": "STUART 'CHET' FRASER",
-   "born": null,
+   "born": 1961,
    "died": 2019,
    "sp": "Chet' Fraser",
    "match": "NOISEWORKS|FRASER",
-   "card": null,
+   "card": "clips/memorial/stuart-chet-fraser.mp4",
    "title": "Stuart 'Chet' Fraser"
   },
   {
@@ -345,11 +345,11 @@
   },
   {
    "name": "DAPHNE CAMF",
-   "born": null,
+   "born": 1986,
    "died": 2021,
    "sp": "Daphn(i)?e Camf",
    "match": "NO ZU|RAT VS POSSUM|\\bSAD\\b",
-   "card": null,
+   "card": "clips/memorial/daphne-camf.mp4",
    "title": "Daphne Camf"
   },
   {
@@ -732,11 +732,11 @@
   },
   {
    "name": "BERNIE LYNCH",
-   "born": null,
+   "born": 1960,
    "died": 2026,
    "sp": "Bernie Lynch",
    "match": "EUROGLIDERS",
-   "card": null,
+   "card": "clips/memorial/bernie-lynch.mp4",
    "title": "Bernie Lynch"
   },
   {
@@ -843,11 +843,11 @@
   },
   {
    "name": "JORDAN BRUNOLI",
-   "born": null,
+   "born": 1995,
    "died": 2026,
    "sp": "Jordan Brunoli",
    "match": "^BUGS\\b",
-   "card": null,
+   "card": "clips/memorial/jordan-brunoli.mp4",
    "title": "Jordan Brunoli"
   },
   {
