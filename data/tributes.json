@@ -759,11 +759,11 @@
   },
   {
    "name": "PETER ARCHER",
-   "born": null,
+   "born": 1965,
    "died": 2026,
    "sp": "Peter Archer",
    "match": "^CROW\\b",
-   "card": null,
+   "card": "clips/memorial/peter-archer.mp4",
    "title": "Peter Archer"
   },
   {
