@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T15:46:07.882Z",
+ "saved": "2026-12-01T15:47:59.957Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3587,8 +3587,11 @@
    "artist": "Joe Dolce",
    "title": "Shaddup Your Face",
    "yt": "GaTKAASKwpI",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/5b/ee/0f/mzi.usndojpn.jpg/1400x1400bb-100.jpg",
    "aspect": "4:3-blur",
-   "start": 2
+   "logoAt": 8,
+   "start": 2,
+   "verified": true
   }
  },
  "merges": {
@@ -5863,6 +5866,9 @@
    "g": [
     "Rock"
    ]
+  },
+  "88f05e7acd8d": {
+   "yr": 1980
   }
  },
  "includes": {
