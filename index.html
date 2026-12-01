@@ -1374,6 +1374,7 @@ ol.steps a { color: var(--accent) }
     const setLoading = on => wrap.classList.toggle("loading", on);   // pressed play, video not moving yet: show a spinner
     // covers YouTube's own title/thumbnail screen before it starts and its suggestions screen after it ends
     function showPoster(on, black) {
+      if (on) P.reveal = null;   // a pending reveal must not take the cover off again (it did after a short clip ended)
       const own = P.noArt && P.m.cover && safeLink(P.m.cover) ? P.m.cover : null;   // clips: only a thumbnail the owner set, never YouTube's
       if (on && (black || (P.noArt && !own))) { poster.hidden = false; poster.style.backgroundImage = "none"; return; }   // just black over YouTube's own loading screen
       const src = on && (own || coverSrc(P.m, P.noArt)), pv = src && src === P.m.cover && coverPrev(src), css = u => `url("${u.replace(/"/g, "%22")}")`;
@@ -1521,7 +1522,7 @@ ol.steps a { color: var(--accent) }
     /* YouTube says "playing" a moment before the first real frame shows, and until then its own thumbnail
        (often with "4K" written on it) is on screen: keep the cover up only until the video's time starts moving,
        which is when the first real frame replaces it (so a fade-in at the start, like Beat It's, is still seen) */
-    function revealSoon() { if (poster.hidden || P.reveal != null) return; P.reveal = now() + 0.03; P.revealBy = performance.now() + 1000; }
+    function revealSoon() { if (poster.hidden || P.reveal != null || !P.want) return; P.reveal = now() + 0.03; P.revealBy = performance.now() + 1000; }
     function frame() {
       if (P.reveal != null && (now() >= P.reveal || performance.now() > P.revealBy)) { P.reveal = null; showPoster(false); }
       const t = now(), L = P.L;
@@ -1616,6 +1617,7 @@ ol.steps a { color: var(--accent) }
           && performance.now() - (P.nudgeAt || P.askAt || 0) > 2000) {
         P.nudges = (P.nudges || 0) + 1; P.nudgeAt = performance.now(); try { P.yt.playVideo(); } catch {}
       }
+      if (st === 0 && P.endFired && !P.want && poster.hidden && !wrap.classList.contains("admode")) { setPlaying(false); showPoster(true); }   // ended but the cover came off: back up, not YouTube's replay screen
       if (st === 0 && P.want && !P.endFired && !P.fresh) { P.endFired = true; P.want = false; setAd(false); setPlaying(false); showPoster(true); opts.onEnded?.(); }
     }
     v.addEventListener("loadedmetadata", layout);
