@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T15:59:49.279Z",
+ "saved": "2026-12-01T16:10:47.404Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3618,6 +3618,15 @@
    "cover": "https://cdn.iview.abc.net.au/thumbs/544/X0_60fe4b361bd4b_1920.jpg",
    "burned": true,
    "verified": true
+  },
+  "b06495d457a5": {
+   "artist": "Bonnie Tyler",
+   "title": "Have You Ever Seen The Rain (Live on Countdown, 1983)",
+   "yt": "jEU2atttMhg",
+   "cover": "https://www.sanity.com.au/media/Images/fullimage/424152/SDC_2349847_2018-26-1--00-16-16.jpg",
+   "aspect": "4:3-in-16:9",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -5901,6 +5910,12 @@
   },
   "9aafeb224ed5": {
    "yr": 1982,
+   "g": [
+    "Pop"
+   ]
+  },
+  "b06495d457a5": {
+   "yr": 1983,
    "g": [
     "Pop"
    ]
