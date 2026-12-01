@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T14:23:26.511Z",
+ "saved": "2026-12-01T14:27:41.011Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3502,6 +3502,15 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "4b7f8904122e": {
+   "artist": "Roxy Music",
+   "title": "Ladytron (Live)",
+   "yt": "XCzhAeukF1A",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/ca/b3/00/cab3003d-fc08-6b64-2b9f-58247c563af7/00724384745752.jpg/1439x1439bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 12,
+   "verified": true
   }
  },
  "merges": {
@@ -5736,6 +5745,12 @@
   "057152a2c830": {
    "t": "The Loved One (Live on Countdown, 1981)",
    "yr": 1981,
+   "g": [
+    "Rock"
+   ]
+  },
+  "4b7f8904122e": {
+   "yr": 1972,
    "g": [
     "Rock"
    ]
