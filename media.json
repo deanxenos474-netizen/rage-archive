@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T14:50:22.620Z",
+ "saved": "2026-12-01T14:52:55.105Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3547,6 +3547,14 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "45b04b33d10d": {
+   "artist": "Broderick Smith",
+   "title": "Faded Roses (Live on Countdown, 1981)",
+   "yt": "NFXePDuzOVs",
+   "cover": "https://www.sanity.com.au/media/Images/fullimage/424152/SDC_2349847_2018-26-1--00-16-16.jpg",
+   "aspect": "4:3",
+   "verified": true
   }
  },
  "merges": {
@@ -5801,6 +5809,12 @@
    "yr": 1972,
    "g": [
     "R&B"
+   ]
+  },
+  "45b04b33d10d": {
+   "yr": 1981,
+   "g": [
+    "Rock"
    ]
   }
  },
