@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-01T15:52:59.495Z",
+ "saved": "2026-12-01T15:59:49.279Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3608,6 +3608,14 @@
    "yt": "7rlSAvlIImk",
    "cover": "https://www.sanity.com.au/media/Images/fullimage/424152/SDC_2349847_2018-26-1--00-16-16.jpg",
    "aspect": "4:3",
+   "burned": true,
+   "verified": true
+  },
+  "820893d41dd7": {
+   "artist": "Errol Brown",
+   "title": "Interview on Countdown, 1983",
+   "yt": "YV6N3tNV6Ek",
+   "cover": "https://cdn.iview.abc.net.au/thumbs/544/X0_60fe4b361bd4b_1920.jpg",
    "burned": true,
    "verified": true
   }
