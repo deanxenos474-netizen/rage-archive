@@ -228,11 +228,11 @@
   },
   {
    "name": "RICHARD LANE",
-   "born": null,
+   "born": 1965,
    "died": 2020,
    "sp": "Richard Lane",
    "match": "\\bSTEMS\\b",
-   "card": null,
+   "card": "clips/memorial/richard-lane.mp4",
    "title": "Richard Lane"
   },
   {
