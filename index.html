@@ -180,6 +180,9 @@ dialog::backdrop { background: rgb(5 6 14 / .6) }
 /* a second YouTube player that gets the next video of a broadcast ready out of sight, so it starts with no wait */
 .ytbox .yslot.spare { z-index: 0; pointer-events: none }
 .player.bw:not(.admode) .ytbox iframe, .player.bw video { filter: grayscale(1) }   /* rage showed it in black and white */
+/* one pixel trimmed off the YouTube box's edges: with display scaling (125%, 150%) the cover's edge falls between
+   pixels and a hairline of YouTube's frame showed through above it */
+.player .ytbox { clip-path: inset(1px) }
 .ytbox iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; border: 0; background: #000 }
 .player:fullscreen, .player.fakefs { border-radius: 0; display: grid; place-items: center; width: 100vw; height: 100vh }
 .player.fakefs { position: fixed; inset: 0; z-index: 1000; height: 100dvh }   /* phones without real fullscreen (iPhone) */
