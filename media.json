@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-02T07:07:36.475Z",
+ "saved": "2026-12-02T07:10:36.277Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3709,6 +3709,16 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "27fb972c8d32": {
+   "artist": "Meat Loaf",
+   "title": "You Took The Words Right Out Of My Mouth",
+   "yt": "_wO8toxinoc",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/cd/90/b5/cd90b5c4-9379-92ae-da01-4b27ea00697b/886443775787.jpg/1500x1500bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "start": 61.6,
+   "verified": true
   }
  },
  "merges": {
@@ -6039,6 +6049,12 @@
   },
   "8213a36ed1f0": {
    "yr": 1981,
+   "g": [
+    "Rock"
+   ]
+  },
+  "27fb972c8d32": {
+   "yr": 1977,
    "g": [
     "Rock"
    ]
