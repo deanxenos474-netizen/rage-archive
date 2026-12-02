@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-02T07:03:18.379Z",
+ "saved": "2026-12-02T07:07:36.475Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3699,6 +3699,15 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2c/b9/27/2cb92713-77e4-0dc0-12c5-71c03702ce92/13UABIM74029.rgb.jpg/3000x3000bb-100.jpg",
    "aspect": "4:3-in-16:9",
    "logoAt": 8,
+   "verified": true
+  },
+  "b4eb4ee78b62": {
+   "artist": "Meat Loaf",
+   "title": "Interviewed on Countdown, 1985",
+   "yt": "lvO0V8pc9bI",
+   "cover": "https://cdn.iview.abc.net.au/thumbs/544/X0_60fe4b361bd4b_1920.jpg",
+   "aspect": "4:3",
+   "burned": true,
    "verified": true
   }
  },
