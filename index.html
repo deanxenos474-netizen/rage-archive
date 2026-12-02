@@ -215,6 +215,9 @@ ol.tracks .tr.noart { grid-template-columns: 34px minmax(0, 1fr) auto }
 .introdates .nrow .btn, #n-new { padding: 2px 10px; font-size: 12px }
 .thumb.bumper img { object-fit: contain; padding: 6px; background: #000 }
 .player .poster { position: absolute; inset: 0; background: #000 center / contain no-repeat }
+/* side art: the picture rage put in the sides of a 4:3 video (Fruit Salad's fruit), in place of black bars; never over an ad */
+.player .side { position: absolute; background-repeat: no-repeat; pointer-events: none }
+.player.admode .side { display: none }
 .player .shield { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; background: transparent; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent }
 .player .bigplay { width: 68px; height: 68px; border-radius: 50%; background: rgb(0 0 0 / .55); border: 2px solid rgb(255 255 255 / .8); position: relative; transition: opacity .2s }
 .player .bigplay::after { content: ""; position: absolute; left: 26px; top: 20px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent #fff }
@@ -484,6 +487,7 @@ ol.steps a { color: var(--accent) }
           <option value="2.76:1">Very wide film 2.76:1 (thick black bars top &amp; bottom)</option>
         </select>
       </label>
+      <div class="line"><input type="url" id="f-sides" autocomplete="off" placeholder="Side art image link: for a 4:3 picture shape, fills the sides the way rage did (leave empty for black)" aria-label="Side art image link"></div>
       <label class="f" for="f-logo" id="f-logo-l">rage logo appears <input type="number" id="f-logo" autocomplete="off" min="0" max="600" step="0.1" value="8.2"> seconds into the clip</label>
       <label class="f" for="f-burned" style="text-transform:none;letter-spacing:0;font:13px/1.35 var(--body);align-items:flex-start"><input type="checkbox" id="f-burned" style="margin-top:2px"> The rage logo and caption are already in this video (recorded off air), so don't add them</label>
       <label class="f" for="f-verified" style="text-transform:none;letter-spacing:0;font:13px/1.35 var(--body);align-items:flex-start"><input type="checkbox" id="f-verified" style="margin-top:2px"> Confirmed: this is the exact clip rage showed (shows "✓ Verified" in the song window and hides the "Wrong video?" button)</label>
@@ -1350,12 +1354,12 @@ ol.steps a { color: var(--accent) }
     const fid = "capsh" + (++fsCounter);
     // caption shadow as rage drew it: a hard black block extruded down and to the right, with a thin dark rim
     // (measured from an off-air frame, AC/DC "It's A Long Way To The Top")
-    host.innerHTML = `<div class="player"><div class="ytbox" hidden><div class="yslot"><div class="ytel"></div></div><div class="yslot spare"><div class="ytel2"></div></div></div><div class="ytbox vmbox" hidden></div><video playsinline preload="auto" disablepictureinpicture hidden></video><div class="poster" hidden></div>
+    host.innerHTML = `<div class="player"><div class="ytbox" hidden><div class="yslot"><div class="ytel"></div></div><div class="yslot spare"><div class="ytel2"></div></div></div><div class="ytbox vmbox" hidden></div><video playsinline preload="auto" disablepictureinpicture hidden></video><div class="side" hidden></div><div class="side" hidden></div><div class="poster" hidden></div>
       <svg class="ov" aria-hidden="true"><defs><filter id="${fid}" x="-5%" y="-20%" width="120%" height="175%"><feMorphology in="SourceAlpha" operator="dilate" radius="0.7" result="o"/><feOffset in="o" dx="0.65" dy="1.02" result="s1"/><feOffset in="o" dx="1.30" dy="2.05" result="s2"/><feOffset in="o" dx="1.95" dy="3.07" result="s3"/><feOffset in="o" dx="2.60" dy="4.10" result="s4"/><feOffset in="o" dx="3.25" dy="5.12" result="s5"/><feOffset in="o" dx="3.90" dy="6.15" result="s6"/><feOffset in="o" dx="4.55" dy="7.17" result="s7"/><feOffset in="o" dx="5.20" dy="8.20" result="s8"/><feMerge result="m"><feMergeNode in="o"/><feMergeNode in="s1"/><feMergeNode in="s2"/><feMergeNode in="s3"/><feMergeNode in="s4"/><feMergeNode in="s5"/><feMergeNode in="s6"/><feMergeNode in="s7"/><feMergeNode in="s8"/></feMerge><feFlood flood-color="#000"/><feComposite in2="m" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
         <filter id="${fid}L" x="-5%" y="-5%" width="115%" height="125%"></filter><image href="rage-logo.png" opacity="0" preserveAspectRatio="none" filter="url(#${fid}L)"/><g class="tfg" opacity="0" filter="url(#${fid}L)"><svg class="tf" viewBox="69 21 1533 408" preserveAspectRatio="none" overflow="visible"><path d="M 140 68 L 108 292 Q 104 304 122 302 Q 175 292 222 222 M 72 132 L 222 110 M 382 114 C 425 116 440 160 428 205 C 414 262 360 300 312 302 C 270 303 255 268 264 228 C 275 170 330 112 382 114 Z M 502 124 L 458 428 M 494 196 C 515 155 560 120 600 122 C 632 124 642 160 630 200 C 615 250 565 292 520 296 C 505 297 497 292 492 286 M 896 300 L 926 92 C 934 50 955 28 985 26 C 1003 25 1015 34 1020 46 M 873 152 L 1008 126 M 1024 298 L 1046 168 M 1072 58 L 1064 82 M 1128 298 L 1158 92 C 1166 50 1187 28 1217 26 C 1235 25 1247 34 1252 46 M 1105 152 L 1240 128 M 1326 68 L 1300 285 Q 1298 300 1316 298 Q 1365 290 1410 228 M 1255 136 L 1398 112 M 1444 124 L 1510.4 333 M 1604 124 C 1578 196 1545 288 1508 338 C 1484 370 1458 386 1432 385 C 1414 384 1403 375 1401 362" fill="none" stroke="#ebebeb" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg></g><g class="capg" opacity="0" filter="url(#${fid})"><text class="l0"></text><text class="l1"></text><text class="l2"></text></g></svg>
       <button class="shield" type="button" aria-label="Play"><span class="bigplay"></span></button>
       <button class="fsb" type="button">Fullscreen</button><div class="seek" hidden><span class="sk-t">0:00</span><input type="range" min="0" max="1" step="0.1" value="0" aria-label="Seek"><span class="sk-d">0:00</span></div><div class="pmsg" hidden></div></div>`;
-    const wrap = host.querySelector(".player"), svg = wrap.querySelector("svg"), ytbox = wrap.querySelector(".ytbox:not(.vmbox)"), vmbox = wrap.querySelector(".vmbox"), v = wrap.querySelector("video");
+    const wrap = host.querySelector(".player"), svg = wrap.querySelector("svg"), ytbox = wrap.querySelector(".ytbox:not(.vmbox)"), vmbox = wrap.querySelector(".vmbox"), v = wrap.querySelector("video"), sides = wrap.querySelectorAll(".side");
     const img = svg.querySelector("image"), capg = svg.querySelector(".capg"), l1 = svg.querySelector(".l1"), l2 = svg.querySelector(".l2"), l0 = svg.querySelector(".l0"), tfa = svg.querySelector(".tf"), tfg = svg.querySelector(".tfg");
     const P = { stop: false, raf: 0, iv: 0, yt: null, ytReady: false, kind: null, m: {}, L: 8.2, pending: null, noSpare: new Set() };
     const shield = wrap.querySelector(".shield"), poster = wrap.querySelector(".poster");
@@ -1494,6 +1498,15 @@ ol.steps a { color: var(--accent) }
       v.style.clipPath = P.kind === "video" && blur ? `inset(0 ${(bw - cw) / 2 + side}px 0 ${(bw - cw) / 2 + side}px)` : "";
       let x = el.offsetLeft + (bw - cw) / 2, y = el.offsetTop + (bh - ch) / 2, w = cw, h = ch;
       if (shape === "4:3-in-16:9" || shape === "4:3-stretched" || shape === "4:3-blur") { w = h * 4 / 3; x += (cw - w) / 2; }
+      // side art (m.sides): one 16:9 image, shown only in the two strips beside the 4:3 picture
+      const art = shape.startsWith("4:3") && P.m.sides && safeLink(P.m.sides), W = Math.min(bw, h * 16 / 9), L0 = el.offsetLeft + (bw - W) / 2;
+      sides.forEach((d, k) => {
+        d.hidden = !art; if (!art) return;
+        // a little wider than the bars (13.9% of the width each, like rage's): covers the slivers of black where an
+        // upload's picture is narrower than true 4:3
+        const ex = W * 0.014, l = k ? x + w - ex : L0, sw = (k ? L0 + W - (x + w) : x - L0) + ex;
+        Object.assign(d.style, { left: l + "px", top: y + "px", width: Math.max(0, sw) + "px", height: h + "px", backgroundImage: `url("${P.m.sides.replace(/"/g, "%22")}")`, backgroundSize: `${W}px ${h}px`, backgroundPosition: k ? "right top" : "left top" });
+      });
       // a 3:2 file: rage showed it with bars at the sides of a 16:9 picture, so the logo goes where it does for 3:2-in-16:9
       if (shape === "3:2" || shape === "5:3" || shape === "16:10") { w = h * 16 / 9; x -= (w - cw) / 2; }
       const G = shape.startsWith("4:3") ? GEO["4:3"] : GEO[shape === "3:2" ? "3:2-in-16:9" : shape] || GEO["16:9"];
@@ -1954,7 +1967,7 @@ ol.steps a { color: var(--accent) }
     const letter = esc((sortKey(s.a)[0] || "#").toUpperCase());
     if (src && src === m.cover) { if (cov.dataset.full !== src || !cov.firstChild) { cov.dataset.full = src; cov.innerHTML = coverFirst(src, letter); fullShow(cov); } }
     else { delete cov.dataset.full; cov.innerHTML = src ? `<img src="${esc(src)}" alt="" onerror="this.remove()">` : letter; }
-    const key = JSON.stringify([s.id, m.yt, m.video, m.aspect, m.logoAt, m.start, m.end, m.fade, m.fadeIn, m.burned, m.bw, s.kind, m.cover]);
+    const key = JSON.stringify([s.id, m.yt, m.video, m.aspect, m.logoAt, m.start, m.end, m.fade, m.fadeIn, m.burned, m.bw, s.kind, m.cover, m.sides]);
     if (songKey !== key) {           // don't restart a playing video when nothing about it changed
       songKey = key;
       // one song player for the whole visit (like RageAgain's): each song's video is loaded into it, so it starts fast
@@ -1974,7 +1987,7 @@ ol.steps a { color: var(--accent) }
       $("f-link").value = m.yt ? "https://www.youtube.com/watch?v=" + m.yt : (m.video || "");
       $("f-cover").value = m.cover || "";
       $("f-cover").placeholder = s.kind === "clip" ? "Thumbnail link: shown in the player before the clip plays, nowhere else (leave empty for plain black)" : "Cover image link (leave empty to use the YouTube thumbnail)";
-      $("f-aspect").value = m.aspect || "16:9";
+      $("f-aspect").value = m.aspect || "16:9"; $("f-sides").value = m.sides || "";
       $("f-start").value = m.start || ""; $("f-end").value = m.end || ""; $("f-fade").value = m.fade || ""; $("f-fadein").value = m.fadeIn || "";
       $("f-logo").value = m.logoAt != null ? m.logoAt : 8.2;
       $("f-burned").checked = !!m.burned; $("f-logo").disabled = !!m.burned; $("f-verified").checked = !!m.verified; $("f-lowq").checked = !!m.lowq; $("f-bw").checked = !!m.bw;
@@ -2177,6 +2190,8 @@ ol.steps a { color: var(--accent) }
     const direct = raw && !id ? safeLink(raw) : null;
     if (raw && !id && !direct) { status("That isn't a YouTube or Vimeo link, or a web link to a video file.", "err"); return; }
     if (coverRaw && !safeLink(coverRaw)) { status("The cover link should start with https://", "err"); return; }
+    const sidesRaw = $("f-sides").value.trim();
+    if (sidesRaw && !safeLink(sidesRaw)) { status("The side art link should start with https://", "err"); return; }
     const logo = +$("f-logo").value;
     if (!Number.isFinite(logo) || logo < 0) { status("Enter the logo time in seconds, like 8.2", "err"); return; }
     const st = $("f-start").value === "" ? 0 : +$("f-start").value, en = $("f-end").value === "" ? 0 : +$("f-end").value;
@@ -2185,6 +2200,7 @@ ol.steps a { color: var(--accent) }
     if (id) entry.yt = id; else if (direct) entry.video = direct;
     if (coverRaw) entry.cover = coverRaw;
     if ($("f-aspect").value !== "16:9") entry.aspect = $("f-aspect").value;
+    if (sidesRaw && $("f-aspect").value.startsWith("4:3")) entry.sides = sidesRaw;
     if (logo !== 8.2) entry.logoAt = logo;
     if (st && (id || direct)) entry.start = st; if (en && (id || direct)) entry.end = en;
     const fd = $("f-fade").value === "" ? 0 : +$("f-fade").value;
