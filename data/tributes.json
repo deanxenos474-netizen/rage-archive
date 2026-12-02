@@ -1,5 +1,5 @@
 {
- "_about": "rage's 'In Memory Of' cards for tribute specials. sp: matched against the special's name, which must also say Tribute, Vale or Remembers (or the broadcast's date is in also); match: artist names that start that person's part of a show with several parts (a show that is only the tribute starts with the card). born null = not found yet (owner's call); no card is made until it's filled in. Cards: python -X utf8 tools/memorial_card.py --all",
+ "_about": "rage's 'In Memory Of' cards for tribute specials. sp: matched against the special's name, which must also say Tribute, Vale or Remembers (or the broadcast's date is in also); match: artist names that start that person's part of a show with several parts (a show that is only the tribute starts with the card). born null = not found yet (owner's call); no card is made until it's filled in. Cards: python -X utf8 tools/memorial_card.py --all end: broadcasts ('YYYYMMDD Saturday night' etc., matched against the date and the start of the ABC's title) where rage also played the card at the end, just before the closing credits (seen only on the Molly Meldrum Tribute, Sat night 28 Nov 2026; the 30 Nov re-run and other tributes don't have it).",
  "people": [
   {
    "name": "MICHAEL SHRIMPTON",
@@ -857,7 +857,10 @@
    "sp": "Molly Meldrum",
    "match": "MELDRUM",
    "card": "clips/memorial/ian-molly-meldrum.mp4",
-   "title": "Ian 'Molly' Meldrum"
+   "title": "Ian 'Molly' Meldrum",
+   "end": [
+    "20261128 Saturday night"
+   ]
   },
   {
    "name": "ANDY TAYLOR",

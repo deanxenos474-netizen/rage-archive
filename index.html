@@ -2021,6 +2021,9 @@ ol.steps a { color: var(--accent) }
         if (!new RegExp(p.sp, "i").test(sp) || !(TRIBUTE_WORD.test(sp) || (p.also || []).includes(+b.date))) continue;
         const re = new RegExp(p.match, "i"), at = alone ? 0 : songs.findIndex(it => re.test(it.a + " " + it.t));
         if (at >= 0) out.push({ at, video: p.card, t: `In memory of ${p.title}` });
+        // some nights rage played the card again at the end, before the closing credits (Molly Meldrum, Sat night
+        // 28 Nov 2026; not the re-run, and no other tribute checked so far): p.end lists them
+        if ((p.end || []).some(e => `${b.date} ${b.title || ""}`.startsWith(e))) out.push({ at: songs.length, video: p.card, t: `In memory of ${p.title}` });
       } catch {}
     }
     return out.sort((x, y) => x.at - y.at);
@@ -2040,7 +2043,7 @@ ol.steps a { color: var(--accent) }
     // intros for this broadcast, by position in the running order (items[k] is song k-1)
     const allIntros = up ? {} : effective("intros"), intros = {};
     songs.forEach((it, p) => { const x = allIntros[introKey(b, p)]; if (x && x.sid === it.sid && (x.yt || x.video)) intros[p + 1] = x; });
-    const tribs = tributeCards(b, songs);   // mid-broadcast: a card plays as that song's intro (unless it has one already)
+    const tribs = tributeCards(b, songs);   // mid-broadcast: a card plays as that song's intro (unless it has one already); at the end, as the credits' intro
     for (const c of tribs) if (c.at > 0 && !intros[c.at + 1]) intros[c.at + 1] = { video: c.video, card: true, t: c.t };
     const playable = items.map((it, k) => canPlay(it) || intros[k] ? k : -1).filter(k => k >= 0);
     $("tv-title").textContent = b.sp || b.title || "Playlist";
