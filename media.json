@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-03T13:52:53.252Z",
+ "saved": "2026-12-03T13:57:15.197Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3868,6 +3868,15 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "02d463e154fb": {
+   "artist": "Alicia Bridges",
+   "title": "I Love The Nightlife",
+   "yt": "a2e1KAVtTtc",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/ec/8d/52/ec8d529d-4de0-4b68-1397-016dfdf82807/00731452055224.rgb.jpg/1425x1371bb-100.jpg",
+   "aspect": "5:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -6312,6 +6321,12 @@
   },
   "149ceaeeda41": {
    "yr": 1972,
+   "g": [
+    "R&B"
+   ]
+  },
+  "02d463e154fb": {
+   "yr": 1978,
    "g": [
     "R&B"
    ]
