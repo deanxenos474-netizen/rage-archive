@@ -11,6 +11,9 @@
 <link rel="preconnect" href="https://www.youtube.com">
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
 <link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://player.vimeo.com">
+<link rel="preconnect" href="https://f.vimeocdn.com">
+<link rel="preconnect" href="https://i.vimeocdn.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: a late-night TV guide. Masthead with the yearly signal, sticky control strip, then the song index, the broadcast log, or what's coming up. */
@@ -1798,12 +1801,15 @@ ol.steps a { color: var(--accent) }
       if (P.vmCued === vm.id && P.vmWait) { P.vmWait.then(go, fail); return; }
       P.vmCued = vm.id;
       if (P.vm) { P.vmWait = P.vm.loadVideo(vm.h ? `https://vimeo.com/${vm.id}/${vm.h}` : +vm.id).then(() => {}); P.vmWait.then(go, fail); return; }
+      // the frame starts loading at once, while Vimeo's script is still on its way (the script only talks to the frame;
+      // waiting for it first added its whole download to the first Vimeo video's start)
+      const q = new URLSearchParams({ controls: 0, title: 0, byline: 0, portrait: 0, dnt: 1, autopause: 0, playsinline: 1, keyboard: 0, pip: 0, transparent: 0 });
+      if (vm.h) q.set("h", vm.h);
+      vmbox.innerHTML = `<iframe src="https://player.vimeo.com/video/${vm.id}?${q}" allow="autoplay; fullscreen" title="Video"></iframe>`;
+      const vmIfr = vmbox.querySelector("iframe");
       P.vmWait = loadVM().then(Vimeo => {
         if (P.stop) throw new Error("closed");
-        const q = new URLSearchParams({ controls: 0, title: 0, byline: 0, portrait: 0, dnt: 1, autopause: 0, playsinline: 1, keyboard: 0, pip: 0, transparent: 0 });
-        if (vm.h) q.set("h", vm.h);
-        vmbox.innerHTML = `<iframe src="https://player.vimeo.com/video/${vm.id}?${q}" allow="autoplay; fullscreen" title="Video"></iframe>`;
-        P.vm = new Vimeo.Player(vmbox.querySelector("iframe"));
+        P.vm = new Vimeo.Player(vmIfr);
         const on = (ev, f) => P.vm.on(ev, d => { if (P.kind === "vimeo" && !P.stop) f(d || {}); });
         /* after a jump Vimeo reports the time and the end only under its old names, "playProgress" and "finish", never
            "timeupdate" and "ended" (seen 3 Dec 2026 on Nick The Stripper: the end went unnoticed, so the cover didn't come
@@ -2071,7 +2077,7 @@ ol.steps a { color: var(--accent) }
   $("dlg").addEventListener("close", () => { if ($("dlg").open) return; if (songPlayer) songPlayer.pause(); songKey = ""; });   // kept (paused) for the next song
   // like RageAgain: YouTube's player code loads with the page and the song player is built straight away (never playing),
   // so pressing play on the first song only has to load that video
-  setTimeout(() => { loadYT().then(() => { if (!songPlayer) { songPlayer = makePlayer($("d-video")); songPlayer.warm(); } tvPlayerGet().warm(); }).catch(() => {}); }, 1500);
+  setTimeout(() => { loadYT().then(() => { if (!songPlayer) { songPlayer = makePlayer($("d-video")); songPlayer.warm(); } tvPlayerGet().warm(); }).catch(() => {}); loadVM().catch(() => {}); }, 1500);
   $("d-close").addEventListener("click", () => $("dlg").close());
   $("dlg").addEventListener("click", e => { if (e.target === $("dlg")) $("dlg").close(); });
   $("d-copy").addEventListener("click", () => {
