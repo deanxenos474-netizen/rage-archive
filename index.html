@@ -1962,7 +1962,9 @@ ol.steps a { color: var(--accent) }
       if (vm) { if (P.kind !== "vimeo") vmLoad(vm, false, true); return; }   // Vimeo has no ads, so it can wait ready and paused
       if (!m.yt) {   // a video file: loads in the spare element (hidden, paused) until its turn
         const u = m.video && safeLink(m.video) && fileUrl(m);
-        if (u && vs.getAttribute("src") !== u && v.getAttribute("src") !== u) { vs.preload = "auto"; vs.src = u; }
+        // also when the other element still holds the same file (a clip played again later in the night): load() would
+        // otherwise reload it there from scratch (2.9 s for Radio Birdman's TV Eye on archive.org, 4 Dec 2026)
+        if (u && vs.getAttribute("src") !== u) { vs.preload = "auto"; vs.src = u; }
         return;
       }
       if (!P.ytReady) { P.prep = m; if (!P.yt) makeYT(); return; }   // YouTube still starting up: get it ready as soon as it is
