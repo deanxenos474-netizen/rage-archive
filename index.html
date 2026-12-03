@@ -1372,12 +1372,19 @@ ol.steps a { color: var(--accent) }
     const fid = "capsh" + (++fsCounter);
     // caption shadow as rage drew it: a hard black block extruded down and to the right, with a thin dark rim
     // (measured from an off-air frame, AC/DC "It's A Long Way To The Top")
-    host.innerHTML = `<div class="player"><div class="ytbox" hidden><div class="yslot"><div class="ytel"></div></div><div class="yslot spare"><div class="ytel2"></div></div></div><div class="ytbox vmbox" hidden></div><video playsinline preload="auto" disablepictureinpicture hidden></video><div class="side" hidden></div><div class="side" hidden></div><div class="poster" hidden></div>
+    host.innerHTML = `<div class="player"><div class="ytbox" hidden><div class="yslot"><div class="ytel"></div></div><div class="yslot spare"><div class="ytel2"></div></div></div><div class="ytbox vmbox" hidden></div><video playsinline preload="auto" disablepictureinpicture hidden></video><video playsinline preload="auto" disablepictureinpicture hidden></video><div class="side" hidden></div><div class="side" hidden></div><div class="poster" hidden></div>
       <svg class="ov" aria-hidden="true"><defs><filter id="${fid}" x="-5%" y="-20%" width="120%" height="175%"><feMorphology in="SourceAlpha" operator="dilate" radius="0.7" result="o"/><feOffset in="o" dx="0.65" dy="1.02" result="s1"/><feOffset in="o" dx="1.30" dy="2.05" result="s2"/><feOffset in="o" dx="1.95" dy="3.07" result="s3"/><feOffset in="o" dx="2.60" dy="4.10" result="s4"/><feOffset in="o" dx="3.25" dy="5.12" result="s5"/><feOffset in="o" dx="3.90" dy="6.15" result="s6"/><feOffset in="o" dx="4.55" dy="7.17" result="s7"/><feOffset in="o" dx="5.20" dy="8.20" result="s8"/><feMerge result="m"><feMergeNode in="o"/><feMergeNode in="s1"/><feMergeNode in="s2"/><feMergeNode in="s3"/><feMergeNode in="s4"/><feMergeNode in="s5"/><feMergeNode in="s6"/><feMergeNode in="s7"/><feMergeNode in="s8"/></feMerge><feFlood flood-color="#000"/><feComposite in2="m" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
         <filter id="${fid}L" x="-5%" y="-5%" width="115%" height="125%"></filter><image href="rage-logo.png" opacity="0" preserveAspectRatio="none" filter="url(#${fid}L)"/><g class="tfg" opacity="0" filter="url(#${fid}L)"><svg class="tf" viewBox="69 21 1533 408" preserveAspectRatio="none" overflow="visible"><path d="M 140 68 L 108 292 Q 104 304 122 302 Q 175 292 222 222 M 72 132 L 222 110 M 382 114 C 425 116 440 160 428 205 C 414 262 360 300 312 302 C 270 303 255 268 264 228 C 275 170 330 112 382 114 Z M 502 124 L 458 428 M 494 196 C 515 155 560 120 600 122 C 632 124 642 160 630 200 C 615 250 565 292 520 296 C 505 297 497 292 492 286 M 896 300 L 926 92 C 934 50 955 28 985 26 C 1003 25 1015 34 1020 46 M 873 152 L 1008 126 M 1024 298 L 1046 168 M 1072 58 L 1064 82 M 1128 298 L 1158 92 C 1166 50 1187 28 1217 26 C 1235 25 1247 34 1252 46 M 1105 152 L 1240 128 M 1326 68 L 1300 285 Q 1298 300 1316 298 Q 1365 290 1410 228 M 1255 136 L 1398 112 M 1444 124 L 1510.4 333 M 1604 124 C 1578 196 1545 288 1508 338 C 1484 370 1458 386 1432 385 C 1414 384 1403 375 1401 362" fill="none" stroke="#ebebeb" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg></g><g class="capg" opacity="0" filter="url(#${fid})"><text class="l0"></text><text class="l1"></text><text class="l2"></text></g></svg>
       <button class="shield" type="button" aria-label="Play"><span class="bigplay"></span></button>
       <button class="fsb" type="button">Fullscreen</button><div class="seek" hidden><span class="sk-t">0:00</span><input type="range" min="0" max="1" step="0.1" value="0" aria-label="Seek"><span class="sk-d">0:00</span></div><div class="pmsg" hidden></div></div>`;
-    const wrap = host.querySelector(".player"), svg = wrap.querySelector("svg"), ytbox = wrap.querySelector(".ytbox:not(.vmbox)"), vmbox = wrap.querySelector(".vmbox"), v = wrap.querySelector("video"), sides = wrap.querySelectorAll(".side");
+    const wrap = host.querySelector(".player"), svg = wrap.querySelector("svg"), ytbox = wrap.querySelector(".ytbox:not(.vmbox)"), vmbox = wrap.querySelector(".vmbox"), vids = [...wrap.querySelectorAll("video")], sides = wrap.querySelectorAll(".side");
+    /* two video elements: v plays, vs (spare) gets the next video file of a broadcast ready while the current song plays,
+       then they swap, so a file from deep inside a long video (Soul Sacrifice at 2:23:07 of the 3-hour Woodstock film,
+       7.6 MB of index to load first) starts at once, like the next YouTube video does in its spare player.
+       onV(): a listener on both that only acts for the one playing */
+    let [v, vs] = vids;
+    const onV = (ev, f, o) => vids.forEach(el => el.addEventListener(ev, e => { if (el === v) f(e); }, o));
+    const fileUrl = m => m.video + (+m.start > 0 && !m.video.includes("#") ? "#t=" + +m.start : "");
     const img = svg.querySelector("image"), capg = svg.querySelector(".capg"), l1 = svg.querySelector(".l1"), l2 = svg.querySelector(".l2"), l0 = svg.querySelector(".l0"), tfa = svg.querySelector(".tf"), tfg = svg.querySelector(".tfg");
     const P = { stop: false, raf: 0, iv: 0, yt: null, ytReady: false, kind: null, m: {}, L: 8.2, pending: null, noSpare: new Set() };
     const shield = wrap.querySelector(".shield"), poster = wrap.querySelector(".poster");
@@ -1456,7 +1463,7 @@ ol.steps a { color: var(--accent) }
       else if (P.kind === "vimeo") { if (!P.want && P.endFired && P.vm) { P.vt = st; P.vtAt = performance.now(); P.vm.setCurrentTime(st).catch(() => {}); P.endFired = false; } P.want ? vmPause() : vmPlay(); }
       else if (P.kind === "video") { if (v.ended || P.endFired) { v.currentTime = st; P.endFired = false; } v.paused || v.ended ? (setLoading(true), v.play().catch(() => setLoading(false))) : v.pause(); }
     };
-    v.addEventListener("error", () => { if (P.kind === "video" && v.getAttribute("src")) { problem("This video file couldn't be played."); reportBroken(P.song, P.m.video, `Video file: couldn't be played (error ${v.error && v.error.code})`); } });
+    onV("error", () => { if (P.kind === "video" && v.getAttribute("src")) { problem("This video file couldn't be played."); reportBroken(P.song, P.m.video, `Video file: couldn't be played (error ${v.error && v.error.code})`); } });
 
     const frameEl = () => P.kind === "yt" ? ytbox : P.kind === "vimeo" ? vmbox : v;
     /* the YouTube player is kept between songs, so until the new video has started it still reports the last one's
@@ -1654,11 +1661,11 @@ ol.steps a { color: var(--accent) }
       if (st === 0 && P.endFired && !P.want && poster.hidden && !wrap.classList.contains("admode")) { setPlaying(false); showPoster(true); }   // ended but the cover came off: back up, not YouTube's replay screen
       if (st === 0 && P.want && !P.endFired && !P.fresh) { P.endFired = true; P.want = false; setAd(false); setPlaying(false); showPoster(true); opts.onEnded?.(); }
     }
-    v.addEventListener("loadedmetadata", layout);
-    v.addEventListener("ended", () => { if (P.kind === "video") { setPlaying(false); if (!opts.onEnded) showPoster(true); opts.onEnded?.(); } });
-    v.addEventListener("playing", () => { if (P.kind === "video") { setPlaying(true); showPoster(false); } });
-    v.addEventListener("waiting", () => { if (P.kind === "video" && !v.paused) setLoading(true); });
-    v.addEventListener("pause", () => { if (P.kind === "video") { setPlaying(false); setLoading(false); } });
+    onV("loadedmetadata", layout);
+    onV("ended", () => { if (P.kind === "video") { setPlaying(false); if (!opts.onEnded) showPoster(true); opts.onEnded?.(); } });
+    onV("playing", () => { if (P.kind === "video") { setPlaying(true); showPoster(false); } });
+    onV("waiting", () => { if (P.kind === "video" && !v.paused) setLoading(true); });
+    onV("pause", () => { if (P.kind === "video") { setPlaying(false); setLoading(false); } });
     const ro = new ResizeObserver(layout); ro.observe(wrap);
     // fullscreen: the real thing where the browser allows it, otherwise fill the window (iPhone)
     const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
@@ -1719,8 +1726,15 @@ ol.steps a { color: var(--accent) }
         // a clip from part of a long file: the start time goes in the link too (#t=), so the browser fetches from there
         // straight after the file's index, instead of buffering from 0:00 first and then jumping: measured 3 Dec 2026 on
         // the 3-hour Woodstock film (Soul Sacrifice at 2:23:07), about 5.3 s to play instead of 7.4 s
-        v.hidden = false; v.src = P.m.video + (+P.m.start > 0 && !P.m.video.includes("#") ? "#t=" + +P.m.start : ""); if (autoplay) { showPoster(true, true); v.play().catch(() => { if (P.kind === "video" && v.paused) showPoster(true); }); } else showPoster(true);   // the album cover until play is pressed, like YouTube videos
-        if (P.m.start) v.addEventListener("loadedmetadata", () => { if (P.kind === "video") v.currentTime = +P.m.start; }, { once: true });
+        const want = fileUrl(P.m);
+        if (vs.getAttribute("src") === want) {   // got ready in the spare while the last song played: swap to it
+          const old = v; v = vs; vs = old;
+          old.pause(); old.hidden = true; old.removeAttribute("src"); old.load();
+          v.style.aspectRatio = "16 / 9";
+          if (+P.m.start > 0 && v.readyState >= 1 && Math.abs(v.currentTime - +P.m.start) > 1) v.currentTime = +P.m.start;
+        } else v.src = want;
+        v.hidden = false; if (autoplay) { showPoster(true, true); v.play().catch(() => { if (P.kind === "video" && v.paused) showPoster(true); }); } else showPoster(true);   // the album cover until play is pressed, like YouTube videos
+        if (P.m.start && v.readyState < 1) { const el = v; el.addEventListener("loadedmetadata", () => { if (P.kind === "video" && el === v) el.currentTime = +P.m.start; }, { once: true }); }
       }
       requestAnimationFrame(layout);
     }
@@ -1931,7 +1945,11 @@ ol.steps a { color: var(--accent) }
       if (!m || P.stop) return;
       const vm = !m.yt && vmId(m.video);
       if (vm) { if (P.kind !== "vimeo") vmLoad(vm, false, true); return; }   // Vimeo has no ads, so it can wait ready and paused
-      if (!m.yt) return;
+      if (!m.yt) {   // a video file: loads in the spare element (hidden, paused) until its turn
+        const u = m.video && safeLink(m.video) && fileUrl(m);
+        if (u && vs.getAttribute("src") !== u && v.getAttribute("src") !== u) { vs.preload = "auto"; vs.src = u; }
+        return;
+      }
       if (!P.ytReady) { P.prep = m; if (!P.yt) makeYT(); return; }   // YouTube still starting up: get it ready as soon as it is
       spareWant(m);   // the next one gets ready in the spare, whatever is on now (a YouTube video, the titles, a bumper)
     }
