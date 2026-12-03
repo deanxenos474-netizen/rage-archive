@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-03T14:40:02.857Z",
+ "saved": "2026-12-03T14:47:06.557Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3931,6 +3931,15 @@
    "aspect": "4:3-in-16:9",
    "logoAt": 8,
    "verified": true
+  },
+  "968aa64976fe": {
+   "artist": "Fugazi",
+   "title": "Suggestion",
+   "yt": "unoIIsnjo4Y",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/57/63/ce/5763ce8a-c306-dea5-0dd3-39293b4e94a4/dj.exghwciw.jpg/1401x1400bb-100.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -6418,6 +6427,12 @@
   },
   "f9c2782545e0": {
    "yr": 2024,
+   "g": [
+    "Rock"
+   ]
+  },
+  "968aa64976fe": {
+   "yr": 1988,
    "g": [
     "Rock"
    ]
