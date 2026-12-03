@@ -46,9 +46,9 @@ def norm_title(s):
 MARK = re.compile(r"_(and|&)_")
 
 
-def unmark(t):
+def unmark(t, amp=False):   # amp: always "&" (record labels: A&M, 4th & Broadway, Mom & Pop)
     t = re.sub(r"(?<=\S)_(?:and|&)_(?=\S)", "&", t)   # no spaces around it: T_and_A -> T&A, I_and_I -> I&I
-    t = re.sub(r"\s*_(and|&)_\s*", lambda m: " " + m.group(1) + " ", t)
+    t = re.sub(r"\s*_(and|&)_\s*", lambda m: " " + ("&" if amp else m.group(1)) + " ", t)
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -473,11 +473,12 @@ def build(d, out_dir=ROOT):
 
     rows = []
     for gk, g in groups.items():
-        a = g["a"].most_common(1)[0][0]
+        pick = lambda c: (collections.Counter({k: v for k, v in c.items() if not MARK.search(k)}) or c).most_common(1)[0][0]
+        a = unmark(pick(g["a"]))
         clean = collections.Counter({k: v for k, v in g["t"].items() if not MARK.search(k)})
         t = (clean or g["t"]).most_common(1)[0][0]
         t = unmark(t.replace("\xa0", " "))
-        l = g["l"].most_common(1)[0][0] if g["l"] else ""
+        l = unmark(pick(g["l"]), amp=True) if g["l"] else ""
         rows.append((a, t, l, g["n"], g["first"], g["last"], g["y"], gk))
     rows.sort(key=lambda r: (fold(r[0]).lower(), fold(r[1]).lower()))
 
