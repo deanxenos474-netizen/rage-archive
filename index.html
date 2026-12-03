@@ -880,7 +880,8 @@ ol.steps a { color: var(--accent) }
   function coverFirst(u, letter, lazy) {
     const p = coverPrev(u);
     // the letter stays underneath until the preview arrives, so a slow connection shows the letter, not an empty square
-    return p ? `${letter}<img class="prev" src="${esc(p)}" alt="" fetchpriority="high" onerror="this.remove()">` : letter;
+    // a preview that fails (a dropped connection) is tried once more after 2 s before the letter is left showing
+    return p ? `${letter}<img class="prev" src="${esc(p)}" alt="" fetchpriority="high" onerror="if(this.dataset.r)this.remove();else{this.dataset.r=1;setTimeout(()=>{this.src+=(this.src.includes('?')?'&amp;':'?')+'r=1'},2000)}">` : letter;
   }
   /* Low quality first: as soon as the site opens, the small preview of every cover (or, with no preview, the cover
      itself, once the previews are in) is fetched and kept, so each row's preview is already in when it's drawn. Each
@@ -889,16 +890,30 @@ ol.steps a { color: var(--accent) }
   const earlyGot = new Map(); let earlyLeft = 0, prevsIn = false;
   function prevsDone() { if (!prevsIn) { prevsIn = true; coverEarly(); fullPump(); } }
   setTimeout(prevsDone, 4000);
+  /* ...a few at a time (EARLY_AT_ONCE), not all 300+ at once: fired together they took up to 7 s, and the covers of the
+     rows on screen waited in the same line, because the browser reuses the request it already has for the same picture
+     (owner's report, 3 Dec 2026: letters instead of covers for 7+ s). Trickled, a row's own preview goes straight out. */
+  const EARLY_AT_ONCE = 4, earlyQ = [];
+  let earlyFlying = 0;
+  function earlyPump() {
+    while (earlyFlying < EARLY_AT_ONCE && earlyQ.length) {
+      const [u, isPrev] = earlyQ.shift(), im = earlyGot.get(u);
+      earlyFlying++;
+      im.onload = im.onerror = () => { earlyFlying--; if (isPrev && --earlyLeft === 0) prevsDone(); earlyPump(); };
+      im.src = u;
+    }
+  }
   function coverEarly() {
     for (const m of media.values()) {
       if (!m.cover || !safeLink(m.cover)) continue;
       const p = coverPrev(m.cover), u = p || m.cover;
       if (earlyGot.has(u) || !p && !prevsIn) continue;
-      const im = new Image(); earlyGot.set(u, im);
-      if (p) { earlyLeft++; im.onload = im.onerror = () => { if (--earlyLeft === 0) prevsDone(); }; }
-      im.src = u;
+      earlyGot.set(u, new Image());
+      if (p) earlyLeft++;
+      earlyQ.push([u, !!p]);
     }
     if (media.size && !earlyLeft) prevsDone();
+    earlyPump();
   }
   const fullGot = new Map(), fullQ = new Set();   // fullGot: link -> promise of its loaded picture
   let fullBusy = 0, fullFlying = 0;               // fullFlying: full covers actually downloading (a slot freed after 12 s may still be)
