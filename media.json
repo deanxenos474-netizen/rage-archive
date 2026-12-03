@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-03T16:19:00.405Z",
+ "saved": "2026-12-03T16:22:05.172Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4119,6 +4119,14 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/93/32/7f/93327fe6-c379-53b2-b74d-60de7f10f805/5056167128229.png/3000x3000bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "522c59d3f5fa": {
+   "artist": "Lambrini Girls",
+   "title": "No Homo",
+   "yt": "7aoE40OeyqA",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4f/54/74/4f547436-b0c2-b61b-f87a-9b778652408d/4250506850869_cover.jpg/4500x4500bb-100.jpg",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -6734,6 +6742,12 @@
    "yr": 2021,
    "g": [
     "Indie"
+   ]
+  },
+  "522c59d3f5fa": {
+   "yr": 2025,
+   "g": [
+    "Rock"
    ]
   }
  },
