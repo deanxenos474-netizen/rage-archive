@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-03T14:08:26.467Z",
+ "saved": "2026-12-03T14:26:42.507Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3895,6 +3895,15 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "995f03777471": {
+   "artist": "Patti Smith",
+   "title": "Horses (Live)",
+   "yt": "wWr6JNfDIoc",
+   "cover": "https://i.scdn.co/image/ab67616d0000b27369bd7d42e93f5edefd4b6c37",
+   "aspect": "zoom-4:3-in-16:9-low",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -6359,6 +6368,12 @@
    "yr": 1968,
    "g": [
     "Latin"
+   ]
+  },
+  "995f03777471": {
+   "yr": 1976,
+   "g": [
+    "Rock"
    ]
   }
  },
