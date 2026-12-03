@@ -1761,16 +1761,21 @@ ol.steps a { color: var(--accent) }
         vmbox.innerHTML = `<iframe src="https://player.vimeo.com/video/${vm.id}?${q}" allow="autoplay; fullscreen" title="Video"></iframe>`;
         P.vm = new Vimeo.Player(vmbox.querySelector("iframe"));
         const on = (ev, f) => P.vm.on(ev, d => { if (P.kind === "vimeo" && !P.stop) f(d || {}); });
-        on("timeupdate", d => {
+        /* after a jump Vimeo reports the time and the end only under its old names, "playProgress" and "finish", never
+           "timeupdate" and "ended" (seen 3 Dec 2026 on Nick The Stripper: the end went unnoticed, so the cover didn't come
+           back and Vimeo's "More from ..." end screen showed), so both names are listened to */
+        const onTime = d => {
           if (P.vmSeeking) return;   // the old place, reported while a jump is on its way
           P.vt = d.seconds || 0; P.vtAt = performance.now();
           if (P.m.end && !P.endFired && P.vt >= +P.m.end) { P.endFired = true; P.vPlaying = false; P.want = false; P.vm.pause().catch(() => {}); setPlaying(false); showPoster(true); opts.onEnded?.(); }
-        });
+        };
+        on("timeupdate", onTime); try { on("playProgress", onTime); } catch {}
         on("playing", () => { P.vPlaying = true; P.vtAt = performance.now(); setPlaying(true); showPoster(false); problem(""); wrap.classList.remove("paused"); });
         on("pause", () => { P.vPlaying = false; if (!P.want) setPlaying(false); });
         on("bufferstart", () => { if (P.want) setLoading(true); });
         on("bufferend", () => setLoading(false));
-        on("ended", () => { if (P.endFired) return; P.endFired = true; P.vPlaying = false; P.want = false; setPlaying(false); showPoster(true); opts.onEnded?.(); });
+        const onEnd = () => { if (P.endFired) return; P.endFired = true; P.vPlaying = false; P.want = false; setPlaying(false); showPoster(true); opts.onEnded?.(); };
+        on("ended", onEnd); try { on("finish", onEnd); } catch {}
         on("error", e => { vmFail(e); opts.onError?.(); });
         on("loaded", () => { P.vm.getDuration().then(d => { P.vdur = d; }).catch(() => {}); });
         on("durationchange", d => { if (d.duration) P.vdur = d.duration; });
