@@ -1716,7 +1716,10 @@ ol.steps a { color: var(--accent) }
         v.style.aspectRatio = "16 / 9";
         // playing straight on: plain black until the new file's first frame is up (the "playing" event lifts it), else
         // the element keeps showing the last frame of whatever it played before (another broadcast, the last clip)
-        v.hidden = false; v.src = P.m.video; if (autoplay) { showPoster(true, true); v.play().catch(() => { if (P.kind === "video" && v.paused) showPoster(true); }); } else showPoster(true);   // the album cover until play is pressed, like YouTube videos
+        // a clip from part of a long file: the start time goes in the link too (#t=), so the browser fetches from there
+        // straight after the file's index, instead of buffering from 0:00 first and then jumping: measured 3 Dec 2026 on
+        // the 3-hour Woodstock film (Soul Sacrifice at 2:23:07), about 5.3 s to play instead of 7.4 s
+        v.hidden = false; v.src = P.m.video + (+P.m.start > 0 && !P.m.video.includes("#") ? "#t=" + +P.m.start : ""); if (autoplay) { showPoster(true, true); v.play().catch(() => { if (P.kind === "video" && v.paused) showPoster(true); }); } else showPoster(true);   // the album cover until play is pressed, like YouTube videos
         if (P.m.start) v.addEventListener("loadedmetadata", () => { if (P.kind === "video") v.currentTime = +P.m.start; }, { once: true });
       }
       requestAnimationFrame(layout);
