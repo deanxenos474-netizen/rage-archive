@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-03T16:40:15.776Z",
+ "saved": "2026-12-03T16:42:24.087Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4143,6 +4143,14 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/fe/fc/c2/fefcc2ef-2b9d-a550-34d4-f2386c588bd3/00602547120045.rgb.jpg/1500x1500bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "8eaae7e57e6f": {
+   "artist": "Osees",
+   "title": "Funeral Solution",
+   "yt": "HZeOw5yzMzI",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/df/d7/bd/dfd7bd23-0637-1f8a-66da-c4459efd100d/733102725723.jpg/3000x3000bb-100.jpg",
+   "logoAt": 16,
+   "verified": true
   }
  },
  "merges": {
@@ -6776,6 +6784,12 @@
    "yr": 2015,
    "g": [
     "Hip-Hop"
+   ]
+  },
+  "8eaae7e57e6f": {
+   "yr": 2022,
+   "g": [
+    "Indie"
    ]
   }
  },
