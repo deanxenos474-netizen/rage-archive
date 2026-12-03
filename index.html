@@ -1572,7 +1572,7 @@ ol.steps a { color: var(--accent) }
       P.endFired = false; P.seekGrace = performance.now() + 2500;   // a jump isn't an ad starting
       if (P.kind === "yt" && P.yt && P.ytReady) { P.lastT = t; P.realT = t; try { P.yt.seekTo(t, !!final); } catch {} if (final) showPoster(false); }
       else if (P.kind === "video") { v.currentTime = t; if (final) showPoster(false); }
-      else if (P.kind === "vimeo" && P.vm) { P.vt = t; P.vtAt = performance.now(); P.vm.setCurrentTime(t).catch(() => {}); if (final) showPoster(false); }
+      else if (P.kind === "vimeo" && P.vm) { P.vt = t; P.vtAt = performance.now(); vmSeek(t); if (final) showPoster(false); }
       // moved back after it had finished: play on from there
       if (final && ended) { if (P.kind === "yt") ytPlay(); else if (P.kind === "video") v.play().catch(() => {}); else if (P.kind === "vimeo") vmPlay(); }
     }
@@ -1718,6 +1718,27 @@ ol.steps a { color: var(--accent) }
     }
     function vmPlay() { P.want = true; setLoading(true); if (P.vm) P.vm.play().catch(vmFail); }
     function vmPause() { P.want = false; setLoading(false); if (P.vm) P.vm.pause().catch(() => {}); setPlaying(false); }
+    /* a jump in a Vimeo video: Vimeo kept playing from the old place for a few seconds until the new one was ready (owner's
+       report, 3 Dec 2026), and queued every step of a drag. So: pause, jump, and play again once it has got there; one jump
+       at a time, always to the newest place (in-between ones are skipped, a repeat of the same place too) */
+    function vmSeek(t) {
+      const vm = P.vm; if (!vm || P.vmTarget === t && P.vmSeeking) return;
+      P.vmTarget = t;
+      if (P.vmSeeking) return;
+      P.vmSeeking = true;
+      // Vimeo sometimes never answers a call: don't wait on one for more than 2.5 s, or every jump after it is stuck
+      const settle = pr => Promise.race([pr.catch(() => {}), new Promise(r => setTimeout(r, 2500))]);
+      const step = () => {
+        const to = P.vmTarget;
+        settle(vm.setCurrentTime(to)).then(() => {
+          if (P.vm !== vm || P.kind !== "vimeo") { P.vmSeeking = false; return; }
+          if (P.vmTarget !== to) return step();
+          P.vmSeeking = false;
+          if (P.want && !P.dragging) vm.play().catch(vmFail);
+        });
+      };
+      if (P.want) { setLoading(true); settle(vm.pause()).then(step); } else step();
+    }
     /* P.vmWait settles once the video in P.vmCued is ready to play. early = only get it ready (prepare), don't play */
     function vmLoad(vm, autoplay, early) {
       const token = P.vmToken = (P.vmToken || 0) + 1;
@@ -1741,6 +1762,7 @@ ol.steps a { color: var(--accent) }
         P.vm = new Vimeo.Player(vmbox.querySelector("iframe"));
         const on = (ev, f) => P.vm.on(ev, d => { if (P.kind === "vimeo" && !P.stop) f(d || {}); });
         on("timeupdate", d => {
+          if (P.vmSeeking) return;   // the old place, reported while a jump is on its way
           P.vt = d.seconds || 0; P.vtAt = performance.now();
           if (P.m.end && !P.endFired && P.vt >= +P.m.end) { P.endFired = true; P.vPlaying = false; P.want = false; P.vm.pause().catch(() => {}); setPlaying(false); showPoster(true); opts.onEnded?.(); }
         });
