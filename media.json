@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-03T04:34:17.856Z",
+ "saved": "2026-12-03T04:35:31.780Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3810,6 +3810,17 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "fae55551ba25": {
+   "artist": "Santana",
+   "title": "Soul Sacrifice",
+   "video": "https://archive.org/download/woodstock-1970-theatrical-cut/Woodstock%20%5B1970%20Theatrical%20Cut%5D.mp4",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/bc/fd/23/bcfd234d-657d-3e51-b92d-762fb4301b6d/886444593021.jpg/1500x1500bb-100.jpg",
+   "aspect": "2.20:1",
+   "logoAt": 8,
+   "start": 8587.54,
+   "end": 9138.5,
+   "verified": true
   }
  },
  "merges": {
@@ -6213,6 +6224,12 @@
   },
   "098a41e7408e": {
    "yr": 1992,
+   "g": [
+    "Rock"
+   ]
+  },
+  "fae55551ba25": {
+   "yr": 1969,
    "g": [
     "Rock"
    ]
