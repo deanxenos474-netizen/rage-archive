@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-03T16:16:39.393Z",
+ "saved": "2026-12-03T16:19:00.405Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4111,6 +4111,14 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/76/86/37/768637f4-08a3-01a9-9c2d-324bf7e3ae9d/199066045909.jpg/3000x3000bb-100.jpg",
    "logoAt": 10,
    "verified": true
+  },
+  "165bd592c770": {
+   "artist": "Viagra Boys",
+   "title": "Ain't Nice",
+   "yt": "vzWds5gWS6c",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/93/32/7f/93327fe6-c379-53b2-b74d-60de7f10f805/5056167128229.png/3000x3000bb-100.jpg",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -6718,6 +6726,12 @@
   },
   "aa28e3ef5c34": {
    "yr": 2025,
+   "g": [
+    "Indie"
+   ]
+  },
+  "165bd592c770": {
+   "yr": 2021,
    "g": [
     "Indie"
    ]
