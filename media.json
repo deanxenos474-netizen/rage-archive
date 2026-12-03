@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-03T04:52:29.842Z",
+ "saved": "2026-12-03T12:55:28.912Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3832,6 +3832,15 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "2e91b17838b3": {
+   "artist": "Tonetta",
+   "title": "Red White & Blue",
+   "yt": "wK71GRteqrc",
+   "cover": "https://i.discogs.com/ZN_kCvyahaExY-cHT-7QcwlzgiS0W4wAhxfU2hjvN78/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyOTk5/MzctMTQ1NzI1NTcx/Ny05NjY0LmpwZWc.jpeg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -6249,6 +6258,12 @@
    "yr": 1971,
    "g": [
     "Rock"
+   ]
+  },
+  "2e91b17838b3": {
+   "yr": 2010,
+   "g": [
+    "Pop"
    ]
   }
  },
