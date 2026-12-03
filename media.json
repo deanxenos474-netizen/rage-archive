@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-03T03:51:59.652Z",
+ "saved": "2026-12-03T03:57:15.677Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3774,6 +3774,15 @@
    "end": 244,
    "burned": true,
    "verified": true
+  },
+  "7aba5a286277": {
+   "artist": "MC5",
+   "title": "Kick Out The Jams",
+   "yt": "OluU0Snv1cY",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music1/v4/be/9a/ab/be9aab76-0d5a-d3a4-d28d-8bc14eac5a56/603497887590.jpg/2400x2400bb-100.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -6154,6 +6163,12 @@
    "yr": 1970,
    "g": [
     "Metal"
+   ]
+  },
+  "7aba5a286277": {
+   "yr": 1969,
+   "g": [
+    "Rock"
    ]
   }
  },
