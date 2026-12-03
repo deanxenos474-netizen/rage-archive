@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-03T04:38:09.676Z",
+ "saved": "2026-12-03T04:52:29.842Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3823,6 +3823,15 @@
    "fade": 2,
    "fadeIn": 2,
    "verified": true
+  },
+  "43884ef02e36": {
+   "artist": "Daddy Cool",
+   "title": "Eagle Rock",
+   "yt": "JgKEKPlJYU8",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/a3/05/6a/mzi.rhaadlos.jpg/605x600bb-100.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -6232,6 +6241,12 @@
   },
   "fae55551ba25": {
    "yr": 1969,
+   "g": [
+    "Rock"
+   ]
+  },
+  "43884ef02e36": {
+   "yr": 1971,
    "g": [
     "Rock"
    ]
