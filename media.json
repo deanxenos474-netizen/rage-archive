@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-03T15:07:34.141Z",
+ "saved": "2026-12-03T15:10:18.794Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3988,6 +3988,15 @@
    "end": 197.3,
    "burned": true,
    "verified": true
+  },
+  "96104685ce68": {
+   "artist": "Charlotte Adigery and Bolis Pupul",
+   "title": "Ceci N'est Pas Un Cliche",
+   "yt": "37eaA3aWYtM",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a0/dc/15/a0dc15e8-6603-0415-a529-86e2a3487b8c/5056556100324_cover.jpg/3500x3500bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -6513,6 +6522,12 @@
    "yr": 1977,
    "g": [
     "Rock"
+   ]
+  },
+  "96104685ce68": {
+   "yr": 2022,
+   "g": [
+    "Electronic"
    ]
   }
  },
