@@ -41,6 +41,17 @@ def norm_title(s):
     return norm(s)
 
 
+# the ABC's listings write "_and_" (or "_&_") in some titles, for either "and" or "&" ("T_and_A" is T&A,
+# "Rice _and_ Beans" is listed elsewhere as "Rice and Beans"): a spelling without it is preferred, else it's undone
+MARK = re.compile(r"_(and|&)_")
+
+
+def unmark(t):
+    t = re.sub(r"(?<=\S)_(?:and|&)_(?=\S)", "&", t)   # no spaces around it: T_and_A -> T&A, I_and_I -> I&I
+    t = re.sub(r"\s*_(and|&)_\s*", lambda m: " " + m.group(1) + " ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
 def song_id(a, t):
     return hashlib.sha1("\x1f".join((norm(a), norm_title(t))).encode("utf-8")).hexdigest()[:12]
 
@@ -463,7 +474,9 @@ def build(d, out_dir=ROOT):
     rows = []
     for gk, g in groups.items():
         a = g["a"].most_common(1)[0][0]
-        t = g["t"].most_common(1)[0][0]
+        clean = collections.Counter({k: v for k, v in g["t"].items() if not MARK.search(k)})
+        t = (clean or g["t"]).most_common(1)[0][0]
+        t = unmark(t.replace("\xa0", " "))
         l = g["l"].most_common(1)[0][0] if g["l"] else ""
         rows.append((a, t, l, g["n"], g["first"], g["last"], g["y"], gk))
     rows.sort(key=lambda r: (fold(r[0]).lower(), fold(r[1]).lower()))
@@ -509,7 +522,7 @@ def build(d, out_dir=ROOT):
                 rank, a = split_rank(c[0])
                 trank, title = split_title_rank(c[1])
                 rank = rank or trank
-                rr.append([styled(smart_case(a)), title, c[2], song_id(a, title)] + ([rank] if rank else []))
+                rr.append([styled(smart_case(a)), unmark(title), c[2], song_id(a, title)] + ([rank] if rank else []))
         if rr:
             sp = p.get("sp")
             upcoming.append([int(p["date"].replace("-", "")), p.get("title") or "", p.get("url") or "", rr,
