@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-03T02:56:26.403Z",
+ "saved": "2026-12-03T02:57:39.513Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3321,8 +3321,7 @@
   },
   "971099c4a2d5": {
    "artist": "Elton John",
-   "title": "Madness (Live on Countdown + Chat, 1978)",
-   "yt": "mr4H_bBIi04",
+   "title": "Madness (Live on Countdown, 1978)",
    "cover": "https://www.sanity.com.au/media/Images/fullimage/424152/SDC_2349847_2018-26-1--00-16-16.jpg",
    "aspect": "4:3",
    "burned": true,
@@ -5918,6 +5917,7 @@
    ]
   },
   "971099c4a2d5": {
+   "t": "Madness (Live on Countdown, 1978)",
    "yr": 1978,
    "g": [
     "Pop"
