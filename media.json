@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-03T15:56:07.828Z",
+ "saved": "2026-12-03T16:12:02.181Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4087,6 +4087,14 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c1/71/93/c1719342-df7d-e9c5-c87c-53dae5afb289/00042282855329.rgb.jpg/1445x1465bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "ce491517ced4": {
+   "artist": "Charlotte Gainsbourg",
+   "title": "Deadly Valentine",
+   "yt": "LkyIVKbCfG8",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/68/a2/38/68a238ed-1df0-0518-6880-db47589c8264/5060525431784_cover.jpg/3200x3200bb-100.jpg",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -6678,6 +6686,12 @@
    "yr": 1994,
    "g": [
     "Electronic"
+   ]
+  },
+  "ce491517ced4": {
+   "yr": 2017,
+   "g": [
+    "Indie"
    ]
   }
  },
