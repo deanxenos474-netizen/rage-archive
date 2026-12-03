@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-03T04:35:31.780Z",
+ "saved": "2026-12-03T04:36:52.586Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3820,6 +3820,8 @@
    "logoAt": 8,
    "start": 8587.54,
    "end": 9138.5,
+   "fade": 2,
+   "fadeIn": 2,
    "verified": true
   }
  },
