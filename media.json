@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-03T14:03:51.640Z",
+ "saved": "2026-12-03T14:08:26.467Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3886,6 +3886,15 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "6dc2415ffcdb": {
+   "artist": "Jose Feliciano",
+   "title": "Light My Fire",
+   "yt": "boevy3wT7gg",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/6d/63/86/6d638664-debf-592d-5ae3-ecc2d2728aca/mzi.mqcaajqc.jpg/600x600bb-100.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -6344,6 +6353,12 @@
    "yr": 2008,
    "g": [
     "Rock"
+   ]
+  },
+  "6dc2415ffcdb": {
+   "yr": 1968,
+   "g": [
+    "Latin"
    ]
   }
  },
