@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-03T16:14:41.958Z",
+ "saved": "2026-12-03T16:16:39.393Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4103,6 +4103,14 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/0e/5a/50/0e5a50db-3c9c-a449-404d-ee7d3eeedf08/0724381636152_1404x1404_300dpi.tif/1404x1404bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "aa28e3ef5c34": {
+   "artist": "Solo Career",
+   "title": "Venus on speed dial",
+   "yt": "bLVPpp53wNA",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/76/86/37/768637f4-08a3-01a9-9c2d-324bf7e3ae9d/199066045909.jpg/3000x3000bb-100.jpg",
+   "logoAt": 10,
+   "verified": true
   }
  },
  "merges": {
@@ -6706,6 +6714,12 @@
    "yr": 2004,
    "g": [
     "Electronic"
+   ]
+  },
+  "aa28e3ef5c34": {
+   "yr": 2025,
+   "g": [
+    "Indie"
    ]
   }
  },
