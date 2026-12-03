@@ -178,7 +178,10 @@ def unthe(a):
     if not m:
         return a
     the = "THE" if m.group("the").isupper() else "The"
-    return f"{the} {m.group('x').strip()}{m.group('rest')}"
+    x = m.group('x').strip()
+    if re.match(r"the\s", x, re.I):   # "THE MASTER'S APPRENTICES, THE & HOODOO GURUS": the ABC wrote The twice
+        return f"{x}{m.group('rest')}"
+    return f"{the} {x}{m.group('rest')}"
 
 
 NOTE = re.compile(r"\s*\*\*\*\s*(please note|abc tv)[^*]*\*\*\*\s*|\s*\(\s*missing label\s*\)\s*", re.I)   # also ABC's "(missing label)" note
