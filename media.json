@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-03T12:55:28.912Z",
+ "saved": "2026-12-03T13:08:20.790Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3841,6 +3841,15 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "ab06c0173a76": {
+   "artist": "Alan Vega",
+   "title": "Wipeout Beat",
+   "yt": "amTD-flwC7U",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/85/d6/2f/85d62f9a-e4d7-f953-5baa-2570b5cd66a3/mzi.imcsyxof.jpg/1500x1500bb-100.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -6264,6 +6273,12 @@
    "yr": 2010,
    "g": [
     "Pop"
+   ]
+  },
+  "ab06c0173a76": {
+   "yr": 1983,
+   "g": [
+    "Rock"
    ]
   }
  },
