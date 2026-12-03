@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-03T14:47:06.557Z",
+ "saved": "2026-12-03T14:55:32.568Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3940,6 +3940,17 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "dbe1e230d24a": {
+   "artist": "Eddy Current Suppression Ring",
+   "title": "Which Way To Go",
+   "yt": "pIX6YbpJ5wM",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/3d/ed/96/mzi.ciznuuee.jpg/1400x1400bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "start": 6.9,
+   "end": 204,
+   "verified": true
   }
  },
  "merges": {
@@ -6435,6 +6446,12 @@
    "yr": 1988,
    "g": [
     "Rock"
+   ]
+  },
+  "dbe1e230d24a": {
+   "yr": 2008,
+   "g": [
+    "Indie"
    ]
   }
  },
