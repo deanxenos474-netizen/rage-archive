@@ -178,6 +178,10 @@ dialog::backdrop { background: rgb(5 6 14 / .6) }
 /* covered, not invisible: browsers freeze invisible YouTube frames, which left YouTube's own pause icon
    stuck on the picture for a moment after the swap */
 .player .ytbox.behind { position: absolute; inset: 0; z-index: -1; pointer-events: none; aspect-ratio: auto; max-height: none }
+/* ...and blacked out on top of its players while it waits there: a paused video file didn't always cover it, so the last
+   YouTube video and its "More videos" bar showed above and below the picture (owner's report, 3 Dec 2026: Laughing
+   Clowns behind a paused Soul Sacrifice). Still not invisible, so the browser doesn't freeze it */
+.player .ytbox.behind::after { content: ""; position: absolute; inset: 0; background: #000; z-index: 2 }
 /* a second YouTube player that gets the next video of a broadcast ready out of sight, so it starts with no wait */
 .ytbox .yslot.spare { z-index: 0; pointer-events: none }
 .player.bw:not(.admode) .ytbox iframe, .player.bw video { filter: grayscale(1) }   /* rage showed it in black and white */
