@@ -1092,7 +1092,7 @@ ol.steps a { color: var(--accent) }
   function loadBroadcasts() {
     if (!bLoading) bLoading = fetch("broadcasts.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
       // rk: chart numbers in countdown playlists, [[position in the running order, number(, 1 = ARIA Top 50: gets the Top 50 look)], ...]
-      B = d.lists.map(([date, title, url, tr, sp, kind, rk], i) => ({ i, date, title, url, tr, sp: sp || "", kind: kind || 0, rk: rk ? new Map(rk.map(([p, n]) => [p, n])) : null, rg: rk ? new Set(rk.filter(r => r[2]).map(r => r[0])) : null, hay: fold(`${title} ${sp || ""}`) }));
+      B = d.lists.map(([date, title, url, tr, sp, kind, rk, credit], i) => ({ i, date, title, url, tr, credit: credit || "", sp: sp || "", kind: kind || 0, rk: rk ? new Map(rk.map(([p, n]) => [p, n])) : null, rg: rk ? new Set(rk.filter(r => r[2]).map(r => r[0])) : null, hay: fold(`${title} ${sp || ""}`) }));
       U = (d.upcoming || []).map(([date, title, url, rows, sp, kind], i) => ({ i, date, title, url, rows, sp: sp || "", kind: kind || 0 }));
       for (const list of [B, U]) { const n = {}; for (const b of list) b.ord = n[b.date] = (n[b.date] || 0) + 1; }   // 1st, 2nd... broadcast that day
       plays = new Map();
@@ -1180,7 +1180,8 @@ ol.steps a { color: var(--accent) }
       const cls = "tr" + (it.kind === "clip" ? " noart" : "");
       return it.i == null ? `<li><div class="${cls}">${inner}</div></li>` : `<li><button class="${cls}" data-s="${it.i}">${inner}</button></li>`;
     }).join("");
-    el.insertAdjacentHTML("beforeend", `${watch}${chartUI}<ol class="tracks">${lis}</ol>${b.url ? `<p class="src">Original playlist: <a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.url.replace(/^https?:\/\//, ""))}</a></p>` : ""}`);
+    el.insertAdjacentHTML("beforeend", `${watch}${chartUI}<ol class="tracks">${lis}</ol>${b.credit ? `<p class="src">Episode discovered by ${esc(b.credit)}</p>`   // a night the ABC never published, found in a recording
+      : b.url ? `<p class="src">Original playlist: <a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.url.replace(/^https?:\/\//, ""))}</a></p>` : ""}`);
   }
   /* "debut": the song's first day on rage. Aired: the first date it's in any playlist (every playlist that day gets the tag,
      as the same night airs on ABC TV and ABC Entertains), except that a morning show comes before that day's night show,

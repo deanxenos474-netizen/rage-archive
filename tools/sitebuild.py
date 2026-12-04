@@ -327,7 +327,7 @@ def corrected(playlists):
                 print("corrections.json: no row matched", dte, k)
     have = {key(p) for p in out}
     for e in c.get("add", []):
-        p = {f: e.get(f) for f in ("date", "title", "url", "src", "abc_id", "sp", "rows")}
+        p = {f: e.get(f) for f in ("date", "title", "url", "src", "abc_id", "sp", "rows", "credit")}   # credit: who found a night the ABC never published
         if key(p) not in have:
             out.append(p)
     return [undoubled(p) for p in out]
@@ -510,7 +510,8 @@ def build(d, out_dir=ROOT):
         sp = p.get("sp")
         lists.append([int(p["date"].replace("-", "")), p.get("title") or "", p.get("url") or "", tracks[pi],
                       sp[1] if sp else "", KIND.get(sp[0], 1) if sp else 0]
-                     + ([ranks[pi]] if ranks[pi] else []))
+                     + ([ranks[pi] or 0] if ranks[pi] or p.get("credit") else [])
+                     + ([p["credit"]] if p.get("credit") else []))   # [7]: "Episode discovered by ..." for a recovered night
     lists.sort(key=lambda x: (x[0], x[1]))
 
     # upcoming: posted by the ABC but not aired yet; rows carry their own text + song id (they don't count as plays)

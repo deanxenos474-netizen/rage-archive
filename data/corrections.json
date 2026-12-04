@@ -1,5 +1,5 @@
 {
- "note": "Corrections applied by tools/sitebuild.py on every rebuild (the stored playlist data is never changed). remove: wrongly dated copies; redate: real date (and corrected title) for a playlist ABC titled wrongly; add: full nights from the RageAgain archive missing from the site. Matched by date + page link + title. rows: single rows the ABC page split wrongly (from -> to), matched by date + exact row. names: a name for a night the ABC left unnamed (with why).",
+ "note": "Corrections applied by tools/sitebuild.py on every rebuild (the stored playlist data is never changed). remove: wrongly dated copies; redate: real date (and corrected title) for a playlist ABC titled wrongly; add: full nights from the RageAgain archive missing from the site. Matched by date + page link + title. rows: single rows the ABC page split wrongly (from -> to), matched by date + exact row. names: a name for a night the ABC left unnamed (with why). credit (on add): who discovered a night the ABC never published; the site shows \"Episode discovered by ...\" in place of the playlist link.",
  "remove": [
   {
    "date": "1999-01-02",
@@ -1800,7 +1800,8 @@
      "Motown"
     ]
    ],
-   "why": "missing from the ABC's playlist archive; running order taken by the owner from their recording (E:\\RAGE FULL\\Full Episodes\\Rage - International Day Of People With Disability Special - 2026-12-03.mp4), 4 Dec 2026"
+   "why": "missing from the ABC's playlist archive; running order taken by the owner from their recording (E:\\RAGE FULL\\Full Episodes\\Rage - International Day Of People With Disability Special - 2026-12-03.mp4), 4 Dec 2026",
+   "credit": "Rage AUS Archive"
   }
  ],
  "rows": [
