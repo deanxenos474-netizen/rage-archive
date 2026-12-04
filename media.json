@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-04T06:54:28.735Z",
+ "saved": "2026-12-04T06:56:35.347Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4405,6 +4405,14 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fb/1d/2d/fb1d2d1c-0f79-53ad-ab9b-ac20918b5856/196873177199.jpg/3000x3000bb-100.jpg",
    "logoAt": 26,
    "verified": true
+  },
+  "e8d2980332f6": {
+   "artist": "Olivia Rodrigo",
+   "title": "The Cure",
+   "yt": "B402rKl4bUg",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1d/1b/f9/1d1bf9b1-44c6-9a6c-6ffb-c158488c06ce/26UMGIM39303.rgb.jpg/4000x4000bb-100.jpg",
+   "logoAt": 13,
+   "verified": true
   }
  },
  "merges": {
@@ -7222,6 +7230,13 @@
   },
   "7274ac19f3cb": {
    "yr": 2025,
+   "g": [
+    "Pop"
+   ]
+  },
+  "e8d2980332f6": {
+   "t": "The Cure",
+   "yr": 2026,
    "g": [
     "Pop"
    ]
