@@ -870,6 +870,15 @@
    "match": "DURAN DURAN|ANDY TAYLOR|POWER STATION",
    "card": "clips/memorial/andy-taylor.mp4",
    "title": "Andy Taylor"
+  },
+  {
+   "name": "MIKE LOVE",
+   "born": 1941,
+   "died": 2026,
+   "sp": "Mike Love",
+   "match": "BEACH BOYS|MIKE LOVE",
+   "card": "clips/memorial/mike-love.mp4",
+   "title": "Mike Love"
   }
  ]
 }
