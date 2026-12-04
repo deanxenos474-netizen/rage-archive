@@ -483,7 +483,6 @@ ol.steps a { color: var(--accent) }
           <option value="16:9">16:9 widescreen</option>
           <option value="4:3">4:3 (YouTube shows black bars at the sides)</option>
           <option value="4:3-in-16:9">4:3 inside a 16:9 video (bars built into the video)</option>
-          <option value="4:3-in-wide">4:3 inside a video a little wider than 16:9 (854x468 uploads: picture looks small, thin bars top &amp; bottom)</option>
           <option value="4:3-stretched">4:3 stretched to fill a 16:9 video (people look too wide)</option>
           <option value="4:3-blur">4:3 inside a 16:9 video with blurry copies or a channel logo at the sides (sides blacked out)</option>
           <option value="5:3">5:3 (YouTube shows very narrow black bars at the sides)</option>
@@ -1559,9 +1558,7 @@ ol.steps a { color: var(--accent) }
       const ifr = P.kind === "yt" ? ytbox.querySelector(".yslot:not(.spare) iframe") : P.kind === "vimeo" && vmbox.querySelector("iframe");
       if (ifr && wrap.classList.contains("admode")) Object.assign(ifr.style, { width: bw + "px", height: bh + "px", left: "0px", top: "0px" });   // an ad: shown whole
       else if (ifr) {   // exactly the picture's width, with an extra strip above and below for YouTube's overlays to fall into
-        // "4:3-in-wide": an 854x468 file (1.825:1) with 4:3 inside: the iframe is made that shape at full height and its
-        // extra width is cut off by the box, so YouTube doesn't add bars above and below (Donny Benét, Konichiwa)
-        const iw = zoom43 ? cw / zh : shape === "4:3-in-wide" && !wrap.classList.contains("admode") ? ch * 854 / 468 : cw;
+        const iw = zoom43 ? cw / zh : cw;
         const ih = zoom ? cw * 3 / 4 : zoom43 ? ch / zh : ch;   // zoomed: the whole frame, bigger than the box, its bars cut off by the box
         const pad = Math.round(Math.max(90, ih * 0.22));
         const top = zoom43 ? (bh - ch) / 2 - zt * ih : (bh - ih) / 2;
@@ -1580,7 +1577,7 @@ ol.steps a { color: var(--accent) }
       if (ifr) ifr.style.clipPath = blur ? `inset(0 ${side}px 0 ${side}px)` : "";
       v.style.clipPath = P.kind === "video" && blur ? `inset(0 ${(bw - cw) / 2 + side}px 0 ${(bw - cw) / 2 + side}px)` : "";
       let x = el.offsetLeft + (bw - cw) / 2, y = el.offsetTop + (bh - ch) / 2, w = cw, h = ch;
-      if (shape === "4:3-in-16:9" || shape === "4:3-in-wide" || shape === "4:3-stretched" || shape === "4:3-blur") { w = h * 4 / 3; x += (cw - w) / 2; }
+      if (shape === "4:3-in-16:9" || shape === "4:3-stretched" || shape === "4:3-blur") { w = h * 4 / 3; x += (cw - w) / 2; }
       // side art (m.sides): one 16:9 image, shown only in the two strips beside the 4:3 picture
       const art = shape.startsWith("4:3") && P.m.sides && safeLink(P.m.sides), W = Math.min(bw, h * 16 / 9), L0 = el.offsetLeft + (bw - W) / 2;
       sides.forEach((d, k) => {
