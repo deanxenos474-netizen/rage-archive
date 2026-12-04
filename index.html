@@ -1405,11 +1405,13 @@ ol.steps a { color: var(--accent) }
     // 4 Dec 2026: re-fitted to three off-air titles (War Pigs, Eternally Yours, Sienna Spiro's Great Expectation, Rage Charts
     // 7 Nov 2026 at 20:55): sx 0.873 keeps each within ~2.3% of rage's width (rage's font isn't exactly this one, so no single
     // width fits all); 5px left and 1.9px up so the title starts flush with the artist line, as rage's does
+    // 5 Dec 2026: that 5px move had also been applied to 4:3 and 3:2, where the title was already flush, leaving it
+    // ~5px (4:3) and ~2px (3:2) left of the artist (owner: Queen, Hammer To Fall); every layout now keeps title x = artist x + 0.2
     // 4:3 pillarboxed in today's 16:9 broadcast, measured 1 Dec 2026 off air (Daryl Braithwaite, You're My World
     // (Countdown, 1974), Molly Meldrum Tribute, 28 Nov 2026): rage uses its 16:9 logo and caption sizes, set inside the
     // picture. (The older measurement, from Led Zeppelin's Immigrant Song, was ~13% smaller with a relatively wide title.)
     "4:3":  { W: 1440, logo: { x: 124, y: 826, width: 486, height: 174 },
-              l1: { x: 149, y: 884, size: 77.1, sx: 0.79 }, l2: { x: 144.2, y: 956.4, size: 64.5, sx: 0.873 } },
+              l1: { x: 149, y: 884, size: 77.1, sx: 0.79 }, l2: { x: 149.2, y: 956.4, size: 64.5, sx: 0.873 } },
     // logo re-measured 21 Nov 2026 from two more 16:9 broadcasts (colours span x 198-651, y 838-988): it was ~6% too narrow and ~13% too short
     "16:9": { W: 1920, logo: { x: 180, y: 828, width: 486, height: 174 },
               l1: { x: 195, y: 886, size: 77.1, sx: 0.79 },  l2: { x: 195.2, y: 962.4, size: 64.5, sx: 0.873 } },
@@ -1419,7 +1421,7 @@ ol.steps a { color: var(--accent) }
     // a 3:2 picture pillarboxed in 16:9, measured from a real broadcast (Fontaines D.C., Japan, 2026): same sizes and
     // heights as 16:9, but the logo and caption sit about 100px further right, inside the picture
     "3:2-in-16:9": { W: 1920, logo: { x: 281, y: 827, width: 486, height: 174 },
-              l1: { x: 297, y: 886, size: 77.1, sx: 0.79 },  l2: { x: 295.2, y: 962.4, size: 64.5, sx: 0.873 } },
+              l1: { x: 297, y: 886, size: 77.1, sx: 0.79 },  l2: { x: 297.2, y: 962.4, size: 64.5, sx: 0.873 } },
     // a 5:3 picture pillarboxed in 16:9: not measured off air; worked out between 16:9 and 3:2-in-16:9 (the bars are 60px
     // each side instead of 150, so the logo and caption move 40px right instead of about 100)
     "5:3": { W: 1920, logo: { x: 220, y: 828, width: 486, height: 174 },
