@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://player.vimeo.com">
 <link rel="preconnect" href="https://f.vimeocdn.com">
 <link rel="preconnect" href="https://i.vimeocdn.com">
+<link rel="preconnect" href="https://iframe.mediadelivery.net">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: a late-night TV guide. Masthead with the yearly signal, sticky control strip, then the song index, the broadcast log, or what's coming up. */
@@ -747,7 +748,11 @@ ol.steps a { color: var(--accent) }
   const effective = kind => { const out = {}; for (const [k, v] of Object.entries({ ...published[kind], ...(admin ? drafts[kind] : {}) })) if (v) out[k] = v; return out; };
 
   // a Vimeo page link (vimeo.com/123456789, also unlisted ones with a hash after it) -> { id, h }
+  /* also a Bunny Stream player link (iframe.mediadelivery.net/embed/<library>/<video>): the band's own host for the
+     uncensored Jerkin' (4 Dec 2026). It plays in the same box as Vimeo, through the stand-in below -> { id, bunny } */
   function vmId(u) {
+    const b = /^https:\/\/(?:iframe|player)\.mediadelivery\.net\/(?:embed|play)\/(\d{2,10})\/([0-9a-f-]{36})/i.exec(u || "");
+    if (b) return { id: "bunny:" + b[2], bunny: `${b[1]}/${b[2]}`, h: "" };
     const m = /^https:\/\/(?:www\.|player\.)?vimeo\.com\/(?:video\/)?(\d{5,12})(?:\/([0-9a-f]{6,20}))?/i.exec(u || "");
     if (!m) return null;
     const h = m[2] || (/[?&]h=([0-9a-f]{6,20})/i.exec(u) || [])[1];
@@ -763,6 +768,36 @@ ol.steps a { color: var(--accent) }
       document.head.appendChild(sc);
     });
     return vmReady;
+  }
+  let bnReady = null;
+  function loadBunny() {
+    if (!bnReady) bnReady = new Promise((res, rej) => {
+      if (window.playerjs && window.playerjs.Player) return res(window.playerjs);
+      const sc = document.createElement("script"); sc.src = "https://assets.mediadelivery.net/playerjs/playerjs-latest.min.js";
+      sc.onload = () => window.playerjs && window.playerjs.Player ? res(window.playerjs) : (bnReady = null, rej(new Error("Bunny didn't load")));
+      sc.onerror = () => { bnReady = null; rej(new Error("Bunny didn't load")); };
+      document.head.appendChild(sc);
+    });
+    return bnReady;
+  }
+  /* Bunny's player.js wrapped to look like Vimeo's player (promises, the same event names), so the Vimeo code drives it.
+     Events Bunny doesn't have (buffering, Vimeo's old names) are just never heard */
+  function bunnyPlayer(pjs, ifr) {
+    const p = new pjs.Player(ifr);
+    const ready = new Promise(r => p.on("ready", r));
+    const call = f => ready.then(f);
+    const ask = m => ready.then(() => new Promise(r => p[m](r)));
+    const names = { playing: "play", pause: "pause", ended: "ended", timeupdate: "timeupdate", error: "error", loaded: "ready" };
+    return {
+      ready: () => ready,
+      play: () => call(() => p.play()),
+      pause: () => call(() => p.pause()),
+      setCurrentTime: t => call(() => p.setCurrentTime(t)),
+      setVolume: f => call(() => p.setVolume(Math.round(f * 100))),
+      getDuration: () => ask("getDuration"),
+      on: (ev, f) => { if (names[ev]) p.on(names[ev], d => f(ev === "timeupdate" ? { seconds: d && d.seconds, duration: d && d.duration } : d)); },
+      destroy: () => {},
+    };
   }
   function ytId(u) {
     const m = /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/|v\/))([A-Za-z0-9_-]{11})/.exec(u || "");
@@ -1426,7 +1461,7 @@ ol.steps a { color: var(--accent) }
     function problem(text, retry) {
       if (!text) { pmsg.hidden = true; clearTimeout(P.stall); return; }
       const link = P.m.yt ? `https://www.youtube.com/watch?v=${P.m.yt}` : P.m.video;
-      const label = P.m.yt ? "Watch it on YouTube" : P.kind === "vimeo" ? "Watch it on Vimeo" : "Open the video file";
+      const label = P.m.yt ? "Watch it on YouTube" : P.kind === "vimeo" ? (P.vmLib === "bunny" ? "Open the video" : "Watch it on Vimeo") : "Open the video file";
       pmsg.innerHTML = `<p>${esc(text)}</p>${retry ? `<button type="button">Play</button>` : ""}${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${label}</a>` : ""}`;
       if (retry) pmsg.querySelector("button").onclick = e => { e.stopPropagation(); problem(""); ytPlay(); };
       pmsg.hidden = false; setPlaying(false);
@@ -1766,9 +1801,9 @@ ol.steps a { color: var(--accent) }
     function vmFail(err) {
       P.want = false; P.vPlaying = false; setLoading(false); setPlaying(false);
       const n = err && err.name;
-      problem(n === "PrivacyError" ? "The video's owner doesn't let it play on other websites." : n === "NotAllowedError" ? "" : "Vimeo couldn't play this video.");
+      problem(n === "PrivacyError" ? "The video's owner doesn't let it play on other websites." : n === "NotAllowedError" ? "" : P.vmLib === "bunny" ? "This video couldn't be played." : "Vimeo couldn't play this video.");
       if (n === "NotAllowedError") showPoster(true);
-      else if (P.vm && n && n !== "TypeError" && P.m.video) reportBroken(P.song, P.m.video, `Vimeo: ${n}${err.message ? " - " + err.message : ""}`);
+      else if (P.vm && n && n !== "TypeError" && P.m.video) reportBroken(P.song, P.m.video, `${P.vmLib === "bunny" ? "Bunny" : "Vimeo"}: ${n}${err.message ? " - " + err.message : ""}`);
     }
     function vmPlay() { P.want = true; setLoading(true); if (P.vm) P.vm.play().catch(vmFail); }
     function vmPause() { P.want = false; setLoading(false); if (P.vm) P.vm.pause().catch(() => {}); setPlaying(false); }
@@ -1810,23 +1845,30 @@ ol.steps a { color: var(--accent) }
       const fail = e => { if (!early && token === P.vmToken && P.kind === "vimeo") { vmFail(e); opts.onError?.(); } };
       if (P.vmCued === vm.id && P.vmWait) { P.vmWait.then(go, fail); return; }
       P.vmCued = vm.id;
+      // Bunny has no "load another video": a Bunny video, or a change between Bunny and Vimeo, gets a new frame
+      const lib = vm.bunny ? "bunny" : "vimeo";
+      if (P.vm && (vm.bunny || P.vmLib !== lib)) { try { P.vm.destroy(); } catch {} P.vm = null; }
+      P.vmLib = lib;
       if (P.vm) { P.vmWait = P.vm.loadVideo(vm.h ? `https://vimeo.com/${vm.id}/${vm.h}` : +vm.id).then(() => {}); P.vmWait.then(go, fail); return; }
       // the frame starts loading at once, while Vimeo's script is still on its way (the script only talks to the frame;
       // waiting for it first added its whole download to the first Vimeo video's start)
       const q = new URLSearchParams({ controls: 0, title: 0, byline: 0, portrait: 0, dnt: 1, autopause: 0, playsinline: 1, keyboard: 0, pip: 0, transparent: 0 });
       if (vm.h) q.set("h", vm.h);
-      vmbox.innerHTML = `<iframe src="https://player.vimeo.com/video/${vm.id}?${q}" allow="autoplay; fullscreen" title="Video"></iframe>`;
+      const bq = new URLSearchParams({ autoplay: "false", preload: "true", responsive: "false", muted: "false", loop: "false" });
+      vmbox.innerHTML = vm.bunny
+        ? `<iframe src="https://iframe.mediadelivery.net/embed/${vm.bunny}?${bq}" allow="autoplay; fullscreen; encrypted-media" title="Video"></iframe>`
+        : `<iframe src="https://player.vimeo.com/video/${vm.id}?${q}" allow="autoplay; fullscreen" title="Video"></iframe>`;
       const vmIfr = vmbox.querySelector("iframe");
-      P.vmWait = loadVM().then(Vimeo => {
-        if (P.stop) throw new Error("closed");
-        P.vm = new Vimeo.Player(vmIfr);
+      P.vmWait = (vm.bunny ? loadBunny().then(pjs => bunnyPlayer(pjs, vmIfr)) : loadVM().then(Vimeo => new Vimeo.Player(vmIfr))).then(pl => {
+        if (P.stop || !vmIfr.isConnected) throw new Error("closed");   // closed, or another video's frame took its place
+        P.vm = pl;
         const on = (ev, f) => P.vm.on(ev, d => { if (P.kind === "vimeo" && !P.stop) f(d || {}); });
         /* after a jump Vimeo reports the time and the end only under its old names, "playProgress" and "finish", never
            "timeupdate" and "ended" (seen 3 Dec 2026 on Nick The Stripper: the end went unnoticed, so the cover didn't come
            back and Vimeo's "More from ..." end screen showed), so both names are listened to */
         const onTime = d => {
           if (P.vmSeeking) return;   // the old place, reported while a jump is on its way
-          P.vt = d.seconds || 0; P.vtAt = performance.now();
+          P.vt = d.seconds || 0; P.vtAt = performance.now(); if (d.duration > 0) P.vdur = d.duration;   // Bunny tells the length here
           if (P.m.end && !P.endFired && P.vt >= +P.m.end) { P.endFired = true; P.vPlaying = false; P.want = false; P.vm.pause().catch(() => {}); setPlaying(false); showPoster(true); opts.onEnded?.(); }
         };
         on("timeupdate", onTime); try { on("playProgress", onTime); } catch {}
@@ -1841,7 +1883,7 @@ ol.steps a { color: var(--accent) }
         on("durationchange", d => { if (d.duration) P.vdur = d.duration; });
         return P.vm.ready().then(() => { layout(); });
       });
-      P.vmWait.then(go, e => { if (!P.vm) P.vmCued = null, vmbox.innerHTML = `<div class="vload">Vimeo didn't load. Check your connection and try again.</div>`; fail(e); });
+      P.vmWait.then(go, e => { if (e && e.message === "closed") return; if (!P.vm) P.vmCued = null, vmbox.innerHTML = `<div class="vload">${vm.bunny ? "The video" : "Vimeo"} didn't load. Check your connection and try again.</div>`; fail(e); });
     }
     // YouTube's privacy-enhanced player: it doesn't show the uploader's end screen cards (tested 2 Dec 2026 on Faded Roses)
     const YT_HOST = "https://www.youtube-nocookie.com";
