@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-04T04:27:25.590Z",
+ "saved": "2026-12-04T04:28:17.841Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4246,6 +4246,15 @@
    "aspect": "4:3-in-16:9",
    "logoAt": 3,
    "verified": true
+  },
+  "e94484981d08": {
+   "artist": "Party Dozen",
+   "title": "Euro Stomper",
+   "yt": "p9t5Jh4DSEk",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/64/b0/de/64b0decb-2334-4e3d-c8eb-a93e0ef4a106/4250506853266_cover.jpg/4252x4252bb-100.jpg",
+   "aspect": "4:3-in-16:9",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -6954,6 +6963,12 @@
    ]
   },
   "2ac5919c0591": {
+   "yr": 2026,
+   "g": [
+    "Indie"
+   ]
+  },
+  "e94484981d08": {
    "yr": 2026,
    "g": [
     "Indie"
