@@ -61,6 +61,9 @@ h1 em { font-style: normal; background: linear-gradient(100deg, var(--accent), v
 .views button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--hot) }
 .views a.faq-tab { margin-left: auto; align-self: center; color: var(--accent); font-weight: 600; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; white-space: nowrap; position: sticky; right: 0; background: var(--bg); box-shadow: -12px 0 10px var(--bg) }   /* stays in view when the tabs scroll on a phone */
 .views a.faq-tab:hover { border-color: var(--accent) }
+.views a.ch-tab { position: static; box-shadow: none }   /* only FAQ stays pinned when the tabs scroll on a phone */
+.views a.ch-tab + a.faq-tab { margin-left: 8px }
+.ch-soon p { margin: 0 0 12px; line-height: 1.55 }
 .views .pill { font: 500 11px var(--mono); color: var(--bg); background: var(--hot); border-radius: 999px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px }
 
 /* controls */
@@ -335,6 +338,7 @@ ol.steps a { color: var(--accent) }
     <button role="tab" id="v-songs" aria-selected="true">Songs A–Z</button>
     <button role="tab" id="v-bc" aria-selected="false">By broadcast date</button>
     <button role="tab" id="v-up" aria-selected="false">Upcoming<span class="pill" id="up-n" hidden></span></button>
+    <a class="faq-tab ch-tab" href="#channels">Channels<span class="pill">soon</span></a>
     <a class="faq-tab" href="#faq">FAQ</a>
   </nav>
 </div>
@@ -603,6 +607,21 @@ ol.steps a { color: var(--accent) }
         <summary>Is this run by the ABC?</summary>
         <p>No. It's a fan archive and isn't affiliated with the ABC. The rage logo and captions on the videos are recreated to look like the broadcast. Videos play from YouTube and other video sites.</p>
       </details>
+    </div>
+  </div>
+</dialog>
+
+<!-- the 24/7 channels: coming soon, with a form for segment ideas -->
+<dialog id="channels" aria-labelledby="ch-title">
+  <div class="d-in">
+    <div class="d-head nocover">
+      <div><h2 id="ch-title">rage 24/7 channels: coming soon</h2></div>
+      <button class="x" id="ch-close" aria-label="Close">×</button>
+    </div>
+    <div class="ch-soon">
+      <p>The one thing we hear most about rage is how they don't have a 24/7 channel. That's why we are currently developing one. Once there are more songs in our collection, we will officially open the channel!</p>
+      <p>If you have requests for what segments should be on the channel, email us!</p>
+      <div class="actions"><button class="btn primary" type="button" id="ch-go">Send us a segment idea</button></div>
     </div>
   </div>
 </dialog>
@@ -1357,6 +1376,7 @@ ol.steps a { color: var(--accent) }
     else if (h === "wanted") { setMode("songs", true); setType("need"); if (S.length) apply(); window.scrollTo({ top: 0 }); }
     else if (h === "unconfirmed") { setMode("songs", true); setType("unconf"); if (S.length) apply(); window.scrollTo({ top: 0 }); }
     else if (h === "faq") { if (!$("faq").open) $("faq").showModal(); }
+    else if (h === "channels") { if (!$("channels").open) $("channels").showModal(); }
     else if (h === "songs" || !h) setMode("songs", true);
   }
   addEventListener("hashchange", routeHash);
@@ -2682,16 +2702,18 @@ ol.steps a { color: var(--accent) }
     $("wanted-admin").hidden = !admin;
     if (admin) $("wanted-form").value = effective("settings").formUrl || "";
   }
-  function openFootage(entry, wrong) {
+  let ffChannel = false;   // the form is open for a 24/7 channel segment idea
+  function openFootage(entry, wrong, channel) {
+    ffChannel = !!channel;
     if (!formUrl()) { if ($("dlg").open) $("dlg").close(); location.hash = "wanted"; return; }
     $("ff-form").reset(); $("ff-entry").value = entry ? entry + (wrong ? " [WRONG VIDEO]" : "") : ""; $("ff-status").textContent = ""; $("ff-status").className = "status"; $("ff-send").disabled = false;
-    $("ff-title").textContent = wrong ? "Wrong video? Tell us the right one" : "Got a rage recording?";
-    $("ff-sub").textContent = wrong ? "We read every message and reply by email." : "Recordings of whole broadcasts help us most. We read every message and reply by email.";
-    $("ff-rec").hidden = !!wrong; $("ff-rec").style.display = wrong ? "none" : "grid";
-    $("ff-entry-l").textContent = wrong ? "Which song or clip?" : entry ? "Which broadcast was it on? (the date, or roughly when, if you know it)" : "Which broadcast? (the date, or roughly when, and anything you remember: a guest programmer, a special, Friday or Saturday night)";
-    $("ff-what-l").textContent = wrong ? "Which video did rage actually show?" : "Tell us more (how long it runs, the picture quality, anything that stands out)";
-    $("ff-link-l").textContent = wrong ? "Link to the right video, if it's online (optional)" : "Link to it, if it's uploaded somewhere (archive.org, Google Drive, YouTube…) (optional)";
-    $("ff-what").placeholder = wrong ? "Which video did rage actually show, and how do you know?" : "";
+    $("ff-title").textContent = channel ? "A segment idea for the 24/7 channel" : wrong ? "Wrong video? Tell us the right one" : "Got a rage recording?";
+    $("ff-sub").textContent = wrong || channel ? "We read every message and reply by email." : "Recordings of whole broadcasts help us most. We read every message and reply by email.";
+    const short = wrong || channel; $("ff-rec").hidden = short; $("ff-rec").style.display = short ? "none" : "grid";
+    $("ff-entry-l").textContent = channel ? "What segment would you like on the channel?" : wrong ? "Which song or clip?" : entry ? "Which broadcast was it on? (the date, or roughly when, if you know it)" : "Which broadcast? (the date, or roughly when, and anything you remember: a guest programmer, a special, Friday or Saturday night)";
+    $("ff-what-l").textContent = channel ? "Tell us more (what it would play, when it would be on, anything else)" : wrong ? "Which video did rage actually show?" : "Tell us more (how long it runs, the picture quality, anything that stands out)";
+    $("ff-link-l").textContent = channel ? "Link to an example, if there is one (optional)" : wrong ? "Link to the right video, if it's online (optional)" : "Link to it, if it's uploaded somewhere (archive.org, Google Drive, YouTube…) (optional)";
+    $("ff-what").placeholder = channel ? "" : wrong ? "Which video did rage actually show, and how do you know?" : "";
     if ($("dlg").open) $("dlg").close();
     $("ff").showModal(); (entry ? $("ff-what") : $("ff-entry")).focus();
   }
@@ -2701,6 +2723,11 @@ ol.steps a { color: var(--accent) }
   // FAQ: opened from the footer (#faq); closing it clears the hash so the link works again
   $("faq-close").onclick = () => $("faq").close();
   $("faq").addEventListener("close", () => { if (location.hash === "#faq") { history.replaceState(null, "", location.pathname + location.search); lastHash = ""; } });
+  // 24/7 channels "coming soon" page (#channels), same open/close pattern as the FAQ
+  $("ch-close").onclick = () => $("channels").close();
+  $("channels").addEventListener("close", () => { if (location.hash === "#channels") { history.replaceState(null, "", location.pathname + location.search); lastHash = ""; } });
+  // the form link comes from media.json, which may still be loading when the page opens on #channels: checked on click
+  $("ch-go").onclick = () => { if (!formUrl()) { $("ch-go").disabled = true; $("ch-go").textContent = "Contact form coming soon"; return; } $("channels").close(); openFootage("", false, true); };
   $("faq").querySelectorAll("[data-faq-send]").forEach(b => b.onclick = () => { $("faq").close(); openFootage("", b.dataset.faqSend === "wrong"); });
   $("ff-form").addEventListener("submit", async e => {
     e.preventDefault();
@@ -2708,7 +2735,7 @@ ol.steps a { color: var(--accent) }
     const st = (t, k) => { $("ff-status").textContent = t; $("ff-status").className = "status" + (k ? " " + k : ""); };
     $("ff-send").disabled = true; st("Sending…");
     try {
-      const fd = new FormData($("ff-form")); fd.append("_subject", "Rage On! footage: " + ($("ff-entry").value || "general"));
+      const fd = new FormData($("ff-form")); fd.append("_subject", (ffChannel ? "Rage On! channel idea: " : "Rage On! footage: ") + ($("ff-entry").value || "general"));
       const r = await fetch(url, { method: "POST", body: fd, headers: { Accept: "application/json" } });
       if (!r.ok) throw new Error(r.status);
       st("Thanks! Your message has been sent. We'll get back to you by email.", "ok");
