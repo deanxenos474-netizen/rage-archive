@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-04T05:40:50.924Z",
+ "saved": "2026-12-04T05:42:55.975Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4306,6 +4306,15 @@
    "aspect": "2.20:1",
    "logoAt": 8,
    "verified": true
+  },
+  "740a3643ff6e": {
+   "artist": "Wolf & Cub",
+   "title": "Blue State",
+   "yt": "ao6fiM382x4",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/21/7b/7e/217b7e78-15f7-3217-be1d-d71e404a22d9/cover.jpg/1400x1400bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 17,
+   "verified": true
   }
  },
  "merges": {
@@ -7059,6 +7068,12 @@
    "yr": 2014,
    "g": [
     "Indie"
+   ]
+  },
+  "740a3643ff6e": {
+   "yr": 2020,
+   "g": [
+    "Rock"
    ]
   }
  },
