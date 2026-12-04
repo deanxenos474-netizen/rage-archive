@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-04T05:48:34.463Z",
+ "saved": "2026-12-04T06:02:01.081Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4335,6 +4335,15 @@
    "end": 269.1,
    "fade": 2,
    "verified": true
+  },
+  "8d3fa3905b8d": {
+   "artist": "INXS",
+   "title": "Original Sin",
+   "yt": "PTULqzrhBWA",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/6e/30/fe/6e30fe11-cf9e-5c80-96b8-8bdc2f1a121b/081227898168.jpg/1997x1973bb-100.jpg",
+   "aspect": "4:3-in-16:9",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -7106,6 +7115,12 @@
    "yr": 1982,
    "g": [
     "Pop"
+   ]
+  },
+  "8d3fa3905b8d": {
+   "yr": 1984,
+   "g": [
+    "Rock"
    ]
   }
  },
