@@ -920,7 +920,7 @@ ol.steps a { color: var(--accent) }
     const src = coverSrc(m, isClipId(sid));
     const letter = esc((sortKey(artist)[0] || "#").toUpperCase());
     // no preview to be had (not an Apple cover): the cover itself straight away, over the letter, without queueing
-    if (src && src === m.cover && !coverPrev(src)) return `<span class="thumb">${letter}<img class="full" src="${esc(src)}" alt="" onerror="this.remove()">${play}</span>`;
+    if (src && src === m.cover && !coverPrev(src)) return `<span class="thumb">${letter}<img class="full" src="${esc(src)}" alt="" onerror="coverRetry(this)">${play}</span>`;
     if (src && src === m.cover) return `<span class="thumb" data-full="${esc(src)}">${coverFirst(src, letter, true)}${play}</span>`;
     if (src) return `<span class="thumb"><img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">${play}</span>`;
     return `<span class="thumb" aria-hidden="true">${letter}${play}</span>`;
@@ -940,11 +940,22 @@ ol.steps a { color: var(--accent) }
     if (/\/cdn\/shop\/|(^|\.)cdn\.shopify\.com/.test(x.hostname + x.pathname)) { x.searchParams.set("width", "300"); x.pathname = x.pathname.replace(/_\d+x\d*(?=\.\w+$)/, ""); return x.href; }   // Shopify record shops
     return null;                                             // anywhere else: the letter until the cover is in
   }
+  /* A cover that fails to download (a dropped or stalled connection) is tried again, waiting longer each time
+     (2, 4, 8, 15, 30, 60 s), instead of giving up after one retry and leaving the letter or a black poster for good
+     (owner's report, 4 Dec 2026: Let's Groove showed "E" and a black video while its cover opened fine on its own). */
+  const RETRY_WAIT = [2, 4, 8, 15, 30, 60];
+  const bust = (u, n) => n ? u + (u.includes("?") ? "&" : "?") + "r=" + n : u;   // a fresh request, not the failed one again
+  window.coverRetry = im => {
+    const n = +(im.dataset.r || 0) + 1;
+    if (n > RETRY_WAIT.length) { im.remove(); return; }
+    const base = im.dataset.u || (im.dataset.u = im.src);
+    im.dataset.r = n;
+    setTimeout(() => { if (im.isConnected) im.src = bust(base, n); }, RETRY_WAIT[n - 1] * 1000);
+  };
   function coverFirst(u, letter, lazy) {
     const p = coverPrev(u);
     // the letter stays underneath until the preview arrives, so a slow connection shows the letter, not an empty square
-    // a preview that fails (a dropped connection) is tried once more after 2 s before the letter is left showing
-    return p ? `${letter}<img class="prev" src="${esc(p)}" alt="" fetchpriority="high" onerror="if(this.dataset.r)this.remove();else{this.dataset.r=1;setTimeout(()=>{this.src+=(this.src.includes('?')?'&amp;':'?')+'r=1'},2000)}">` : letter;
+    return p ? `${letter}<img class="prev" src="${esc(p)}" alt="" fetchpriority="high" onerror="coverRetry(this)">` : letter;
   }
   /* Low quality first: as soon as the site opens, the small preview of every cover (or, with no preview, the cover
      itself, once the previews are in) is fetched and kept, so each row's preview is already in when it's drawn. Each
@@ -980,17 +991,17 @@ ol.steps a { color: var(--accent) }
   }
   const fullGot = new Map(), fullQ = new Set();   // fullGot: link -> promise of its loaded picture
   let fullBusy = 0, fullFlying = 0;               // fullFlying: full covers actually downloading (a slot freed after 12 s may still be)
-  function fullLoad(u, tries = 3) {
+  function fullLoad(u) {
     if (!fullGot.has(u)) {
-      const go = n => new Promise((ok, no) => {
+      const go = a => new Promise((ok, no) => {   // a = attempt number: retries wait longer each time (RETRY_WAIT)
         const im = new Image(); im.alt = ""; im.className = "full"; im.decoding = "async"; im.fetchPriority = "low";   // previews first
         fullFlying++;
         const done = () => { fullFlying--; setTimeout(fullPump); };
         im.onload = () => { done(); ok(im); };
-        im.onerror = () => { done(); n > 1 ? setTimeout(() => go(n - 1).then(ok, no), 3000) : no(); };
-        im.src = u;
+        im.onerror = () => { done(); a < RETRY_WAIT.length ? setTimeout(() => go(a + 1).then(ok, no), RETRY_WAIT[a] * 1000) : no(); };
+        im.src = bust(u, a);
       });
-      const pr = go(tries).then(im => ({ im }), () => { fullGot.delete(u); return null; });
+      const pr = go(0).then(im => ({ im, src: im.src }), () => { fullGot.delete(u); return null; });
       fullGot.set(u, pr);
     }
     return fullGot.get(u);
@@ -1000,7 +1011,7 @@ ol.steps a { color: var(--accent) }
     return fullLoad(u).then(got => {
       if (!got || !el.isConnected || el.dataset.full !== u || el.querySelector(".full")) return;
       let im = got.im; got.im = null;             // the loaded picture itself goes in the first place it's needed, copies (from the browser's cache) in others
-      if (!im) { im = new Image(); im.alt = ""; im.className = "full"; im.decoding = "async"; im.onerror = () => im.remove(); im.src = u; }
+      if (!im) { im = new Image(); im.alt = ""; im.className = "full"; im.decoding = "async"; im.onerror = () => coverRetry(im); im.src = got.src || u; }
       el.insertBefore(im, el.querySelector(".play"));
     });
   }
@@ -1478,7 +1489,18 @@ ol.steps a { color: var(--accent) }
       const own = P.noArt && P.m.cover && safeLink(P.m.cover) ? P.m.cover : null;   // clips: only a thumbnail the owner set, never YouTube's
       if (on && (black || (P.noArt && !own))) { poster.hidden = false; poster.style.backgroundImage = "none"; return; }   // just black over YouTube's own loading screen
       const src = on && (own || coverSrc(P.m, P.noArt)), pv = src && src === P.m.cover && coverPrev(src), css = u => `url("${u.replace(/"/g, "%22")}")`;
-      poster.hidden = !src; if (src) poster.style.backgroundImage = css(src) + (pv ? ", " + css(pv) : ""); }   // the preview shows behind until the full cover is in
+      poster.hidden = !src; if (!src) return;
+      if (poster.dataset.src === src) { if (poster.dataset.bg) poster.style.backgroundImage = poster.dataset.bg; return; }   // same cover: keep whatever already worked
+      poster.dataset.src = src; poster.dataset.bg = "";
+      const set = (u, p) => { poster.style.backgroundImage = poster.dataset.bg = css(u) + (p ? ", " + css(p) : ""); };
+      set(src, pv);   // the preview shows behind until the full cover is in
+      // a background picture that fails just stays black, so each one is also loaded here and, if it fails, asked for again
+      // (RETRY_WAIT) and put back with the copy that worked
+      const watch = (u, n, put) => { const t = new Image(); t.onload = () => { if (n && poster.dataset.src === src) put(bust(u, n)); };
+        t.onerror = () => { if (n < RETRY_WAIT.length && poster.dataset.src === src) setTimeout(() => watch(u, n + 1, put), RETRY_WAIT[n] * 1000); }; t.src = bust(u, n); };
+      let full = src, prev = pv;
+      watch(src, 0, u => { full = u; set(full, prev); });
+      if (pv) watch(pv, 0, u => { prev = u; set(full, prev); }); }
     // a plain message over the picture when a video can't play, with a way to watch it elsewhere
     const pmsg = wrap.querySelector(".pmsg");
     // retry: a Play button too (a real click, which YouTube takes when it has been ignoring the player's own "play")
@@ -2125,7 +2147,7 @@ ol.steps a { color: var(--accent) }
     $("d-cover").closest(".d-head").classList.toggle("noart", s.kind === "clip");
     const letter = esc((sortKey(s.a)[0] || "#").toUpperCase());
     if (src && src === m.cover) { if (cov.dataset.full !== src || !cov.firstChild) { cov.dataset.full = src; cov.innerHTML = coverFirst(src, letter); fullShow(cov); } }
-    else { delete cov.dataset.full; cov.innerHTML = src ? `<img src="${esc(src)}" alt="" onerror="this.remove()">` : letter; }
+    else { delete cov.dataset.full; cov.innerHTML = src ? `<img src="${esc(src)}" alt="" onerror="coverRetry(this)">` : letter; }
     const key = JSON.stringify([s.id, m.yt, m.video, m.aspect, m.logoAt, m.start, m.end, m.fade, m.fadeIn, m.burned, m.bw, s.kind, m.cover, m.sides]);
     if (songKey !== key) {           // don't restart a playing video when nothing about it changed
       songKey = key;
