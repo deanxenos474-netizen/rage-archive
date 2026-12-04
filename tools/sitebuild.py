@@ -89,6 +89,7 @@ STYLED = [(re.compile(p, re.I), r) for p, r in [
     (r"\bbeyonc[eé](?! knowles)\b", "Beyoncé"),
     (r"\br[oö]yksopp\b", "Röyksopp"),
     (r"\bemeli sand[eé]\b", "Emeli Sandé"),
+    (r"\bdonny ben[eé]t\b", "Donny Benét"),
     (r"(?<![\w])[aá]sgeir\b", "Ásgeir"),
     (r"\btouch[eé] amor[eé]\b", "Touché Amoré"),
     (r"\bgabriel garz.n-montano\b", "Gabriel Garzón-Montano"),
