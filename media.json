@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-04T04:24:48.032Z",
+ "saved": "2026-12-04T04:25:51.189Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4229,6 +4229,14 @@
    "aspect": "4:3-in-16:9",
    "logoAt": 18,
    "verified": true
+  },
+  "40748d6c870f": {
+   "artist": "Party Dozen",
+   "title": "MAD ROOTER",
+   "yt": "GtwVKnMS3gM",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/64/b0/de/64b0decb-2334-4e3d-c8eb-a93e0ef4a106/4250506853266_cover.jpg/4252x4252bb-100.jpg",
+   "logoAt": 13,
+   "verified": true
   }
  },
  "merges": {
@@ -6926,6 +6934,12 @@
   },
   "8d0ab51d9801": {
    "yr": 2024,
+   "g": [
+    "Indie"
+   ]
+  },
+  "40748d6c870f": {
+   "yr": 2026,
    "g": [
     "Indie"
    ]
