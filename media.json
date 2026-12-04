@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-04T05:46:27.659Z",
+ "saved": "2026-12-04T05:48:34.463Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4329,9 +4329,11 @@
    "title": "Never Say Never",
    "yt": "4x0fPZrPV3M",
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/fb/22/c4/fb22c493-1f12-c68d-17ac-04a1211fd515/886444805414.jpg/1500x1500bb-100.jpg",
-   "aspect": "4:3-in-16:9",
+   "aspect": "4:3",
    "logoAt": 8,
    "start": 64,
+   "end": 269.1,
+   "fade": 2,
    "verified": true
   }
  },
