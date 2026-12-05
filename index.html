@@ -242,8 +242,8 @@ ol.tracks .tr.noart { grid-template-columns: 34px minmax(0, 1fr) auto }
 .player .nnl-win { position: absolute; left: 101.5px; top: 133.5px; width: 602px; height: 453px; transform-origin: 301px 226.5px; box-sizing: border-box; background: #8e8e92;
   box-shadow: inset 0 0 0 2px #e9eaee, inset 0 0 0 4px #e0e2e6, inset 0 0 0 7px #d2d4d8, inset 0 0 0 10px #c0c2c6, inset 0 0 0 13px #aaabaf, inset 0 0 0 15px #95969a, inset 0 0 0 17px #7d7e82 }
 .player .nnl-clip { position: absolute; left: 17px; top: 17px; width: 568px; height: 419px; overflow: hidden; background: #000 }
-.player .nnl .nf { position: absolute; inset: 0; visibility: hidden }
-.player .nnl .nf.on { visibility: visible }
+.player .nnl .nf { position: absolute; inset: 0; opacity: 0 }   /* not visibility: hidden: YouTube pauses itself when hidden, and showed its pause symbol on coming back */
+.player .nnl .nf.on { opacity: 1; z-index: 1 }
 .player .nnl .nf video, .player .nnl .nf img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; filter: none }
 .player .nnl .nf iframe { position: absolute; left: -244px; top: -87.5px; width: 1056px; height: 594px; border: 0; pointer-events: none }   /* cropped: YouTube's title bar, logo and bottom overlays fall outside */
 .player .nnl .nf img { z-index: 1 }
@@ -2342,10 +2342,10 @@ ol.steps a { color: var(--accent) }
      Everything loads while the song before it plays; if the background isn't in by then the guide is skipped, never stalls. */
   const NNL_FROM = 20260101;   // first Saturday that gets guides (rage's guide is on the owner's 2026 recordings)
   const NNL = {   // by number of panels: background, frame rate, last frame, spin starts (frames), label cap tops by slot
-    1: { bg: "clips/nnl/nnl1.mp4", fps: 25.1, last: 248, spins: [], caps: [250] },
-    2: { bg: "clips/nnl/nnl2.mp4", fps: 25.05, last: 372, spins: [165.83], caps: [250, 297] },
-    3: { bg: "clips/nnl/nnl3.mp4", fps: 25.05, last: 497, spins: [144.99, 311.80], caps: [250, 297, 342] },
-    4: { bg: "clips/nnl/nnl4.mp4", fps: 25.04, last: 622, spins: [135.0, 291.8, 447.8], caps: [250, 297, 342, 388], occ: 2 },
+    1: { bg: "clips/nnl/nnl1.mp4?v=2", fps: 25.1, last: 248, spins: [], caps: [250] },
+    2: { bg: "clips/nnl/nnl2.mp4?v=2", fps: 25.05, last: 372, spins: [165.83], caps: [250, 297] },
+    3: { bg: "clips/nnl/nnl3.mp4?v=2", fps: 25.05, last: 497, spins: [144.99, 311.80], caps: [250, 297, 342] },
+    4: { bg: "clips/nnl/nnl4.mp4?v=2", fps: 25.04, last: 622, spins: [135.0, 291.8, 447.8], caps: [250, 297, 342, 388], occ: 2 },
   };
   const NNL_SPIN = 11.663, NNL_SPIN_LEN = 360 / NNL_SPIN;            // degrees per frame; a full turn in 30.87 frames
   const NNL_FLY = { end: 13.2, dx: 105.85, ds: 0.0662 };              // opening fly-in: slides left and shrinks
@@ -2468,22 +2468,26 @@ ol.steps a { color: var(--accent) }
       F.pause = () => { F.live = F.moving = false; v.pause(); };
       F.destroy = () => { F.gone = true; v.pause(); v.removeAttribute("src"); v.load(); };
     } else if (src.kind === "yt") {
-      // bigger than the window and cropped, so YouTube's title bar and logo sit outside it
+      /* bigger than the window and cropped, so YouTube's title bar and logo sit outside it. Never paused while it waits:
+         a pause and play again made YouTube put its play/pause symbol over the picture (owner, 6 Dec 2026). So it plays
+         muted out of sight from the moment it loads, going round its first 8 seconds (which stay loaded), and the guide
+         just jumps it to the start point when its panel comes */
       const el = document.createElement("div"); box.appendChild(el);
-      let pl = null, primed = false;
+      let pl = null, loop = 0;
+      const t = () => { try { return pl.getCurrentTime() || 0; } catch { return 0; } };
       loadYT().then(YT => { if (F.gone) return; pl = new YT.Player(el, { videoId: src.id, width: 1056, height: 594, host: "https://www.youtube-nocookie.com",
-        playerVars: { autoplay: 0, mute: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3, fs: 0, cc_load_policy: 0, start: Math.floor(src.start) },
+        playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3, fs: 0, cc_load_policy: 0, start: Math.floor(src.start) },
         events: {
-          onReady: e => { if (F.gone) return; e.target.mute(); try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); } catch {} e.target.playVideo(); },   // no subtitles; buffers, parked again below
-          onStateChange: e => { if (F.gone) return;
-            if (e.data === 1 && !F.live && !primed) { primed = true; pl.pauseVideo(); pl.seekTo(src.start, true); }
-            else if (e.data === 2 && primed && !F.live) F.ready = true;
-            else if (e.data === 1 && F.live) F.moving = true;
-            else if (F.live && (e.data === 2 || e.data === 5 || e.data === -1)) pl.playVideo(); },
+          onReady: e => { if (F.gone) return; e.target.mute(); try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); } catch {} e.target.playVideo();
+            loop = setInterval(() => { if (F.gone || F.live || !F.ready) return; if (t() > src.start + 8 || t() < src.start - 1) pl.seekTo(src.start, true); }, 400); },
+          onStateChange: e => { if (F.gone || F.done) return;
+            if (e.data === 1) { F.ready = true; if (F.live) F.moving = true; }
+            else if (e.data === 0 && !F.live) { pl.seekTo(src.start, true); pl.playVideo(); }
+            else if (e.data === 2 || e.data === 5 || e.data === -1) pl.playVideo(); },   // keeps playing, never left paused
         } }); }).catch(() => {});
-      F.play = () => { F.live = true; try { pl && pl.playVideo && pl.playVideo(); } catch {} };
-      F.pause = () => { F.live = F.moving = false; try { pl && pl.pauseVideo(); } catch {} };
-      F.destroy = () => { F.gone = true; try { pl && pl.destroy(); } catch {} };
+      F.play = () => { if (F.live || !pl) return; F.live = true; try { pl.seekTo(src.start, true); pl.playVideo(); if (pl.getPlayerState() === 1) F.moving = true; } catch {} };
+      F.pause = () => { F.live = F.moving = false; F.done = true; clearInterval(loop); try { pl && pl.pauseVideo(); } catch {} };   // its panel is over (out of sight)
+      F.destroy = () => { F.gone = true; clearInterval(loop); try { pl && pl.destroy(); } catch {} };
     } else if (src.kind === "vimeo") {
       const el = document.createElement("div"); box.appendChild(el);
       let pl = null, primed = false;
@@ -2581,7 +2585,7 @@ ol.steps a { color: var(--accent) }
     if (nxt && !nxt.live && T.spins[pi] != null && t >= T.spins[pi]) nxt.play();
     if (pi !== G.pi || force) {   // the footage: one video per panel, swapped edge-on
       G.pi = pi;
-      G.feet.forEach((F, j) => { F.box.classList.toggle("on", j === pi); if (j === pi && G.on) F.play(); else if (j !== pi) F.pause(); });
+      G.feet.forEach((F, j) => { F.box.classList.toggle("on", j === pi); if (j === pi && G.on) F.play(); else if (j < pi) F.pause(); });   // panels still to come are left as they wait
     }
     const key = rest && G.panels[pi] ? pi * 10000 + f : -1;
     if (key !== G.labKey || force) { G.labKey = key; nnlLabel(G, key < 0 ? -1 : pi, f); }
