@@ -2196,6 +2196,12 @@ ol.steps a { color: var(--accent) }
   };
   // rage's short station bumpers, played between songs after every 3rd video (not listed in the running order)
   const STINGS = ["clips/bumper1.mp4", "clips/bumper2.mp4"], STING_EVERY = 3;
+  // rage's long (41 s) bumper plays between Saturday morning segments (owner, 5 Dec 2026). Playlists don't mark the
+  // segments; the one sure seam is the end of Classic Like A Version (the "(On triple j's Like A Version)" clip),
+  // straight before the new music videos. It takes the place of the short bumper there.
+  const SEGMENT_BUMPER = "https://github.com/deanxenos474-netizen/rage-archive/releases/download/clips-bumpers/rage-extended-bumper.mp4";
+  const segmentEnds = (b, songs) => /saturday morning/i.test(b.title || "")
+    ? songs.map((it, p) => /like a version/i.test(it.t || "") ? p + 1 : -1).filter(k => k > 0) : [];   // items index (items[0] = titles)
   // rage's "SPECIAL" card (from the Vault): on a night billed as a special it plays straight after the opening titles,
   // like a bumper (not listed in the running order)
   const SPECIAL_CARD = "clips/Rage%20Special%20Logo.mp4";
@@ -2246,7 +2252,7 @@ ol.steps a { color: var(--accent) }
     $("tv-sub").textContent = `${up ? "Upcoming · " : ""}${dow(b.date)} ${fmtDate(b.date)} · ${nv} of ${songs.length} songs have videos`;
     $("tv-queue").innerHTML = items.map((it, k) => `<li><button data-k="${k}"${!it.bumper && it.kind === "clip" ? ' class="noart"' : ""}${canPlay(it) || intros[k] ? "" : " disabled"}>${tvThumb(it)}<span class="t"><span class="a">${esc(it.a)}</span><span class="s">${esc(it.t)}${intros[k] ? (intros[k].card ? " · after the In Memory Of card" : " · with intro") : ""}${canPlay(it) ? "" : " · no video yet"}</span></span></button></li>`).join("");
     if (tv) tv.player.pause();
-    tv = { items, cards: [isSpecialNight(b) && CARDS.special, isCharts(b) && CARDS.charts, ...tribs.filter(c => c.at === 0)].filter(Boolean), card: 0, playable, nsongs: songs.length, nv, pos: 0, sting: false, nSting: 0, intros, inIntro: false, player: tvPlayerGet() };
+    tv = { items, cards: [isSpecialNight(b) && CARDS.special, isCharts(b) && CARDS.charts, ...tribs.filter(c => c.at === 0)].filter(Boolean), card: 0, playable, nsongs: songs.length, nv, pos: 0, sting: false, nSting: 0, segEnds: segmentEnds(b, songs), intros, inIntro: false, player: tvPlayerGet() };
     $("tv-fs").textContent = "⛶ Fullscreen";
     if (!$("tv").open) $("tv").showModal();
     play(0, true);
@@ -2267,11 +2273,14 @@ ol.steps a { color: var(--accent) }
     const it = tv.items[tv.playable[tv.pos]], nk = tv.playable[tv.pos + 1], nx = nk != null && tv.items[nk];
     if (it.bumper === "intro" && tv.cards.length && nx && !nx.bumper) { tv.card = 0; return playCard(); }
     const vidNo = tv.playable.slice(0, tv.pos + 1).filter(j => !tv.items[j].bumper).length;
-    if (!it.bumper && nx && !nx.bumper && vidNo % STING_EVERY === 0) playSting(nx); else step(1);
+    // a segment ends between this song and the next one (also when the Like A Version clip itself has no video)
+    const k = tv.playable[tv.pos], seam = tv.segEnds.some(e => e >= k && e < nk);
+    if (!it.bumper && nx && !nx.bumper && seam) playSting(nx, SEGMENT_BUMPER);
+    else if (!it.bumper && nx && !nx.bumper && vidNo % STING_EVERY === 0) playSting(nx); else step(1);
   }
-  function playSting(nx) {
+  function playSting(nx, video) {
     tv.sting = true;
-    const m = { video: STINGS[tv.nSting++ % STINGS.length], bare: true };
+    const m = { video: video || STINGS[tv.nSting++ % STINGS.length], bare: true };
     tv.player.load(m, { a: "", t: "" }, true);
     tv.player.prepare(mediaFor(nx.sid));
     $("tv-now").innerHTML = `rage<small>Next: ${esc(nx.a)} – ${esc(nx.t)}</small>`;
