@@ -509,6 +509,36 @@ def saturday_segments(lists, songs, artists):
                       and tr[k + 1] in night), None)
             if g:
                 segs.append([g, "guest"])
+        elif sat and (lastc >= 9 or lastc == -1 or c0 >= 0 or not segs):
+            # older and special mornings (2018-2020 mostly; no New Music): Charts, "X on Rage", then the guest or special
+            s0 = max(c0, 0)
+            if trib:
+                segs.append(trib)
+            fend = s0   # where the last "X on Rage" set ends
+            for m in re.finditer(r"(?i)(?:^|,|&|\band\b|\bplus\b)\s*([^,&]+?)\s+on rage\b", sp):   # "X on Rage" (2018-2020): a mini guest set
+                who = re.sub(r"(?i)^(the\s+)", "", m.group(1).strip()).lower()
+                if len(who) < 3 or re.search(r"(?i)special|month|week", who):
+                    continue
+                mine = [k for k in range(s0, len(tr)) if who in artists[songs[tr[k]][0]].lower()]
+                if mine:   # it opens with one of their songs and ends with another (within ~25 songs)
+                    segs.append([mine[0], "feature"])
+                    fend = max(fend, max(k for k in mine if k - mine[0] <= 25) + 1)
+            guest = re.search(r"(?i)guest[- ]?program|programs? rage", sp)
+            night2 = ids([D], lambda x: "Saturday night" in x[1] and not re.search(r"ABC ME|Entertains|ABC2", x[1]))   # 2018-2019 nights were "on ABC"
+            g = None
+            gw = re.search(r"(?i)(?:^|,|&|and)\s*([^,&]+?)\s+(?:guest[- ]?programs?|programs? rage)", sp)
+            if gw:   # a guest set opens with one of the guest's own songs (Methyl Ethel, Mark McEntee's Divinyls)
+                who = re.sub(r"(?i)^(the\s+)|\s+from\s+.*$|\s+of\s+.*$", "", gw.group(1).strip()).lower()
+                if len(who) >= 3:
+                    g = next((k for k in range(fend, len(tr)) if who in artists[songs[tr[k]][0]].lower()), None)
+            named = guest or re.search(r"(?i)special|tribute|in memoriam|selects|best of|retro|hosts? rage", sp)
+            if g is None and named:   # else four songs in a row from that night's show (only when the title names a guest or special)
+                g = next((k for k in range(fend, len(tr) - 3) if all(tr[k + j] in night2 for j in range(4))), None)
+            if g is None and not guest and lastc >= 9 and re.search(r"(?i)special|tribute|in memoriam|selects|best of", re.sub(r"(?i)^.*?charts?,?\s*", "", sp)):
+                g = fend   # not repeated that night: the special follows the charts (or the "X on Rage" set)
+            if g is not None and g < len(tr) and g not in [p for p, _ in segs]:
+                segs.append([g, "guest" if guest else "special"])
+            segs.sort()
         segs = SEG_FIX.get(l[0], segs)   # mornings no rule gets right (corrections.json "segments")
         top = [[k, lastc + 1 - k] for k in range(max(0, lastc - 9), lastc + 1)] if lastc >= 9 else []
         if segs or top:
