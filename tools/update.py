@@ -158,21 +158,23 @@ def special_info(raw):
         x = re.sub(r"\s+", " ", x.replace("music video charts", "charts").replace("chart show", "charts").replace("clips", "videos")).strip()
         return x in ROUTINE or x == "rage goes retro"
 
+    def canon(x):   # one spelling per name: "VAULT" / "The Vault" -> "The VAULT", "New music videos" -> "New Music Videos"
+        k = re.sub(r"^the\s+", "", re.sub(r"[^a-z0-9 ]", "", x.lower()).strip())
+        if k == "vault": return "The VAULT"
+        if k == "rage goes retro": return "rage Goes Retro"
+        if k == "playlist": return ""
+        return re.sub(r"[a-z]", lambda m: m.group().upper(), x) if x == x.lower() or x == x.upper() else             re.sub(r"(?<=\s)(?!(?:and|of|the|on|in|from))([a-z])", lambda m: m.group().upper(), x)
+
     keep = [x.strip() for x in s.split(",") if x.strip() and not routine(x)]
+    # the title shown is the ABC's whole one, regular parts included ("Andy Taylor Tribute, Mike Love Tribute, New Music
+    # Show"; owner, 5 Dec 2026). The regular parts only decide the kind: a night that is nothing but them isn't a special
+    parts = [canon(x.strip()) if routine(x) else x.strip() for x in label.split(",") if x.strip()]
+    parts = [x for i, x in enumerate(parts) if x and x not in parts[:i]]
     if not keep:   # a regular episode ("Charts", "New Music Show"): keep its name to show, but it isn't a special
-        def canon(x):   # one spelling per name: "VAULT" / "The Vault" -> "The VAULT", "New music videos" -> "New Music Videos"
-            k = re.sub(r"^the\s+", "", re.sub(r"[^a-z0-9 ]", "", x.lower()).strip())
-            if k == "vault": return "The VAULT"
-            if k == "rage goes retro": return "rage Goes Retro"
-            if k == "playlist": return ""
-            return re.sub(r"\b[a-z]", lambda m: m.group().upper(), x) if x == x.lower() or x == x.upper() else \
-                re.sub(r"(?<=\s)(?!(?:and|of|the|on|in|from)\b)([a-z])", lambda m: m.group().upper(), x)
-        parts = [canon(x.strip()) for x in label.split(",") if x.strip()]
-        parts = [x for i, x in enumerate(parts) if x and x not in parts[:i]]
         return ["Show", ", ".join(parts), ""] if parts else None
-    text = ", ".join(keep)
-    g = re.search(r"(?i)^(.*?)\s+guest[- ]?program", text)
-    if g or re.search(r"(?i)guest[- ]?program|\bprograms? rage\b", text):   # "Ollie Olsen Programs rage" is a guest night too
+    text, who = ", ".join(parts), ", ".join(keep)
+    g = re.search(r"(?i)^(.*?)\s+guest[- ]?program", who)
+    if g or re.search(r"(?i)guest[- ]?program|programs? rage", who):   # "Ollie Olsen Programs rage" is a guest night too
         return ["Guest programmer", text, g.group(1).strip() if g else ""]
     return ["Special", text, ""]
 
