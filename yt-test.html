@@ -20,7 +20,11 @@ h1 { font-size: 20px; margin: 0 0 4px } p { color: var(--muted); margin: 0 0 16p
 <p>Click Start, then look at them between about 5 and 15 seconds later, with the mouse away from them. These play at volume 0 instead of muted, so you won't hear anything.</p>
 <p><button id="go" style="font:inherit;padding:8px 16px">Start G and H</button></p>
 <div class="grid" id="grid2"></div>
-<h1 style="margin-top:24px">New: L (set up like the song player)</h1>
+<h1 style="margin-top:24px">New: M and N (very quiet, not silent)</h1>
+<p>Click Start, then look 5 to 15 seconds later, mouse away. M plays at volume 1 out of 100, N at 5: you may hear them faintly. They stop after 20 seconds.</p>
+<p><button id="go2" style="font:inherit;padding:8px 16px">Start M and N</button></p>
+<div class="grid"><div class="cell"><b>M</b><div class="win"><div class="in"><div id="pM"></div></div></div></div><div class="cell"><b>N</b><div class="win"><div class="in"><div id="pN"></div></div></div></div></div>
+<h1 style="margin-top:24px">L (set up like the song player)</h1>
 <p>Starts by itself (muted). Look 5 to 15 seconds after the page loads, mouse away.</p>
 <div class="cell"><b>L</b><div class="win"><div class="in"><div id="pL"></div></div></div></div>
 <h1 style="margin-top:24px">I, J and K (size test)</h1>
@@ -67,6 +71,14 @@ for (const [k, w, h] of [["I", 1056, 594], ["J", 568, 419], ["K", 528, 297]]) {
     playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, cc_load_policy: 0, start: START },
     events: { onReady: e => { e.target.mute(); e.target.playVideo(); }, onStateChange: e => { if (e.data === 2) pl.playVideo(); } } }); };
   const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { prev && prev(); go(); }; }
+document.getElementById("go2").onclick = () => {
+  for (const [k, vol] of [["M", 1], ["N", 5]]) {
+    const pl = new YT.Player("p" + k, { videoId: ID, width: 1056, height: 594, host: "https://www.youtube-nocookie.com",
+      playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, cc_load_policy: 0, start: START },
+      events: { onReady: e => { e.target.unMute(); e.target.setVolume(vol); e.target.playVideo(); }, onStateChange: e => { if (e.data === 2 && !pl.stopped) pl.playVideo(); } } });
+    setTimeout(() => { try { pl.stopped = true; pl.pauseVideo(); pl.setVolume(100); } catch {} }, 20000);
+  }
+};
 const V2 = [["G", "https://www.youtube-nocookie.com", 1], ["H", "https://www.youtube-nocookie.com", 0]];
 const grid2 = document.getElementById("grid2");
 for (const [k] of V2) grid2.insertAdjacentHTML("beforeend", `<div class="cell"><b>${k}</b><div class="win"><div class="in"><div id="p${k}"></div></div></div></div>`);
