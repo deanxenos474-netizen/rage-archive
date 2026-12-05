@@ -1180,7 +1180,11 @@ ol.steps a { color: var(--accent) }
   };
   const spLabel = k => k === 2 ? "Guest programmer" : "Special";
   const spText = b => spParts(b).map(([k, t]) => k ? `${spLabel(k)}: ${t}` : t).join(" · ");
-  const spHTML = b => b.kind ? spParts(b).map(([k, t]) => `<span class="sp-part">${k ? `<span class="badge${k === 2 ? " guest" : ""}">${spLabel(k)}</span>` : ""}${esc(t)}</span>`).join(" ") + `<small>${esc(b.title || "Playlist")}</small>`
+  // a regular part inside a special's title gets the same tag a plain Charts / New Music night has (The VAULT has none)
+  const regTag = t => /\bcharts?\b/i.test(t) ? ["charts", "Charts"] : /\bnew (music|release)/i.test(t) ? ["newm", "New Music"] : null;
+  const partTag = (k, t) => k ? `<span class="badge${k === 2 ? " guest" : ""}">${spLabel(k)}</span>` : (x => x ? `<span class="badge ${x[0]}">${x[1]}</span>` : "")(regTag(t));
+  const hasPart = (b, c) => !!b.kind && spParts(b).some(([k, t]) => !k && (regTag(t) || [])[0] === c);   // for the Charts / New Music filters
+  const spHTML = b => b.kind ? spParts(b).map(([k, t]) => `<span class="sp-part">${partTag(k, t)}${esc(t)}</span>`).join(" ") + `<small>${esc(b.title || "Playlist")}</small>`
     : b.sp ? showTags(b) + `<small>${esc(b.title || "Playlist")}</small>` : esc(b.title || "Playlist");
   // a regular episode's tag: CHARTS / NEW MUSIC (like the SPECIAL tag), then its name
   const showTags = b => [isCharts(b) && ["charts", "Charts"], isNew(b) && ["newm", "New Music"]].filter(Boolean)
@@ -1261,7 +1265,7 @@ ol.steps a { color: var(--accent) }
     yearUI();
     const q = fold($("bq").value.trim()), inY = year == null ? "all years" : year;
     const items = B.filter(b => (year == null || Math.floor(b.date / 1e4) === year) && (!q || b.hay.includes(q))
-      && (bkind === "all" || (bkind === "sp" && b.kind) || (bkind === "guest" && b.kind === 2) || (bkind === "charts" && isCharts(b)) || (bkind === "new" && isNew(b))));
+      && (bkind === "all" || (bkind === "sp" && b.kind) || (bkind === "guest" && b.kind === 2) || (bkind === "charts" && (isCharts(b) || hasPart(b, "charts"))) || (bkind === "new" && (isNew(b) || hasPart(b, "newm")))));
     const nsp = items.filter(b => b.kind).length;
     $("bcount").textContent = `${fmt(items.length)} broadcast${items.length === 1 ? "" : "s"} in ${inY} · ${fmt(nsp)} special${nsp === 1 ? "" : "s"} · ${fmt(items.reduce((t, b) => t + b.tr.length, 0))} plays`;
     if (!items.length) { bEl.innerHTML = `<div class="empty">No ${bkind === "guest" ? "guest programmer nights" : bkind === "sp" ? "specials" : bkind === "charts" ? "Charts episodes" : bkind === "new" ? "New Music episodes" : "broadcasts"} in ${inY}${q ? ` match “${esc($("bq").value)}”` : ""}.</div>`; return; }
