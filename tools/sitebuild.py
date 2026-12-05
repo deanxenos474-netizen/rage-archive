@@ -415,27 +415,37 @@ def saturday_segments(lists, songs):
         D, tr = day(l[0]), l[3]
         week = [D + datetime.timedelta(days=k) for k in range(-6, 4)]
         lav = next((k for k, i in enumerate(tr) if re.search(r"(?i)like a version", songs[i][1])), -1)
-        if lav < 1:
-            continue
-        charts = ids(week, lambda x: re.match(r"(?i)charts\b", x[4] or "") and not x[5]) | {i for c in prev[-2:] for i in c}
-        newm = ids(week, lambda x: re.search(r"(?i)new music", x[4] or "") and "Saturday morning" not in x[1])
-        night = ids([D], lambda x: "Saturday night" in x[1] and "ABC TV" in x[1])
-        lastc = max([k for k in range(lav) if tr[k] in charts] or [-1])
-        if lastc >= 18:   # a normal week has 13-17 chart songs; more means a special morning (a Top 50 etc.): not split
+        charts = ids(week, lambda x: re.match(r"(?i)charts", x[4] or "") and not x[5]) | {i for c in prev[-2:] for i in c}
+        # the chart block: the opening run of chart songs (a new entry or two in a row may be missing from last week's)
+        if lav > 0:   # the last chart song before the Like A Version clip
+            lastc = max([k for k in range(lav) if tr[k] in charts] or [-1])
+        else:         # no clip: the opening run (new entries at the top may be missing from last week's charts)
+            lastc, miss = -1, 0
+            for k, i in enumerate(tr[:30]):
+                if i in charts:
+                    lastc, miss = k, 0
+                else:
+                    miss += 1
+                    if miss > (5 if lastc < 0 else 2):
+                        break
+        titled = re.search(r"(?i)charts", l[4] or "")
+        if lastc >= 18 or (not titled and lastc < 10):   # 18+ = a special morning (Top 50 etc.); untitled short runs aren't charts
             lastc = -2
-        segs = []
-        if lastc >= 0:
-            segs.append([0, "charts"])
-        if -1 <= lastc < lav - 1:
-            segs.append([lastc + 1, "vault"])
-        segs += [[lav, "lav"], [lav + 1, "new"]]
-        g = next((k for k in range(lav + 1, len(tr) - 1) if tr[k] in night and tr[k] not in newm
-                  and tr[k + 1] in night), None)
-        if g:
-            segs.append([g, "guest"])
+        segs = [[0, "charts"]] if lastc >= 0 else []
+        if lav > 0:
+            newm = ids(week, lambda x: re.search(r"(?i)new music", x[4] or "") and "Saturday morning" not in x[1])
+            night = ids([D], lambda x: "Saturday night" in x[1] and "ABC TV" in x[1])
+            if -1 <= lastc < lav - 1:
+                segs.append([max(lastc, -1) + 1, "vault"])
+            segs += [[lav, "lav"], [lav + 1, "new"]]
+            g = next((k for k in range(lav + 1, len(tr) - 1) if tr[k] in night and tr[k] not in newm
+                      and tr[k + 1] in night), None)
+            if g:
+                segs.append([g, "guest"])
         top = [[k, lastc + 1 - k] for k in range(max(0, lastc - 9), lastc + 1)] if lastc >= 10 else []
         prev.append(tr[:20])   # charts repeat week to week; the Vault's theme changes every week
-        out[li] = (segs, top)
+        if segs or top:
+            out[li] = (segs, top)
     return out
 
 
