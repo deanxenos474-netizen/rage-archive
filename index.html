@@ -2483,17 +2483,17 @@ ol.steps a { color: var(--accent) }
         events: {
           onReady: e => { if (F.gone) return; e.target.mute(); try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); } catch {} e.target.playVideo(); },   // buffers; parked below
           onStateChange: e => { if (F.gone || F.done) return;
-            if (e.data === 1) F.ready = true;
-            if (e.data === 1 && F.live) F.moving = true;
-            else if (!F.live && (e.data === 2 || e.data === 5 || e.data === -1)) pl.playVideo();   // keeps running out of sight (YouTube's centre button only shows for a few seconds after a start or a jump)
-            else if (e.data === 0 && !F.live) { pl.seekTo(src.start, true); pl.playVideo(); }
+            // loaded and parked: started once (buffers), paused at its start point until our loader starts it
+            if (e.data === 1 && !F.live && !primed) { primed = true; pl.pauseVideo(); pl.seekTo(src.start, true); }
+            else if (e.data === 2 && primed && !F.live) F.ready = true;
+            else if (e.data === 1 && F.live) F.moving = true;
             if (e.data === 1) try { pl.unloadModule("captions"); pl.unloadModule("cc"); pl.setOption("captions", "track", {}); } catch {}   // a video whose uploader turned subtitles on: off again once it plays
             else if (F.live && (e.data === 2 || e.data === 5 || e.data === -1)) pl.playVideo(); },
         } }); }).catch(() => {});
-      // steer it so it's at its start point when its panel shows (only while there's time for YouTube's button to fade)
-      F.aim = target => { if (F.live || !pl || !F.ready) return; try { if (Math.abs((pl.getCurrentTime() || 0) - target) > 2) pl.seekTo(Math.max(0, target), true); } catch {} };
-      // on screen: already running, so nothing is restarted (no button); if it somehow isn't, start it
-      F.warm = () => { if (F.live || !pl) { F.live = true; return; } F.live = true; try { if (pl.getPlayerState() === 1) F.moving = true; else pl.playVideo(); } catch {} };
+      /* our loader: YouTube shows its centre play/pause button for ~5 s after every start (its 2026 player, no way to turn it
+         off), so the video is started out of sight `lead` s before its panel shows, from `lead` s before its start point:
+         it reaches the start point exactly as the panel appears, with the button already gone (owner, 6 Dec 2026) */
+      F.warm = lead => { if (F.live || !pl) return; F.live = true; try { pl.seekTo(from(lead), true); pl.playVideo(); } catch {} };
       F.pause = () => { F.live = F.moving = false; F.done = true; try { pl && pl.pauseVideo(); } catch {} };   // its panel is over (out of sight)
       F.destroy = () => { F.gone = true; try { pl && pl.destroy(); } catch {} };
     } else if (src.kind === "vimeo") {
@@ -2649,13 +2649,11 @@ ol.steps a { color: var(--accent) }
   const nnlBetween = (k, nk) => tv && tv.guides.find(g => g.item > k && g.item <= nk);
   // ~7 s before the song before a guide ends: start its window videos out of sight (see nnlWarm)
   setInterval(() => {
-    if (!tv || tv.guide || tv.sting || tv.inIntro || !G || G.on) return;
+    if (!tv || tv.guide || tv.sting || tv.inIntro || !G || G.on || G.warmed) return;
     const k = tv.playable[tv.pos], nk = tv.playable[tv.pos + 1];
     if (nk == null || nnlBetween(k, nk) !== G.g || G.feet.length !== G.g.segs.length) return;
     const left = tv.player.timeLeft(); if (!Number.isFinite(left)) return;
-    // YouTube ones keep running; aimed at their start point while the button still has time to fade (> 8 s to go)
-    if (left > 8) G.feet.forEach((F, j) => F.aim && F.aim(F.start - left - (j ? G.T.swaps[j - 1] / G.T.fps : 0)));
-    if (!G.warmed && G.ready && left <= NNL_WARM + 0.3 && G.feet.every(F => F.ready)) nnlWarm(G, Math.max(0.5, left));   // files and Vimeo
+    if (!G.warmed && G.ready && left <= NNL_WARM + 0.3 && G.feet.every(F => F.ready)) nnlWarm(G, Math.max(0.5, left));
   }, 250);
   // load the next guide early: up to 3 songs ahead (its window videos take ~20 s to get ready, and a viewer may skip songs)
   function nnlAhead() {
