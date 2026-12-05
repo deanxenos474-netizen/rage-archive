@@ -225,6 +225,9 @@ ol.tracks .tr.noart { grid-template-columns: 34px minmax(0, 1fr) auto }
 .bnnl { margin: 8px 0; font: 13px/1.35 var(--body); color: var(--fg) } .bnnl summary { cursor: pointer; font-weight: 600 }
 .bnnl .hint { color: var(--muted); margin: 6px 0 }
 .nnlrow { display: grid; gap: 5px; padding: 8px 0; border-top: 1px solid var(--line, rgb(128 128 128 / .25)) }
+.nnlg { margin: 6px 0; padding: 6px 10px; border: 1px solid var(--line, rgb(128 128 128 / .25)); border-radius: 8px }
+.nnlg summary { cursor: pointer; font-weight: 600 } .nnlg summary small { font-weight: 400; color: var(--muted) }
+.bnnl .lbl { font-weight: 600; margin: 0 }
 .nnlrow small { color: var(--muted) } .nnlrow textarea, .nnlrow input { width: 100%; box-sizing: border-box; font: inherit }
 .nnlbtn { display: flex; gap: 8px; align-items: center; flex-wrap: wrap }
 .introdates .nrow { display: flex; gap: 8px; align-items: center; justify-content: space-between }
@@ -1247,19 +1250,20 @@ ol.steps a { color: var(--accent) }
       const cls = "tr" + (it.kind === "clip" ? " noart" : "");
       return it.i == null ? `<li><div class="${cls}">${inner}</div></li>` : `<li><button class="${cls}" data-s="${it.i}">${inner}</button></li>`;
     }).join("");
-    // edit mode: the Now / Next / Later guide's label and window video for each segment (media.json "guides")
+    // edit mode: each Now / Next / Later guide in its own section (4, 3, 2 and 1 panels), with each panel's label and window video
     let guideUI = "";
     if (!up && admin && nnlGuides(b).length) {
       const all = effective("guides"), map = nnlItemIndex(b), NAMES = { charts: "Charts", vault: "The VAULT", lav: "Like A Version", new: "Best New Music Videos", guest: "Guest programmer", tribute: "Tribute", feature: "Artist on rage", special: "Special", retro: "Retro" };
-      const segs = b.segs.filter(([p]) => p > 0 && p < b.tr.length);
-      guideUI = `<details class="bnnl"><summary>Now / Next / Later guide labels and window videos</summary><p class="hint">Each segment's label and window video, used in every guide it appears in. Leave a box empty to use the default shown in grey. The window video can be a YouTube, Vimeo or archive.org link, or a direct video file link.</p>${segs.map(([pos, name]) => {
-        const ov = all[nnlKey(b, pos)] || {}, it = items[map[pos]];
-        return `<div class="nnlrow" data-nnl="${esc(nnlKey(b, pos))}"><b>${esc(NAMES[name] || name)}</b> <small>from song ${pos + 1}${it ? `: ${esc(it.a)} – ${esc(it.t)}` : ""}</small>
-          <textarea rows="3" data-nl aria-label="Label lines" placeholder="${esc(nnlDefaultLines(b, name).join("\n"))}">${esc((ov.l || []).join("\n"))}</textarea>
-          <input type="url" data-nv aria-label="Window video link" placeholder="Window video link (default: the placeholder picture)" value="${esc(ov.link || "")}">
-          <input type="number" data-ns min="0" step="0.1" aria-label="Start at (seconds)" placeholder="Start at (seconds)" value="${ov.start != null ? esc(String(ov.start)) : ""}">
-          <span class="nnlbtn"><button class="btn" data-nnl-save>Save</button>${all[nnlKey(b, pos)] ? '<button class="btn" data-nnl-clear>Back to default</button>' : ""}<small></small></span></div>`;
-      }).join("")}</details>`;
+      guideUI = `<div class="bnnl"><p class="lbl">Now / Next / Later guides</p><p class="hint">Each guide has its own labels and window videos. Leave a box empty for the default in grey (the window then shows the placeholder picture). A window video can be a YouTube, Vimeo or archive.org link, or a direct video file link.</p>${nnlGuides(b).map(g => {
+        const key = nnlGKey(b, g), saved = (all[key] || {}).p || [], words = NNL_WORDS[g.segs.length], it = items[map[g.at]];
+        return `<details class="nnlg" data-nnlg="${esc(key)}"><summary>${g.segs.length} panel${g.segs.length === 1 ? "" : "s"} · before ${esc(NAMES[g.segs[0].name] || g.segs[0].name)} <small>(${words.join(" / ")}, after song ${g.at}${it ? `, before ${esc(it.a)} – ${esc(it.t)}` : ""})</small></summary>${g.segs.map((seg, j) => {
+          const old = all[nnlKey(b, seg.pos)] || {}, ov = saved[j] || {};
+          return `<div class="nnlrow" data-j="${j}"><b>${words[j]}</b> <small>${esc(NAMES[seg.name] || seg.name)}</small>
+            <textarea rows="3" data-nl aria-label="${words[j]} label lines" placeholder="${esc((old.l && old.l.length ? old.l : nnlDefaultLines(b, seg.name)).join("\n"))}">${esc((ov.l || []).join("\n"))}</textarea>
+            <input type="url" data-nv aria-label="${words[j]} window video link" placeholder="${esc(old.link || "Window video link (default: the placeholder picture)")}" value="${esc(ov.link || "")}">
+            <input type="number" data-ns min="0" step="0.1" aria-label="${words[j]} video start (seconds)" placeholder="Start at (seconds)" value="${ov.start != null ? esc(String(ov.start)) : ""}"></div>`;
+        }).join("")}<span class="nnlbtn"><button class="btn" data-nnl-save>Save this guide</button>${all[key] ? '<button class="btn" data-nnl-clear>Back to default</button>' : ""}<small></small></span></details>`;
+      }).join("")}</div>`;
     }
     el.insertAdjacentHTML("beforeend", `${watch}${chartUI}${guideUI}<ol class="tracks">${lis}</ol>${b.credit ? `<p class="src">Episode discovered by ${esc(b.credit)}</p>`   // a night the ABC never published, found in a recording
       : b.url ? `<p class="src">Original playlist: <a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.url.replace(/^https?:\/\//, ""))}</a></p>` : ""}`);
@@ -1340,18 +1344,25 @@ ol.steps a { color: var(--accent) }
       const w = e.target.closest("button[data-watch]"); if (w) { watchBroadcast(w.dataset.watch); return; }
       const ns = e.target.closest("[data-nnl-save], [data-nnl-clear]");
       if (ns) {
-        const row = ns.closest(".nnlrow"), key = row.dataset.nnl, msg = row.querySelector(".nnlbtn small");
-        if (ns.hasAttribute("data-nnl-clear")) { if (published.guides[key]) drafts.guides[key] = null; else delete drafts.guides[key]; }
+        const box = ns.closest(".nnlg"), key = box.dataset.nnlg, msg = box.querySelector(".nnlbtn small");
+        const drop = () => { if (published.guides[key]) drafts.guides[key] = null; else delete drafts.guides[key]; };
+        if (ns.hasAttribute("data-nnl-clear")) drop();
         else {
-          const l = row.querySelector("[data-nl]").value.split("\n").map(x => x.trim()).filter(Boolean).slice(0, 4);
-          const link = row.querySelector("[data-nv]").value.trim(), st = row.querySelector("[data-ns]").value.trim();
-          if (link && !safeLink(link)) { msg.textContent = "The window video link isn't a web link."; return; }
-          if (st && !(+st >= 0)) { msg.textContent = "The start time should be a number of seconds."; return; }
-          const entry = {}; if (l.length) entry.l = l; if (link) entry.link = link; if (st) entry.start = +st;
-          if (!Object.keys(entry).length) { if (published.guides[key]) drafts.guides[key] = null; else delete drafts.guides[key]; }
-          else drafts.guides[key] = entry;
+          const p = [];
+          for (const row of box.querySelectorAll(".nnlrow")) {
+            const l = row.querySelector("[data-nl]").value.split("\n").map(x => x.trim()).filter(Boolean).slice(0, 4);
+            const link = row.querySelector("[data-nv]").value.trim(), st = row.querySelector("[data-ns]").value.trim(), word = row.querySelector("b").textContent;
+            if (link && !safeLink(link)) { msg.textContent = `${word}: the window video link isn't a web link.`; return; }
+            if (st && !(+st >= 0)) { msg.textContent = `${word}: the start time should be a number of seconds.`; return; }
+            const e1 = {}; if (l.length) e1.l = l; if (link) e1.link = link; if (st && link) e1.start = +st;
+            p.push(e1);
+          }
+          if (p.every(x => !Object.keys(x).length)) drop(); else drafts.guides[key] = { p };
         }
+        const open = key;
         saveDrafts(); refreshAll(); refreshOpenBroadcasts();
+        const again = document.querySelector(`.nnlg[data-nnlg="${CSS.escape(open)}"]`);
+        if (again) { again.open = true; again.querySelector(".nnlbtn small").textContent = "Saved. Click Publish to put it live."; }
         return;
       }
       const cs = e.target.closest("[data-chart-save], [data-chart-clear]");
@@ -2365,7 +2376,12 @@ ol.steps a { color: var(--accent) }
     if (name === "retro") return nnlWrap(find(/retro/i) || "Retro Month");
     return nnlWrap(find(/special|best of|selects/i) || "Special");
   }
-  const nnlKey = (b, pos) => `${linkOf(b, false)}/${pos}`;   // media.json "guides": { "b-20261205-1/14": { l: [lines], link, start } }
+  /* media.json "guides", one entry per guide (each version has its own window videos, owner 6 Dec 2026), keyed by the
+     running-order position of the segment it comes before: { "b-20261205-1/g14": { p: [ { l: [lines], link, start }, ... ] } }
+     (p = its panels, NOW first). An older per-segment entry ("b-20261205-1/14": { l, link, start }) still counts as a fallback. */
+  const nnlKey = (b, pos) => `${linkOf(b, false)}/${pos}`;
+  const nnlGKey = (b, g) => `${linkOf(b, false)}/g${g.at}`;
+  const NNL_WORDS = { 1: ["NOW"], 2: ["NOW", "LATER"], 3: ["NOW", "NEXT", "LATER"], 4: ["NOW", "NEXT", "THEN", "LATER"] };
   // the guides of a broadcast: one before each segment after the first, with that segment and the ones after it (up to 4;
   // with more, the last one stays as LATER). at = the running-order position of the segment's first song
   function nnlGuides(b) {
@@ -2409,8 +2425,9 @@ ol.steps a { color: var(--accent) }
   // the window while a segment has no guide video set: the owner's placeholder picture (5 Dec 2026)
   const NNL_PLACEHOLDER = "https://cdn.iview.abc.net.au/thumbs/3600/lr/LR2609H_695de0a205d95.jpg";
   // a panel's label and window: the owner's edit (label lines, a video link), else the night's title and the placeholder
-  async function nnlPanel(b, seg) {
-    const ov = effective("guides")[nnlKey(b, seg.pos)] || {};
+  async function nnlPanel(b, g, j) {
+    const seg = g.segs[j], all = effective("guides"), old = all[nnlKey(b, seg.pos)] || {}, mine = ((all[nnlGKey(b, g)] || {}).p || [])[j] || {};
+    const ov = { l: mine.l && mine.l.length ? mine.l : old.l, link: mine.link || (mine.l ? "" : old.link), start: mine.link ? mine.start : old.start };
     const lines = ov.l && ov.l.length ? ov.l : nnlDefaultLines(b, seg.name);
     let src = null;
     if (ov.link) src = await nnlSource(ov.link, ov.start).catch(() => null);
@@ -2512,7 +2529,7 @@ ol.steps a { color: var(--accent) }
       const ok = () => { if (!me.gone) { bg.currentTime = 0; me.ready = true; } };
       if (bg.readyState >= 2 && bg.src === url) ok(); else bg.addEventListener("loadeddata", ok, { once: true });
     }).catch(() => {});
-    Promise.all(g.segs.map(s => nnlPanel(tv.b, s))).then(ps => {
+    Promise.all(g.segs.map((s, j) => nnlPanel(tv.b, g, j))).then(ps => {
       if (me.gone) return;
       me.panels = ps; me.feet = ps.map(p => nnlFootage(p.src, clip));
       if (me.on) nnlDraw(me, me.t || 0, true);
