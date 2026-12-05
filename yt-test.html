@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Window test</title>
+<style>
+:root { --bg: #11131c; --fg: #e8e8ee; --muted: #9a9cab }
+body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg); font: 15px/1.4 system-ui, sans-serif }
+h1 { font-size: 20px; margin: 0 0 4px } p { color: var(--muted); margin: 0 0 16px }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px }
+.cell b { display: block; font-size: 22px; margin-bottom: 6px }
+/* the guide window: 568x419, the player bigger and cropped, like the site */
+.win { position: relative; width: 284px; height: 209.5px; overflow: hidden; background: #000; border: 6px solid #c9cacf }
+.win .in { position: absolute; left: 0; top: 0; width: 568px; height: 419px; transform: scale(.5); transform-origin: 0 0; overflow: hidden }
+.win iframe { position: absolute; left: -244px; top: -87.5px; width: 1056px; height: 594px; border: 0; pointer-events: none }
+.win.scaled .in { transform: scale(.5) }
+</style></head><body>
+<h1>Guide window test</h1>
+<p>Each box is the guide window playing the same YouTube video (muted), with a different YouTube setting. Wait 10 seconds without moving the mouse over them, then note which letters show a pause symbol.</p>
+<div class="grid" id="grid"></div>
+<script>
+const ID = "mPQ7y6ZYPto", START = 220;
+const V = [
+  ["A", "https://www.youtube-nocookie.com", 0, "pause"],
+  ["B", "https://www.youtube-nocookie.com", 1, "pause"],
+  ["C", "https://www.youtube.com", 0, "pause"],
+  ["D", "https://www.youtube.com", 1, "pause"],
+  ["E", "https://www.youtube-nocookie.com", 1, "keep"],
+  ["F", "https://www.youtube.com", 1, "keep"],
+];
+const grid = document.getElementById("grid");
+for (const [k] of V) grid.insertAdjacentHTML("beforeend", `<div class="cell"><b>${k}</b><div class="win"><div class="in"><div id="p${k}"></div></div></div></div>`);
+window.onYouTubeIframeAPIReady = () => {
+  for (const [k, host, controls, mode] of V) {
+    let primed = false;
+    const pl = new YT.Player("p" + k, { videoId: ID, width: 1056, height: 594, host,
+      playerVars: { autoplay: 1, mute: 1, controls, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3, fs: 0, cc_load_policy: 0, start: START },
+      events: {
+        onReady: e => { e.target.mute(); e.target.playVideo(); },
+        onStateChange: e => {
+          // "pause": paused once then played again (how the site used to get it ready); "keep": never paused
+          if (mode === "pause" && e.data === 1 && !primed) { primed = true; pl.pauseVideo(); setTimeout(() => pl.playVideo(), 1500); }
+          else if (e.data === 2 && (mode === "keep" || primed)) pl.playVideo();
+        } } });
+  }
+};
+const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
+</script>
+</body></html>
