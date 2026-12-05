@@ -222,10 +222,29 @@ ol.tracks .tr.noart { grid-template-columns: 34px minmax(0, 1fr) auto }
 .introdates small { color: var(--muted) }
 .bchart { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 8px 0; font: 13px/1.3 var(--body); color: var(--fg) }
 .bchart input { width: 64px } .bchart small { flex-basis: 100%; color: var(--muted) }
+.bnnl { margin: 8px 0; font: 13px/1.35 var(--body); color: var(--fg) } .bnnl summary { cursor: pointer; font-weight: 600 }
+.bnnl .hint { color: var(--muted); margin: 6px 0 }
+.nnlrow { display: grid; gap: 5px; padding: 8px 0; border-top: 1px solid var(--line, rgb(128 128 128 / .25)) }
+.nnlrow small { color: var(--muted) } .nnlrow textarea, .nnlrow input { width: 100%; box-sizing: border-box; font: inherit }
+.nnlbtn { display: flex; gap: 8px; align-items: center; flex-wrap: wrap }
 .introdates .nrow { display: flex; gap: 8px; align-items: center; justify-content: space-between }
 .introdates .nrow .btn, #n-new { padding: 2px 10px; font-size: 12px }
 .thumb.bumper img { object-fit: contain; padding: 6px; background: #000 }
 .player .poster { position: absolute; inset: 0; background: #000 center / contain no-repeat }
+/* rage's Now / Next / Later guide between Saturday segments: a 1280x720 stage scaled to fit, over the player */
+.player .nnl { position: absolute; inset: 0; z-index: 4; background: #000; overflow: hidden; cursor: pointer }
+.player .nnl.prep { opacity: 0; pointer-events: none; z-index: -2 }   /* loading behind the song before it */
+.player .nnl-st { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; overflow: hidden; perspective: 599px; perspective-origin: 641.9px 360px }
+.player .nnl .nnl-bg { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; max-height: none; object-fit: fill; filter: none }
+.player .nnl-win { position: absolute; left: 101.5px; top: 133.5px; width: 602px; height: 453px; transform-origin: 301px 226.5px; box-sizing: border-box; background: #8e8e92;
+  box-shadow: inset 0 0 0 2px #e9eaee, inset 0 0 0 4px #e0e2e6, inset 0 0 0 7px #d2d4d8, inset 0 0 0 10px #c0c2c6, inset 0 0 0 13px #aaabaf, inset 0 0 0 15px #95969a, inset 0 0 0 17px #7d7e82 }
+.player .nnl-clip { position: absolute; left: 17px; top: 17px; width: 568px; height: 419px; overflow: hidden; background: #000 }
+.player .nnl .nf { position: absolute; inset: 0; visibility: hidden }
+.player .nnl .nf.on { visibility: visible }
+.player .nnl .nf video, .player .nnl .nf img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; filter: none }
+.player .nnl .nf iframe { position: absolute; left: -196px; top: -60.5px; width: 960px; height: 540px; border: 0; pointer-events: none }   /* cropped: YouTube's title and logo fall outside */
+.player .nnl .nf img { z-index: 1 }
+.player .nnl-lab { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none }
 /* side art: the picture rage put in the sides of a 4:3 video (Fruit Salad's fruit), in place of black bars; never over an ad */
 .player .side { position: absolute; background-repeat: no-repeat; pointer-events: none }
 .player.admode .side { display: none }
@@ -753,16 +772,16 @@ ol.steps a { color: var(--accent) }
 
   /* ---------- covers, videos and merges (media.json + edits) ---------- */
   const DRAFT_KEY = "rage-media-drafts", TOKEN_KEY = "rage-gh-token";
-  const emptyDrafts = () => ({ media: {}, merges: {}, edits: {}, includes: {}, settings: {}, intros: {}, charts: {} });
+  const emptyDrafts = () => ({ media: {}, merges: {}, edits: {}, includes: {}, settings: {}, intros: {}, charts: {}, guides: {} });
   let published = emptyDrafts();
   let drafts = emptyDrafts();
   try {
     const raw = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
-    if (raw && (raw.media || raw.merges || raw.edits || raw.includes || raw.settings || raw.intros || raw.charts)) drafts = { media: raw.media || {}, merges: raw.merges || {}, edits: raw.edits || {}, includes: raw.includes || {}, settings: raw.settings || {}, intros: raw.intros || {}, charts: raw.charts || {} };
+    if (raw && (raw.media || raw.merges || raw.edits || raw.includes || raw.settings || raw.intros || raw.charts || raw.guides)) drafts = { media: raw.media || {}, merges: raw.merges || {}, edits: raw.edits || {}, includes: raw.includes || {}, settings: raw.settings || {}, intros: raw.intros || {}, charts: raw.charts || {}, guides: raw.guides || {} };
     else if (raw) drafts.media = raw;           // older format: just media
   } catch {}
   const saveDrafts = () => { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts)); } catch {} };
-  const nDrafts = () => Object.keys(drafts.media).length + Object.keys(drafts.merges).length + Object.keys(drafts.edits).length + Object.keys(drafts.includes).length + Object.keys(drafts.settings).length + Object.keys(drafts.intros).length + Object.keys(drafts.charts).length;
+  const nDrafts = () => Object.keys(drafts.media).length + Object.keys(drafts.merges).length + Object.keys(drafts.edits).length + Object.keys(drafts.includes).length + Object.keys(drafts.settings).length + Object.keys(drafts.intros).length + Object.keys(drafts.charts).length + Object.keys(drafts.guides).length;
   // published data, plus this browser's unpublished changes when logged in as admin
   const effective = kind => { const out = {}; for (const [k, v] of Object.entries({ ...published[kind], ...(admin ? drafts[kind] : {}) })) if (v) out[k] = v; return out; };
 
@@ -1122,7 +1141,8 @@ ol.steps a { color: var(--accent) }
   function loadBroadcasts() {
     if (!bLoading) bLoading = fetch("broadcasts.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
       // rk: chart numbers in countdown playlists, [[position in the running order, number(, 1 = ARIA Top 50: gets the Top 50 look)], ...]
-      B = d.lists.map(([date, title, url, tr, sp, kind, rk, credit], i) => ({ i, date, title, url, tr, credit: credit || "", sp: sp || "", kind: kind || 0, rk: rk ? new Map(rk.map(([p, n]) => [p, n])) : null, rg: rk ? new Set(rk.filter(r => r[2]).map(r => r[0])) : null, hay: fold(`${title} ${sp || ""}`) }));
+      // segs: Saturday morning segments [[position, "charts" | "vault" | "lav" | "new" | "guest" | ...]] (tools/sitebuild.py)
+      B = d.lists.map(([date, title, url, tr, sp, kind, rk, credit, segs], i) => ({ i, date, title, url, tr, segs: Array.isArray(segs) && segs.length ? segs : null, credit: credit || "", sp: sp || "", kind: kind || 0, rk: rk ? new Map(rk.map(([p, n]) => [p, n])) : null, rg: rk ? new Set(rk.filter(r => r[2]).map(r => r[0])) : null, hay: fold(`${title} ${sp || ""}`) }));
       U = (d.upcoming || []).map(([date, title, url, rows, sp, kind], i) => ({ i, date, title, url, rows, sp: sp || "", kind: kind || 0 }));
       for (const list of [B, U]) { const n = {}; for (const b of list) b.ord = n[b.date] = (n[b.date] || 0) + 1; }   // 1st, 2nd... broadcast that day
       plays = new Map();
@@ -1227,7 +1247,22 @@ ol.steps a { color: var(--accent) }
       const cls = "tr" + (it.kind === "clip" ? " noart" : "");
       return it.i == null ? `<li><div class="${cls}">${inner}</div></li>` : `<li><button class="${cls}" data-s="${it.i}">${inner}</button></li>`;
     }).join("");
-    el.insertAdjacentHTML("beforeend", `${watch}${chartUI}<ol class="tracks">${lis}</ol>${b.credit ? `<p class="src">Episode discovered by ${esc(b.credit)}</p>`   // a night the ABC never published, found in a recording
+    // edit mode: the Now / Next / Later guide's label and window video for each segment (media.json "guides")
+    let guideUI = "";
+    if (!up && admin && nnlGuides(b).length) {
+      const all = effective("guides"), map = nnlItemIndex(b), NAMES = { charts: "Charts", vault: "The VAULT", lav: "Like A Version", new: "Best New Music Videos", guest: "Guest programmer", tribute: "Tribute", feature: "Artist on rage", special: "Special", retro: "Retro" };
+      const segs = b.segs.filter(([p]) => p > 0 && p < b.tr.length);
+      guideUI = `<details class="bnnl"><summary>Now / Next / Later guide labels and window videos</summary><p class="hint">Each segment's label and window video, used in every guide it appears in. Leave a box empty to use the default shown in grey. The window video can be a YouTube, Vimeo or archive.org link, or a direct video file link.</p>${segs.map(([pos, name]) => {
+        const ov = all[nnlKey(b, pos)] || {}, it = items[map[pos]];
+        return `<div class="nnlrow" data-nnl="${esc(nnlKey(b, pos))}"><b>${esc(NAMES[name] || name)}</b> <small>from song ${pos + 1}${it ? `: ${esc(it.a)} – ${esc(it.t)}` : ""}</small>
+          <textarea rows="3" data-nl aria-label="Label lines" placeholder="${esc(nnlDefaultLines(b, name).join("\n"))}">${esc((ov.l || []).join("\n"))}</textarea>
+          <input type="url" data-nv aria-label="Window video link" placeholder="Window video link (default: the segment's first video)" value="${esc(ov.link || "")}">
+          <input type="number" data-ns min="0" step="0.1" aria-label="Start at (seconds)" placeholder="Start at (seconds)" value="${ov.start != null ? esc(String(ov.start)) : ""}">
+          <input type="url" data-nt aria-label="Window picture link" placeholder="Picture while it loads (optional image link)" value="${esc(ov.thumb || "")}">
+          <span class="nnlbtn"><button class="btn" data-nnl-save>Save</button>${all[nnlKey(b, pos)] ? '<button class="btn" data-nnl-clear>Back to default</button>' : ""}<small></small></span></div>`;
+      }).join("")}</details>`;
+    }
+    el.insertAdjacentHTML("beforeend", `${watch}${chartUI}${guideUI}<ol class="tracks">${lis}</ol>${b.credit ? `<p class="src">Episode discovered by ${esc(b.credit)}</p>`   // a night the ABC never published, found in a recording
       : b.url ? `<p class="src">Original playlist: <a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.url.replace(/^https?:\/\//, ""))}</a></p>` : ""}`);
   }
   /* "debut": the song's first day on rage. Aired: the first date it's in any playlist (every playlist that day gets the tag,
@@ -1304,6 +1339,23 @@ ol.steps a { color: var(--accent) }
     }, true);
     host.addEventListener("click", e => {
       const w = e.target.closest("button[data-watch]"); if (w) { watchBroadcast(w.dataset.watch); return; }
+      const ns = e.target.closest("[data-nnl-save], [data-nnl-clear]");
+      if (ns) {
+        const row = ns.closest(".nnlrow"), key = row.dataset.nnl, msg = row.querySelector(".nnlbtn small");
+        if (ns.hasAttribute("data-nnl-clear")) { if (published.guides[key]) drafts.guides[key] = null; else delete drafts.guides[key]; }
+        else {
+          const l = row.querySelector("[data-nl]").value.split("\n").map(x => x.trim()).filter(Boolean).slice(0, 4);
+          const link = row.querySelector("[data-nv]").value.trim(), st = row.querySelector("[data-ns]").value.trim(), thumb = row.querySelector("[data-nt]").value.trim();
+          if (link && !safeLink(link)) { msg.textContent = "The window video link isn't a web link."; return; }
+          if (thumb && !safeLink(thumb)) { msg.textContent = "The picture link isn't a web link."; return; }
+          if (st && !(+st >= 0)) { msg.textContent = "The start time should be a number of seconds."; return; }
+          const entry = {}; if (l.length) entry.l = l; if (link) entry.link = link; if (st) entry.start = +st; if (thumb) entry.thumb = thumb;
+          if (!Object.keys(entry).length) { if (published.guides[key]) drafts.guides[key] = null; else delete drafts.guides[key]; }
+          else drafts.guides[key] = entry;
+        }
+        saveDrafts(); refreshAll(); refreshOpenBroadcasts();
+        return;
+      }
       const cs = e.target.closest("[data-chart-save], [data-chart-clear]");
       if (cs) {
         const box = cs.closest(".bchart"), key = box.dataset.chart;
@@ -2250,6 +2302,304 @@ ol.steps a { color: var(--accent) }
   const isSpecialNight = b => !!b.kind && /special/i.test(b.sp || "");
   const canPlay = it => it.bumper ? true : hasVideo(it);
   const tvThumb = it => it.bumper ? '<span class="thumb bumper" aria-hidden="true"><img src="rage-logo.png" alt=""></span>' : thumbHTML(it.sid, it.a);
+
+  /* ---------- Now / Next / Later: rage's Saturday morning guide between segments (owner, 5 Dec 2026) ----------
+     rage's own guide animations, cleaned of the old labels, window and ABC tag (now-next-later-reference/testN), one per
+     number of panels, as seen on air: before the VAULT 4 (NOW / NEXT / THEN / LATER), before Like A Version 3, before
+     New Music 2 (the desert pair), before the guest programmer 1. Over each one: the silver window (a 3D box posed per
+     frame from the measured spin) playing a video from that segment, and the white label drawn like rage's.
+     Labels, the window video and its picture can be changed in edit mode (media.json "guides", by broadcast and segment).
+     Everything loads while the song before it plays; if the background isn't in by then the guide is skipped, never stalls. */
+  const NNL_FROM = 20260101;   // first Saturday that gets guides (rage's guide is on the owner's 2026 recordings)
+  const NNL = {   // by number of panels: background, frame rate, last frame, spin starts (frames), label cap tops by slot
+    1: { bg: "clips/nnl/nnl1.mp4", fps: 25.1, last: 248, spins: [], caps: [250] },
+    2: { bg: "clips/nnl/nnl2.mp4", fps: 25.05, last: 372, spins: [165.83], caps: [250, 297] },
+    3: { bg: "clips/nnl/nnl3.mp4", fps: 25.05, last: 497, spins: [144.99, 311.80], caps: [250, 297, 342] },
+    4: { bg: "clips/nnl/nnl4.mp4", fps: 25.04, last: 622, spins: [135.0, 291.8, 447.8], caps: [250, 297, 342, 388], occ: 2 },
+  };
+  const NNL_SPIN = 11.663, NNL_SPIN_LEN = 360 / NNL_SPIN;            // degrees per frame; a full turn in 30.87 frames
+  const NNL_FLY = { end: 13.2, dx: 105.85, ds: 0.0662 };              // opening fly-in: slides left and shrinks
+  // the footage swaps on the first frame after the window LOOKS edge-on: it sits left of the camera, so ~21.8° before
+  // its true quarter turn (measured: Clip 1 167/334, Clip 2 188, Clip 4 157/314/470)
+  const NNL_EDGE = (270 - Math.atan((641.9 - 402.5) / 599) * 180 / Math.PI) / NNL_SPIN;
+  for (const T of Object.values(NNL)) T.swaps = T.spins.map(s => Math.ceil(s + NNL_EDGE));
+  // in the 4-panel THEN, rage's pink eye passes in front of the label: its matte per frame at (700, 300)
+  const NNL_OCC = [...Array(10)].map((_, i) => 323 + i).concat([...Array(39)].map((_, i) => 402 + i));
+  const NNL_CAP = 31, NNL_PITCH = 52, NNL_TEXT_X = 788, NNL_ARROW_X = 740, NNL_MAXW = 440;
+  let nnlFS = 0;
+  const nnlMeasure = (() => { let c; return () => { if (!c) { c = document.createElement("canvas").getContext("2d"); c.font = "bold 100px Arial"; nnlFS = NNL_CAP / (c.measureText("H").actualBoundingBoxAscent / 100); c.font = `bold ${nnlFS}px Arial`; } return c; }; })();
+  function nnlWrap(text) {   // greedy word wrap to the label's width
+    const c = nnlMeasure(), out = [];
+    for (const w of String(text).trim().split(/\s+/).filter(Boolean)) {
+      const last = out[out.length - 1];
+      if (last && c.measureText(last + " " + w).width <= NNL_MAXW) out[out.length - 1] = last + " " + w; else out.push(w);
+    }
+    return out;
+  }
+  // the label rage would show for a segment, from the night's title ("Charts, The VAULT: Mute Records, Best New Music Videos, Jim E. Brown guest programs rage")
+  function nnlDefaultLines(b, name) {
+    const parts = (b.sp || "").split(/\s*,\s*/).filter(Boolean), find = re => parts.find(x => re.test(x)) || "";
+    if (name === "lav") return ["Classic", "Like A Version"];
+    if (name === "new") return ["The Best New", "Music Videos"];
+    if (name === "charts") return ["The Charts"];
+    if (name === "vault") { const v = find(/\bvault\b/i), sub = (/:\s*(.+)$/.exec(v) || [])[1]; return sub ? ["The Vault:", ...nnlWrap(sub)] : ["The Vault"]; }
+    if (name === "guest") {
+      const g = find(/guest|programs? rage/i), m = /^(.*?)\s+(?:guest[- ]?)?(programs?)\b/i.exec(g);
+      return m ? [...nnlWrap(m[1]), (/s$/i.test(m[2]) ? "Programs" : "Program") + " rage"] : nnlWrap(g || "Guest Programmer");
+    }
+    if (name === "tribute") return nnlWrap(find(/tribute|\bvale\b|in memoriam/i) || "Tribute");
+    if (name === "feature") { const f = find(/\bon rage\b/i).replace(/\s+on rage\b.*$/i, ""); return f ? [...nnlWrap(f), "on rage"] : ["On rage"]; }
+    if (name === "retro") return nnlWrap(find(/retro/i) || "Retro Month");
+    return nnlWrap(find(/special|best of|selects/i) || "Special");
+  }
+  const nnlKey = (b, pos) => `${linkOf(b, false)}/${pos}`;   // media.json "guides": { "b-20261205-1/14": { l: [lines], link, start, thumb } }
+  // the guides of a broadcast: one before each segment after the first, with that segment and the ones after it (up to 4;
+  // with more, the last one stays as LATER). at = the running-order position of the segment's first song
+  function nnlGuides(b) {
+    if (!b || !b.segs || b.date < NNL_FROM || !/saturday morning/i.test(b.title || "")) return [];
+    const segs = b.segs.filter(([p]) => p >= 0 && p < b.tr.length), out = [];
+    segs.forEach(([pos], j) => {
+      if (pos <= 0) return;
+      let rest = segs.slice(j);
+      if (rest.length > 4) rest = [...rest.slice(0, 3), rest[rest.length - 1]];
+      out.push({ at: pos, segs: rest.map(([p, name]) => ({ pos: p, name, end: (segs[segs.findIndex(s => s[0] === p) + 1] || [b.tr.length])[0] })) });
+    });
+    return out;
+  }
+  // a window video from a link: YouTube, Vimeo, archive.org (a details page or a file) or a direct video file
+  async function nnlSource(link, start) {
+    const st = Math.max(0, +start || 0);
+    const y = ytId(link); if (y) return { kind: "yt", id: y, start: st, thumb: `https://i.ytimg.com/vi/${y}/hqdefault.jpg` };
+    const vm = vmId(link);
+    if (vm && !vm.bunny) {
+      let thumb = "";
+      try { const r = await fetch(`https://vimeo.com/api/oembed.json?url=${encodeURIComponent(vm.h ? `https://vimeo.com/${vm.id}/${vm.h}` : `https://vimeo.com/${vm.id}`)}&width=640`); if (r.ok) thumb = (await r.json()).thumbnail_url || ""; } catch {}
+      return { kind: "vimeo", id: vm.id, h: vm.h, start: st, thumb };
+    }
+    const ia = /^https?:\/\/(?:www\.)?archive\.org\/(?:details|embed|download)\/([^/?#]+)(?:\/([^?#]+))?/i.exec(link || "");
+    if (ia) {
+      let file = ia[2] ? decodeURIComponent(ia[2]) : "";
+      if (!/\.(mp4|m4v|webm|ogv|mov)$/i.test(file)) {
+        try {   // a details page: its first browser-playable video file
+          const md = await (await fetch(`https://archive.org/metadata/${ia[1]}`)).json();
+          const vids = (md.files || []).filter(f => /\.(mp4|m4v|webm|ogv)$/i.test(f.name || ""));
+          const pick = vids.find(f => /h\.264|mpeg4/i.test(f.format || "")) || vids[0];
+          file = pick ? pick.name : "";
+        } catch { file = ""; }
+      }
+      if (!file) return null;
+      return { kind: "file", url: `https://archive.org/download/${ia[1]}/${file.split("/").map(encodeURIComponent).join("/")}`, start: st, thumb: `https://archive.org/services/img/${ia[1]}` };
+    }
+    const u = safeLink(link);
+    return u ? { kind: "file", url: u, start: st, thumb: "" } : null;
+  }
+  // a panel's label and window video: the owner's edit, else the night's title and the segment's first song with a video
+  async function nnlPanel(b, seg) {
+    const ov = effective("guides")[nnlKey(b, seg.pos)] || {};
+    const lines = ov.l && ov.l.length ? ov.l : nnlDefaultLines(b, seg.name);
+    let src = null;
+    if (ov.link) src = await nnlSource(ov.link, ov.start).catch(() => null);
+    if (!src) {
+      const songs = itemsOf(b, false), map = nnlItemIndex(b);
+      for (let p = seg.pos; p < seg.end && !src; p++) {
+        const it = songs[map[p]], m = it && mediaFor(it.sid);
+        if (!m || !(m.yt || m.video)) continue;
+        const st = (+m.start || 0) + 15;   // rage shows footage from inside the video
+        src = m.yt ? { kind: "yt", id: m.yt, start: st, thumb: `https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg` } : await nnlSource(m.video, st).catch(() => null);
+      }
+    }
+    if (src && ov.thumb && safeLink(ov.thumb)) src.thumb = safeLink(ov.thumb);
+    return { lines, src };
+  }
+  // running-order position -> index in itemsOf() (an entry that "also includes" another adds a line after it)
+  function nnlItemIndex(b) { const out = []; let k = 0; b.tr.forEach((i, p) => { out[p] = k; k += 1 + (includesOf.get(i) || []).length; }); return out; }
+
+  // the backgrounds, fetched whole once per visit (a few MB each) so they play from memory without a stall
+  const nnlBg = {};
+  const nnlBgGet = n => nnlBg[n] || (nnlBg[n] = fetch(NNL[n].bg).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(bl => URL.createObjectURL(bl)).catch(e => { delete nnlBg[n]; throw e; }));
+  const nnlOcc = {};
+  function nnlOccLoad() { if (!nnlOcc.done) { nnlOcc.done = true; for (const k of NNL_OCC) { const im = new Image(); im.src = `clips/nnl/occ/${String(k).padStart(4, "0")}.png`; nnlOcc[k] = im; } } }
+
+  // one window video, loaded and parked on its first frame (YouTube and Vimeo: started and paused, so they're buffered);
+  // its picture shows until it's really moving
+  function nnlFootage(src, holder) {
+    const box = document.createElement("div"); box.className = "nf"; holder.appendChild(box);
+    const F = { box, live: false, ready: false, gone: false };
+    const img = document.createElement("img"); img.alt = ""; img.decoding = "async";
+    const moving = () => { if (F.live) img.style.opacity = "0"; };
+    if (!src) { box.style.background = "#000"; F.play = F.pause = F.destroy = () => {}; return F; }
+    if (src.kind === "file") {
+      const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto"; v.disablePictureInPicture = true;
+      v.src = src.url + (src.start > 0 ? `#t=${src.start}` : "");
+      v.addEventListener("loadeddata", () => { F.ready = true; }, { once: true });
+      v.addEventListener("playing", moving);
+      box.appendChild(v);
+      F.play = () => { F.live = true; v.play().catch(() => {}); };
+      F.pause = () => { F.live = false; v.pause(); };
+      F.destroy = () => { F.gone = true; v.pause(); v.removeAttribute("src"); v.load(); };
+    } else if (src.kind === "yt") {
+      const el = document.createElement("div"); box.appendChild(el);
+      let pl = null, primed = false;
+      // made bigger than the window and cropped, so YouTube's title bar and logo sit outside it; its picture covers
+      // it whenever it isn't really playing (paused, loading), so YouTube's own screens never show
+      const cover = () => { img.style.opacity = "1"; };
+      loadYT().then(YT => { if (F.gone) return; pl = new YT.Player(el, { videoId: src.id, width: 960, height: 540, host: "https://www.youtube-nocookie.com",
+        playerVars: { autoplay: 0, mute: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3, fs: 0, start: Math.floor(src.start) },
+        events: {
+          onReady: e => { if (F.gone) return; e.target.mute(); e.target.playVideo(); },   // starts buffering; paused again below unless it's on
+          onStateChange: e => { if (F.gone) return;
+            if (e.data === 1) { if (!F.live) { if (!primed) { primed = true; pl.pauseVideo(); pl.seekTo(src.start, true); } F.ready = true; } else moving(); }
+            else { cover(); if (F.live && (e.data === 2 || e.data === 5 || e.data === -1)) pl.playVideo(); } },
+        } }); }).catch(() => {});
+      F.play = () => { F.live = true; try { pl && pl.playVideo && pl.playVideo(); } catch {} };
+      F.pause = () => { F.live = false; try { pl && pl.pauseVideo(); } catch {} };
+      F.destroy = () => { F.gone = true; try { pl && pl.destroy(); } catch {} };
+    } else if (src.kind === "vimeo") {
+      const el = document.createElement("div"); box.appendChild(el);
+      let pl = null;
+      loadVM().then(Vimeo => { if (F.gone) return;
+        pl = new Vimeo.Player(el, { url: src.h ? `https://vimeo.com/${src.id}/${src.h}` : `https://vimeo.com/${src.id}`, muted: true, controls: false, autopause: false, dnt: true, playsinline: true, title: false, byline: false, portrait: false, width: 960, height: 540 });
+        pl.on("playing", moving); pl.on("pause", () => { img.style.opacity = "1"; });
+        pl.ready().then(() => pl.setCurrentTime(src.start)).then(() => { F.ready = true; if (F.live) pl.play().catch(() => {}); }).catch(() => {}); }).catch(() => {});
+      F.play = () => { F.live = true; if (pl) pl.play().catch(() => {}); };
+      F.pause = () => { F.live = false; if (pl) pl.pause().catch(() => {}); };
+      F.destroy = () => { F.gone = true; try { pl && pl.destroy(); } catch {} };
+    }
+    if (src.thumb) { img.src = src.thumb; box.appendChild(img); }
+    return F;
+  }
+
+  // the guide layer, inside the broadcast player (so it goes fullscreen with it)
+  let G = null;   // the guide loaded (prepared) or playing
+  function nnlLayer() {
+    const wrap = $("tv-player").querySelector(".player");
+    let L = wrap.querySelector(".nnl");
+    if (!L) {
+      wrap.insertAdjacentHTML("beforeend", `<div class="nnl prep" aria-hidden="true"><div class="nnl-st"><video class="nnl-bg" muted playsinline preload="auto" disablepictureinpicture></video><div class="nnl-win"><div class="nnl-clip"></div></div><canvas class="nnl-lab" width="1280" height="720"></canvas></div></div>`);
+      L = wrap.querySelector(".nnl");
+      const fit = () => { const w = L.clientWidth, h = L.clientHeight; if (!w || !h) return; const s = Math.min(w / 1280, h / 720);
+        L.firstElementChild.style.transform = `translate(${(w - 1280 * s) / 2}px, ${(h - 720 * s) / 2}px) scale(${s})`; };
+      new ResizeObserver(fit).observe(L); fit();
+      L.addEventListener("click", () => { if (!G || !G.on) return; const bg = L.querySelector(".nnl-bg"); if (bg.paused) { bg.play().catch(() => {}); G.feet[G.pi]?.play(); } else { bg.pause(); G.feet.forEach(f => f.pause()); } });
+      L.addEventListener("dblclick", () => tv && tv.player.toggleFs());
+      L.querySelector(".nnl-bg").addEventListener("ended", () => nnlFinish());
+    }
+    return L;
+  }
+  function nnlStop() {
+    if (!G) return;
+    const L = G.L, bg = L.querySelector(".nnl-bg");
+    G.gone = true; bg.pause(); G.feet.forEach(f => f.destroy());
+    L.querySelector(".nnl-clip").innerHTML = ""; L.classList.add("prep"); L.querySelector(".nnl-lab").getContext("2d").clearRect(0, 0, 1280, 720);
+    G = null;
+  }
+  // load guide g of the broadcast being watched (called while the song before it plays)
+  function nnlPrepare(g) {
+    if (!tv || (G && G.g === g)) return;
+    nnlStop();
+    const T = NNL[Math.min(4, g.segs.length)], L = nnlLayer(), bg = L.querySelector(".nnl-bg"), clip = L.querySelector(".nnl-clip");
+    const me = G = { g, T, L, win: L.querySelector(".nnl-win"), panels: [], feet: [], pi: -1, labKey: null, ready: false, on: false, gone: false };
+    if (T.occ != null) nnlOccLoad();
+    nnlBgGet(g.segs.length > 4 ? 4 : g.segs.length).then(url => {
+      if (me.gone) return;
+      if (bg.src !== url) bg.src = url;
+      const ok = () => { if (!me.gone) { bg.currentTime = 0; me.ready = true; } };
+      if (bg.readyState >= 2 && bg.src === url) ok(); else bg.addEventListener("loadeddata", ok, { once: true });
+    }).catch(() => {});
+    Promise.all(g.segs.map(s => nnlPanel(tv.b, s))).then(ps => {
+      if (me.gone) return;
+      me.panels = ps; me.feet = ps.map(p => nnlFootage(p.src, clip));
+      if (me.on) nnlDraw(me, me.t || 0, true);
+    });
+  }
+  // play guide g now (returns false when it isn't loaded: the broadcast just goes on)
+  function nnlPlay(g) {
+    if (!G || G.g !== g || !G.ready) return false;
+    const L = G.L, bg = L.querySelector(".nnl-bg");
+    G.on = true; G.t = 0; G.pi = -1; G.labKey = null;
+    tv.player.pause();
+    nnlDraw(G, 0, true);
+    L.classList.remove("prep");
+    bg.currentTime = 0; bg.play().catch(() => {});
+    const me = G;
+    let n = 0;   // the player underneath stays paused (a video it was still starting could otherwise begin under the guide)
+    const tick = (now, md) => { if (G !== me || !me.on) return; if (++n % 25 === 0 && tv) tv.player.pause(); nnlDraw(me, Math.round((md ? md.mediaTime : bg.currentTime) * me.T.fps)); loop(); };
+    const loop = () => bg.requestVideoFrameCallback ? bg.requestVideoFrameCallback(tick) : requestAnimationFrame(() => tick(0, null));
+    loop();
+    return true;
+  }
+  function nnlFinish() {
+    if (!G || !G.on) return;
+    const g = G.g; nnlStop();
+    if (tv && tv.guide === g) { tv.guide = null; step(1); }
+  }
+  function nnlDraw(G, t, force) {
+    const T = G.T; t = Math.min(Math.max(t, 0), T.last); G.t = t;
+    const f = Math.floor(t + 1e-6);
+    let tr = "", rest = t >= NNL_FLY.end;
+    if (t < NNL_FLY.end) { const k = NNL_FLY.end - t; tr = `translateX(${NNL_FLY.dx * k}px) scale(${1 + NNL_FLY.ds * k})`; }
+    for (const s of T.spins) if (t >= s && t < s + NNL_SPIN_LEN) { tr = `rotateY(${-(t - s) * NNL_SPIN}deg)`; if (f > Math.ceil(s)) rest = false; }   // rage keeps the label up on the spin's first frame
+    G.win.style.transform = tr;
+    let pi = 0; while (pi < T.swaps.length && f >= T.swaps[pi]) pi++;
+    if (pi !== G.pi || force) {   // the footage: one video per panel, swapped edge-on
+      G.pi = pi;
+      G.feet.forEach((F, j) => { F.box.classList.toggle("on", j === pi); if (j === pi && G.on) F.play(); else if (j !== pi) F.pause(); });
+    }
+    const key = rest && G.panels[pi] ? pi * 10000 + f : -1;
+    if (key !== G.labKey || force) { G.labKey = key; nnlLabel(G, key < 0 ? -1 : pi, f); }
+  }
+  // the label, drawn like 90s analog TV graphics: half horizontal resolution, extruded shadow, white-to-grey face, blue arrow
+  const nnlOff = (() => { let c; return () => c || (c = Object.assign(document.createElement("canvas"), { width: 640, height: 720 })); })();
+  const nnlRnd = n => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
+  function nnlLabel(G, pi, f) {
+    const lab = G.L.querySelector(".nnl-lab").getContext("2d");
+    lab.clearRect(0, 0, 1280, 720);
+    if (pi < 0) return;
+    nnlMeasure();
+    const off = nnlOff(), o = off.getContext("2d"), capTop = G.T.caps[pi], font = `bold ${nnlFS}px Arial`;
+    o.clearRect(0, 0, 640, 720);
+    o.save(); o.scale(0.5, 1); o.font = font; o.textBaseline = "alphabetic";
+    const lines = G.panels[pi].lines.map((s, i) => [s, capTop + NNL_CAP + i * NNL_PITCH]);
+    o.fillStyle = "rgba(0,0,0,.88)";
+    for (const [s, y] of lines) for (let k = 1; k <= 4; k++) o.fillText(s, NNL_TEXT_X + k, y + k);
+    for (const [s, y] of lines) {
+      const g = o.createLinearGradient(0, y - NNL_CAP, 0, y);
+      g.addColorStop(0, "#ffffff"); g.addColorStop(0.45, "#f6f6f8"); g.addColorStop(1, "#bdbdc3");
+      o.fillStyle = g; o.fillText(s, NNL_TEXT_X, y);
+    }
+    const ay = capTop + 1, X = NNL_ARROW_X;
+    const tri = () => { o.beginPath(); o.moveTo(X, ay + 3); o.lineTo(X + 35, ay + 16); o.lineTo(X, ay + 29); o.closePath(); };
+    o.lineJoin = "miter"; o.lineWidth = 5;
+    o.save(); o.translate(3, 3); tri(); o.strokeStyle = "rgba(0,0,0,.8)"; o.stroke(); o.restore();
+    tri(); o.strokeStyle = "#1238ff"; o.stroke();
+    o.beginPath(); o.moveTo(X + 1, ay + 2); o.lineTo(X + 35, ay + 15); o.lineWidth = 1.6; o.strokeStyle = "#6fe4ff"; o.stroke();
+    o.restore();
+    const jx = (nnlRnd(f) - 0.5) * 0.9, jb = 0.45 + nnlRnd(f + 7) * 0.35;
+    lab.imageSmoothingEnabled = true;
+    lab.filter = `blur(${jb}px)`; lab.globalAlpha = 1; lab.drawImage(off, jx, 0, 1280, 720);
+    lab.filter = "blur(1.2px)"; lab.globalCompositeOperation = "lighter"; lab.globalAlpha = 0.16; lab.drawImage(off, jx + 3, 0, 1280, 720);
+    lab.globalCompositeOperation = "source-over"; lab.globalAlpha = 1; lab.filter = "none";
+    const oc = G.T.occ === pi && nnlOcc[f];   // the eye in front: cut it out of the label
+    if (oc && oc.complete && oc.naturalWidth) { lab.globalCompositeOperation = "destination-out"; lab.drawImage(oc, 700, 300); lab.globalCompositeOperation = "source-over"; }
+  }
+  // the guide whose segment starts between items k and nk (items[0] = the titles, so song p is items[p + 1])
+  const nnlBetween = (k, nk) => tv && tv.guides.find(g => g.item > k && g.item <= nk);
+  function nnlAhead() {   // load the guide coming up after the item now playing
+    if (!tv || !tv.guides.length) return;
+    const k = tv.playable[tv.pos], nk = tv.playable[tv.pos + 1];
+    const g = nk != null && nnlBetween(k, nk);
+    if (g) nnlPrepare(g);
+  }
+  function playGuide(g) {
+    tv.sting = true;   // steps like a bumper: Next = the segment's first song, Previous = the song before
+    tv.guide = g;
+    const nk = tv.playable[tv.pos + 1], nx = nk != null && tv.items[nk];
+    if (nx && !nx.bumper && !tv.intros[nk] && hasVideo(nx)) tv.player.prepare(mediaFor(nx.sid));
+    $("tv-now").innerHTML = `rage – ${g.segs.length === 1 ? "Now" : "Now / Next / Later"}<small>${esc(G.panels.map(p => p.lines.join(" ")).join(" · "))}</small>`;
+    $("tv-prev").disabled = false; $("tv-next").disabled = false;
+    document.querySelectorAll("#tv-queue button").forEach(bt => bt.setAttribute("aria-current", String(bt.dataset.g === String(tv.guides.indexOf(g)))));
+  }
+
   let tv = null;
   function watchBroadcast(key) {
     const up = key.startsWith("u-");
@@ -2267,9 +2617,12 @@ ol.steps a { color: var(--accent) }
     const playable = items.map((it, k) => canPlay(it) || intros[k] ? k : -1).filter(k => k >= 0);
     $("tv-title").textContent = b.sp || b.title || "Playlist";
     $("tv-sub").textContent = `${up ? "Upcoming · " : ""}${dow(b.date)} ${fmtDate(b.date)} · ${nv} of ${songs.length} songs have videos`;
-    $("tv-queue").innerHTML = items.map((it, k) => `<li><button data-k="${k}"${!it.bumper && it.kind === "clip" ? ' class="noart"' : ""}${canPlay(it) || intros[k] ? "" : " disabled"}>${tvThumb(it)}<span class="t"><span class="a">${esc(it.a)}</span><span class="s">${esc(it.t)}${intros[k] ? (intros[k].card ? " · after the In Memory Of card" : " · with intro") : ""}${canPlay(it) ? "" : " · no video yet"}</span></span></button></li>`).join("");
+    const gAt = new Map(); if (!up) { const map = nnlItemIndex(b); nnlGuides(b).forEach((g, j) => gAt.set(map[g.at] + 1, j)); }
+    $("tv-queue").innerHTML = items.map((it, k) => (gAt.has(k) ? `<li><button data-g="${gAt.get(k)}" class="noart"><span class="thumb bumper" aria-hidden="true"><img src="rage-logo.png" alt=""></span><span class="t"><span class="a">rage</span><span class="s">Now / Next / Later guide</span></span></button></li>` : "") + `<li><button data-k="${k}"${!it.bumper && it.kind === "clip" ? ' class="noart"' : ""}${canPlay(it) || intros[k] ? "" : " disabled"}>${tvThumb(it)}<span class="t"><span class="a">${esc(it.a)}</span><span class="s">${esc(it.t)}${intros[k] ? (intros[k].card ? " · after the In Memory Of card" : " · with intro") : ""}${canPlay(it) ? "" : " · no video yet"}</span></span></button></li>`).join("");
     if (tv) tv.player.pause();
-    tv = { items, cards: [isSpecialNight(b) && CARDS.special, isCharts(b) && CARDS.charts, ...tribs.filter(c => c.at === 0)].filter(Boolean), card: 0, playable, nsongs: songs.length, nv, pos: 0, sting: false, nSting: 0, segEnds: segmentEnds(b, songs), intros, inIntro: false, player: tvPlayerGet() };
+    nnlStop();
+    tv = { items, cards: [isSpecialNight(b) && CARDS.special, isCharts(b) && CARDS.charts, ...tribs.filter(c => c.at === 0)].filter(Boolean), card: 0, playable, nsongs: songs.length, nv, pos: 0, sting: false, nSting: 0, segEnds: segmentEnds(b, songs), intros, inIntro: false, player: tvPlayerGet(), b, guide: null,
+      guides: up ? [] : (() => { const map = nnlItemIndex(b); return nnlGuides(b).map(g => ({ ...g, item: map[g.at] + 1 })); })() };
     $("tv-fs").textContent = "⛶ Fullscreen";
     if (!$("tv").open) $("tv").showModal();
     play(0, true);
@@ -2278,21 +2631,22 @@ ol.steps a { color: var(--accent) }
   // clip and video of every broadcast is loaded into it
   let tvPlayer = null;
   function tvPlayerGet() {
-    if (!tvPlayer) tvPlayer = makePlayer($("tv-player"), { onEnded: afterEnd, onError: () => setTimeout(() => { if (tv) step(1); }, 1500),
+    if (!tvPlayer) tvPlayer = makePlayer($("tv-player"), { onEnded: afterEnd, onError: () => setTimeout(() => { if (tv && !tv.guide) step(1); }, 1500),
       onFs: on => { $("tv-fs").textContent = on ? "⛶ Exit fullscreen" : "⛶ Fullscreen"; } });
     return tvPlayer;
   }
   // when a video finishes by itself: after every 3rd music video a bumper comes first (never before the credits)
   function afterEnd() {
-    if (!tv) return;
+    if (!tv || tv.guide) return;   // a guide is on: what's under it doesn't move the broadcast on (the guide does, when it ends)
     if (tv.sting) return tv.card && tv.card < tv.cards.length ? playCard() : step(1);   // the next card after the titles, or on
     if (tv.inIntro) { const nx = introNext(tv.intros[tv.playable[tv.pos]], tv.inIntro); return nx ? play(tv.pos, true, false, nx) : play(tv.pos, true, true); }   // next part of the intro, or the song
     const it = tv.items[tv.playable[tv.pos]], nk = tv.playable[tv.pos + 1], nx = nk != null && tv.items[nk];
     if (it.bumper === "intro" && tv.cards.length && nx && !nx.bumper) { tv.card = 0; return playCard(); }
     // a segment ends between this song and the next one (also when the Like A Version clip itself has no video)
     const k = tv.playable[tv.pos], seam = tv.segEnds.some(e => e >= k && e < nk);
+    { const g = !it.bumper && nx && !nx.bumper && nnlBetween(k, nk); if (g && nnlPlay(g)) return playGuide(g); }
     // the every-3rd count starts again after a long bumper, so a short one never follows it a song or two later
-    const last = Math.max(-1, ...tv.segEnds.filter(e => e < k));
+    const last = Math.max(-1, ...tv.segEnds.filter(e => e < k), ...tv.guides.map(g => g.item - 1).filter(e => e < k));   // also counts again after a guide
     const vidNo = tv.playable.slice(0, tv.pos + 1).filter(j => j > last && !tv.items[j].bumper).length;
     if (!it.bumper && nx && !nx.bumper && seam) playSting(nx, SEGMENT_BUMPER);
     else if (!it.bumper && nx && !nx.bumper && vidNo % STING_EVERY === 0) playSting(nx); else step(1);
@@ -2322,6 +2676,7 @@ ol.steps a { color: var(--accent) }
   function play(p, autoplay, noIntro, stage = 1) {
     if (!tv) return;
     tv.sting = false;
+    if (tv.guide) { tv.guide = null; nnlStop(); }
     tv.pos = Math.max(0, Math.min(tv.playable.length - 1, p));
     const k = tv.playable[tv.pos], it = tv.items[k];
     const intro = !noIntro && tv.intros[k];
@@ -2351,6 +2706,7 @@ ol.steps a { color: var(--accent) }
     $("tv-song").disabled = it.i == null;
     document.querySelectorAll("#tv-queue button").forEach(bt => bt.setAttribute("aria-current", String(+bt.dataset.k === k)));
     const curBtn = document.querySelector(`#tv-queue button[data-k="${k}"]`); curBtn?.scrollIntoView({ block: "nearest" });
+    nnlAhead();
   }
   function step(d) {
     if (!tv) return;
@@ -2369,9 +2725,22 @@ ol.steps a { color: var(--accent) }
   });
   $("tv-next").onclick = () => step(1);
   $("tv-song").onclick = () => { const it = tv && tv.items[tv.playable[tv.pos]]; if (it && it.i != null) { $("tv").close(); openDetail(it.i); } };
-  $("tv-queue").addEventListener("click", e => { const bt = e.target.closest("button[data-k]"); if (bt && !bt.disabled) play(tv.playable.indexOf(+bt.dataset.k), true); });
+  $("tv-queue").addEventListener("click", e => {
+    const gb = e.target.closest("button[data-g]");
+    if (gb && tv) {
+      const g = tv.guides[+gb.dataset.g]; if (!g) return;
+      const before = tv.playable.filter(j => j < g.item).pop();
+      if (before == null) return;
+      if (tv.guide) { tv.guide = null; nnlStop(); }
+      tv.pos = tv.playable.indexOf(before); tv.player.pause();
+      nnlPrepare(g);
+      const t0 = performance.now(), go = () => { if (!tv || !G || G.g !== g) return; if (nnlPlay(g)) playGuide(g); else if (performance.now() - t0 < 15000) setTimeout(go, 100); };
+      $("tv-now").innerHTML = `rage – Now / Next / Later<small>Loading…</small>`;
+      go(); return;
+    }
+    const bt = e.target.closest("button[data-k]"); if (bt && !bt.disabled) play(tv.playable.indexOf(+bt.dataset.k), true); });
   $("tv-close").onclick = () => $("tv").close();
-  $("tv").addEventListener("close", () => { if (tv) { tv.player.pause(); tv = null; } });   // the player is kept for the next broadcast
+  $("tv").addEventListener("close", () => { nnlStop(); if (tv) { tv.player.pause(); tv = null; } });   // the player is kept for the next broadcast
 
   /* ---------- edit mode: videos, covers, merges, publishing ---------- */
   const status = (msg, kind) => { $("ed-status").textContent = msg; $("ed-status").className = "status" + (kind ? " " + kind : ""); };
@@ -2635,7 +3004,7 @@ ol.steps a { color: var(--accent) }
     $("edbar-n").textContent = n ? `${n} change${n === 1 ? "" : "s"} not published yet` : "Edit mode: open any song to fix its name, add a video or merge a duplicate";
     $("edbar-pub").disabled = !n; $("edbar-dl").disabled = !n; $("edbar-x").disabled = !n;
   }
-  const fileJSON = () => JSON.stringify({ saved: new Date().toISOString(), media: effective("media"), merges: effective("merges"), edits: effective("edits"), includes: effective("includes"), settings: effective("settings"), intros: effective("intros"), charts: effective("charts") }, null, 1);
+  const fileJSON = () => JSON.stringify({ saved: new Date().toISOString(), media: effective("media"), merges: effective("merges"), edits: effective("edits"), includes: effective("includes"), settings: effective("settings"), intros: effective("intros"), charts: effective("charts"), guides: effective("guides") }, null, 1);
   $("edbar-dl").onclick = () => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([fileJSON()], { type: "application/json" }));
@@ -2654,7 +3023,7 @@ ol.steps a { color: var(--accent) }
     return { owner: "deanxenos474-netizen", repo: "rage-archive" };
   }
   const b64 = str => { const bytes = new TextEncoder().encode(str); let bin = ""; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(bin); };
-  const PUB_KINDS = ["media", "merges", "edits", "includes", "settings", "intros", "charts"];
+  const PUB_KINDS = ["media", "merges", "edits", "includes", "settings", "intros", "charts", "guides"];
   /* publish = the newest media.json on GitHub with this browser's drafts on top, so changes published since this page
      was opened (from another browser, or made straight in the repository) are kept instead of being written over */
   let publishedNow = null;
@@ -2913,7 +3282,7 @@ ol.steps a { color: var(--accent) }
     const ok = all.filter(d => d && typeof d === "object" && d.media);
     if (!ok.length) { $("media-note").textContent = "Videos didn't load. Reload the page to try again."; return; }
     const d = ok.reduce((best, x) => (x.saved || "") > (best.saved || "") ? x : best);   // newest publish (copies without a stamp count as oldest)
-    published = { media: d.media || {}, merges: d.merges || {}, edits: d.edits || {}, includes: d.includes || {}, settings: d.settings || {}, intros: d.intros || {}, charts: d.charts || {} };
+    published = { media: d.media || {}, merges: d.merges || {}, edits: d.edits || {}, includes: d.includes || {}, settings: d.settings || {}, intros: d.intros || {}, charts: d.charts || {}, guides: d.guides || {} };
   });
   const songsP = fetch("songs.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
     const A = d.artists, L = d.labels;
