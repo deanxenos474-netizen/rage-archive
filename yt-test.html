@@ -16,6 +16,10 @@ h1 { font-size: 20px; margin: 0 0 4px } p { color: var(--muted); margin: 0 0 16p
 <h1>Guide window test</h1>
 <p>Each box is the guide window playing the same YouTube video (muted), with a different YouTube setting. Wait 10 seconds without moving the mouse over them, then note which letters show a pause symbol.</p>
 <div class="grid" id="grid"></div>
+<h1 style="margin-top:24px">New: G and H (silent, but not "muted")</h1>
+<p>Click Start, then wait 10 seconds with the mouse away from them. These play at volume 0 instead of muted, so you won't hear anything.</p>
+<p><button id="go" style="font:inherit;padding:8px 16px">Start G and H</button></p>
+<div class="grid" id="grid2"></div>
 <script>
 const ID = "mPQ7y6ZYPto", START = 220;
 const V = [
@@ -40,6 +44,17 @@ window.onYouTubeIframeAPIReady = () => {
           if (mode === "pause" && e.data === 1 && !primed) { primed = true; pl.pauseVideo(); setTimeout(() => pl.playVideo(), 1500); }
           else if (e.data === 2 && (mode === "keep" || primed)) pl.playVideo();
         } } });
+  }
+};
+const V2 = [["G", "https://www.youtube-nocookie.com", 1], ["H", "https://www.youtube.com", 0]];
+const grid2 = document.getElementById("grid2");
+for (const [k] of V2) grid2.insertAdjacentHTML("beforeend", `<div class="cell"><b>${k}</b><div class="win"><div class="in"><div id="p${k}"></div></div></div></div>`);
+document.getElementById("go").onclick = () => {
+  for (const [k, host, controls] of V2) {
+    const pl = new YT.Player("p" + k, { videoId: ID, width: 1056, height: 594, host,
+      playerVars: { autoplay: 1, mute: 0, controls, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3, fs: 0, cc_load_policy: 0, start: START },
+      events: { onReady: e => { e.target.unMute(); e.target.setVolume(0); e.target.playVideo(); },
+                onStateChange: e => { if (e.data === 1) { pl.setVolume(0); } else if (e.data === 2) pl.playVideo(); } } });
   }
 };
 const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
