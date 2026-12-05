@@ -394,6 +394,51 @@ def chart_numbers(pls):
     return out
 
 
+def saturday_segments(lists, songs):
+    """Saturday mornings: where each part starts (owner, 5 Dec 2026), found by matching songs to the week's repeats:
+    Charts (that week's Thursday Charts, or the first 20 songs of the last two Saturdays: Thursday Charts began mid-2024), The VAULT (up to the Like A Version clip),
+    Classic Like A Version (the "(On triple j's Like A Version)" clip), Best New Music Videos (that week's New Music
+    shows), then the guest programmer / tribute preview (that Saturday night's show). The charts count down to #1, so
+    the last 10 chart songs are 10..1 (owner checked 5 Dec 2026: Tame Impala "Dracula" was 10).
+    Returns {list index: (segments [[pos, name]], top10 [[pos, n]])}."""
+    day = lambda n: datetime.date(n // 10000, n // 100 % 100, n % 100)
+    num = lambda x: int(x.strftime("%Y%m%d"))
+    by = collections.defaultdict(list)
+    for l in lists:
+        by[l[0]].append(l)
+    def ids(days, test):
+        return {i for x in days for l in by.get(num(x), []) if test(l) for i in l[3]}
+    out, prev = {}, []
+    for li, l in enumerate(lists):
+        if "Saturday morning" not in l[1]:
+            continue
+        D, tr = day(l[0]), l[3]
+        week = [D + datetime.timedelta(days=k) for k in range(-6, 4)]
+        lav = next((k for k, i in enumerate(tr) if re.search(r"(?i)like a version", songs[i][1])), -1)
+        if lav < 1:
+            continue
+        charts = ids(week, lambda x: re.match(r"(?i)charts\b", x[4] or "") and not x[5]) | {i for c in prev[-2:] for i in c}
+        newm = ids(week, lambda x: re.search(r"(?i)new music", x[4] or "") and "Saturday morning" not in x[1])
+        night = ids([D], lambda x: "Saturday night" in x[1] and "ABC TV" in x[1])
+        lastc = max([k for k in range(lav) if tr[k] in charts] or [-1])
+        if lastc >= 18:   # a normal week has 13-17 chart songs; more means a special morning (a Top 50 etc.): not split
+            lastc = -2
+        segs = []
+        if lastc >= 0:
+            segs.append([0, "charts"])
+        if -1 <= lastc < lav - 1:
+            segs.append([lastc + 1, "vault"])
+        segs += [[lav, "lav"], [lav + 1, "new"]]
+        g = next((k for k in range(lav + 1, len(tr) - 1) if tr[k] in night and tr[k] not in newm
+                  and tr[k + 1] in night), None)
+        if g:
+            segs.append([g, "guest"])
+        top = [[k, lastc + 1 - k] for k in range(max(0, lastc - 9), lastc + 1)] if lastc >= 10 else []
+        prev.append(tr[:20])   # charts repeat week to week; the Vault's theme changes every week
+        out[li] = (segs, top)
+    return out
+
+
 def build(d, out_dir=ROOT):
     today = today_au()
     pls = sorted([p for p in corrected(d["playlists"]) if p["date"] <= today], key=lambda p: (p["date"], p.get("url") or ""))
@@ -514,6 +559,14 @@ def build(d, out_dir=ROOT):
                      + ([ranks[pi] or 0] if ranks[pi] or p.get("credit") else [])
                      + ([p["credit"]] if p.get("credit") else []))   # [7]: "Episode discovered by ..." for a recovered night
     lists.sort(key=lambda x: (x[0], x[1]))
+    for li, (segs, top) in saturday_segments(lists, songs).items():   # [8]: Saturday morning segments; top 10 as chart numbers
+        l = lists[li]
+        while len(l) < 8:
+            l.append(0)
+        have = {r[0] for r in (l[6] or [])}
+        if top and not have:
+            l[6] = top
+        l.append(segs)
 
     # upcoming: posted by the ABC but not aired yet; rows carry their own text + song id (they don't count as plays)
     upcoming = []
