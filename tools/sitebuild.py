@@ -400,6 +400,13 @@ try:   # ARIA Singles Chart #1 by chart date (Monday): data/aria_number_ones.jso
 except (OSError, ValueError, KeyError):
     ARIA_ONES = {}
 _ARIA_DATES = sorted(ARIA_ONES)
+# the Classic Like A Version clip's tag, typos included ("Like A Verison", 1 Aug 2026)
+LAV = re.compile(r"(?i)like a ver(?:si|is)on")
+try:   # corrections.json "segments": {"YYYYMMDD": [[pos, name], ...]} for Saturday mornings no rule gets right
+    with open(os.path.join(ROOT, "data", "corrections.json"), encoding="utf-8") as _fh:
+        SEG_FIX = {int(k): v for k, v in json.load(_fh).get("segments", {}).items() if k.isdigit()}
+except (OSError, ValueError):
+    SEG_FIX = {}
 _n1 = lambda t: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", t.lower()).split("(")[0])
 
 
@@ -411,7 +418,7 @@ def _n1_date(d, back):
     return _ARIA_DATES[i] if i >= 0 and want[:4] >= _ARIA_DATES[0][:4] else None
 
 
-def saturday_segments(lists, songs):
+def saturday_segments(lists, songs, artists):
     """Saturday mornings: where each part starts (owner, 5 Dec 2026), found by matching songs to the week's repeats:
     Charts (that week's Thursday Charts, or the first 20 songs of the last two Saturdays: Thursday Charts began mid-2024), The VAULT (up to the Like A Version clip),
     Classic Like A Version (the "(On triple j's Like A Version)" clip), Best New Music Videos (that week's New Music
@@ -436,7 +443,7 @@ def saturday_segments(lists, songs):
         lav = -1   # the Like A Version clip: found below, once the chart songs are known
         charts = ids(week, lambda x: re.fullmatch(r"(?i)\s*charts\s*", x[4] or "") and not x[5]) | {i for c in prev[-2:] for i in c}   # pure chart shows only (not "Charts, New Music Videos")
         if sat:   # the clip is the first Like A Version song that isn't a chart song (a charting cover: The Wiggles, 2022)
-            lav = next((k for k, i in enumerate(tr) if re.search(r"(?i)like a version", songs[i][1]) and i not in charts), -1)
+            lav = next((k for k, i in enumerate(tr) if LAV.search(songs[i][1]) and i not in charts), -1)
         # the chart block: the opening run of chart songs (new entries at the top, or one or two in the middle, may be
         # missing from last week's charts). 2019 blocks ran ~34 songs (Top 40 era), 2020s ~15.
         lastc, miss = -1, 0
@@ -469,16 +476,40 @@ def saturday_segments(lists, songs):
                 out[li] = ([], [[k, lastc + 1 - k] for k in range(lastc - 9, lastc + 1)])
             continue
         segs = [[0, "charts"]] if lastc >= 0 else []
+        newm = ids(week, lambda x: re.search(r"(?i)new music", x[4] or "") and "Saturday morning" not in x[1])
+        night = ids([D], lambda x: "Saturday night" in x[1] and "ABC TV" in x[1])
+        # where the music after the charts starts (no charts that morning: from the first song, when the title names the VAULT)
+        sp = l[4] or ""
+        c0 = lastc + 1 if lastc >= -1 else 0 if re.search(r"(?i)\bvault\b", sp) else -1
+        # a tribute straight after the charts (Dolly Parton, 29 Aug 2026): the run of that artist's songs
+        trib = None
+        tw = re.search(r"(?i)([^,]+?)\s+(?:tribute|vale)\b", sp)
+        if tw and c0 >= 0 and sat:
+            who, k = tw.group(1).strip().lower(), c0
+            while k < len(tr) and who in artists[songs[tr[k]][0]].lower():
+                k += 1
+            if k - c0 >= 3:
+                trib, c0 = [c0, "tribute"], k
         if lav > 0:
-            newm = ids(week, lambda x: re.search(r"(?i)new music", x[4] or "") and "Saturday morning" not in x[1])
-            night = ids([D], lambda x: "Saturday night" in x[1] and "ABC TV" in x[1])
-            if -1 <= lastc < lav - 1:
-                segs.append([max(lastc, -1) + 1, "vault"])
-            segs += [[lav, "lav"], [lav + 1, "new"]]
-            g = next((k for k in range(lav + 1, len(tr) - 1) if tr[k] in night and tr[k] not in newm
+            nw = lav + 1
+        elif c0 >= 0 and (lastc >= 9 or lastc < 0) and re.search(r"(?i)new (release )?music", sp):   # no Like A Version clip: New Music starts at the first two new-music songs in a row
+            nw = next((k for k in range(c0, len(tr) - 1) if tr[k] in newm and tr[k + 1] in newm), -1)
+        else:
+            nw = -1
+        if nw > 0:
+            if trib:
+                segs.append(trib)
+            end = lav if lav > 0 else nw
+            if 0 <= c0 < end and (lav > 0 or re.search(r"(?i)\bvault\b", sp)):
+                segs.append([c0, "vault"])
+            if lav > 0:
+                segs.append([lav, "lav"])
+            segs.append([nw, "new"])
+            g = next((k for k in range(nw, len(tr) - 1) if tr[k] in night and tr[k] not in newm
                       and tr[k + 1] in night), None)
             if g:
                 segs.append([g, "guest"])
+        segs = SEG_FIX.get(l[0], segs)   # mornings no rule gets right (corrections.json "segments")
         top = [[k, lastc + 1 - k] for k in range(max(0, lastc - 9), lastc + 1)] if lastc >= 9 else []
         if segs or top:
             out[li] = (segs, top)
@@ -611,7 +642,7 @@ def build(d, out_dir=ROOT):
                 l.append(0)
             if not l[6]:
                 l[6] = [[k, len(l[3]) - k] for k in range(len(l[3]) - 10, len(l[3]))]
-    for li, (segs, top) in saturday_segments(lists, songs).items():   # [8]: Saturday morning segments; top 10 as chart numbers
+    for li, (segs, top) in saturday_segments(lists, songs, artists).items():   # [8]: Saturday morning segments; top 10 as chart numbers
         l = lists[li]
         while len(l) < 7:
             l.append(0)

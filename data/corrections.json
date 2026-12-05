@@ -1806,6 +1806,20 @@
  ],
  "rows": [
   {
+   "date": "2026-08-01",
+   "from": [
+    "TEENAGE DADS",
+    "Video Killed The Radio Star (On triple j's Like A Verison)",
+    "ABC"
+   ],
+   "to": [
+    "TEENAGE DADS",
+    "Video Killed The Radio Star (On triple j's Like A Version)",
+    "ABC"
+   ],
+   "why": "typo on the ABC page (Verison); owner asked to fix it 5 Dec 2026"
+  },
+  {
    "date": "1999-04-30",
    "from": [
     "Busta Rhymes featuring Janet Jackson Warner",
@@ -3622,5 +3636,9 @@
    ],
    "why": "owner's call (27 Nov 2026): a repeat - all 16 songs are from 2018-05-19 (Courtney Barnett guest programs Rage)"
   }
- ]
+ ],
+ "segments": {
+  "note": "Saturday mornings no rule gets right: date -> [[position in the running order (0 = first song), segment]], replacing what tools/sitebuild.py works out (broadcasts.json list field 8)",
+  "20260221": [[0, "charts"], [15, "vault"], [22, "new"], [38, "retro"]]
+ }
 }
