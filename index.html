@@ -2191,7 +2191,8 @@ ol.steps a { color: var(--accent) }
     }
     // build the YouTube player ahead of time (on its starting video, never played) so the first song starts fast
     function warm() { if (!P.yt && !P.stop) makeYT(); }
-    return { load, prepare, destroy, toggleFs, pause, warm };
+    const timeLeft = () => { const r = clipRange(); return r && P.begun ? r[1] - now() : Infinity; };   // seconds to the end of what's playing
+    return { load, prepare, destroy, toggleFs, pause, warm, timeLeft };
   }
 
   /* ---------- one song ---------- */
@@ -2449,16 +2450,18 @@ ol.steps a { color: var(--accent) }
   function nnlOccLoad() { if (!nnlOcc.done) { nnlOcc.done = true; for (const k of NNL_OCC) { const im = new Image(); im.src = `clips/nnl/occ/${String(k).padStart(4, "0")}.png`; nnlOcc[k] = im; } } }
 
   /* one window video, loaded beforehand and parked at its start point, already buffered (YouTube and Vimeo: started and
-     paused once), so it plays at once: rage's window goes straight into the video, never a picture or a loading screen
-     (owner, 5 Dec 2026). F.ready = parked and buffered. The placeholder picture is for segments with no video set. */
+     paused once), then started out of sight ~7 s before its panel shows (F.warm), aimed so it reaches its start point just
+     as the panel appears: YouTube shows its play/pause symbol for ~5 s whenever a video starts (owner, 6 Dec 2026, Edge),
+     so by then it's gone. F.ready = parked and buffered. The placeholder picture is for segments with no video set. */
   function nnlFootage(src, holder, after = Promise.resolve()) {   // after: the panel before it is ready (they load one at a time)
     const box = document.createElement("div"); box.className = "nf"; holder.appendChild(box);
     const F = { box, live: false, ready: false, gone: false };
     let done; F.readyP = new Promise(r => { done = r; });
     let rd = false; Object.defineProperty(F, "ready", { get: () => rd, set: v => { rd = v; if (v) done(); } });
+    const from = lead => Math.max(0, (src && src.start || 0) - lead);   // where to start so it's at its start point `lead` s later
     if (!src || src.kind === "img") {
       const img = document.createElement("img"); img.alt = ""; img.decoding = "async"; img.src = (src && src.thumb) || NNL_PLACEHOLDER;
-      box.appendChild(img); F.ready = F.moving = true; F.play = F.pause = F.destroy = () => {}; return F;
+      box.appendChild(img); F.ready = F.moving = true; F.warm = F.play = F.pause = F.destroy = () => {}; return F;
     }
     if (src.kind === "file") {
       const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto"; v.disablePictureInPicture = true;
@@ -2466,34 +2469,27 @@ ol.steps a { color: var(--accent) }
       v.addEventListener("canplaythrough", () => { F.ready = true; }, { once: true });
       v.addEventListener("playing", () => { if (F.live) F.moving = true; });
       box.appendChild(v);
-      F.play = () => { F.live = true; v.play().catch(() => {}); };
+      F.warm = lead => { if (F.live) return; F.live = true; if (lead > 0) v.currentTime = from(lead); v.play().catch(() => {}); };
       F.pause = () => { F.live = F.moving = false; v.pause(); };
       F.destroy = () => { F.gone = true; v.pause(); v.removeAttribute("src"); v.load(); };
     } else if (src.kind === "yt") {
-      /* bigger than the window and cropped, so YouTube's title bar and logo sit outside it. Never paused while it waits:
-         a pause and play again made YouTube put its play/pause symbol over the picture (owner, 6 Dec 2026). So it plays
-         muted out of sight from the moment it loads, going round its first 8 seconds (which stay loaded), and the guide
-         just jumps it to the start point when its panel comes */
+      // bigger than the window and cropped, so YouTube's title bar and logo sit outside it; set up like the song player
+      // (autoplay 0, muted and started through the API)
       const el = document.createElement("div"); box.appendChild(el);
-      let pl = null, loop = 0;
-      const t = () => { try { return pl.getCurrentTime() || 0; } catch { return 0; } };
+      let pl = null, primed = false;
       after.then(loadYT).then(YT => { if (F.gone) return; pl = new YT.Player(el, { videoId: src.id, width: 1056, height: 594, host: "https://www.youtube-nocookie.com",
-        // controls: 1, not 0: with 0 some YouTube players keep a pause symbol in the middle (owner's, 6 Dec 2026); its normal
-        // controls hide themselves after a few seconds without a mouse (and the window never gets one), the bar is cropped off
-        // set up like the song player (autoplay 0, no mute in the settings; muted and started through the API): YouTube's
-        // "autoplay muted" mode kept a pause button over the picture in Edge (owner, 6 Dec 2026)
         playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, cc_load_policy: 0, start: Math.floor(src.start) },
         events: {
-          onReady: e => { if (F.gone) return; e.target.mute(); try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); } catch {} e.target.playVideo();
-            loop = setInterval(() => { if (F.gone || F.live || !F.ready) return; if (t() > src.start + 8 || t() < src.start - 1) pl.seekTo(src.start, true); }, 400); },
+          onReady: e => { if (F.gone) return; e.target.mute(); try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); } catch {} e.target.playVideo(); },   // buffers; parked below
           onStateChange: e => { if (F.gone || F.done) return;
-            if (e.data === 1) { F.ready = true; if (F.live) F.moving = true; }
-            else if (e.data === 0 && !F.live) { pl.seekTo(src.start, true); pl.playVideo(); }
-            else if (e.data === 2 || e.data === 5 || e.data === -1) pl.playVideo(); },   // keeps playing, never left paused
+            if (e.data === 1 && !F.live && !primed) { primed = true; pl.pauseVideo(); pl.seekTo(src.start, true); }
+            else if (e.data === 2 && primed && !F.live) F.ready = true;
+            else if (e.data === 1 && F.live) F.moving = true;
+            else if (F.live && (e.data === 2 || e.data === 5 || e.data === -1)) pl.playVideo(); },
         } }); }).catch(() => {});
-      F.play = () => { if (F.live || !pl) return; F.live = true; try { pl.seekTo(src.start, true); pl.playVideo(); if (pl.getPlayerState() === 1) F.moving = true; } catch {} };
-      F.pause = () => { F.live = F.moving = false; F.done = true; clearInterval(loop); try { pl && pl.pauseVideo(); } catch {} };   // its panel is over (out of sight)
-      F.destroy = () => { F.gone = true; clearInterval(loop); try { pl && pl.destroy(); } catch {} };
+      F.warm = lead => { if (F.live || !pl) return; F.live = true; try { if (lead > 0) pl.seekTo(from(lead), true); pl.playVideo(); } catch {} };
+      F.pause = () => { F.live = F.moving = false; F.done = true; try { pl && pl.pauseVideo(); } catch {} };   // its panel is over (out of sight)
+      F.destroy = () => { F.gone = true; try { pl && pl.destroy(); } catch {} };
     } else if (src.kind === "vimeo") {
       const el = document.createElement("div"); box.appendChild(el);
       let pl = null, primed = false;
@@ -2501,11 +2497,21 @@ ol.steps a { color: var(--accent) }
         pl = new Vimeo.Player(el, { url: src.h ? `https://vimeo.com/${src.id}/${src.h}` : `https://vimeo.com/${src.id}`, muted: true, controls: false, autopause: false, dnt: true, playsinline: true, title: false, byline: false, portrait: false, width: 960, height: 540 });
         pl.on("playing", () => { if (F.live) F.moving = true; if (!F.live && !primed) { primed = true; pl.pause().then(() => pl.setCurrentTime(src.start)).then(() => { F.ready = true; if (F.live) pl.play().catch(() => {}); }).catch(() => {}); } });
         pl.ready().then(() => pl.setCurrentTime(src.start)).then(() => { if (!primed) return pl.play(); }).catch(() => {}); }).catch(() => {});
-      F.play = () => { F.live = true; if (pl) pl.play().catch(() => {}); };
+      F.warm = lead => { if (F.live) return; F.live = true; if (pl) (lead > 0 ? pl.setCurrentTime(from(lead)) : Promise.resolve()).then(() => pl.play()).catch(() => {}); };
       F.pause = () => { F.live = F.moving = false; if (pl) pl.pause().catch(() => {}); };
       F.destroy = () => { F.gone = true; try { pl && pl.destroy(); } catch {} };
     }
+    F.play = () => F.warm(0);
     return F;
+  }
+  /* start a guide's window videos ahead (out of sight): panel j shows `NNL_WARM` s after now plus its swap time, so it's
+     started that much before its start point. Called ~7 s before the song before the guide ends; at the latest when the
+     guide starts (then only the first panel's symbol can show) */
+  const NNL_WARM = 7;
+  function nnlWarm(me, lead0) {
+    if (!me || me.warmed || me.feet.length !== me.g.segs.length) return;
+    me.warmed = true;
+    me.feet.forEach((F, j) => F.warm(lead0 + (j ? me.T.swaps[j - 1] / me.T.fps : 0)));
   }
 
   // the guide layer, inside the broadcast player (so it goes fullscreen with it)
@@ -2558,6 +2564,7 @@ ol.steps a { color: var(--accent) }
     if (!G || G.g !== g || !G.ready || G.feet.length !== g.segs.length || G.feet.some(F => !F.ready)) return false;
     const L = G.L, bg = L.querySelector(".nnl-bg"), me = G;
     tv.player.pause();
+    nnlWarm(me, 0);   // not started ahead (a skip to the song before it): start them now, each aimed at its panel
     me.feet[0].play();   // the first window video starts first; the guide shows once it's moving, so it never shows still
     const t0 = performance.now();
     const go = () => {
@@ -2634,6 +2641,14 @@ ol.steps a { color: var(--accent) }
   }
   // the guide whose segment starts between items k and nk (items[0] = the titles, so song p is items[p + 1])
   const nnlBetween = (k, nk) => tv && tv.guides.find(g => g.item > k && g.item <= nk);
+  // ~7 s before the song before a guide ends: start its window videos out of sight (see nnlWarm)
+  setInterval(() => {
+    if (!tv || tv.guide || tv.sting || tv.inIntro || !G || G.warmed || G.on || !G.ready) return;
+    const k = tv.playable[tv.pos], nk = tv.playable[tv.pos + 1];
+    if (nk == null || nnlBetween(k, nk) !== G.g || G.feet.some(F => !F.ready)) return;
+    const left = tv.player.timeLeft();
+    if (left <= NNL_WARM + 0.3) nnlWarm(G, Math.max(0.5, left));
+  }, 250);
   // load the next guide early: up to 3 songs ahead (its window videos take ~20 s to get ready, and a viewer may skip songs)
   function nnlAhead() {
     if (!tv || !tv.guides.length) return;
