@@ -245,7 +245,7 @@ ol.tracks .tr.noart { grid-template-columns: 34px minmax(0, 1fr) auto }
 .player .nnl .nf { position: absolute; inset: 0; visibility: hidden }
 .player .nnl .nf.on { visibility: visible }
 .player .nnl .nf video, .player .nnl .nf img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; filter: none }
-.player .nnl .nf iframe { position: absolute; left: -196px; top: -60.5px; width: 960px; height: 540px; border: 0; pointer-events: none }   /* cropped: YouTube's title and logo fall outside */
+.player .nnl .nf iframe { position: absolute; left: -244px; top: -87.5px; width: 1056px; height: 594px; border: 0; pointer-events: none }   /* cropped: YouTube's title bar, logo and bottom overlays fall outside */
 .player .nnl .nf img { z-index: 1 }
 .player .nnl-lab { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none }
 /* side art: the picture rage put in the sides of a 4:3 video (Fruit Salad's fruit), in place of black bars; never over an ad */
@@ -2471,10 +2471,10 @@ ol.steps a { color: var(--accent) }
       // bigger than the window and cropped, so YouTube's title bar and logo sit outside it
       const el = document.createElement("div"); box.appendChild(el);
       let pl = null, primed = false;
-      loadYT().then(YT => { if (F.gone) return; pl = new YT.Player(el, { videoId: src.id, width: 960, height: 540, host: "https://www.youtube-nocookie.com",
-        playerVars: { autoplay: 0, mute: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3, fs: 0, start: Math.floor(src.start) },
+      loadYT().then(YT => { if (F.gone) return; pl = new YT.Player(el, { videoId: src.id, width: 1056, height: 594, host: "https://www.youtube-nocookie.com",
+        playerVars: { autoplay: 0, mute: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3, fs: 0, cc_load_policy: 0, start: Math.floor(src.start) },
         events: {
-          onReady: e => { if (F.gone) return; e.target.mute(); e.target.playVideo(); },   // buffers; parked again below
+          onReady: e => { if (F.gone) return; e.target.mute(); try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); } catch {} e.target.playVideo(); },   // no subtitles; buffers, parked again below
           onStateChange: e => { if (F.gone) return;
             if (e.data === 1 && !F.live && !primed) { primed = true; pl.pauseVideo(); pl.seekTo(src.start, true); }
             else if (e.data === 2 && primed && !F.live) F.ready = true;
@@ -2504,12 +2504,12 @@ ol.steps a { color: var(--accent) }
     const wrap = $("tv-player").querySelector(".player");
     let L = wrap.querySelector(".nnl");
     if (!L) {
-      wrap.insertAdjacentHTML("beforeend", `<div class="nnl prep" aria-hidden="true"><div class="nnl-st"><video class="nnl-bg" muted playsinline preload="auto" disablepictureinpicture></video><div class="nnl-win"><div class="nnl-clip"></div></div><canvas class="nnl-lab" width="1280" height="720"></canvas></div></div>`);
+      wrap.insertAdjacentHTML("beforeend", `<div class="nnl prep" aria-hidden="true"><div class="nnl-st"><video class="nnl-bg" playsinline preload="auto" disablepictureinpicture></video><div class="nnl-win"><div class="nnl-clip"></div></div><canvas class="nnl-lab" width="1280" height="720"></canvas></div></div>`);
       L = wrap.querySelector(".nnl");
       const fit = () => { const w = L.clientWidth, h = L.clientHeight; if (!w || !h) return; const s = Math.min(w / 1280, h / 720);
         L.firstElementChild.style.transform = `translate(${(w - 1280 * s) / 2}px, ${(h - 720 * s) / 2}px) scale(${s})`; };
       new ResizeObserver(fit).observe(L); fit();
-      L.addEventListener("click", () => { if (!G || !G.on) return; const bg = L.querySelector(".nnl-bg"); if (bg.paused) { bg.play().catch(() => {}); G.feet[G.pi]?.play(); } else { bg.pause(); G.feet.forEach(f => f.pause()); } });
+      // no pausing a guide, as on air (owner, 6 Dec 2026): a click does nothing
       L.addEventListener("dblclick", () => tv && tv.player.toggleFs());
       L.querySelector(".nnl-bg").addEventListener("ended", () => nnlFinish());
     }
@@ -2554,7 +2554,8 @@ ol.steps a { color: var(--accent) }
       me.on = true; me.t = 0; me.pi = -1; me.labKey = null;
       nnlDraw(me, 0, true);
       L.classList.remove("prep");
-      bg.currentTime = 0; bg.play().catch(() => {});
+      bg.muted = false; bg.currentTime = 0;   // with rage's own guide music (from the reference clips)
+      bg.play().catch(() => { bg.muted = true; bg.play().catch(() => {}); });   // a browser that won't start sound: at least the picture
       let n = 0;   // the player underneath stays paused (a video it was still starting could otherwise begin under the guide)
       const tick = (now, md) => { if (G !== me || !me.on) return; if (++n % 25 === 0 && tv) tv.player.pause(); nnlDraw(me, Math.round((md ? md.mediaTime : bg.currentTime) * me.T.fps)); loop(); };
       const loop = () => bg.requestVideoFrameCallback ? bg.requestVideoFrameCallback(tick) : requestAnimationFrame(() => tick(0, null));
