@@ -20,7 +20,10 @@ h1 { font-size: 20px; margin: 0 0 4px } p { color: var(--muted); margin: 0 0 16p
 <p>Click Start, then look at them between about 5 and 15 seconds later, with the mouse away from them. These play at volume 0 instead of muted, so you won't hear anything.</p>
 <p><button id="go" style="font:inherit;padding:8px 16px">Start G and H</button></p>
 <div class="grid" id="grid2"></div>
-<h1 style="margin-top:24px">New: I, J and K (size test)</h1>
+<h1 style="margin-top:24px">New: L (set up like the song player)</h1>
+<p>Starts by itself (muted). Look 5 to 15 seconds after the page loads, mouse away.</p>
+<div class="cell"><b>L</b><div class="win"><div class="in"><div id="pL"></div></div></div></div>
+<h1 style="margin-top:24px">I, J and K (size test)</h1>
 <p>These start by themselves (muted). I and J are bigger (not shrunk), K is small but built at its size instead of shrunk. Look 5 to 15 seconds after the page loads, mouse away.</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
  <div class="cell"><b>I</b><div style="position:relative;width:568px;height:419px;overflow:hidden;background:#000;border:6px solid #c9cacf"><div style="position:absolute;left:-244px;top:-87.5px"><div id="pI"></div></div></div></div>
@@ -60,6 +63,10 @@ for (const [k, w, h] of [["I", 1056, 594], ["J", 568, 419], ["K", 528, 297]]) {
   };
   const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { prev && prev(); go(); };
 }
+{ const go = () => { const pl = new YT.Player("pL", { videoId: ID, width: 1056, height: 594, host: "https://www.youtube-nocookie.com",
+    playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, cc_load_policy: 0, start: START },
+    events: { onReady: e => { e.target.mute(); e.target.playVideo(); }, onStateChange: e => { if (e.data === 2) pl.playVideo(); } } }); };
+  const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { prev && prev(); go(); }; }
 const V2 = [["G", "https://www.youtube-nocookie.com", 1], ["H", "https://www.youtube-nocookie.com", 0]];
 const grid2 = document.getElementById("grid2");
 for (const [k] of V2) grid2.insertAdjacentHTML("beforeend", `<div class="cell"><b>${k}</b><div class="win"><div class="in"><div id="p${k}"></div></div></div></div>`);

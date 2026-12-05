@@ -236,14 +236,14 @@ ol.tracks .tr.noart { grid-template-columns: 34px minmax(0, 1fr) auto }
 .player .poster { position: absolute; inset: 0; background: #000 center / contain no-repeat }
 /* rage's Now / Next / Later guide between Saturday segments: a 1280x720 stage scaled to fit, over the player */
 .player .nnl { position: absolute; inset: 0; z-index: 4; background: #000; overflow: hidden; cursor: pointer }
-.player .nnl.prep { opacity: 0; pointer-events: none; z-index: -2 }   /* loading behind the song before it */
+.player .nnl.prep { pointer-events: none; z-index: -2 }   /* loading behind the song before it: covered by it, not invisible (see .ytbox.behind) */
 .player .nnl-st { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; overflow: hidden; perspective: 599px; perspective-origin: 641.9px 360px }
 .player .nnl .nnl-bg { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; max-height: none; object-fit: fill; filter: none }
 .player .nnl-win { position: absolute; left: 101.5px; top: 133.5px; width: 602px; height: 453px; transform-origin: 301px 226.5px; box-sizing: border-box; background: #8e8e92;
   box-shadow: inset 0 0 0 2px #e9eaee, inset 0 0 0 4px #e0e2e6, inset 0 0 0 7px #d2d4d8, inset 0 0 0 10px #c0c2c6, inset 0 0 0 13px #aaabaf, inset 0 0 0 15px #95969a, inset 0 0 0 17px #7d7e82 }
 .player .nnl-clip { position: absolute; left: 17px; top: 17px; width: 568px; height: 419px; overflow: hidden; background: #000 }
-.player .nnl .nf { position: absolute; inset: 0; opacity: 0 }   /* not visibility: hidden: YouTube pauses itself when hidden, and showed its pause symbol on coming back */
-.player .nnl .nf.on { opacity: 1; z-index: 1 }
+.player .nnl .nf { position: absolute; inset: 0; z-index: 0 }   /* waiting panels: covered by the one on screen, not invisible (browsers freeze invisible YouTube frames, leaving its pause icon stuck) */
+.player .nnl .nf.on { z-index: 2; background: #000 }
 .player .nnl .nf video, .player .nnl .nf img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; filter: none }
 .player .nnl .nf iframe { position: absolute; left: -244px; top: -87.5px; width: 1056px; height: 594px; border: 0; pointer-events: none }   /* cropped: YouTube's title bar, logo and bottom overlays fall outside */
 .player .nnl .nf img { z-index: 1 }
@@ -2480,7 +2480,9 @@ ol.steps a { color: var(--accent) }
       after.then(loadYT).then(YT => { if (F.gone) return; pl = new YT.Player(el, { videoId: src.id, width: 1056, height: 594, host: "https://www.youtube-nocookie.com",
         // controls: 1, not 0: with 0 some YouTube players keep a pause symbol in the middle (owner's, 6 Dec 2026); its normal
         // controls hide themselves after a few seconds without a mouse (and the window never gets one), the bar is cropped off
-        playerVars: { autoplay: 1, mute: 1, controls: 1, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3, fs: 0, cc_load_policy: 0, start: Math.floor(src.start) },
+        // set up like the song player (autoplay 0, no mute in the settings; muted and started through the API): YouTube's
+        // "autoplay muted" mode kept a pause button over the picture in Edge (owner, 6 Dec 2026)
+        playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, cc_load_policy: 0, start: Math.floor(src.start) },
         events: {
           onReady: e => { if (F.gone) return; e.target.mute(); try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); } catch {} e.target.playVideo();
             loop = setInterval(() => { if (F.gone || F.live || !F.ready) return; if (t() > src.start + 8 || t() < src.start - 1) pl.seekTo(src.start, true); }, 400); },
