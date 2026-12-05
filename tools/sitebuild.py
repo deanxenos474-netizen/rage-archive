@@ -559,6 +559,12 @@ def build(d, out_dir=ROOT):
                      + ([ranks[pi] or 0] if ranks[pi] or p.get("credit") else [])
                      + ([p["credit"]] if p.get("credit") else []))   # [7]: "Episode discovered by ..." for a recovered night
     lists.sort(key=lambda x: (x[0], x[1]))
+    for l in lists:   # a plain chart show (Thursday "Charts", 11-20 songs) counts down to #1 too: its last 10 are 10..1
+        if not l[5] and 11 <= len(l[3]) <= 20 and re.match(r"(?i)^(the\s+)?(rage\s+)?(top \d+\s+)?(music video\s+)?charts?$", (l[4] or "").strip()):
+            while len(l) < 7:
+                l.append(0)
+            if not l[6]:
+                l[6] = [[k, len(l[3]) - k] for k in range(len(l[3]) - 10, len(l[3]))]
     for li, (segs, top) in saturday_segments(lists, songs).items():   # [8]: Saturday morning segments; top 10 as chart numbers
         l = lists[li]
         while len(l) < 8:
