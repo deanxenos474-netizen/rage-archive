@@ -1150,9 +1150,22 @@ ol.steps a { color: var(--accent) }
   /* a guest night's label can also name other segments ("The VAULT: …, Party Dozen guest program rage"): split it so each part gets its own tag.
      Pieces that don't name a segment ("Jack Johnson, Donavon Frankenreiter & G Love guest program") stay with the next one, or the last one at the end. */
   const SEG = /special|tribute|vault|on rage|charts|guest[- ]?program|programs? rage|best of|retro|hottest|month|countdown|live at/i;
+  // the ABC's regular parts of a night ("Charts", "The VAULT", "Best New Music Videos", "New Music Show"): titles keep
+  // them (owner, 5 Dec 2026); they are shown as plain words, without a Special / Guest programmer badge
+  const REGULAR = /^\s*(the\s+)?(best\s+)?(new\s+(music|releases?)(\s+(show|videos?))?|music\s+videos|charts?|vault|playlist)\s*$/i;
   const spParts = b => {
-    if (b.kind !== 2) return b.kind ? [[1, b.sp]] : [];
-    const tok = b.sp.split(/(,?\s+followed by\s+|,\s*)/), out = [];
+    if (!b.kind) return [];
+    const all = b.sp.split(/,\s*/);
+    if (!all.some(x => REGULAR.test(x)) || all.every(x => REGULAR.test(x))) return spPartsOf(b.kind, b.sp);
+    const out = []; let run = [];   // in the ABC's order: each regular part on its own, the rest split as before
+    const flush = () => { if (run.length) out.push(...spPartsOf(b.kind, run.join(", "))); run = []; };
+    for (const x of all) if (REGULAR.test(x)) { flush(); out.push([0, x]); } else run.push(x);
+    flush();
+    return out;
+  };
+  const spPartsOf = (kind, sp) => {
+    if (kind !== 2) return [[1, sp]];
+    const tok = sp.split(/(,?\s+followed by\s+|,\s*)/), out = [];
     let buf = "", lead = "";
     for (let i = 0; i < tok.length; i += 2) {
       const sep = i ? tok[i - 1] : "";
@@ -1166,8 +1179,8 @@ ol.steps a { color: var(--accent) }
     return out.map(t => [/guest[- ]?program|\bprograms? rage\b/i.test(t) ? 2 : 1, t]);
   };
   const spLabel = k => k === 2 ? "Guest programmer" : "Special";
-  const spText = b => spParts(b).map(([k, t]) => `${spLabel(k)}: ${t}`).join(" · ");
-  const spHTML = b => b.kind ? spParts(b).map(([k, t]) => `<span class="sp-part"><span class="badge${k === 2 ? " guest" : ""}">${spLabel(k)}</span>${esc(t)}</span>`).join(" ") + `<small>${esc(b.title || "Playlist")}</small>`
+  const spText = b => spParts(b).map(([k, t]) => k ? `${spLabel(k)}: ${t}` : t).join(" · ");
+  const spHTML = b => b.kind ? spParts(b).map(([k, t]) => `<span class="sp-part">${k ? `<span class="badge${k === 2 ? " guest" : ""}">${spLabel(k)}</span>` : ""}${esc(t)}</span>`).join(" ") + `<small>${esc(b.title || "Playlist")}</small>`
     : b.sp ? showTags(b) + `<small>${esc(b.title || "Playlist")}</small>` : esc(b.title || "Playlist");
   // a regular episode's tag: CHARTS / NEW MUSIC (like the SPECIAL tag), then its name
   const showTags = b => [isCharts(b) && ["charts", "Charts"], isNew(b) && ["newm", "New Music"]].filter(Boolean)
@@ -2216,7 +2229,8 @@ ol.steps a { color: var(--accent) }
     .then(d => { if (d) TRIBUTES = d.people.filter(p => p.card && p.born); });
   const TRIBUTE_WORD = /tribute|\bvale\b|remembers/i;
   function tributeCards(b, songs) {   // [{ at: song position, video, t }]
-    const sp = b.sp || "", alone = sp.split(/,|&|\+|\band\b/i).length === 1, out = [];
+    // titles keep the ABC's regular parts ("New Music Show, Liam Payne tribute"): they don't count as other parts here
+    const sp = b.sp || "", alone = sp.split(/,|&|\+|\band\b/i).filter(x => !REGULAR.test(x)).length === 1, out = [];
     for (const p of TRIBUTES) {
       try {
         if (!new RegExp(p.sp, "i").test(sp) || !(TRIBUTE_WORD.test(sp) || (p.also || []).includes(+b.date))) continue;
