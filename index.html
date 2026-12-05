@@ -237,6 +237,7 @@ ol.tracks .tr.noart { grid-template-columns: 34px minmax(0, 1fr) auto }
 /* rage's Now / Next / Later guide between Saturday segments: a 1280x720 stage scaled to fit, over the player */
 .player .nnl { position: absolute; inset: 0; z-index: 4; background: #000; overflow: hidden; cursor: pointer }
 .player .nnl.prep { pointer-events: none; z-index: -2 }   /* loading behind the song before it: covered by it, not invisible (see .ytbox.behind) */
+.player .nnl.prep::after { content: ""; position: absolute; inset: 0; background: #000; z-index: 9 }   /* and blacked out, or its edge showed round the song (owner, 6 Dec 2026) */
 .player .nnl-st { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; overflow: hidden; perspective: 599px; perspective-origin: 641.9px 360px }
 .player .nnl .nnl-bg { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; max-height: none; object-fit: fill; filter: none }
 .player .nnl-win { position: absolute; left: 101.5px; top: 133.5px; width: 602px; height: 453px; transform-origin: 301px 226.5px; box-sizing: border-box; background: #8e8e92;
@@ -245,7 +246,7 @@ ol.tracks .tr.noart { grid-template-columns: 34px minmax(0, 1fr) auto }
 .player .nnl .nf { position: absolute; inset: 0; z-index: 0 }   /* waiting panels: covered by the one on screen, not invisible (browsers freeze invisible YouTube frames, leaving its pause icon stuck) */
 .player .nnl .nf.on { z-index: 2; background: #000 }
 .player .nnl .nf video, .player .nnl .nf img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; filter: none }
-.player .nnl .nf iframe { position: absolute; left: -244px; top: -87.5px; width: 1056px; height: 594px; border: 0; pointer-events: none }   /* cropped: YouTube's title bar, logo and bottom overlays fall outside */
+.player .nnl .nf iframe { position: absolute; left: -88.5px; top: 0; width: 745px; height: 419px; border: 0; pointer-events: none }   /* the picture's full height, sides trimmed (it was blown up to hide YouTube's start-up title and buttons: owner found it far too zoomed in; they're gone by the time it shows now) */   /* cropped: YouTube's title bar, logo and bottom overlays fall outside */
 .player .nnl .nf img { z-index: 1 }
 .player .nnl-lab { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none }
 /* side art: the picture rage put in the sides of a 4:3 video (Fruit Salad's fruit), in place of black bars; never over an ad */
@@ -2477,7 +2478,7 @@ ol.steps a { color: var(--accent) }
       // (autoplay 0, muted and started through the API)
       const el = document.createElement("div"); box.appendChild(el);
       let pl = null, primed = false;
-      after.then(loadYT).then(YT => { if (F.gone) return; pl = new YT.Player(el, { videoId: src.id, width: 1056, height: 594, host: "https://www.youtube-nocookie.com",
+      after.then(loadYT).then(YT => { if (F.gone) return; pl = new YT.Player(el, { videoId: src.id, width: 745, height: 419, host: "https://www.youtube-nocookie.com",
         playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, cc_load_policy: 0, start: Math.floor(src.start) },
         events: {
           onReady: e => { if (F.gone) return; e.target.mute(); try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); } catch {} e.target.playVideo(); },   // buffers; parked below
@@ -2485,6 +2486,7 @@ ol.steps a { color: var(--accent) }
             if (e.data === 1 && !F.live && !primed) { primed = true; pl.pauseVideo(); pl.seekTo(src.start, true); }
             else if (e.data === 2 && primed && !F.live) F.ready = true;
             else if (e.data === 1 && F.live) F.moving = true;
+            if (e.data === 1) try { pl.unloadModule("captions"); pl.unloadModule("cc"); pl.setOption("captions", "track", {}); } catch {}   // a video whose uploader turned subtitles on: off again once it plays
             else if (F.live && (e.data === 2 || e.data === 5 || e.data === -1)) pl.playVideo(); },
         } }); }).catch(() => {});
       F.warm = lead => { if (F.live || !pl) return; F.live = true; try { if (lead > 0) pl.seekTo(from(lead), true); pl.playVideo(); } catch {} };
@@ -2494,7 +2496,7 @@ ol.steps a { color: var(--accent) }
       const el = document.createElement("div"); box.appendChild(el);
       let pl = null, primed = false;
       after.then(loadVM).then(Vimeo => { if (F.gone) return;
-        pl = new Vimeo.Player(el, { url: src.h ? `https://vimeo.com/${src.id}/${src.h}` : `https://vimeo.com/${src.id}`, muted: true, controls: false, autopause: false, dnt: true, playsinline: true, title: false, byline: false, portrait: false, width: 960, height: 540 });
+        pl = new Vimeo.Player(el, { url: src.h ? `https://vimeo.com/${src.id}/${src.h}` : `https://vimeo.com/${src.id}`, muted: true, controls: false, autopause: false, dnt: true, playsinline: true, title: false, byline: false, portrait: false, width: 745, height: 419 });
         pl.on("playing", () => { if (F.live) F.moving = true; if (!F.live && !primed) { primed = true; pl.pause().then(() => pl.setCurrentTime(src.start)).then(() => { F.ready = true; if (F.live) pl.play().catch(() => {}); }).catch(() => {}); } });
         pl.ready().then(() => pl.setCurrentTime(src.start)).then(() => { if (!primed) return pl.play(); }).catch(() => {}); }).catch(() => {});
       F.warm = lead => { if (F.live) return; F.live = true; if (pl) (lead > 0 ? pl.setCurrentTime(from(lead)) : Promise.resolve()).then(() => pl.play()).catch(() => {}); };
