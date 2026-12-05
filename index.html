@@ -1256,7 +1256,7 @@ ol.steps a { color: var(--accent) }
         const ov = all[nnlKey(b, pos)] || {}, it = items[map[pos]];
         return `<div class="nnlrow" data-nnl="${esc(nnlKey(b, pos))}"><b>${esc(NAMES[name] || name)}</b> <small>from song ${pos + 1}${it ? `: ${esc(it.a)} – ${esc(it.t)}` : ""}</small>
           <textarea rows="3" data-nl aria-label="Label lines" placeholder="${esc(nnlDefaultLines(b, name).join("\n"))}">${esc((ov.l || []).join("\n"))}</textarea>
-          <input type="url" data-nv aria-label="Window video link" placeholder="Window video link (default: the segment's first video)" value="${esc(ov.link || "")}">
+          <input type="url" data-nv aria-label="Window video link" placeholder="Window video link (default: the placeholder picture)" value="${esc(ov.link || "")}">
           <input type="number" data-ns min="0" step="0.1" aria-label="Start at (seconds)" placeholder="Start at (seconds)" value="${ov.start != null ? esc(String(ov.start)) : ""}">
           <input type="url" data-nt aria-label="Window picture link" placeholder="Picture while it loads (optional image link)" value="${esc(ov.thumb || "")}">
           <span class="nnlbtn"><button class="btn" data-nnl-save>Save</button>${all[nnlKey(b, pos)] ? '<button class="btn" data-nnl-clear>Back to default</button>' : ""}<small></small></span></div>`;
@@ -2393,22 +2393,18 @@ ol.steps a { color: var(--accent) }
     const u = safeLink(link);
     return u ? { kind: "file", url: u, start: st, thumb: "" } : null;
   }
-  // a panel's label and window video: the owner's edit, else the night's title and the segment's first song with a video
+  // the window while a segment has no guide video set: the owner's placeholder picture (5 Dec 2026)
+  const NNL_PLACEHOLDER = "https://cdn.iview.abc.net.au/thumbs/3600/lr/LR2609H_695de0a205d95.jpg";
+  // a panel's label and window: the owner's edit (label lines, a video link, a picture), else the night's title and the placeholder
   async function nnlPanel(b, seg) {
     const ov = effective("guides")[nnlKey(b, seg.pos)] || {};
     const lines = ov.l && ov.l.length ? ov.l : nnlDefaultLines(b, seg.name);
     let src = null;
     if (ov.link) src = await nnlSource(ov.link, ov.start).catch(() => null);
-    if (!src) {
-      const songs = itemsOf(b, false), map = nnlItemIndex(b);
-      for (let p = seg.pos; p < seg.end && !src; p++) {
-        const it = songs[map[p]], m = it && mediaFor(it.sid);
-        if (!m || !(m.yt || m.video)) continue;
-        const st = (+m.start || 0) + 15;   // rage shows footage from inside the video
-        src = m.yt ? { kind: "yt", id: m.yt, start: st, thumb: `https://i.ytimg.com/vi/${m.yt}/hqdefault.jpg` } : await nnlSource(m.video, st).catch(() => null);
-      }
-    }
-    if (src && ov.thumb && safeLink(ov.thumb)) src.thumb = safeLink(ov.thumb);
+    const pic = ov.thumb && safeLink(ov.thumb);
+    if (!src) src = { kind: "img", thumb: pic || NNL_PLACEHOLDER };
+    else if (pic) src.thumb = pic;
+    if (!src.thumb) src.thumb = NNL_PLACEHOLDER;   // shows until the video is really playing
     return { lines, src };
   }
   // running-order position -> index in itemsOf() (an entry that "also includes" another adds a line after it)
@@ -2427,7 +2423,7 @@ ol.steps a { color: var(--accent) }
     const F = { box, live: false, ready: false, gone: false };
     const img = document.createElement("img"); img.alt = ""; img.decoding = "async";
     const moving = () => { if (F.live) img.style.opacity = "0"; };
-    if (!src) { box.style.background = "#000"; F.play = F.pause = F.destroy = () => {}; return F; }
+    if (!src || src.kind === "img") { img.src = (src && src.thumb) || NNL_PLACEHOLDER; box.appendChild(img); F.ready = true; F.play = F.pause = F.destroy = () => {}; return F; }
     if (src.kind === "file") {
       const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto"; v.disablePictureInPicture = true;
       v.src = src.url + (src.start > 0 ? `#t=${src.start}` : "");
@@ -2740,7 +2736,8 @@ ol.steps a { color: var(--accent) }
     }
     const bt = e.target.closest("button[data-k]"); if (bt && !bt.disabled) play(tv.playable.indexOf(+bt.dataset.k), true); });
   $("tv-close").onclick = () => $("tv").close();
-  $("tv").addEventListener("close", () => { nnlStop(); if (tv) { tv.player.pause(); tv = null; } });   // the player is kept for the next broadcast
+  $("tv").addEventListener("close", () => { if ($("tv").open) return;   // closed and shown again before this ran: still watching
+    nnlStop(); if (tv) { tv.player.pause(); tv = null; } });   // the player is kept for the next broadcast
 
   /* ---------- edit mode: videos, covers, merges, publishing ---------- */
   const status = (msg, kind) => { $("ed-status").textContent = msg; $("ed-status").className = "status" + (kind ? " " + kind : ""); };
