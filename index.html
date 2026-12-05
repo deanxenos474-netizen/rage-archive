@@ -2272,9 +2272,11 @@ ol.steps a { color: var(--accent) }
     if (tv.inIntro) { const nx = introNext(tv.intros[tv.playable[tv.pos]], tv.inIntro); return nx ? play(tv.pos, true, false, nx) : play(tv.pos, true, true); }   // next part of the intro, or the song
     const it = tv.items[tv.playable[tv.pos]], nk = tv.playable[tv.pos + 1], nx = nk != null && tv.items[nk];
     if (it.bumper === "intro" && tv.cards.length && nx && !nx.bumper) { tv.card = 0; return playCard(); }
-    const vidNo = tv.playable.slice(0, tv.pos + 1).filter(j => !tv.items[j].bumper).length;
     // a segment ends between this song and the next one (also when the Like A Version clip itself has no video)
     const k = tv.playable[tv.pos], seam = tv.segEnds.some(e => e >= k && e < nk);
+    // the every-3rd count starts again after a long bumper, so a short one never follows it a song or two later
+    const last = Math.max(-1, ...tv.segEnds.filter(e => e < k));
+    const vidNo = tv.playable.slice(0, tv.pos + 1).filter(j => j > last && !tv.items[j].bumper).length;
     if (!it.bumper && nx && !nx.bumper && seam) playSting(nx, SEGMENT_BUMPER);
     else if (!it.bumper && nx && !nx.bumper && vidNo % STING_EVERY === 0) playSting(nx); else step(1);
   }
