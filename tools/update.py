@@ -4,7 +4,7 @@ Run by .github/workflows/update.yml. Standard library only.
 - Playlists that have aired are added to data/playlists.json.gz and counted as plays.
 - Playlists posted ahead of time are kept in "upcoming" and re-checked every run until they air.
 """
-import datetime, html, json, re, sys, time, urllib.error, urllib.request
+import datetime, html, json, os, re, sys, time, urllib.error, urllib.request
 
 import sitebuild
 
@@ -214,8 +214,37 @@ def latest_ids():
     return ids
 
 
+ARIA_ONES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "aria_number_ones.json")
+
+
+def aria_number_one():
+    """Add this week's ARIA #1 (by chart date) to data/aria_number_ones.json: the anchor sitebuild uses to find where
+    rage's chart countdown ends. Returns True when the file changed."""
+    status, _, page = get("https://www.aria.com.au/charts/singles-chart")
+    m = re.search(r'c-chart-item__rank">\s*<span>1</span>.*?c-chart-item__title">(.*?)</a>', page or "", re.S)
+    when = re.search(r"(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (20\d\d)", page or "")
+    if not m or not when:
+        return False
+    date = datetime.datetime.strptime(" ".join(when.groups()), "%d %B %Y").date().isoformat()
+    with open(ARIA_ONES, encoding="utf-8") as fh:
+        data = json.load(fh)
+    title = html.unescape(m.group(1)).strip()
+    if data["ones"].get(date) == title:
+        return False
+    data["ones"][date] = title
+    data["ones"] = dict(sorted(data["ones"].items()))
+    with open(ARIA_ONES, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, indent=1, ensure_ascii=False)
+    print("ARIA #1 for", date, "=", title)
+    return True
+
+
 def main():
     d = sitebuild.load()
+    try:
+        new_one = aria_number_one()
+    except Exception as e:   # never let the chart lookup stop the playlist update
+        print("ARIA chart not read:", e); new_one = False
     today = sitebuild.today_au()
     seen = set(d.get("abc_seen", []))
     upcoming = {p["abc_id"]: p for p in d.get("upcoming", [])}
@@ -244,7 +273,7 @@ def main():
     new_upcoming = sorted(upcoming.values(), key=lambda p: (p["date"], p["title"]))
     # something airing today moves an upcoming playlist into the counted ones, so check that too
     aired_now = any(p["date"] <= today for p in d.get("upcoming", []))
-    if not added and not aired_now and json.dumps(new_upcoming) == json.dumps(d.get("upcoming", [])) \
+    if not added and not aired_now and not new_one and json.dumps(new_upcoming) == json.dumps(d.get("upcoming", [])) \
             and sorted(seen) == d.get("abc_seen", []):
         print(f"checked {len(todo)} playlist pages: nothing new")
         return 0

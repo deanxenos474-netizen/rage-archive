@@ -394,6 +394,23 @@ def chart_numbers(pls):
     return out
 
 
+try:   # ARIA Singles Chart #1 by chart date (Monday): data/aria_number_ones.json, kept current by tools/update.py
+    with open(os.path.join(ROOT, "data", "aria_number_ones.json"), encoding="utf-8") as _fh:
+        ARIA_ONES = json.load(_fh)["ones"]
+except (OSError, ValueError, KeyError):
+    ARIA_ONES = {}
+_ARIA_DATES = sorted(ARIA_ONES)
+_n1 = lambda t: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", t.lower()).split("(")[0])
+
+
+def _n1_date(d, back):
+    """the latest ARIA chart date at least `back` days before d"""
+    want = (d - datetime.timedelta(days=back)).isoformat()
+    import bisect
+    i = bisect.bisect_right(_ARIA_DATES, want) - 1
+    return _ARIA_DATES[i] if i >= 0 and want[:4] >= _ARIA_DATES[0][:4] else None
+
+
 def saturday_segments(lists, songs):
     """Saturday mornings: where each part starts (owner, 5 Dec 2026), found by matching songs to the week's repeats:
     Charts (that week's Thursday Charts, or the first 20 songs of the last two Saturdays: Thursday Charts began mid-2024), The VAULT (up to the Like A Version clip),
@@ -436,6 +453,15 @@ def saturday_segments(lists, songs):
                 lastc = max(lastc, byclip)
         if lastc >= 45 or (not titled and lastc < 10):   # longer = a special morning (Top 50 etc.); untitled short runs aren't charts
             lastc = -2
+        # anchor on ARIA's #1 (charts dated 5 and 12 days before): the countdown ends on it when it's played within 3
+        # songs of the estimate. Before 2018 (no "Charts" titles) a countdown counts only when its last song is that #1.
+        n1 = {_n1(ARIA_ONES[c]) for c in (_n1_date(D, 5), _n1_date(D, 12)) if c}
+        if lastc >= 0 and n1:
+            near = [k for k in range(max(9, lastc - 3), min(len(tr), lastc + 4)) if _n1(songs[tr[k]][1]) in n1]
+            if near:
+                lastc = min(near, key=lambda k: abs(k - lastc))
+            elif l[0] < 20180101:
+                lastc = -2
         if sat:
             prev.append([tr[k] for k in range(lastc + 1)] if lastc >= 12 else tr[:40])   # charts repeat week to week
         if not sat:   # a repeat of the charts on another night (2019 Sunday "Charts, New Music Videos"): numbers only
