@@ -2451,9 +2451,11 @@ ol.steps a { color: var(--accent) }
   /* one window video, loaded beforehand and parked at its start point, already buffered (YouTube and Vimeo: started and
      paused once), so it plays at once: rage's window goes straight into the video, never a picture or a loading screen
      (owner, 5 Dec 2026). F.ready = parked and buffered. The placeholder picture is for segments with no video set. */
-  function nnlFootage(src, holder) {
+  function nnlFootage(src, holder, after = Promise.resolve()) {   // after: the panel before it is ready (they load one at a time)
     const box = document.createElement("div"); box.className = "nf"; holder.appendChild(box);
     const F = { box, live: false, ready: false, gone: false };
+    let done; F.readyP = new Promise(r => { done = r; });
+    let rd = false; Object.defineProperty(F, "ready", { get: () => rd, set: v => { rd = v; if (v) done(); } });
     if (!src || src.kind === "img") {
       const img = document.createElement("img"); img.alt = ""; img.decoding = "async"; img.src = (src && src.thumb) || NNL_PLACEHOLDER;
       box.appendChild(img); F.ready = F.moving = true; F.play = F.pause = F.destroy = () => {}; return F;
@@ -2475,7 +2477,7 @@ ol.steps a { color: var(--accent) }
       const el = document.createElement("div"); box.appendChild(el);
       let pl = null, loop = 0;
       const t = () => { try { return pl.getCurrentTime() || 0; } catch { return 0; } };
-      loadYT().then(YT => { if (F.gone) return; pl = new YT.Player(el, { videoId: src.id, width: 1056, height: 594, host: "https://www.youtube-nocookie.com",
+      after.then(loadYT).then(YT => { if (F.gone) return; pl = new YT.Player(el, { videoId: src.id, width: 1056, height: 594, host: "https://www.youtube-nocookie.com",
         // controls: 1, not 0: with 0 some YouTube players keep a pause symbol in the middle (owner's, 6 Dec 2026); its normal
         // controls hide themselves after a few seconds without a mouse (and the window never gets one), the bar is cropped off
         playerVars: { autoplay: 1, mute: 1, controls: 1, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3, fs: 0, cc_load_policy: 0, start: Math.floor(src.start) },
@@ -2493,7 +2495,7 @@ ol.steps a { color: var(--accent) }
     } else if (src.kind === "vimeo") {
       const el = document.createElement("div"); box.appendChild(el);
       let pl = null, primed = false;
-      loadVM().then(Vimeo => { if (F.gone) return;
+      after.then(loadVM).then(Vimeo => { if (F.gone) return;
         pl = new Vimeo.Player(el, { url: src.h ? `https://vimeo.com/${src.id}/${src.h}` : `https://vimeo.com/${src.id}`, muted: true, controls: false, autopause: false, dnt: true, playsinline: true, title: false, byline: false, portrait: false, width: 960, height: 540 });
         pl.on("playing", () => { if (F.live) F.moving = true; if (!F.live && !primed) { primed = true; pl.pause().then(() => pl.setCurrentTime(src.start)).then(() => { F.ready = true; if (F.live) pl.play().catch(() => {}); }).catch(() => {}); } });
         pl.ready().then(() => pl.setCurrentTime(src.start)).then(() => { if (!primed) return pl.play(); }).catch(() => {}); }).catch(() => {});
@@ -2543,7 +2545,9 @@ ol.steps a { color: var(--accent) }
     }).catch(() => {});
     Promise.all(g.segs.map((s, j) => nnlPanel(tv.b, g, j))).then(ps => {
       if (me.gone) return;
-      me.panels = ps; me.feet = ps.map(p => nnlFootage(p.src, clip));
+      me.panels = ps;
+      let prev = Promise.resolve();   // one window video at a time, so the song playing meanwhile isn't starved
+      me.feet = ps.map(p => { const F = nnlFootage(p.src, clip, prev); prev = Promise.race([F.readyP, new Promise(r => setTimeout(r, 15000))]); return F; });
       if (me.on) nnlDraw(me, me.t || 0, true);
     });
   }
@@ -2628,10 +2632,11 @@ ol.steps a { color: var(--accent) }
   }
   // the guide whose segment starts between items k and nk (items[0] = the titles, so song p is items[p + 1])
   const nnlBetween = (k, nk) => tv && tv.guides.find(g => g.item > k && g.item <= nk);
-  function nnlAhead() {   // load the guide coming up after the item now playing
+  // load the next guide early: up to 3 songs ahead (its window videos take ~20 s to get ready, and a viewer may skip songs)
+  function nnlAhead() {
     if (!tv || !tv.guides.length) return;
-    const k = tv.playable[tv.pos], nk = tv.playable[tv.pos + 1];
-    const g = nk != null && nnlBetween(k, nk);
+    const k = tv.playable[tv.pos], far = tv.playable[Math.min(tv.playable.length - 1, tv.pos + 3)];
+    const g = far != null && nnlBetween(k, far);
     if (g) nnlPrepare(g);
   }
   function playGuide(g) {
@@ -2699,10 +2704,7 @@ ol.steps a { color: var(--accent) }
     { const g = !it.bumper && nx && !nx.bumper && nnlBetween(k, nk);
       if (g && tv.skipGuide !== g) {
         if (nnlPlay(g)) return playGuide(g);
-        const me = tv, t0 = performance.now();   // still loading: wait up to 4 s on the last frame, then go on without it
-        const wait = () => { if (tv !== me || tv.pos !== me.pos) return; if (nnlPlay(g)) return playGuide(g);
-          if (performance.now() - t0 < 4000) return setTimeout(wait, 100); tv.skipGuide = g; afterEnd(); };
-        return setTimeout(wait, 100);
+        tv.skipGuide = g;   // not ready: straight on to the next song, no waiting screen (owner, 6 Dec 2026)
       } }
     // the every-3rd count starts again after a long bumper, so a short one never follows it a song or two later
     const last = Math.max(-1, ...tv.segEnds.filter(e => e < k), ...tv.guides.map(g => g.item - 1).filter(e => e < k));   // also counts again after a guide
