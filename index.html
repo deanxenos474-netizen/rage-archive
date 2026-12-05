@@ -2196,12 +2196,11 @@ ol.steps a { color: var(--accent) }
   };
   // rage's short station bumpers, played between songs after every 3rd video (not listed in the running order)
   const STINGS = ["clips/bumper1.mp4", "clips/bumper2.mp4"], STING_EVERY = 3;
-  // rage's long (41 s) bumper plays between Saturday morning segments (owner, 5 Dec 2026). Playlists don't mark the
-  // segments; the one sure seam is the end of Classic Like A Version (the "(On triple j's Like A Version)" clip),
-  // straight before the new music videos. It takes the place of the short bumper there.
+  // rage's long (41 s) bumper plays between Saturday morning segments (owner, 5 Dec 2026), in place of the short one.
+  // OFF for now: the owner is working out where each segment starts first (it briefly played after the Like A
+  // Version clip). segmentEnds() returns the seams (items index, items[0] = titles); none until those are known.
   const SEGMENT_BUMPER = "https://github.com/deanxenos474-netizen/rage-archive/releases/download/clips-bumpers/rage-extended-bumper.mp4";
-  const segmentEnds = (b, songs) => /saturday morning/i.test(b.title || "")
-    ? songs.map((it, p) => /like a version/i.test(it.t || "") ? p + 1 : -1).filter(k => k > 0) : [];   // items index (items[0] = titles)
+  const segmentEnds = (b, songs) => [];
   // rage's "SPECIAL" card (from the Vault): on a night billed as a special it plays straight after the opening titles,
   // like a bumper (not listed in the running order)
   const SPECIAL_CARD = "clips/Rage%20Special%20Logo.mp4";
