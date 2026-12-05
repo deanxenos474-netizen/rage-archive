@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-05T03:48:18.212Z",
+ "saved": "2026-12-05T13:53:20.962Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7629,5 +7629,27 @@
    "video": "https://github.com/deanxenos474-netizen/rage-archive/releases/download/clips-party-dozen/party-dozen-rage-scream.mp4"
   }
  },
- "charts": {}
+ "charts": {},
+ "guides": {
+  "b-20261107-1/g14": {
+   "p": [
+    {
+     "link": "https://www.youtube.com/watch?v=Z6VrKro8djw",
+     "start": 92
+    },
+    {
+     "link": "https://www.youtube.com/watch?v=mPQ7y6ZYPto",
+     "start": 220
+    },
+    {
+     "link": "https://www.youtube.com/watch?v=KebkA9IVos4",
+     "start": 123
+    },
+    {
+     "link": "https://github.com/deanxenos474-netizen/rage-archive/releases/download/clips/party-dozen-aint-nice-intro.mp4",
+     "start": 9
+    }
+   ]
+  }
+ }
 }
