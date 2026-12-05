@@ -733,6 +733,9 @@ ol.steps a { color: var(--accent) }
   const fold = s => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const sortKey = s => fold(s).replace(/^[^a-z0-9]+/, "");
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+  /* every clip file now sits in one GitHub release, "clips" (owner, 6 Dec 2026; they were in one release per show:
+     clips-party-dozen, clips-kasey-chambers...). Links saved before that are sent to the same file there */
+  const clipLink = u => typeof u === "string" ? u.replace(/(\/rage-archive\/releases\/download\/)clips-[a-z0-9-]+\//i, "$1clips/") : u;
   const safeLink = u => { try { const x = new URL(u); return x.protocol === "https:" || x.protocol === "http:" ? x.href : null; } catch { return null; } };
   // admin: logged in with the admin password (only shows the edit tools; publishing still needs the GitHub token)
   let admin = false;
@@ -1545,7 +1548,7 @@ ol.steps a { color: var(--accent) }
        onV(): a listener on both that only acts for the one playing */
     let [v, vs] = vids;
     const onV = (ev, f, o) => vids.forEach(el => el.addEventListener(ev, e => { if (el === v) f(e); }, o));
-    const fileUrl = m => m.video + (+m.start > 0 && !m.video.includes("#") ? "#t=" + +m.start : "");
+    const fileUrl = m => clipLink(m.video) + (+m.start > 0 && !m.video.includes("#") ? "#t=" + +m.start : "");
     const img = svg.querySelector("image"), capg = svg.querySelector(".capg"), l1 = svg.querySelector(".l1"), l2 = svg.querySelector(".l2"), l0 = svg.querySelector(".l0"), tfa = svg.querySelector(".tf"), tfg = svg.querySelector(".tfg");
     const P = { stop: false, raf: 0, iv: 0, yt: null, ytReady: false, kind: null, m: {}, L: 8.2, pending: null, noSpare: new Set() };
     const shield = wrap.querySelector(".shield"), poster = wrap.querySelector(".poster");
@@ -2292,7 +2295,7 @@ ol.steps a { color: var(--accent) }
   // rage's long (41 s) bumper plays between Saturday morning segments (owner, 5 Dec 2026), in place of the short one.
   // OFF for now: the owner is working out where each segment starts first (it briefly played after the Like A
   // Version clip). segmentEnds() returns the seams (items index, items[0] = titles); none until those are known.
-  const SEGMENT_BUMPER = "https://github.com/deanxenos474-netizen/rage-archive/releases/download/clips-bumpers/rage-extended-bumper.mp4";
+  const SEGMENT_BUMPER = "https://github.com/deanxenos474-netizen/rage-archive/releases/download/clips/rage-extended-bumper.mp4";
   const segmentEnds = (b, songs) => [];
   // rage's "SPECIAL" card (from the Vault): on a night billed as a special it plays straight after the opening titles,
   // like a bumper (not listed in the running order)
@@ -2419,7 +2422,7 @@ ol.steps a { color: var(--accent) }
       if (!file) return null;
       return { kind: "file", url: `https://archive.org/download/${ia[1]}/${file.split("/").map(encodeURIComponent).join("/")}`, start: st, thumb: `https://archive.org/services/img/${ia[1]}` };
     }
-    const u = safeLink(link);
+    const u = safeLink(clipLink(link));
     return u ? { kind: "file", url: u, start: st, thumb: "" } : null;
   }
   // the window while a segment has no guide video set: the owner's placeholder picture (5 Dec 2026)
