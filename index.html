@@ -736,6 +736,9 @@ ol.steps a { color: var(--accent) }
   /* every clip file now sits in one GitHub release, "clips" (owner, 6 Dec 2026; they were in one release per show:
      clips-party-dozen, clips-kasey-chambers...). Links saved before that are sent to the same file there */
   const clipLink = u => typeof u === "string" ? u.replace(/(\/rage-archive\/releases\/download\/)clips-[a-z0-9-]+\//i, "$1clips/") : u;
+  // the same for every old clip link in saved data (media.json, this browser's drafts), so the edit forms show the new
+  // address and the next Publish saves it
+  const clipLinks = o => { try { return JSON.parse(JSON.stringify(o).replace(/(\/rage-archive\/releases\/download\/)clips-[a-z0-9-]+\//gi, "$1clips/")); } catch { return o; } };
   const safeLink = u => { try { const x = new URL(u); return x.protocol === "https:" || x.protocol === "http:" ? x.href : null; } catch { return null; } };
   // admin: logged in with the admin password (only shows the edit tools; publishing still needs the GitHub token)
   let admin = false;
@@ -782,7 +785,7 @@ ol.steps a { color: var(--accent) }
   let published = emptyDrafts();
   let drafts = emptyDrafts();
   try {
-    const raw = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+    const raw = clipLinks(JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"));
     if (raw && (raw.media || raw.merges || raw.edits || raw.includes || raw.settings || raw.intros || raw.charts || raw.guides)) drafts = { media: raw.media || {}, merges: raw.merges || {}, edits: raw.edits || {}, includes: raw.includes || {}, settings: raw.settings || {}, intros: raw.intros || {}, charts: raw.charts || {}, guides: raw.guides || {} };
     else if (raw) drafts.media = raw;           // older format: just media
   } catch {}
@@ -3320,7 +3323,7 @@ ol.steps a { color: var(--accent) }
   const mediaP = Promise.all(mediaSources()).then(all => {
     const ok = all.filter(d => d && typeof d === "object" && d.media);
     if (!ok.length) { $("media-note").textContent = "Videos didn't load. Reload the page to try again."; return; }
-    const d = ok.reduce((best, x) => (x.saved || "") > (best.saved || "") ? x : best);   // newest publish (copies without a stamp count as oldest)
+    const d = clipLinks(ok.reduce((best, x) => (x.saved || "") > (best.saved || "") ? x : best));   // newest publish (copies without a stamp count as oldest); old clip links moved to the one "clips" release
     published = { media: d.media || {}, merges: d.merges || {}, edits: d.edits || {}, includes: d.includes || {}, settings: d.settings || {}, intros: d.intros || {}, charts: d.charts || {}, guides: d.guides || {} };
   });
   const songsP = fetch("songs.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
