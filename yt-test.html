@@ -11,7 +11,7 @@ h1 { font-size: 20px; margin: 0 0 4px } p { color: var(--muted); margin: 0 0 16p
 .win { position: relative; width: 284px; height: 209.5px; overflow: hidden; background: #000; border: 6px solid #c9cacf }
 .win .in { position: absolute; left: 0; top: 0; width: 568px; height: 419px; transform: scale(.5); transform-origin: 0 0; overflow: hidden }
 .win iframe { position: absolute; left: -244px; top: -87.5px; width: 1056px; height: 594px; border: 0; pointer-events: none }
-.win.scaled .in { transform: scale(.5) }
+.cell iframe { border: 0; display: block; pointer-events: none }
 </style></head><body>
 <h1>Guide window test</h1>
 <p>Each box is the guide window playing the same YouTube video (muted), with a different YouTube setting. Wait 10 seconds without moving the mouse over them, then note which letters show a pause symbol.</p>
@@ -20,6 +20,13 @@ h1 { font-size: 20px; margin: 0 0 4px } p { color: var(--muted); margin: 0 0 16p
 <p>Click Start, then look at them between about 5 and 15 seconds later, with the mouse away from them. These play at volume 0 instead of muted, so you won't hear anything.</p>
 <p><button id="go" style="font:inherit;padding:8px 16px">Start G and H</button></p>
 <div class="grid" id="grid2"></div>
+<h1 style="margin-top:24px">New: I, J and K (size test)</h1>
+<p>These start by themselves (muted). I and J are bigger (not shrunk), K is small but built at its size instead of shrunk. Look 5 to 15 seconds after the page loads, mouse away.</p>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+ <div class="cell"><b>I</b><div style="position:relative;width:568px;height:419px;overflow:hidden;background:#000;border:6px solid #c9cacf"><div style="position:absolute;left:-244px;top:-87.5px"><div id="pI"></div></div></div></div>
+ <div class="cell"><b>J</b><div style="position:relative;width:568px;height:419px;overflow:hidden;background:#000;border:6px solid #c9cacf"><div id="pJ"></div></div></div>
+ <div class="cell"><b>K</b><div style="position:relative;width:284px;height:209.5px;overflow:hidden;background:#000;border:6px solid #c9cacf"><div style="position:absolute;left:-122px;top:-43.75px"><div id="pK"></div></div></div></div>
+</div>
 <script>
 const ID = "mPQ7y6ZYPto", START = 220;
 const V = [
@@ -46,6 +53,13 @@ window.onYouTubeIframeAPIReady = () => {
         } } });
   }
 };
+for (const [k, w, h] of [["I", 1056, 594], ["J", 568, 419], ["K", 528, 297]]) {
+  const go = () => { const pl = new YT.Player("p" + k, { videoId: ID, width: w, height: h, host: "https://www.youtube-nocookie.com",
+    playerVars: { autoplay: 1, mute: 1, controls: 1, disablekb: 1, playsinline: 1, rel: 0, iv_load_policy: 3, fs: 0, cc_load_policy: 0, start: START },
+    events: { onReady: e => { e.target.mute(); e.target.playVideo(); }, onStateChange: e => { if (e.data === 2) pl.playVideo(); } } });
+  };
+  const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { prev && prev(); go(); };
+}
 const V2 = [["G", "https://www.youtube-nocookie.com", 1], ["H", "https://www.youtube-nocookie.com", 0]];
 const grid2 = document.getElementById("grid2");
 for (const [k] of V2) grid2.insertAdjacentHTML("beforeend", `<div class="cell"><b>${k}</b><div class="win"><div class="in"><div id="p${k}"></div></div></div></div>`);
