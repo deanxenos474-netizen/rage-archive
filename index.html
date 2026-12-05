@@ -2068,7 +2068,7 @@ ol.steps a { color: var(--accent) }
       if (e.data === 5 && P.playOnCue != null && P.playOnCue === P.loadNo) { P.playOnCue = null; clearTimeout(P.cueWait); if (!P.stop && P.want) ytPlay(); return; }   // cued: now press play
       if (e.data === 1 || e.data === 3) P.fresh = false;
       if (e.data === 3) P.sawBuf = true;
-      if (e.data === 1) { P.started = true; clearTimeout(P.swapSpin); setAd(false); try { if (P.yt.isMuted()) P.yt.unMute(); P.mutedByUs = false; } catch {} setPlaying(true); revealSoon(); problem(""); wrap.classList.remove("paused"); }
+      if (e.data === 1) { P.started = true; clearTimeout(P.swapSpin); setAd(false); try { if (P.yt.isMuted()) P.yt.unMute(); P.mutedByUs = false; if (!P.yt.faded && P.yt.getVolume() < 100) P.yt.setVolume(100); } catch {} /* full volume: YouTube remembers the last volume any of its players had */ setPlaying(true); revealSoon(); problem(""); wrap.classList.remove("paused"); }
       /* paused by YouTube itself. Loading the next video sends a stray "paused" for the old one: that isn't the
          viewer pausing, and taking it as one stopped ads being spotted (they ran hidden under the cover picture) */
       else if (e.data === 2) { if (P.fresh) return; const id = P.loadNo; setTimeout(() => {
