@@ -2490,9 +2490,7 @@ ol.steps a { color: var(--accent) }
             if (e.data === 1) try { pl.unloadModule("captions"); pl.unloadModule("cc"); pl.setOption("captions", "track", {}); } catch {}   // a video whose uploader turned subtitles on: off again once it plays
             else if (F.live && (e.data === 2 || e.data === 5 || e.data === -1)) pl.playVideo(); },
         } }); }).catch(() => {});
-      /* our loader: YouTube shows its centre play/pause button for ~5 s after every start (its 2026 player, no way to turn it
-         off), so the video is started out of sight `lead` s before its panel shows, from `lead` s before its start point:
-         it reaches the start point exactly as the panel appears, with the button already gone (owner, 6 Dec 2026) */
+      // starts the moment its panel shows, as before the hidden-start experiments (owner, 6 Dec 2026)
       F.warm = lead => { if (F.live || !pl) return; F.live = true; try { pl.seekTo(from(lead), true); pl.playVideo(); } catch {} };
       F.pause = () => { F.live = F.moving = false; F.done = true; try { pl && pl.pauseVideo(); } catch {} };   // its panel is over (out of sight)
       F.destroy = () => { F.gone = true; try { pl && pl.destroy(); } catch {} };
@@ -2510,16 +2508,6 @@ ol.steps a { color: var(--accent) }
     F.play = () => F.warm(0);
     return F;
   }
-  /* start a guide's window videos ahead (out of sight): panel j shows `NNL_WARM` s after now plus its swap time, so it's
-     started that much before its start point. Called ~7 s before the song before the guide ends; at the latest when the
-     guide starts (then only the first panel's symbol can show) */
-  const NNL_WARM = 7;
-  function nnlWarm(me, lead0) {
-    if (!me || me.warmed || me.feet.length !== me.g.segs.length) return;
-    me.warmed = true;
-    me.feet.forEach((F, j) => F.warm(lead0 + (j ? me.T.swaps[j - 1] / me.T.fps : 0)));
-  }
-
   // the guide layer, inside the broadcast player (so it goes fullscreen with it)
   let G = null;   // the guide loaded (prepared) or playing
   function nnlLayer() {
@@ -2570,7 +2558,6 @@ ol.steps a { color: var(--accent) }
     if (!G || G.g !== g || !G.ready || G.feet.length !== g.segs.length || G.feet.some(F => !F.ready)) return false;
     const L = G.L, bg = L.querySelector(".nnl-bg"), me = G;
     tv.player.pause();
-    nnlWarm(me, 0);   // not started ahead (a skip to the song before it): start them now, each aimed at its panel
     me.feet[0].play();   // the first window video starts first; the guide shows once it's moving, so it never shows still
     const t0 = performance.now();
     const go = () => {
@@ -2647,14 +2634,6 @@ ol.steps a { color: var(--accent) }
   }
   // the guide whose segment starts between items k and nk (items[0] = the titles, so song p is items[p + 1])
   const nnlBetween = (k, nk) => tv && tv.guides.find(g => g.item > k && g.item <= nk);
-  // ~7 s before the song before a guide ends: start its window videos out of sight (see nnlWarm)
-  setInterval(() => {
-    if (!tv || tv.guide || tv.sting || tv.inIntro || !G || G.on || G.warmed) return;
-    const k = tv.playable[tv.pos], nk = tv.playable[tv.pos + 1];
-    if (nk == null || nnlBetween(k, nk) !== G.g || G.feet.length !== G.g.segs.length) return;
-    const left = tv.player.timeLeft(); if (!Number.isFinite(left)) return;
-    if (!G.warmed && G.ready && left <= NNL_WARM + 0.3 && G.feet.every(F => F.ready)) nnlWarm(G, Math.max(0.5, left));
-  }, 250);
   // load the next guide early: up to 3 songs ahead (its window videos take ~20 s to get ready, and a viewer may skip songs)
   function nnlAhead() {
     if (!tv || !tv.guides.length) return;
