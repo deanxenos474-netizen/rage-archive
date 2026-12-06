@@ -509,6 +509,38 @@
    "title": "Monday night 30 July 2024 on ABC TV",
    "to": "2024-07-29",
    "why": "the title says Monday, which is 29 July 2024; ABC typed the wrong date number"
+  },
+  {
+   "date": "2015-04-05",
+   "url": "http://www.abc.net.au/rage/archive/s4201831.htm",
+   "title": "Saturday night 5 April 2015",
+   "to": "2015-04-04",
+   "why": "ABC title says Saturday night 5 April 2015 (5 April 2015 was a Sunday; weekday wins)",
+   "to_title": "Saturday night 4 April 2015"
+  },
+  {
+   "date": "2015-04-05",
+   "url": "http://www.abc.net.au/rage/archive/s4210172.htm",
+   "title": "Saturday morning 5 April 2015",
+   "to": "2015-04-04",
+   "why": "ABC title says Saturday morning 5 April 2015 (5 April 2015 was a Sunday; weekday wins)",
+   "to_title": "Saturday morning 4 April 2015"
+  },
+  {
+   "date": "2019-04-18",
+   "url": "https://www.abc.net.au/rage/playlist/friday-night-18-april-2019-on-abc/11030904",
+   "title": "Friday night 18 April 2019 on ABC",
+   "to": "2019-04-19",
+   "why": "ABC title says Friday night 18 April 2019 (18 April 2019 was a Thursday; Good Friday was the 19th)",
+   "to_title": "Friday night 19 April 2019 on ABC"
+  },
+  {
+   "date": "2020-08-29",
+   "url": "https://www.abc.net.au/rage/playlist/friday-night-29-august-2020-on-abc-1/12607144",
+   "title": "Friday night 29 August 2020 on ABC 1",
+   "to": "2020-08-28",
+   "why": "ABC title says Friday night 29 August 2020 (29 August 2020 was a Saturday; weekday wins)",
+   "to_title": "Friday night 28 August 2020 on ABC 1"
   }
  ],
  "add": [
@@ -3639,6 +3671,23 @@
  ],
  "segments": {
   "note": "Saturday mornings no rule gets right: date -> [[position in the running order (0 = first song), segment]], replacing what tools/sitebuild.py works out (broadcasts.json list field 8)",
-  "20260221": [[0, "charts"], [15, "vault"], [22, "new"], [38, "retro"]]
+  "20260221": [
+   [
+    0,
+    "charts"
+   ],
+   [
+    15,
+    "vault"
+   ],
+   [
+    22,
+    "new"
+   ],
+   [
+    38,
+    "retro"
+   ]
+  ]
  }
 }
