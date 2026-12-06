@@ -97,6 +97,7 @@ STYLED = [(re.compile(p, re.I), r) for p, r in [
     (r"\b300skullsandcounting\b", "300SkullsAndCounting"),
     (r"(?<![\w$])[s$]iggy rett[s$](?![\w$])", "$iggy Rett$"),
     (r"\b1 ?tbsp\b", "1tbsp"),
+    (r"\bjon hopkins\b", "Jon Hopkins"),   # "HAAi & JON HOPKINS": HAAi's small i stops the case fixer seeing the name as capitals
     # band names written in capitals (the listings often have them in capitals, so the case fixer lowered them)
     (r"\binxs\b", "INXS"),
     (r"\babba\b", "ABBA"),
