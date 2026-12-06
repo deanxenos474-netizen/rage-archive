@@ -619,7 +619,8 @@ def build(d, out_dir=ROOT):
             g = groups[k] = {"a": collections.Counter(), "t": collections.Counter(), "l": collections.Counter(),
                              "n": 0, "first": dt, "last": dt, "y": collections.Counter()}
         g["y"][int(dt[:4])] += 1
-        g["a"][styled(smart_case(a))] += 1
+        sa = styled(smart_case(a)); g["a"][sa] += 1
+        g.setdefault("al", {})[sa] = max(g.get("al", {}).get(sa, ""), dt)   # when each spelling was last listed
         g["t"][t] += 1
         if l:
             g["l"][l] += 1
@@ -630,7 +631,11 @@ def build(d, out_dir=ROOT):
     rows = []
     for gk, g in groups.items():
         pick = lambda c: (collections.Counter({k: v for k, v in c.items() if not MARK.search(k)}) or c).most_common(1)[0][0]
-        a = unmark(pick(g["a"]))
+        a = pick(g["a"])
+        amp = a.replace(" and ", " & ") if " and " in a else None   # the same name with "&": the ABC's later listings may credit it that way
+        if amp and amp in g["a"] and g["al"][amp] >= g["al"][a]:
+            a = amp   # the newest listing says "&" (NINAJIRACHI and DAINE in Feb 2026, & DAINE from Nov 2026): rage's caption shows "&" (owner, 6 Dec 2026)
+        a = unmark(a)
         clean = collections.Counter({k: v for k, v in g["t"].items() if not MARK.search(k)})
         t = (clean or g["t"]).most_common(1)[0][0]
         t = unmark(t.replace("\xa0", " "))
