@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-06T11:43:53.712Z",
+ "saved": "2026-12-06T11:51:55.268Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4454,6 +4454,14 @@
    "aspect": "3:2-in-16:9",
    "burned": true,
    "verified": true
+  },
+  "2d08be192096": {
+   "artist": "Gareth Liddiard",
+   "title": "Strange Tourist",
+   "yt": "ob3M9xe5AHQ",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/23/79/76/23797601-91a8-3633-5c8b-2ee9f867c675/887396432543.jpg/1500x1500bb-100.jpg",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -7288,6 +7296,12 @@
    "yr": 1980,
    "g": [
     "Rock"
+   ]
+  },
+  "2d08be192096": {
+   "yr": 2010,
+   "g": [
+    "Indie"
    ]
   }
  },
