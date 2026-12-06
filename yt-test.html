@@ -20,7 +20,11 @@ h1 { font-size: 20px; margin: 0 0 4px } p { color: var(--muted); margin: 0 0 16p
 <p>Click Start, then look at them between about 5 and 15 seconds later, with the mouse away from them. These play at volume 0 instead of muted, so you won't hear anything.</p>
 <p><button id="go" style="font:inherit;padding:8px 16px">Start G and H</button></p>
 <div class="grid" id="grid2"></div>
-<h1 style="margin-top:24px">NEWEST: V, W and X (player size)</h1>
+<h1 style="margin-top:24px">NEWEST: Y (jump while already playing)</h1>
+<p>Y starts by itself, muted. Wait 15 seconds, so its button is long gone. Then click Jump Y: it jumps to a different point while still playing. Watch the moment it jumps, mouse away: does the button or any YouTube text come back?</p>
+<p><button id="goY" style="font:inherit;padding:8px 16px">Jump Y</button></p>
+<div class="cell"><b>Y</b><div class="win"><div class="in"><div id="pY"></div></div></div></div>
+<h1 style="margin-top:24px">V, W and X (player size)</h1>
 <p>V is built 4 times bigger and shrunk, W 8 times bigger and shrunk, X tiny and blown up. Wait 5 seconds after loading, click Start, mouse away. Does the button show on any, and is it smaller on V or W?</p>
 <p><button id="goVWX" style="font:inherit;padding:8px 16px">Start V, W, X</button></p>
 <div style="display:flex;flex-wrap:wrap;gap:16px"><div class="cell"><b>V</b><div style="position:relative;width:568px;height:419px;overflow:hidden;background:#000;border:6px solid #c9cacf"><div style="position:absolute;left:-88.5px;top:0;transform:scale(0.25);transform-origin:0 0"><div id="pV"></div></div></div></div><div class="cell"><b>W</b><div style="position:relative;width:568px;height:419px;overflow:hidden;background:#000;border:6px solid #c9cacf"><div style="position:absolute;left:-88.5px;top:0;transform:scale(0.125);transform-origin:0 0"><div id="pW"></div></div></div></div><div class="cell"><b>X</b><div style="position:relative;width:568px;height:419px;overflow:hidden;background:#000;border:6px solid #c9cacf"><div style="position:absolute;left:-88.5px;top:0;transform:scale(3);transform-origin:0 0"><div id="pX"></div></div></div></div></div>
@@ -132,6 +136,12 @@ const P4 = {};
       playerVars: { autoplay: 0, mute: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, iv_load_policy: 3, cc_load_policy: 0, start: START },
       events: { onReady: e => e.target.mute(), onStateChange: e => { if (e.data === 2 && !P4[k].stop) P4[k].playVideo(); } } }); }; }
 document.getElementById("goVWX").onclick = () => { for (const pl of Object.values(P4)) { pl.mute(); pl.playVideo(); setTimeout(() => { try { pl.stop = 1; pl.pauseVideo(); } catch {} }, 20000); } };
+let plY = null;
+{ const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { prev && prev();
+  plY = new YT.Player("pY", { videoId: ID, width: 1056, height: 594, host: "https://www.youtube-nocookie.com",
+    playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, iv_load_policy: 3, cc_load_policy: 0, start: 60 },
+    events: { onReady: e => { e.target.mute(); e.target.playVideo(); }, onStateChange: e => { if (e.data === 2 || e.data === 0) plY.playVideo(); } } }); }; }
+document.getElementById("goY").onclick = () => { if (plY) { plY.mute(); plY.seekTo(START, true); } };
 const V2 = [["G", "https://www.youtube-nocookie.com", 1], ["H", "https://www.youtube-nocookie.com", 0]];
 const grid2 = document.getElementById("grid2");
 for (const [k] of V2) grid2.insertAdjacentHTML("beforeend", `<div class="cell"><b>${k}</b><div class="win"><div class="in"><div id="p${k}"></div></div></div></div>`);
