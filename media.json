@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-06T11:58:59.809Z",
+ "saved": "2026-12-06T12:03:18.608Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4479,6 +4479,14 @@
    "aspect": "2:1",
    "logoAt": 8,
    "verified": true
+  },
+  "b5783ce18776": {
+   "artist": "Nina Las Vegas ft. Swick",
+   "title": "Lucky Girl",
+   "yt": "gTn3BR5neA0",
+   "aspect": "4:3-in-16:9",
+   "logoAt": 16,
+   "verified": true
   }
  },
  "merges": {
@@ -7332,6 +7340,9 @@
    "g": [
     "Indie"
    ]
+  },
+  "b5783ce18776": {
+   "yr": 2018
   }
  },
  "includes": {
