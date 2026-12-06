@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-06T12:03:18.608Z",
+ "saved": "2026-12-06T12:04:10.141Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4484,6 +4484,7 @@
    "artist": "Nina Las Vegas ft. Swick",
    "title": "Lucky Girl",
    "yt": "gTn3BR5neA0",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b3/b1/41/b3b14140-6df7-03b4-990b-d84ab11d1a5f/196292949261.jpg/3000x3000bb-100.jpg",
    "aspect": "4:3-in-16:9",
    "logoAt": 16,
    "verified": true
@@ -7342,7 +7343,10 @@
    ]
   },
   "b5783ce18776": {
-   "yr": 2018
+   "yr": 2018,
+   "g": [
+    "Electronic"
+   ]
   }
  },
  "includes": {
