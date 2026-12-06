@@ -2315,7 +2315,16 @@ ol.steps a { color: var(--accent) }
   // by tools/memorial_card.py from data/tributes.json (laid out from the Molly Meldrum one rage aired). A show that is
   // only the tribute starts with it, straight after the titles (and the SPECIAL card); in a show with other parts
   // (two or three tributes, a guest programmer, the VAULT) it plays just before that person's first clip
-  const CARDS = { special: { video: SPECIAL_CARD, t: "Special" }, charts: { video: CHARTS_CARD, t: "Charts" } };
+  // rage's VAULT intro (owner's upload, 16 Nov 2026): a night that is the VAULT ("The VAULT: Stranger Things", "Vault Guest
+  // Programmer: Bluejuice (2010)") gets it after the titles; a Saturday morning with a VAULT segment, just before its first clip
+  const VAULT_CARD = "clips/Rage%20Vault%20Intro.mp4";
+  const CARDS = { special: { video: SPECIAL_CARD, t: "Special" }, charts: { video: CHARTS_CARD, t: "Charts" }, vault: { video: VAULT_CARD, t: "The VAULT" } };
+  function vaultCard(b) {   // { at: item position (0 = after the titles) } or null
+    if (!/\bvault\b/i.test(b.sp || "")) return null;
+    const seg = (b.segs || []).find(([, n]) => n === "vault");
+    if (seg && seg[0] > 0) return { at: nnlItemIndex(b)[seg[0]] };
+    return /^\s*(the\s+)?vault\b/i.test(b.sp) ? { at: 0 } : null;   // a night that starts with the VAULT
+  }
   let TRIBUTES = [];
   fetch("data/tributes.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null)
     .then(d => { if (d) TRIBUTES = d.people.filter(p => p.card && p.born); });
@@ -2679,13 +2688,15 @@ ol.steps a { color: var(--accent) }
     songs.forEach((it, p) => { const x = allIntros[introKey(b, p)]; if (x && x.sid === it.sid && (x.yt || x.video)) intros[p + 1] = x; });
     const tribs = tributeCards(b, songs);   // mid-broadcast: a card plays as that song's intro (unless it has one already); at the end, as the credits' intro
     for (const c of tribs) if (c.at > 0 && !intros[c.at + 1]) intros[c.at + 1] = { video: c.video, card: true, t: c.t };
+    const vc = up ? null : vaultCard(b);
+    if (vc && vc.at > 0 && !intros[vc.at + 1]) intros[vc.at + 1] = { video: VAULT_CARD, card: true, t: "The VAULT" };
     const playable = items.map((it, k) => canPlay(it) || intros[k] ? k : -1).filter(k => k >= 0);
     $("tv-title").textContent = b.sp || b.title || "Playlist";
     $("tv-sub").textContent = `${up ? "Upcoming · " : ""}${dow(b.date)} ${fmtDate(b.date)} · ${nv} of ${songs.length} songs have videos`;
-    $("tv-queue").innerHTML = items.map((it, k) => `<li><button data-k="${k}"${!it.bumper && it.kind === "clip" ? ' class="noart"' : ""}${canPlay(it) || intros[k] ? "" : " disabled"}>${tvThumb(it)}<span class="t"><span class="a">${esc(it.a)}</span><span class="s">${esc(it.t)}${intros[k] ? (intros[k].card ? " · after the In Memory Of card" : " · with intro") : ""}${canPlay(it) ? "" : " · no video yet"}</span></span></button></li>`).join("");
+    $("tv-queue").innerHTML = items.map((it, k) => `<li><button data-k="${k}"${!it.bumper && it.kind === "clip" ? ' class="noart"' : ""}${canPlay(it) || intros[k] ? "" : " disabled"}>${tvThumb(it)}<span class="t"><span class="a">${esc(it.a)}</span><span class="s">${esc(it.t)}${intros[k] ? (intros[k].card ? (intros[k].t === "The VAULT" ? " · after the VAULT card" : " · after the In Memory Of card") : " · with intro") : ""}${canPlay(it) ? "" : " · no video yet"}</span></span></button></li>`).join("");
     if (tv) tv.player.pause();
     nnlStop();
-    tv = { items, cards: [isSpecialNight(b) && CARDS.special, (isCharts(b) || hasPart(b, "charts")) && CARDS.charts,   /* also Saturday mornings: "Charts, The VAULT…, … guest programs rage" (owner, 5 Dec 2026) */ ...tribs.filter(c => c.at === 0)].filter(Boolean), card: 0, playable, nsongs: songs.length, nv, pos: 0, sting: false, nSting: 0, segEnds: segmentEnds(b, songs), intros, inIntro: false, player: tvPlayerGet(), b, guide: null,
+    tv = { items, cards: [isSpecialNight(b) && CARDS.special, (isCharts(b) || hasPart(b, "charts")) && CARDS.charts, vc && vc.at === 0 && CARDS.vault,   /* also Saturday mornings: "Charts, The VAULT…, … guest programs rage" (owner, 5 Dec 2026) */ ...tribs.filter(c => c.at === 0)].filter(Boolean), card: 0, playable, nsongs: songs.length, nv, pos: 0, sting: false, nSting: 0, segEnds: segmentEnds(b, songs), intros, inIntro: false, player: tvPlayerGet(), b, guide: null,
       guides: up ? [] : (() => { const map = nnlItemIndex(b); return nnlGuides(b).map(g => ({ ...g, item: map[g.at] + 1 })); })() };
     $("tv-fs").textContent = "⛶ Fullscreen";
     if (!$("tv").open) $("tv").showModal();
