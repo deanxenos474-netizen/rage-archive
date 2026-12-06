@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-06T11:55:24.868Z",
+ "saved": "2026-12-06T11:58:00.818Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4470,6 +4470,14 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ce/56/53/ce5653d3-2d25-77b6-fa58-068c672149e7/53898.jpg/3000x3000bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "6eb173ada40d": {
+   "artist": "The Last Dinner Party",
+   "title": "This Is The Killer Speaking",
+   "yt": "4T5nNmaTPEY",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2e/7e/0c/2e7e0c02-97c7-d224-73f9-b96c91810340/25UMGIM84354.rgb.jpg/3000x3000bb-100.jpg",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -7313,6 +7321,12 @@
    ]
   },
   "a4c45d348af2": {
+   "yr": 2025,
+   "g": [
+    "Indie"
+   ]
+  },
+  "6eb173ada40d": {
    "yr": 2025,
    "g": [
     "Indie"
