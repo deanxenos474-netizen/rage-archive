@@ -246,7 +246,7 @@ ol.tracks .tr.noart { grid-template-columns: 34px minmax(0, 1fr) auto }
 .player .nnl .nf { position: absolute; inset: 0; z-index: 0 }   /* waiting panels: covered by the one on screen, not invisible (browsers freeze invisible YouTube frames, leaving its pause icon stuck) */
 .player .nnl .nf.on { z-index: 2; background: #000 }
 .player .nnl .nf video, .player .nnl .nf img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-height: none; object-fit: cover; filter: none }
-.player .nnl .nf iframe { position: absolute; left: -244px; top: -87.5px; width: 1056px; height: 594px; border: 0; pointer-events: none }   /* cropped, as before the pause-button experiments: YouTube's title bar, logo and More videos fall outside */
+.player .nnl .nf iframe { position: absolute; left: -88.5px; top: 0; width: 745px; height: 419px; border: 0; pointer-events: none }   /* the whole picture height, sides trimmed to the window; no title or More videos: the player boots on another video first, like the song player */
 .player .nnl .nf img { z-index: 1 }
 .player .nnl-lab { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none }
 /* side art: the picture rage put in the sides of a 4:3 video (Fruit Salad's fruit), in place of black bars; never over an ad */
@@ -2477,12 +2477,13 @@ ol.steps a { color: var(--accent) }
       // bigger than the window and cropped, so YouTube's title bar and logo sit outside it; set up like the song player
       // (autoplay 0, muted and started through the API)
       const el = document.createElement("div"); box.appendChild(el);
-      let pl = null, primed = false;
-      after.then(loadYT).then(YT => { if (F.gone) return; pl = new YT.Player(el, { videoId: src.id, width: 1056, height: 594, host: "https://www.youtube-nocookie.com",
+      let pl = null, primed = false, booted = false;
+      after.then(loadYT).then(YT => { if (F.gone) return; pl = new YT.Player(el, { videoId: "ZzxKW6O8sNM", width: 745, height: 419, host: "https://www.youtube-nocookie.com",
         playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, cc_load_policy: 0, start: Math.floor(src.start) },
         events: {
-          onReady: e => { if (F.gone) return; e.target.mute(); try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); } catch {} e.target.playVideo(); },   // buffers; parked below
+          onReady: e => { if (F.gone) return; e.target.mute(); try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); } catch {} booted = true; e.target.cueVideoById({ videoId: src.id, startSeconds: src.start }); },   // the real video goes into a player booted on another one, as the song player does: YouTube then shows no title or More videos   // buffers; parked below
           onStateChange: e => { if (F.gone || F.done) return;
+            if (e.data === 5 && booted && !primed) { pl.playVideo(); return; }   // cued: start it once to buffer
             // loaded and parked: started once (buffers), paused at its start point until our loader starts it
             if (e.data === 1 && !F.live && !primed) { primed = true; pl.pauseVideo(); pl.seekTo(src.start, true); }
             else if (e.data === 2 && primed && !F.live) F.ready = true;
