@@ -20,7 +20,11 @@ h1 { font-size: 20px; margin: 0 0 4px } p { color: var(--muted); margin: 0 0 16p
 <p>Click Start, then look at them between about 5 and 15 seconds later, with the mouse away from them. These play at volume 0 instead of muted, so you won't hear anything.</p>
 <p><button id="go" style="font:inherit;padding:8px 16px">Start G and H</button></p>
 <div class="grid" id="grid2"></div>
-<h1 style="margin-top:24px">NEWEST: Q (video swapped in while the player is already running)</h1>
+<h1 style="margin-top:24px">NEWEST: R, S, T and U (YouTube's hidden player commands)</h1>
+<p>Wait 5 seconds after the page loads, then click Start. All four start at once, muted. Mouse away. Which letters show the pause button in the first 5 seconds?</p>
+<p><button id="goRSTU" style="font:inherit;padding:8px 16px">Start R, S, T, U</button></p>
+<div class="grid" id="grid3"></div>
+<h1 style="margin-top:24px">Q (video swapped in while the player is already running)</h1> (video swapped in while the player is already running)</h1>
 <p>Wait 10 seconds after the page loads (Q is running rage's intro in the background, you'll just see it playing). Then click Start Q: the box switches straight to the test video at its start time. Watch the moment it switches: does the pause button show?</p>
 <p><button id="goQ" style="font:inherit;padding:8px 16px">Start Q</button></p>
 <div class="cell"><b>Q</b><div class="win"><div class="in"><div id="pQ"></div></div></div></div>
@@ -102,6 +106,22 @@ let plQ = null;
     events: { onReady: e => { e.target.mute(); e.target.playVideo(); },
               onStateChange: e => { if (e.data === 2 || e.data === 0) plQ.playVideo(); } } }); }; }
 document.getElementById("goQ").onclick = () => { if (!plQ) return; plQ.mute(); plQ.loadVideoById({ videoId: ID, startSeconds: START }); };
+// R: hideVideoInfo spam; S: mutedAutoplay before play; T: both; U: preloadVideoById then loadVideoById
+const P3 = {};
+{ const g3 = document.getElementById("grid3");
+  for (const k of "RSTU") g3.insertAdjacentHTML("beforeend", `<div class="cell"><b>${k}</b><div class="win"><div class="in"><div id="p${k}"></div></div></div></div>`);
+  const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { prev && prev();
+    for (const k of "RSTU") P3[k] = new YT.Player("p" + k, { videoId: ID, width: 1056, height: 594, host: "https://www.youtube-nocookie.com",
+      playerVars: { autoplay: 0, mute: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, iv_load_policy: 3, cc_load_policy: 0, start: START },
+      events: { onReady: e => { e.target.mute(); if (k === "U") try { e.target.preloadVideoById(ID, START); } catch {} },
+                onStateChange: e => { if (e.data === 2 && !P3[k].stop) P3[k].playVideo(); } } }); }; }
+document.getElementById("goRSTU").onclick = () => {
+  for (const k of "RSTU") { const pl = P3[k]; if (!pl) continue; pl.mute();
+    if (k === "S" || k === "T") try { pl.mutedAutoplay(); } catch {}
+    if (k === "U") pl.loadVideoById({ videoId: ID, startSeconds: START }); else pl.playVideo();
+    if (k === "R" || k === "T") { const t0 = Date.now(); const iv = setInterval(() => { try { pl.hideVideoInfo(); } catch {} if (Date.now() - t0 > 7000) clearInterval(iv); }, 50); }
+    setTimeout(() => { try { pl.stop = 1; pl.pauseVideo(); } catch {} }, 20000); }
+};
 const V2 = [["G", "https://www.youtube-nocookie.com", 1], ["H", "https://www.youtube-nocookie.com", 0]];
 const grid2 = document.getElementById("grid2");
 for (const [k] of V2) grid2.insertAdjacentHTML("beforeend", `<div class="cell"><b>${k}</b><div class="win"><div class="in"><div id="p${k}"></div></div></div></div>`);
