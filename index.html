@@ -129,6 +129,8 @@ details.bc > summary:hover { background: var(--raise) }
 .sp-part:last-of-type { margin-right: 0 }
 .dates button.sp { border-color: var(--hot) }
 .bn { font: 400 12px var(--mono); color: var(--muted); white-space: nowrap }
+.bn .arch { display: block; margin-top: 3px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ok) }   /* a full recording exists (owner ticks it in edit mode) */
+.barch { display: flex; gap: 8px; align-items: center; margin: 8px 0; font-size: 13px }
 details.bc[open] > summary { background: var(--raise) }
 .bwatch { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 6px 4px; font: 400 12px var(--mono); color: var(--muted) }
 ol.tracks { list-style: none; margin: 0; padding: 4px 0 14px; counter-reset: tr }
@@ -625,6 +627,10 @@ ol.steps a { color: var(--accent) }
         <p>Playlists come from the ABC's rage website and RageAgain's archive. Only a few nights since 1998 aren't in either (for example Friday 18 May 2018 and Friday 27 December 2019). If you have a playlist (or a recording) of a night that's missing, send it in and we'll add it.</p>
       </details>
       <details>
+        <summary>What does "Archived" mean?</summary>
+        <p>When a broadcast is archived it means a full recording of this episode of rage exists and is archived safely in its entirety.</p>
+      </details>
+      <details>
         <summary>How often is the site updated?</summary>
         <p>New playlists are added automatically twice a day. Ones the ABC posts ahead of time show under Upcoming and count as plays once they air.</p>
       </details>
@@ -784,16 +790,16 @@ ol.steps a { color: var(--accent) }
 
   /* ---------- covers, videos and merges (media.json + edits) ---------- */
   const DRAFT_KEY = "rage-media-drafts", TOKEN_KEY = "rage-gh-token";
-  const emptyDrafts = () => ({ media: {}, merges: {}, edits: {}, includes: {}, settings: {}, intros: {}, charts: {}, guides: {} });
+  const emptyDrafts = () => ({ media: {}, merges: {}, edits: {}, includes: {}, settings: {}, intros: {}, charts: {}, guides: {}, archived: {} });
   let published = emptyDrafts();
   let drafts = emptyDrafts();
   try {
     const raw = clipLinks(JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"));
-    if (raw && (raw.media || raw.merges || raw.edits || raw.includes || raw.settings || raw.intros || raw.charts || raw.guides)) drafts = { media: raw.media || {}, merges: raw.merges || {}, edits: raw.edits || {}, includes: raw.includes || {}, settings: raw.settings || {}, intros: raw.intros || {}, charts: raw.charts || {}, guides: raw.guides || {} };
+    if (raw && (raw.media || raw.merges || raw.edits || raw.includes || raw.settings || raw.intros || raw.charts || raw.guides || raw.archived)) drafts = { media: raw.media || {}, merges: raw.merges || {}, edits: raw.edits || {}, includes: raw.includes || {}, settings: raw.settings || {}, intros: raw.intros || {}, charts: raw.charts || {}, guides: raw.guides || {}, archived: raw.archived || {} };
     else if (raw) drafts.media = raw;           // older format: just media
   } catch {}
   const saveDrafts = () => { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts)); } catch {} };
-  const nDrafts = () => Object.keys(drafts.media).length + Object.keys(drafts.merges).length + Object.keys(drafts.edits).length + Object.keys(drafts.includes).length + Object.keys(drafts.settings).length + Object.keys(drafts.intros).length + Object.keys(drafts.charts).length + Object.keys(drafts.guides).length;
+  const nDrafts = () => Object.keys(drafts.media).length + Object.keys(drafts.merges).length + Object.keys(drafts.edits).length + Object.keys(drafts.includes).length + Object.keys(drafts.settings).length + Object.keys(drafts.intros).length + Object.keys(drafts.charts).length + Object.keys(drafts.guides).length + Object.keys(drafts.archived).length;
   // published data, plus this browser's unpublished changes when logged in as admin
   const effective = kind => { const out = {}; for (const [k, v] of Object.entries({ ...published[kind], ...(admin ? drafts[kind] : {}) })) if (v) out[k] = v; return out; };
 
@@ -1242,7 +1248,7 @@ ol.steps a { color: var(--accent) }
 
   function summaryHTML(b, key, upcoming) {
     const [, m, d] = ymd(b.date);
-    return `<details class="bc" id="${key}" data-key="${key}"><summary><span class="bd"><b>${dow(b.date)}</b>${d} ${MONTHS[m-1]}</span><span class="bt">${spHTML(b)}</span><span class="bn">${upcoming ? b.rows.length : b.tr.length} songs</span></summary></details>`;
+    return `<details class="bc" id="${key}" data-key="${key}"><summary><span class="bd"><b>${dow(b.date)}</b>${d} ${MONTHS[m-1]}</span><span class="bt">${spHTML(b)}</span><span class="bn">${upcoming ? b.rows.length : b.tr.length} songs${!upcoming && effective("archived")[linkOf(b, false)] ? '<span class="arch" title="A full recording of this broadcast exists">Archived</span>' : ""}</span></summary></details>`;
   }
   function fillBroadcast(el) {
     if (el.dataset.filled) return;
@@ -1254,6 +1260,7 @@ ol.steps a { color: var(--accent) }
     const nv = items.filter(hasVideo).length;
     const ch = !up && admin ? effective("charts")[linkOf(b, false)] : null;
     const chartUI = !up && admin ? `<div class="bchart" data-chart="${linkOf(b, false)}"><span>Top 50 countdown: songs</span><input type="number" min="1" max="${items.length}" data-cf value="${ch ? ch.from : ""}" aria-label="First song of the countdown"><span>to</span><input type="number" min="1" max="${items.length}" data-ct value="${ch ? ch.to : ""}" aria-label="Last song of the countdown (No. 1)"><button class="btn" data-chart-save>Save</button>${ch ? '<button class="btn" data-chart-clear>Remove</button>' : ""}<small>The last song is No. 1. These songs get the "rage top fifty" logo and their number in the caption.</small></div>` : "";
+    const archUI = !up && admin ? `<label class="barch"><input type="checkbox" data-arch="${linkOf(b, false)}"${effective("archived")[linkOf(b, false)] ? " checked" : ""}> Archived: a full recording of this broadcast exists</label>` : "";
     const watch = `<div class="bwatch"><button class="btn primary" data-watch="${key}"${nv ? "" : " disabled"}>▶ Watch this broadcast</button><button class="btn" data-copy="${linkOf(b, up)}">Copy link</button><span>${nv ? `${nv} of ${items.length} have music videos` : "No music videos added for these songs yet"}</span></div>`;
     const lis = items.map(it => {
       const inner = `${thumbHTML(it.sid, it.a)}<span class="t"><span class="a">${it.rank ? `<span class="rank">${it.rank}.</span>` : ""}${esc(it.a)}${tagHTML(it.kind)}${it.i == null ? "" : vidTag(it.sid)}${isDebut(it) ? '<span class="tag debut">debut</span>' : ""}</span><span class="s">${esc(it.t)}${it.l ? ` <i>${esc(it.l)}</i>` : ""}</span></span><span class="n">${it.i == null ? "" : fmt(it.n) + "×"}</span>`;
@@ -1275,7 +1282,7 @@ ol.steps a { color: var(--accent) }
         }).join("")}<span class="nnlbtn"><button class="btn" data-nnl-save>Save this guide</button>${all[key] ? '<button class="btn" data-nnl-clear>Back to default</button>' : ""}<small></small></span></details>`;
       }).join("")}</div>`;
     }
-    el.insertAdjacentHTML("beforeend", `${watch}${chartUI}${guideUI}<ol class="tracks">${lis}</ol>${b.credit ? `<p class="src">Episode discovered by ${esc(b.credit)}</p>`   // a night the ABC never published, found in a recording
+    el.insertAdjacentHTML("beforeend", `${watch}${archUI}${chartUI}${guideUI}<ol class="tracks">${lis}</ol>${b.credit ? `<p class="src">Episode discovered by ${esc(b.credit)}</p>`   // a night the ABC never published, found in a recording
       : b.url ? `<p class="src">Original playlist: <a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.url.replace(/^https?:\/\//, ""))}</a></p>` : ""}`);
   }
   /* "debut": the song's first day on rage. Aired: the first date it's in any playlist (every playlist that day gets the tag,
@@ -1373,6 +1380,16 @@ ol.steps a { color: var(--accent) }
         saveDrafts(); refreshAll(); refreshOpenBroadcasts();
         const again = document.querySelector(`.nnlg[data-nnlg="${CSS.escape(open)}"]`);
         if (again) { again.open = true; again.querySelector(".nnlbtn small").textContent = "Saved. Click Publish to put it live."; }
+        return;
+      }
+      const ar = e.target.closest("input[data-arch]");
+      if (ar) {   // edit mode: tick when a full recording of this broadcast exists
+        const key = ar.dataset.arch;
+        if (ar.checked) drafts.archived[key] = true; else if (published.archived[key]) drafts.archived[key] = null; else delete drafts.archived[key];
+        saveDrafts(); updateBar();
+        const bn = ar.closest("details.bc").querySelector("summary .bn"), tag = bn.querySelector(".arch");
+        if (ar.checked && !tag) bn.insertAdjacentHTML("beforeend", '<span class="arch" title="A full recording of this broadcast exists">Archived</span>');
+        if (!ar.checked && tag) tag.remove();
         return;
       }
       const cs = e.target.closest("[data-chart-save], [data-chart-clear]");
@@ -3078,7 +3095,7 @@ ol.steps a { color: var(--accent) }
     $("edbar-n").textContent = n ? `${n} change${n === 1 ? "" : "s"} not published yet` : "Edit mode: open any song to fix its name, add a video or merge a duplicate";
     $("edbar-pub").disabled = !n; $("edbar-dl").disabled = !n; $("edbar-x").disabled = !n;
   }
-  const fileJSON = () => JSON.stringify({ saved: new Date().toISOString(), media: effective("media"), merges: effective("merges"), edits: effective("edits"), includes: effective("includes"), settings: effective("settings"), intros: effective("intros"), charts: effective("charts"), guides: effective("guides") }, null, 1);
+  const fileJSON = () => JSON.stringify({ saved: new Date().toISOString(), media: effective("media"), merges: effective("merges"), edits: effective("edits"), includes: effective("includes"), settings: effective("settings"), intros: effective("intros"), charts: effective("charts"), guides: effective("guides"), archived: effective("archived") }, null, 1);
   $("edbar-dl").onclick = () => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([fileJSON()], { type: "application/json" }));
@@ -3097,7 +3114,7 @@ ol.steps a { color: var(--accent) }
     return { owner: "deanxenos474-netizen", repo: "rage-archive" };
   }
   const b64 = str => { const bytes = new TextEncoder().encode(str); let bin = ""; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(bin); };
-  const PUB_KINDS = ["media", "merges", "edits", "includes", "settings", "intros", "charts", "guides"];
+  const PUB_KINDS = ["media", "merges", "edits", "includes", "settings", "intros", "charts", "guides", "archived"];
   /* publish = the newest media.json on GitHub with this browser's drafts on top, so changes published since this page
      was opened (from another browser, or made straight in the repository) are kept instead of being written over */
   let publishedNow = null;
@@ -3356,7 +3373,7 @@ ol.steps a { color: var(--accent) }
     const ok = all.filter(d => d && typeof d === "object" && d.media);
     if (!ok.length) { $("media-note").textContent = "Videos didn't load. Reload the page to try again."; return; }
     const d = clipLinks(ok.reduce((best, x) => (x.saved || "") > (best.saved || "") ? x : best));   // newest publish (copies without a stamp count as oldest); old clip links moved to the one "clips" release
-    published = { media: d.media || {}, merges: d.merges || {}, edits: d.edits || {}, includes: d.includes || {}, settings: d.settings || {}, intros: d.intros || {}, charts: d.charts || {}, guides: d.guides || {} };
+    published = { media: d.media || {}, merges: d.merges || {}, edits: d.edits || {}, includes: d.includes || {}, settings: d.settings || {}, intros: d.intros || {}, charts: d.charts || {}, guides: d.guides || {}, archived: d.archived || {} };
   });
   const songsP = fetch("songs.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
     const A = d.artists, L = d.labels;
