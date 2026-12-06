@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-06T11:58:00.818Z",
+ "saved": "2026-12-06T11:58:59.809Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4476,6 +4476,7 @@
    "title": "This Is The Killer Speaking",
    "yt": "4T5nNmaTPEY",
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/2e/7e/0c/2e7e0c02-97c7-d224-73f9-b96c91810340/25UMGIM84354.rgb.jpg/3000x3000bb-100.jpg",
+   "aspect": "2:1",
    "logoAt": 8,
    "verified": true
   }
