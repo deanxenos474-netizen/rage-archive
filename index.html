@@ -1491,7 +1491,7 @@ ol.steps a { color: var(--accent) }
     // 7 Nov 2026 at 20:55): sx 0.873 keeps each within ~2.3% of rage's width (rage's font isn't exactly this one, so no single
     // width fits all); 5px left and 1.9px up so the title starts flush with the artist line, as rage's does
     // 5 Dec 2026: that 5px move had also been applied to 4:3 and 3:2, where the title was already flush, leaving it
-    // ~5px (4:3) and ~2px (3:2) left of the artist (owner: Queen, Hammer To Fall); every layout now keeps title x = artist x + 0.2
+    // ~5px (4:3) and ~2px (3:2) left of the artist (owner: Queen, Hammer To Fall); every layout now keeps title x = artist x + 0.2 (2:1, 2.76:1 and 2.20:1 brought into line 6 Dec 2026)
     // 4:3 pillarboxed in today's 16:9 broadcast, measured 1 Dec 2026 off air (Daryl Braithwaite, You're My World
     // (Countdown, 1974), Molly Meldrum Tribute, 28 Nov 2026): rage uses its 16:9 logo and caption sizes, set inside the
     // picture. (The older measurement, from Led Zeppelin's Immigrant Song, was ~13% smaller with a relatively wide title.)
@@ -1518,11 +1518,11 @@ ol.steps a { color: var(--accent) }
     // a 2:1 picture letterboxed in 16:9 (60px bars top and bottom), measured from a real broadcast (Quadeca, The Hero
     // Never Dies, 6 Nov 2026): logo and caption the same sizes as 16:9, logo 22px higher, artist 23px, title 29px
     "2:1": { W: 1920, logo: { x: 180, y: 806, width: 486, height: 174 },
-              l1: { x: 193, y: 863, size: 77.1, sx: 0.79 },  l2: { x: 192.2, y: 933.4, size: 64.5, sx: 0.873 } },
+              l1: { x: 193, y: 863, size: 77.1, sx: 0.79 },  l2: { x: 193.2, y: 933.4, size: 64.5, sx: 0.873 } },
     "2.76:1": { W: 1920, logo: { x: 178.8, y: 687.5, width: 485.8, height: 178.8 },
-              l1: { x: 197, y: 747.6, size: 76.5, sx: 0.794 }, l2: { x: 197, y: 822.8, size: 58, sx: 0.92 } },
+              l1: { x: 197, y: 747.6, size: 76.5, sx: 0.794 }, l2: { x: 197.2, y: 822.8, size: 58, sx: 0.92 } },
     "2.20:1": { W: 1920, logo: { x: 185, y: 706, width: 531, height: 195 },
-              l1: { x: 186.5, y: 809.5, size: 80.5, sx: 0.82 }, l2: { x: 189, y: 893, size: 66.5, sx: 0.935 } },
+              l1: { x: 186.5, y: 809.5, size: 80.5, sx: 0.82 }, l2: { x: 186.7, y: 893, size: 66.5, sx: 0.935 } },
   };
   let ytReady = null;
   function loadYT() {
