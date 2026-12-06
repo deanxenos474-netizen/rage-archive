@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-06T13:30:06.621Z",
+ "saved": "2026-12-06T13:46:56.216Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4538,6 +4538,14 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/38/4a/dc/384adce9-952a-1b04-c5a0-2715cf8738c3/5054197521072.jpg/3000x3000bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "97df36b833c9": {
+   "artist": "Bluejuice",
+   "title": "Vitriol",
+   "yt": "f84eHHi8wBg",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/ae/76/11/mzi.knsymdzg.jpg/605x605bb-100.jpg",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -7432,6 +7440,12 @@
    "yr": 2022,
    "g": [
     "Pop"
+   ]
+  },
+  "97df36b833c9": {
+   "yr": 2007,
+   "g": [
+    "Electronic"
    ]
   }
  },
