@@ -2301,6 +2301,10 @@ ol.steps a { color: var(--accent) }
   // OFF for now: the owner is working out where each segment starts first (it briefly played after the Like A
   // Version clip). segmentEnds() returns the seams (items index, items[0] = titles); none until those are known.
   const SEGMENT_BUMPER = "https://github.com/deanxenos474-netizen/rage-archive/releases/download/clips/rage-extended-bumper.mp4";
+  /* rage's countdown number cards (10 down to 01, ~3 s each, the owner's off-air copies): one plays before each top-10 song of
+     a Charts countdown, in place of the usual bumper. Not for the old Top 50 look (rg) or nights before the Charts shows */
+  const chartCard = (b, it) => { const n = +it.rank; return n >= 1 && n <= 10 && b.date >= 20180101 && !(b.rg && b.rg.size)
+    ? `https://github.com/deanxenos474-netizen/rage-archive/releases/download/clips/rage-chart-${String(n).padStart(2, "0")}.mp4` : null; };
   const segmentEnds = (b, songs) => [];
   // rage's "SPECIAL" card (from the Vault): on a night billed as a special it plays straight after the opening titles,
   // like a bumper (not listed in the running order)
@@ -2712,7 +2716,9 @@ ol.steps a { color: var(--accent) }
     // the every-3rd count starts again after a long bumper, so a short one never follows it a song or two later
     const last = Math.max(-1, ...tv.segEnds.filter(e => e < k), ...tv.guides.map(g => g.item - 1).filter(e => e < k));   // also counts again after a guide
     const vidNo = tv.playable.slice(0, tv.pos + 1).filter(j => j > last && !tv.items[j].bumper).length;
-    if (!it.bumper && nx && !nx.bumper && seam) playSting(nx, SEGMENT_BUMPER);
+    const card = !it.bumper && nx && !nx.bumper && chartCard(tv.b, nx);
+    if (card) playSting(nx, card);
+    else if (!it.bumper && nx && !nx.bumper && seam) playSting(nx, SEGMENT_BUMPER);
     else if (!it.bumper && nx && !nx.bumper && vidNo % STING_EVERY === 0) playSting(nx); else step(1);
   }
   function playSting(nx, video) {
