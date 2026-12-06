@@ -1248,7 +1248,7 @@ ol.steps a { color: var(--accent) }
 
   function summaryHTML(b, key, upcoming) {
     const [, m, d] = ymd(b.date);
-    return `<details class="bc" id="${key}" data-key="${key}"><summary><span class="bd"><b>${dow(b.date)}</b>${d} ${MONTHS[m-1]}</span><span class="bt">${spHTML(b)}</span><span class="bn">${upcoming ? b.rows.length : b.tr.length} songs${!upcoming && effective("archived")[linkOf(b, false)] ? '<span class="arch" title="A full recording of this broadcast exists">Archived</span>' : ""}</span></summary></details>`;
+    return `<details class="bc" id="${key}" data-key="${key}"><summary><span class="bd"><b>${dow(b.date)}</b>${d} ${MONTHS[m-1]}</span><span class="bt">${spHTML(b)}</span><span class="bn">${upcoming ? b.rows.length : b.tr.reduce((n, i) => n + 1 + (includesOf.get(i) || []).length, 0)} songs${!upcoming && effective("archived")[linkOf(b, false)] ? '<span class="arch" title="A full recording of this broadcast exists">Archived</span>' : ""}</span></summary></details>`;
   }
   function fillBroadcast(el) {
     if (el.dataset.filled) return;
