@@ -97,7 +97,13 @@ STYLED = [(re.compile(p, re.I), r) for p, r in [
     (r"\b300skullsandcounting\b", "300SkullsAndCounting"),
     (r"(?<![\w$])[s$]iggy rett[s$](?![\w$])", "$iggy Rett$"),
     (r"\b1 ?tbsp\b", "1tbsp"),
-    (r"\bjon hopkins\b", "Jon Hopkins"),   # "HAAi & JON HOPKINS": HAAi's small i stops the case fixer seeing the name as capitals
+    (r"\bjon hopkins\b", "Jon Hopkins"),
+    (r"\bde la soul\b", "De La Soul"),
+    (r"\bms\. dynamite\b", "Ms. Dynamite"),
+    (r"\bmr hudson\b", "Mr Hudson"),
+    (r"\bno ?fx\b", "NOFX"),
+    (r"\bsitg\b", "SITG"),   # Splendour in the Grass
+    (r"\bmac demarco\b", "Mac DeMarco"),   # "HAAi & JON HOPKINS": HAAi's small i stops the case fixer seeing the name as capitals
     # band names written in capitals (the listings often have them in capitals, so the case fixer lowered them)
     (r"\binxs\b", "INXS"),
     (r"\babba\b", "ABBA"),
@@ -576,12 +582,29 @@ def build(d, out_dir=ROOT):
             k = 3 if w.startswith("Mac") else 2
             mcmap.setdefault(w.lower(), w[:k] + w[k:].capitalize() if w[k:].isupper() else w)
 
+    CAPW = re.compile(r"^[\"'(]?(?:Ma?c)?[A-Z][A-Z'.-]*[A-Z][A-Z'.)\",-]*$")   # a word in capitals ("JON", "McCORMACK", "(JUNO')")
+
     def smart_case(a):
         if not is_caps(a):
-            return a
+            # a mixed name with a run of two or more words still in capitals ("HAAi & JON HOPKINS", "Interviews - FOO
+            # FIGHTERS"): those words get the same treatment as an all-capitals name (owner, 6 Dec 2026)
+            ws = a.split(" ")
+            out, i = [], 0
+            while i < len(ws):
+                j = i
+                while j < len(ws) and CAPW.match(ws[j]):
+                    j += 1
+                if j - i >= 2:
+                    out.append(case_caps(" ".join(ws[i:j]))); i = j
+                else:
+                    out.append(ws[i]); i += 1
+            return " ".join(out)
         m = mixed.get(norm(a))
         if m:
             return m.most_common(1)[0][0]
+        return case_caps(a)
+
+    def case_caps(a):
         head, sep, tail = a.partition(" - ")   # "FOO FIGHTERS - Live from 'Skin And Bones' DVD": only the name changes
         if tail == tail.upper():   # "THE VINES - LIVE ON TRIPLE J TV": all of it is in capitals, so all of it changes
             head, sep, tail = a, "", ""
