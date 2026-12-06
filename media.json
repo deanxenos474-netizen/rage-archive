@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-06T13:07:35.889Z",
+ "saved": "2026-12-06T13:14:55.724Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4505,6 +4505,14 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/cf/bb/15/cfbb156a-0e70-6d39-bac7-3420a5ef289b/5400863072162.jpg/4000x4000bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "f2ac66a882a1": {
+   "artist": "Genesis Owusu",
+   "title": "DEATH CULT ZOMBIE",
+   "yt": "vFT7fZA3ybw",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/31/6e/cf/316ecf81-83aa-2da6-f65d-a2a1bdab4274/cover.jpg/3000x3000bb-100.jpg",
+   "logoAt": 14,
+   "verified": true
   }
  },
  "merges": {
@@ -7375,6 +7383,12 @@
    "yr": 2022,
    "g": [
     "Electronic"
+   ]
+  },
+  "f2ac66a882a1": {
+   "yr": 2026,
+   "g": [
+    "Indie"
    ]
   }
  },
