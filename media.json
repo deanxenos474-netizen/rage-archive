@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-07T13:48:56.715Z",
+ "saved": "2026-12-07T13:53:12.767Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4946,6 +4946,15 @@
    "logoAt": 8,
    "burned": true,
    "verified": true
+  },
+  "cce12fe3014a": {
+   "artist": "John Kennedy's Love Gone Wrong",
+   "title": "King Street",
+   "yt": "HMam76Djxns",
+   "cover": "https://i.discogs.com/EVgnypnBezgX1HV9hIif-N2iFYTjRHVTkMacWolJBYY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1NzQz/MDktMTMzNTg0MTg1/Ni5qcGVn.jpeg",
+   "aspect": "4:3-in-16:9",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -8120,6 +8129,12 @@
    "yr": 1992,
    "g": [
     "Pop"
+   ]
+  },
+  "cce12fe3014a": {
+   "yr": 1986,
+   "g": [
+    "Rock"
    ]
   }
  },
