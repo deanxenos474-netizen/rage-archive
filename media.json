@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-07T11:00:06.169Z",
+ "saved": "2026-12-07T11:05:03.636Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4815,6 +4815,15 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ec/37/58/ec375846-3889-84fc-ee36-34b6c8490fc1/mzi.yioohhut.tif/600x600bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "6364607e3344": {
+   "artist": "Wizz",
+   "title": "Umbral Soul",
+   "yt": "PB1s4j77BR8",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/53/37/19/5337193c-d23a-d8c4-b9c5-94f52103c80c/486853.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -7898,6 +7907,12 @@
    "yr": 2006,
    "g": [
     "Electronic"
+   ]
+  },
+  "6364607e3344": {
+   "yr": 2026,
+   "g": [
+    "Rock"
    ]
   }
  },
