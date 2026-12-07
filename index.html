@@ -1267,8 +1267,11 @@ ol.steps a { color: var(--accent) }
     const archBy = typeof arV === "string" && arV ? `<p class="src arby">Archived by ${esc(arV)}</p>` : "";
     // guest programmer intros: the owner marks each guest night "have" (✓) or "missing" (✗: viewers are asked for them)
     const giV = up ? undefined : effective("guestIntros")[linkOf(b, false)];
-    const giUI = !up && admin && /guest|program/i.test(b.sp || "") ? `<label class="barch">Guest programmer intros <select data-gi="${linkOf(b, false)}"><option value=""${giV == null ? " selected" : ""}>not set</option><option value="1"${giV === "have" ? " selected" : ""}>✓ we have them</option><option value="0"${giV === "missing" ? " selected" : ""}>✗ missing</option></select></label>` : "";
-    const giNote = giV === "missing" ? `<p class="ginote">The guest programmer segment of this broadcast is missing its intros. If you have them, <button class="alink" type="button" data-gi-send="${linkOf(b, false)}">let us know</button>.</p>` : "";
+    // default is "missing" (owner, 8 Dec 2026), except broadcasts that already have intros set up, which count as "have"
+    const isGuest = !up && /guest|program/i.test(b.sp || ""), giKey = linkOf(b, false) + "/";
+    const giHave = giV === "have" || (giV !== "missing" && Object.keys(effective("intros")).some(k => k.startsWith(giKey)));
+    const giUI = isGuest && admin ? `<label class="barch">Guest programmer intros <select data-gi="${linkOf(b, false)}"><option value="1"${giHave ? " selected" : ""}>✓ we have them</option><option value="0"${giHave ? "" : " selected"}>✗ missing</option></select></label>` : "";
+    const giNote = isGuest && !giHave ? `<p class="ginote">The guest programmer segment of this broadcast is missing its intros. If you have them, <button class="alink" type="button" data-gi-send="${linkOf(b, false)}">let us know</button>.</p>` : "";
     const watch = `<div class="bwatch"><button class="btn primary" data-watch="${key}"${nv ? "" : " disabled"}>▶ Watch this broadcast</button><button class="btn" data-copy="${linkOf(b, up)}">Copy link</button><span>${nv ? `${nv} of ${items.length} have music videos` : "No music videos added for these songs yet"}</span></div>`;
     const lis = items.map(it => {
       const inner = `${thumbHTML(it.sid, it.a)}<span class="t"><span class="a">${it.rank ? `<span class="rank">${it.rank}.</span>` : ""}${esc(it.a)}${tagHTML(it.kind)}${it.i == null ? "" : vidTag(it.sid)}${isDebut(it) ? '<span class="tag debut">debut</span>' : ""}</span><span class="s">${esc(it.t)}${it.l ? ` <i>${esc(it.l)}</i>` : ""}</span></span><span class="n">${it.i == null ? "" : fmt(it.n) + "×"}</span>`;
@@ -1365,11 +1368,10 @@ ol.steps a { color: var(--accent) }
       if (el.open) { fillBroadcast(el); if (quietOpen) quietOpen = false; else if (b) setHash(linkOf(b, up)); }
       else if (b && location.hash.slice(1) === linkOf(b, up)) setHash(up ? "upcoming" : "broadcasts");
     }, true);
-    host.addEventListener("change", e => {   // edit mode: guest programmer intros ✓ / ✗ / not set
+    host.addEventListener("change", e => {   // edit mode: guest programmer intros ✓ / ✗
       const gi = e.target.closest("select[data-gi]"); if (!gi) return;
       const key = gi.dataset.gi;
-      if (gi.value) drafts.guestIntros[key] = gi.value === "1" ? "have" : "missing";
-      else if (key in published.guestIntros) drafts.guestIntros[key] = null; else delete drafts.guestIntros[key];
+      drafts.guestIntros[key] = gi.value === "1" ? "have" : "missing";
       saveDrafts(); updateBar(); refreshOpenBroadcasts();
     });
     host.addEventListener("change", e => {   // edit mode: who archived this broadcast (typing a name ticks Archived)
