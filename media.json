@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-07T13:37:54.852Z",
+ "saved": "2026-12-07T13:48:56.715Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4936,6 +4936,16 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/f5/60/64/mzi.fitcpgml.jpg/600x605bb-100.jpg",
    "burned": true,
    "verified": true
+  },
+  "d00549d5c45b": {
+   "artist": "Frente",
+   "title": "Accidently Kelly Street",
+   "yt": "UQmOP5OgAVw",
+   "cover": "https://i.scdn.co/image/ab67616d0000b2735b102de2e265ae2dd7993808",
+   "aspect": "4:3-in-16:9",
+   "logoAt": 8,
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -8104,6 +8114,12 @@
    "yr": 1999,
    "g": [
     "Indie"
+   ]
+  },
+  "d00549d5c45b": {
+   "yr": 1992,
+   "g": [
+    "Pop"
    ]
   }
  },
