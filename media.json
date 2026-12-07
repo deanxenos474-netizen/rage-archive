@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-07T11:16:17.736Z",
+ "saved": "2026-12-07T11:17:44.658Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4866,6 +4866,15 @@
    "aspect": "4:3",
    "logoAt": 9,
    "verified": true
+  },
+  "4690f8f4ba0d": {
+   "artist": "The Strokes",
+   "title": "Lonely In The Future",
+   "yt": "Yl6F10Bm44Q",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8c/b5/73/8cb573b1-f77f-6962-a5fd-6d714440498a/196874161005.jpg/3000x3000bb-100.jpg",
+   "aspect": "5:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -7985,6 +7994,12 @@
    "yr": 2026,
    "g": [
     "Electronic"
+   ]
+  },
+  "4690f8f4ba0d": {
+   "yr": 2026,
+   "g": [
+    "Indie"
    ]
   }
  },
