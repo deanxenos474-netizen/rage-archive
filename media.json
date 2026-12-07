@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-07T14:02:26.582Z",
+ "saved": "2026-12-07T14:06:44.933Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4963,6 +4963,16 @@
    "cover": "https://i.discogs.com/EVgnypnBezgX1HV9hIif-N2iFYTjRHVTkMacWolJBYY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1NzQz/MDktMTMzNTg0MTg1/Ni5qcGVn.jpeg",
    "burned": true,
    "verified": true
+  },
+  "fe7d8204d682": {
+   "artist": "Private Function",
+   "title": "Albury Wodonga",
+   "yt": "twvWc8g5t0g",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/91/c1/b6/91c1b68a-87de-84f2-c6e0-3e618101a1e7/20UMGIM46117.rgb.jpg/3700x3700bb-100.jpg",
+   "aspect": "2.20:1",
+   "logoAt": 8,
+   "start": 20.6,
+   "verified": true
   }
  },
  "merges": {
@@ -8147,6 +8157,12 @@
   },
   "f57974afcaf0": {
    "yr": 1986,
+   "g": [
+    "Rock"
+   ]
+  },
+  "fe7d8204d682": {
+   "yr": 2020,
    "g": [
     "Rock"
    ]
