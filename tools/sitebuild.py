@@ -169,6 +169,7 @@ def clean_row(r):
     artist, title = NOTE.sub(" ", artist).strip(), NOTE.sub(" ", title).strip()   # "Shaggy   ***Please Note: ...***"
     artist = unthe(artist)   # "POGUES, THE ft. KIRSTY MacCOLL" -> "THE POGUES ft. KIRSTY MacCOLL"
     artist = re.sub(r"\s*[,;:]+$", "", artist)   # "The WEEKND," (a stray comma left after the name)
+    artist, title = unglue_word(artist, title)   # "TYLER, THE CREATOR I" / "Think" -> "TYLER, THE CREATOR" / "I Think"
     artist = re.sub(r"(?i)\bBeyonc(?=\s|$)", "Beyoncé", artist)   # a listing that cut off the "é"
     return artist, title, (label or "").strip()
 
@@ -179,6 +180,20 @@ def clean_row(r):
 # old ABC listings put "The" last: "POGUES, THE ft. ...", "Chainsmokers, The ft. Halsey", "Weeknd, The, Madonna".
 # Only when "The" ends the name or is followed by a credit/separator, so "Tyler, The Creator" stays as it is.
 UNTHE = re.compile(r"^(?P<x>[^,]+?),\s*(?P<the>the)(?P<rest>(?:\s+(?:ft\.?|feat\.?|featuring|with|and|&|_and_|vs\.?|x|conducted|presents|live|-)(?=\s|$).*|\s*\(.*|\s*,.*)?)\s*$", re.I)
+
+
+# 2018-2019 ABC pages without dashes were split at the wrong space when the title starts with "I" or "A":
+# "PRINCE I" / "Would Die 4 U", "RVG A" / "Quality Of Mercy". Real names ending in I/A are kept
+# (Tones And I, You Am I, The All Seeing I, The Third I, Zion I, My Enemies And I, Them & I, Class A, "Glow, A").
+GLUED_WORD = re.compile(r"^(?P<a>.+?)\s+(?P<w>[IA])$")
+KEEP_END = re.compile(r"(?i)(?:\band|&|_and_|\bam|\bseeing|\bthird|\bzion|\bclass|\blike|,)\s+[IA]$")
+
+
+def unglue_word(artist, title):
+    m = GLUED_WORD.match(artist)
+    if not m or KEEP_END.search(artist) or not title[:1].isupper():
+        return artist, title
+    return m.group("a"), f"{m.group('w')} {title}"
 
 
 def unthe(a):
@@ -533,7 +548,7 @@ def saturday_segments(lists, songs, artists):
             guest = re.search(r"(?i)guest[- ]?program|programs? rage", sp)
             night2 = ids([D], lambda x: "Saturday night" in x[1] and not re.search(r"ABC ME|Entertains|ABC2", x[1]))   # 2018-2019 nights were "on ABC"
             g = None
-            gw = re.search(r"(?i)(?:^|,|&|and)\s*([^,&]+?)\s+(?:guest[- ]?programs?|programs? rage)", sp)
+            gw = re.search(r"(?i)(?:^|,|&|\band\b)\s*([^,&]+?)\s+(?:guest[- ]?programs?|programs? rage)", sp)
             if gw:   # a guest set opens with one of the guest's own songs (Methyl Ethel, Mark McEntee's Divinyls)
                 who = re.sub(r"(?i)^(the\s+)|\s+from\s+.*$|\s+of\s+.*$", "", gw.group(1).strip()).lower()
                 if len(who) >= 3:
