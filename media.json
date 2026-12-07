@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-07T09:38:58.594Z",
+ "saved": "2026-12-07T09:40:44.329Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4772,6 +4772,15 @@
    "aspect": "3:2",
    "logoAt": 8,
    "verified": true
+  },
+  "16a27f6410a6": {
+   "artist": "Current Joys",
+   "title": "Swept Away",
+   "yt": "hUTkye5DSMY",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b8/d2/e1/b8d2e103-75e5-5c3b-8592-aa0552fc341f/193436482677_ROSEBUD.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -7822,6 +7831,12 @@
    ]
   },
   "d9e1b65bc799": {
+   "yr": 2026,
+   "g": [
+    "Indie"
+   ]
+  },
+  "16a27f6410a6": {
    "yr": 2026,
    "g": [
     "Indie"
