@@ -1260,7 +1260,9 @@ ol.steps a { color: var(--accent) }
     const nv = items.filter(hasVideo).length;
     const ch = !up && admin ? effective("charts")[linkOf(b, false)] : null;
     const chartUI = !up && admin ? `<div class="bchart" data-chart="${linkOf(b, false)}"><span>Top 50 countdown: songs</span><input type="number" min="1" max="${items.length}" data-cf value="${ch ? ch.from : ""}" aria-label="First song of the countdown"><span>to</span><input type="number" min="1" max="${items.length}" data-ct value="${ch ? ch.to : ""}" aria-label="Last song of the countdown (No. 1)"><button class="btn" data-chart-save>Save</button>${ch ? '<button class="btn" data-chart-clear>Remove</button>' : ""}<small>The last song is No. 1. These songs get the "rage top fifty" logo and their number in the caption.</small></div>` : "";
-    const archUI = !up && admin ? `<label class="barch"><input type="checkbox" data-arch="${linkOf(b, false)}"${effective("archived")[linkOf(b, false)] ? " checked" : ""}> Archived: a full recording of this broadcast exists</label>` : "";
+    const arV = up ? null : effective("archived")[linkOf(b, false)];   // true, or the name of who archived it
+    const archUI = !up && admin ? `<label class="barch"><input type="checkbox" data-arch="${linkOf(b, false)}"${arV ? " checked" : ""}> Archived: a full recording of this broadcast exists</label><label class="barch">Archived by <input type="text" data-archby="${linkOf(b, false)}" value="${typeof arV === "string" ? esc(arV) : ""}"></label>` : "";
+    const archBy = typeof arV === "string" && arV ? `<p class="src arby">Archived by ${esc(arV)}</p>` : "";
     const watch = `<div class="bwatch"><button class="btn primary" data-watch="${key}"${nv ? "" : " disabled"}>▶ Watch this broadcast</button><button class="btn" data-copy="${linkOf(b, up)}">Copy link</button><span>${nv ? `${nv} of ${items.length} have music videos` : "No music videos added for these songs yet"}</span></div>`;
     const lis = items.map(it => {
       const inner = `${thumbHTML(it.sid, it.a)}<span class="t"><span class="a">${it.rank ? `<span class="rank">${it.rank}.</span>` : ""}${esc(it.a)}${tagHTML(it.kind)}${it.i == null ? "" : vidTag(it.sid)}${isDebut(it) ? '<span class="tag debut">debut</span>' : ""}</span><span class="s">${esc(it.t)}${it.l ? ` <i>${esc(it.l)}</i>` : ""}</span></span><span class="n">${it.i == null ? "" : fmt(it.n) + "×"}</span>`;
@@ -1282,7 +1284,7 @@ ol.steps a { color: var(--accent) }
         }).join("")}<span class="nnlbtn"><button class="btn" data-nnl-save>Save this guide</button>${all[key] ? '<button class="btn" data-nnl-clear>Back to default</button>' : ""}<small></small></span></details>`;
       }).join("")}</div>`;
     }
-    el.insertAdjacentHTML("beforeend", `${watch}${archUI}${chartUI}${guideUI}<ol class="tracks">${lis}</ol>${b.credit ? `<p class="src">Episode discovered by ${esc(b.credit)}</p>`   // a night the ABC never published, found in a recording
+    el.insertAdjacentHTML("beforeend", `${watch}${archUI}${chartUI}${guideUI}<ol class="tracks">${lis}</ol>${archBy}${b.credit ? `<p class="src">Episode discovered by ${esc(b.credit)}</p>`   // a night the ABC never published, found in a recording
       : b.url ? `<p class="src">Original playlist: <a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.url.replace(/^https?:\/\//, ""))}</a></p>` : ""}`);
   }
   /* "debut": the song's first day on rage. Aired: the first date it's in any playlist (every playlist that day gets the tag,
@@ -1357,6 +1359,21 @@ ol.steps a { color: var(--accent) }
       if (el.open) { fillBroadcast(el); if (quietOpen) quietOpen = false; else if (b) setHash(linkOf(b, up)); }
       else if (b && location.hash.slice(1) === linkOf(b, up)) setHash(up ? "upcoming" : "broadcasts");
     }, true);
+    host.addEventListener("change", e => {   // edit mode: who archived this broadcast (typing a name ticks Archived)
+      const bx = e.target.closest("input[data-archby]"); if (!bx) return;
+      const key = bx.dataset.archby, by = bx.value.trim();
+      const tick = bx.closest("details.bc").querySelector(`input[data-arch="${CSS.escape(key)}"]`);
+      const el = bx.closest("details.bc"), bn = el.querySelector("summary .bn");
+      if (by && tick && !tick.checked) {
+        tick.checked = true;
+        if (!bn.querySelector(".arch")) bn.insertAdjacentHTML("beforeend", '<span class="arch" title="A full recording of this broadcast exists">Archived</span>');
+      }
+      if (!tick || !tick.checked) return;
+      drafts.archived[key] = by || true; saveDrafts(); updateBar();
+      const p = el.querySelector("p.arby");
+      if (p) p.remove();
+      if (by) el.querySelector("ol.tracks").insertAdjacentHTML("afterend", `<p class="src arby">Archived by ${esc(by)}</p>`);
+    });
     host.addEventListener("click", e => {
       const w = e.target.closest("button[data-watch]"); if (w) { watchBroadcast(w.dataset.watch); return; }
       const ns = e.target.closest("[data-nnl-save], [data-nnl-clear]");
@@ -1385,11 +1402,14 @@ ol.steps a { color: var(--accent) }
       const ar = e.target.closest("input[data-arch]");
       if (ar) {   // edit mode: tick when a full recording of this broadcast exists
         const key = ar.dataset.arch;
-        if (ar.checked) drafts.archived[key] = true; else if (published.archived[key]) drafts.archived[key] = null; else delete drafts.archived[key];
+        const byBox = ar.closest("details.bc").querySelector(`input[data-archby="${CSS.escape(key)}"]`), by = byBox ? byBox.value.trim() : "";
+        if (ar.checked) drafts.archived[key] = by || true; else if (published.archived[key]) drafts.archived[key] = null; else delete drafts.archived[key];
         saveDrafts(); updateBar();
         const bn = ar.closest("details.bc").querySelector("summary .bn"), tag = bn.querySelector(".arch");
         if (ar.checked && !tag) bn.insertAdjacentHTML("beforeend", '<span class="arch" title="A full recording of this broadcast exists">Archived</span>');
         if (!ar.checked && tag) tag.remove();
+        const p = ar.closest("details.bc").querySelector("p.arby"); if (p) p.remove();
+        if (ar.checked && by) ar.closest("details.bc").querySelector("ol.tracks").insertAdjacentHTML("afterend", `<p class="src arby">Archived by ${esc(by)}</p>`);
         return;
       }
       const cs = e.target.closest("[data-chart-save], [data-chart-clear]");
