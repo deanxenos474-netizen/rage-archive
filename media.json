@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-07T06:45:24.656Z",
+ "saved": "2026-12-07T06:48:50.081Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4720,16 +4720,6 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
-  },
-  "94dd875ea543": {
-   "artist": "The Simpsons",
-   "title": "Do The Bartman",
-   "video": "https://ia601604.us.archive.org/7/items/do-the-bartman-35mm/%5BKineko%20Video%5D%20Do%20The%20Bartman%20%2835mm%204K%20Scan%29/%5BKineko%20Video%5D%20Do%20The%20Bartman%20%2835mm%204K%20Scan%29.mp4",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/72/9f/55/729f554a-788e-3c4f-e5a3-787efe363450/00720642430828.rgb.jpg/1500x1500bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 8,
-   "end": 311.4,
-   "verified": true
   }
  },
  "merges": {
@@ -7747,12 +7737,6 @@
    "yr": 2026,
    "g": [
     "Electronic"
-   ]
-  },
-  "94dd875ea543": {
-   "yr": 1990,
-   "g": [
-    "R&B"
    ]
   }
  },
