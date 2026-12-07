@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-07T06:10:11.617Z",
+ "saved": "2026-12-07T06:12:16.595Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4711,6 +4711,15 @@
    "aspect": "5:3",
    "logoAt": 8,
    "verified": true
+  },
+  "9c24815b5609": {
+   "artist": "Machine Girl",
+   "title": "Psychofiller",
+   "yt": "kPDCWdqju4E",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/48/a1/5d/48a15dd2-416f-c66a-dd2a-596967f88f1a/823375527916_Cover.jpg/1400x1400bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -7722,6 +7731,12 @@
    "yr": 2026,
    "g": [
     "Indie"
+   ]
+  },
+  "9c24815b5609": {
+   "yr": 2026,
+   "g": [
+    "Electronic"
    ]
   }
  },
