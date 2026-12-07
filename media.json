@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-07T13:32:18.494Z",
+ "saved": "2026-12-07T13:37:54.852Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4928,6 +4928,14 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "551caf1e4bef": {
+   "artist": "Bernie Hayes",
+   "title": "South Perth",
+   "yt": "3_W927SfQLk",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/f5/60/64/mzi.fitcpgml.jpg/600x605bb-100.jpg",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -8090,6 +8098,12 @@
    "yr": 1985,
    "g": [
     "Rock"
+   ]
+  },
+  "551caf1e4bef": {
+   "yr": 1999,
+   "g": [
+    "Indie"
    ]
   }
  },
