@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-07T12:24:50.063Z",
+ "saved": "2026-12-07T12:28:25.251Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4892,6 +4892,15 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c8/e4/4d/c8e44ddc-543d-108e-776f-23beea83aec4/823000611898.png/1400x1400bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "3a565d60d989": {
+   "artist": "Olivia Rodrigo",
+   "title": "Take Me Home (4 Christmas)",
+   "yt": "uXymCnWk9LI",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4f/a6/39/4fa63976-a53a-0084-ef73-b49bc2d8c29e/26UM1IM40331.rgb.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 20,
+   "verified": true
   }
  },
  "merges": {
@@ -8029,6 +8038,12 @@
    "yr": 2026,
    "g": [
     "Indie"
+   ]
+  },
+  "3a565d60d989": {
+   "yr": 2026,
+   "g": [
+    "Pop"
    ]
   }
  },
