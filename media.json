@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-07T09:29:00.449Z",
+ "saved": "2026-12-07T09:31:28.902Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4728,6 +4728,15 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/61/f4/06/61f406b5-831e-0952-871d-1e4ce45a3e49/1200220368198.jpg/4000x4000bb-100.jpg",
    "aspect": "4:3",
    "logoAt": 8,
+   "verified": true
+  },
+  "82f0a5c474c0": {
+   "artist": "Ally Bakst",
+   "title": "Pretty Little Ghost",
+   "yt": "iSauttO5oCk",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a2/53/b0/a253b07a-65f3-9652-542a-3b7162dbcbf2/artwork.jpg/3000x3000bb-100.jpg",
+   "aspect": "3:2",
+   "logoAt": 12,
    "verified": true
   }
  },
