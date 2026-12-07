@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-07T11:14:55.045Z",
+ "saved": "2026-12-07T11:16:17.736Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4857,6 +4857,15 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/36/31/c0/3631c09b-428c-59d9-f2a0-7b93ff0d24a2/196874787007.jpg/3000x3000bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "a78f89ce1b34": {
+   "artist": "Yes Boone",
+   "title": "Supernova",
+   "yt": "IoPjOxhOxjk",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d7/08/78/d7087831-de4a-9bd2-6a1f-c1da7527fb36/1200220280933.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 9,
+   "verified": true
   }
  },
  "merges": {
@@ -7970,6 +7979,12 @@
    "yr": 2026,
    "g": [
     "Pop"
+   ]
+  },
+  "a78f89ce1b34": {
+   "yr": 2026,
+   "g": [
+    "Electronic"
    ]
   }
  },
