@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08T13:23:24.787Z",
+ "saved": "2026-12-08T13:35:23.796Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -8871,7 +8871,7 @@
     "The Best Of 1977",
     "70s Electronic Tracks"
    ],
-   "ord": 2,
+   "ord": 3,
    "desc": "Relive the grooviest decade, and the songs that came with it!",
    "thumb": "https://live-production.wcms.abc-cdn.net.au/a20c117c6816c49d44e4c2dada272dd2?impolicy=wcms_crop_resize&cropH=224&cropW=398&xPos=1&yPos=0&width=862&height=485",
    "segOpts": {
@@ -8912,7 +8912,7 @@
     "The Best Of 1982",
     "80s Classical & Jazz Tracks"
    ],
-   "ord": 3,
+   "ord": 4,
    "thumb": "https://carriageworks.com.au/wp-content/uploads/9031.1390522269.1024.685.rage-celebrating-25-years-installation-at-Carriageworks-2012-Presented-by-Carriageworks-ABC-TV-and-Vivid-Festival-Image-Zan-Wimberley.png",
    "desc": "Get ready for a nostalgia overload as you see the most iconic videos of the 80s!",
    "segOpts": {
@@ -8942,7 +8942,7 @@
     "90s Rock Tracks",
     "90s Country Tracks"
    ],
-   "ord": 4,
+   "ord": 5,
    "thumb": "https://live-production.wcms.abc-cdn.net.au/5300c096023687fb66acb9d8555aece2?impolicy=wcms_crop_resize&cropH=506&cropW=900&xPos=0&yPos=0&width=862&height=485",
    "desc": "Revisit some of the best videos of the 90s!",
    "segOpts": {
@@ -8969,7 +8969,7 @@
     "The Best Of 2007",
     "The Best Of 2008"
    ],
-   "ord": 5,
+   "ord": 6,
    "thumb": "https://reraged.com/clips/00s%20Logo.png",
    "desc": "Head back to the noughties with some of the best videos of the decade!"
   },
@@ -8991,7 +8991,7 @@
     "2010s Electronic Tracks",
     "The Best Of 2010"
    ],
-   "ord": 6,
+   "ord": 7,
    "thumb": "https://raw.githubusercontent.com/deanxenos474-netizen/rage-archive/refs/heads/main/clips/2010s%20Logo.png",
    "desc": "Explore the greatest music videos of the 2010s!"
   },
@@ -9001,7 +9001,7 @@
     "Countdown Interviews",
     "Live On Countdown"
    ],
-   "ord": 7,
+   "ord": 8,
    "desc": "Do yourself a favour, and watch some Classic Countdown! Featuring live performances, interviews and full episodes from the show's 13 year run!",
    "thumb": "https://acmi-website-media-prod.s3.amazonaws.com/media/original_images/183500_Countdown_FSF8.jpg.1200x1200_q85.jpg",
    "segOpts": {
@@ -9015,26 +9015,31 @@
    "segs": [
     "Live On Triple J's Like A"
    ],
-   "ord": 10,
+   "ord": 11,
    "thumb": "https://live-production.wcms.abc-cdn.net.au/d4715604ddf1b6ee1d8786c65879491a?impolicy=wcms_crop_resize&cropH=1125&cropW=1998&xPos=1&yPos=0&width=862&height=485",
    "desc": "Check out your favourite artists performing a song they love, and a song of their own!"
   },
   "cmxeicd7w13s": {
    "name": "Guest Programmers",
    "segs": [],
-   "ord": 9,
+   "ord": 10,
    "thumb": "https://www.nme.com/wp-content/uploads/2020/04/Rage-Program-ABC.jpg",
    "desc": "Relax on the red couch with the best guest programmers of the show!"
   },
   "cmxepn8nswpb": {
    "name": "GTK",
-   "segs": [
-    "GTK Interviews",
-    "Live On GTK"
-   ],
-   "ord": 8,
+   "segs": [],
+   "ord": 9,
    "thumb": "https://m.media-amazon.com/images/M/MV5BNzQwYTg1YWMtOTYwYi00ZGUwLTk4ZWItODc0MDVlMGViZWM1XkEyXkFqcGc@._V1_.jpg",
    "desc": "'Get To Know' the remarkable artists of the early 70s with live performances and interviews."
+  },
+  "cmxeqe0l3mo3": {
+   "name": "Rage 60s",
+   "segs": [],
+   "ord": 2,
+   "thumb": "https://github.com/deanxenos474-netizen/rage-archive/blob/main/clips/60s%20Logo%20Fixed.png?raw=true",
+   "segOpts": {},
+   "desc": "Return to the days of black and white with the best songs of the 60s!"
   }
  },
  "chanSongs": {
