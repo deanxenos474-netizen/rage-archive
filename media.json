@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08T11:09:24.874Z",
+ "saved": "2026-12-08T11:11:29.420Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -1553,7 +1553,7 @@
    "artist": "AC/DC",
    "title": "(Baby) Please Don't Go",
    "yt": "656AziHMv-E",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/77/03/38/7703387e-5392-b941-2275-7a6a2c343d0a/886443673410.jpg/1425x1425bb-100.jpg",
+   "cover": "https://m.media-amazon.com/images/I/91CJABjmVJL._AC_SL1500_.jpg",
    "aspect": "4:3-in-16:9",
    "logoAt": 7,
    "verified": true
@@ -8828,7 +8828,10 @@
    "name": "Rage 70s",
    "segs": [
     "The Best Of 1976",
-    "70s Pop Tracks"
+    "70s Pop Tracks",
+    "The Best Of 1975",
+    "70s Rock Tracks",
+    "70s Local Artists"
    ],
    "ord": 2,
    "desc": "Relive the grooviest decade, and the songs that came with it!",
@@ -8908,6 +8911,11 @@
   "5030c0a0df05": [
    "cmxe82ta9upr/The Best Of 1976",
    "cmxe82ta9upr/70s Pop Tracks"
+  ],
+  "41458d226181": [
+   "cmxe82ta9upr/The Best Of 1975",
+   "cmxe82ta9upr/70s Rock Tracks",
+   "cmxe82ta9upr/70s Local Artists"
   ]
  },
  "chanIntros": {}
