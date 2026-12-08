@@ -131,10 +131,15 @@ details.bc > summary:hover { background: var(--raise) }
 .bn { font: 400 12px var(--mono); color: var(--muted); white-space: nowrap }
 .bn .arch { display: block; margin-top: 3px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ok) }   /* a full recording exists (owner ticks it in edit mode) */
 .barch { display: flex; gap: 8px; align-items: center; margin: 8px 0; font-size: 13px }
-.chcard { max-width: 360px; margin: 4px 0 6px }   /* channel card: big 16:9 thumbnail, bold name (owner, like ABC's Guests & Specials) */
-.chcard img, .chnothumb { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #000; border-radius: 4px }
+.chgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px 16px; margin: 8px 0 14px }   /* channel cards (owner: like ABC rage's Guests & Specials grid) */
+.chcard { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 0; color: var(--fg); font: inherit; cursor: pointer }
+.chcard.big { max-width: 420px; cursor: default; margin: 8px 0 }
+.chcard img, .chnothumb { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #000; border-radius: 2px }
 .chnothumb { display: grid; place-items: center; color: var(--muted, #888); font-size: 12px; border: 1px dashed var(--line) }
-.chcard h4 { margin: 6px 0 0; font-size: 20px; font-weight: 800; color: var(--accent) }
+.chcard h4 { margin: 8px 0 4px; font-size: 19px; line-height: 1.2; font-weight: 800 }
+.chcard:hover h4 { color: var(--accent); text-decoration: underline }
+.chcard p { margin: 0 0 6px; font-size: 14px; line-height: 1.45 }
+.chcard small { color: var(--muted, #888); font-size: 12px }
 .chrow { border-top: 1px solid var(--line); padding: 8px 0 }   /* channel preparer (admin) */
 .chpick { border: 1px solid var(--line); border-radius: 6px; margin: 6px 0; padding: 4px 10px 8px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px }
 .chpick legend { font-weight: 600; padding: 0 4px }
@@ -156,6 +161,7 @@ ol.tracks .tr::before { content: counter(tr); font: 400 12px var(--mono); color:
 /* dialogs */
 dialog { width: min(600px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--fg); padding: 0 }
 dialog.wide { width: min(980px, calc(100vw - 24px)) }
+#channels:has(#ch-admin:not([hidden])) { width: min(1100px, calc(100vw - 24px)) }   /* room for the channel card grid in edit mode */
 #dlg { width: min(820px, calc(100vw - 32px)) }   /* the song window: room for a bigger video */
 .faq details { border-top: 1px solid var(--line); padding: 12px 0 }
 .faq details:last-of-type { border-bottom: 1px solid var(--line) }
@@ -671,9 +677,9 @@ ol.steps a { color: var(--accent) }
     </div>
     <section class="edit" id="ch-admin" hidden aria-label="Channel preparer">
       <h3>Channel preparer</h3>
-      <p class="hint">Only you see this. Add channels and their segments here, then pick them for each song in its song window. Nothing is shown to visitors yet.</p>
+      <p class="hint">Only you see this. Click a channel to add its segments, thumbnail and description, then pick channels for each song in its song window. Nothing is shown to visitors yet.</p>
       <div id="ch-list"></div>
-      <div class="line"><input type="text" id="ch-new" placeholder="New channel name" aria-label="New channel name" autocomplete="off"><button class="btn" type="button" id="ch-add">Add channel</button></div>
+      <div class="line" id="ch-addline"><input type="text" id="ch-new" placeholder="New channel name" aria-label="New channel name" autocomplete="off"><button class="btn" type="button" id="ch-add">Add channel</button></div>
     </section>
   </div>
 </dialog>
@@ -3107,7 +3113,6 @@ ol.steps a { color: var(--accent) }
   /* Channel preparer (admin only, 8 Dec 2026; nothing shown to visitors until the channels launch).
      media.json "channels" = { channelId: { name, segs: [segment names], ord } }
      media.json "chanSongs" = { songId: ["channelId/segment", ...] }  ("channelId/" = on the channel, no segment picked) */
-  const PLANNED_CHANNELS = ["Rage 24/7", "Rage 70s", "Rage 80s", "Rage 90s", "Rage 00s", "Rage 2010s", "Classic Countdown", "GTK", "Triple J's Like A Version"];
   const chList = () => Object.entries(effective("channels")).map(([id, c]) => ({ id, ...c, segs: c.segs || [] })).sort((a, b) => (a.ord || 0) - (b.ord || 0));
   function setDraft(kind, key, val) {
     if (val != null) drafts[kind][key] = val;
@@ -3115,17 +3120,32 @@ ol.steps a { color: var(--accent) }
     saveDrafts(); updateBar();
   }
   const songChans = s => effective("chanSongs")[s.id] || [];
+  let chOpen = null;   // the channel opened in the preparer (null = the grid of cards)
+  const chThumb = c => c.thumb ? `<img src="${esc(c.thumb)}" alt="">` : '<div class="chnothumb">No thumbnail yet</div>';
   function renderChAdmin() {
     if (!admin) return;
     const chs = chList(), counts = {};
     for (const list of Object.values(effective("chanSongs"))) for (const e of new Set(list.map(x => x.split("/")[0]))) counts[e] = (counts[e] || 0) + 1;
-    $("ch-list").innerHTML = (chs.length ? chs.map(c => `<div class="chrow" data-chid="${esc(c.id)}">
-      <div class="chcard">${c.thumb ? `<img src="${esc(c.thumb)}" alt="">` : '<div class="chnothumb">No thumbnail yet</div>'}<h4>${esc(c.name)}</h4></div>
-      <p class="lbl">${counts[c.id] || 0} song${counts[c.id] === 1 ? "" : "s"} <button class="alink" type="button" data-chdel>remove channel</button></p>
-      <div class="line"><input type="url" data-thumb value="${esc(c.thumb || "")}" placeholder="Thumbnail image link (16:9)" aria-label="Thumbnail image link for ${esc(c.name)}" autocomplete="off"><button class="btn" type="button" data-thumbset>Set thumbnail</button></div>
-      <div class="picks">${c.segs.map(g => `<button type="button" data-segdel="${esc(g)}">${esc(g)} <small>click to remove</small></button>`).join("") || '<p class="hint">No segments yet.</p>'}</div>
-      <div class="line"><input type="text" data-segnew placeholder="New segment" aria-label="New segment for ${esc(c.name)}" autocomplete="off"><button class="btn" type="button" data-segadd>Add segment</button></div></div>`).join("")
-      : `<p class="hint">No channels yet.</p><div class="actions"><button class="btn" type="button" id="ch-plan">Add the planned channels (${PLANNED_CHANNELS.join(", ")})</button></div>`);
+    const songs = id => `${counts[id] || 0} song${counts[id] === 1 ? "" : "s"}`;
+    const c = chOpen && chs.find(x => x.id === chOpen);
+    $("ch-addline").hidden = !!c;
+    if (c) {   // one channel: its card, then thumbnail, description and segments
+      $("ch-list").innerHTML = `<div class="chrow chopen" data-chid="${esc(c.id)}">
+        <button class="alink" type="button" data-chback>← All channels</button>
+        <div class="chcard big">${chThumb(c)}<h4>${esc(c.name)}</h4>${c.desc ? `<p>${esc(c.desc)}</p>` : ""}<small>${songs(c.id)}</small></div>
+        <p class="lbl">Segments</p>
+        <div class="picks">${c.segs.map(g => `<button type="button" data-segdel="${esc(g)}">${esc(g)} <small>click to remove</small></button>`).join("") || '<p class="hint">No segments yet.</p>'}</div>
+        <div class="line"><input type="text" data-segnew placeholder="New segment" aria-label="New segment for ${esc(c.name)}" autocomplete="off"><button class="btn" type="button" data-segadd>Add segment</button></div>
+        <p class="lbl">Thumbnail</p>
+        <div class="line"><input type="url" data-thumb value="${esc(c.thumb || "")}" placeholder="Image link (16:9)" aria-label="Thumbnail image link for ${esc(c.name)}" autocomplete="off"><button class="btn" type="button" data-thumbset>Save</button></div>
+        <p class="lbl">Description</p>
+        <div class="line"><input type="text" data-desc value="${esc(c.desc || "")}" aria-label="Description for ${esc(c.name)}" autocomplete="off"><button class="btn" type="button" data-descset>Save</button></div>
+        <p><button class="alink" type="button" data-chdel>Remove this channel</button></p></div>`;
+      return;
+    }
+    chOpen = null;
+    $("ch-list").innerHTML = chs.length ? `<div class="chgrid">${chs.map(c => `<button type="button" class="chcard" data-chopen="${esc(c.id)}">${chThumb(c)}<h4>${esc(c.name)}</h4>${c.desc ? `<p>${esc(c.desc)}</p>` : ""}<small>${songs(c.id)} · ${c.segs.length} segment${c.segs.length === 1 ? "" : "s"}</small></button>`).join("")}</div>`
+      : '<p class="hint">No channels yet.</p>';
   }
   function addChannel(name) {
     name = name.trim(); if (!name) return;
@@ -3136,17 +3156,22 @@ ol.steps a { color: var(--accent) }
   $("ch-add").onclick = () => { addChannel($("ch-new").value); $("ch-new").value = ""; renderChAdmin(); renderChanUI(); };
   $("ch-new").addEventListener("keydown", e => { if (e.key === "Enter") $("ch-add").click(); });
   $("ch-admin").addEventListener("click", e => {
-    if (e.target.id === "ch-plan") { for (const n of PLANNED_CHANNELS) addChannel(n); renderChAdmin(); renderChanUI(); return; }
+    const op = e.target.closest("[data-chopen]");
+    if (op) { chOpen = op.dataset.chopen; renderChAdmin(); return; }
+    if (e.target.closest("[data-chback]")) { chOpen = null; renderChAdmin(); return; }
     const row = e.target.closest(".chrow"); if (!row) return;
     const id = row.dataset.chid, c = effective("channels")[id]; if (!c) return;
     const segs = c.segs || [];
     if (e.target.closest("[data-chdel]")) {
       if (!confirm(`Remove the channel "${c.name}"? Songs ticked for it lose that tick.`)) return;
-      setDraft("channels", id, null);
+      setDraft("channels", id, null); chOpen = null;
       for (const [sid, list] of Object.entries(effective("chanSongs"))) { const keep = list.filter(x => x.split("/")[0] !== id); if (keep.length !== list.length) setDraft("chanSongs", sid, keep.length ? keep : null); }
     } else if (e.target.closest("[data-thumbset]")) {
       const u = row.querySelector("[data-thumb]").value.trim();
       const { thumb, ...rest } = c; setDraft("channels", id, u ? { ...rest, thumb: u } : rest);
+    } else if (e.target.closest("[data-descset]")) {
+      const d = row.querySelector("[data-desc]").value.trim();
+      const { desc, ...rest } = c; setDraft("channels", id, d ? { ...rest, desc: d } : rest);
     } else if (e.target.closest("[data-segadd]")) {
       const inp = row.querySelector("[data-segnew]"), g = inp.value.trim();
       if (g && !segs.some(x => x.toLowerCase() === g.toLowerCase())) setDraft("channels", id, { ...c, segs: [...segs, g] });
