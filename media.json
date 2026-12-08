@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08T11:41:27.943Z",
+ "saved": "2026-12-08T11:42:22.108Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -8954,7 +8954,8 @@
   "cmxe83euemr9": {
    "name": "Classic Countdown",
    "segs": [
-    "Countdown Interviews"
+    "Countdown Interviews",
+    "Live On Countdown"
    ],
    "ord": 7,
    "desc": "Do yourself a favour, and watch some Classic Countdown! Featuring live performances, interviews and full episodes from the show's 13 year run!",
@@ -9136,6 +9137,9 @@
    "cmxe82wd09vd/The Best Of 1980",
    "cmxe82wd09vd/80s Local Artists",
    "cmxe82wd09vd/80s Rock Tracks"
+  ],
+  "61b03564905b": [
+   "cmxe83euemr9/Live On Countdown"
   ]
  },
  "chanIntros": {}
