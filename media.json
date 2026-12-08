@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08T13:48:45.665Z",
+ "saved": "2026-12-08T13:49:20.145Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -9040,7 +9040,9 @@
    "segs": [
     "The Best Of 1969",
     "60s Rock Tracks",
-    "The Best Of 1967"
+    "The Best Of 1967",
+    "The Best Of 1968",
+    "60s Latin Tracks"
    ],
    "ord": 2,
    "thumb": "https://github.com/deanxenos474-netizen/rage-archive/blob/main/clips/60s%20Logo%20Fixed.png?raw=true",
@@ -10028,6 +10030,10 @@
    "cmxe834sj3zc/The Best Of 2012",
    "cmxe834sj3zc/2010s Indie Tracks",
    "cmxe834sj3zc/2010s Local Artists"
+  ],
+  "6dc2415ffcdb": [
+   "cmxeqe0l3mo3/The Best Of 1968",
+   "cmxeqe0l3mo3/60s Latin Tracks"
   ]
  },
  "chanIntros": {}
