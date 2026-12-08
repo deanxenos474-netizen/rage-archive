@@ -3135,6 +3135,8 @@ ol.steps a { color: var(--accent) }
       $("ch-list").innerHTML = `<div class="chrow chopen" data-chid="${esc(c.id)}">
         <button class="alink" type="button" data-chback>← All channels</button>
         <div class="chcard big">${chThumb(c)}<h4>${esc(c.name)}</h4>${c.desc ? `<p>${esc(c.desc)}</p>` : ""}<small>${songs(c.id)}</small></div>
+        <p class="lbl">Name</p>
+        <div class="line"><input type="text" data-name value="${esc(c.name)}" aria-label="Channel name" autocomplete="off"><button class="btn" type="button" data-nameset>Rename</button></div>
         <p class="lbl">Segments</p>
         <div class="picks">${c.segs.map(g => `<button type="button" data-segdel="${esc(g)}">${esc(g)} <small>click to remove</small></button>`).join("") || '<p class="hint">No segments yet.</p>'}</div>
         <div class="line"><input type="text" data-segnew placeholder="New segment" aria-label="New segment for ${esc(c.name)}" autocomplete="off"><button class="btn" type="button" data-segadd>Add segment</button></div>
@@ -3190,6 +3192,9 @@ ol.steps a { color: var(--accent) }
     } else if (e.target.closest("[data-thumbset]")) {
       const u = row.querySelector("[data-thumb]").value.trim();
       const { thumb, ...rest } = c; setDraft("channels", id, u ? { ...rest, thumb: u } : rest);
+    } else if (e.target.closest("[data-nameset]")) {
+      const n = row.querySelector("[data-name]").value.trim();
+      if (n && n !== c.name && !chList().some(x => x.id !== id && x.name.toLowerCase() === n.toLowerCase())) setDraft("channels", id, { ...c, name: n });
     } else if (e.target.closest("[data-descset]")) {
       const d = row.querySelector("[data-desc]").value.trim();
       const { desc, ...rest } = c; setDraft("channels", id, d ? { ...rest, desc: d } : rest);
