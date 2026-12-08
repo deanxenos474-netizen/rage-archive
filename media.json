@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08T05:17:20.482Z",
+ "saved": "2026-12-08T09:16:36.185Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -8836,7 +8836,9 @@
   "cmxe832tlbgn": {
    "name": "Rage 00s",
    "segs": [],
-   "ord": 5
+   "ord": 5,
+   "thumb": "https://reraged.com/clips/00s%20Logo.png",
+   "desc": "Head back to the noughties with some of the best videos of the decade!"
   },
   "cmxe834sj3zc": {
    "name": "Rage 2010s",
@@ -8847,8 +8849,8 @@
    "name": "Classic Countdown",
    "segs": [],
    "ord": 7,
-   "thumb": "https://xos-prod-media.s3.amazonaws.com/media/collection/image/183500_Countdown_FSF8.jpg?AWSAccessKeyId=AKIA5NFUCQMTFXEBPVO5&Signature=eHzGrN5ocXp7OOLzzE1Qlw33soQ%3D&Expires=1796792313",
-   "desc": "Do yourself a favour, and watch some Classic Countdown! Featuring live performances, interviews and full episodes from the show's 13 year run!"
+   "desc": "Do yourself a favour, and watch some Classic Countdown! Featuring live performances, interviews and full episodes from the show's 13 year run!",
+   "thumb": "https://acmi-website-media-prod.s3.amazonaws.com/media/original_images/183500_Countdown_FSF8.jpg.1200x1200_q85.jpg"
   },
   "cmxe8k3lisrq": {
    "name": "Triple J's Like A Version",
