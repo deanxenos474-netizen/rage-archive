@@ -131,6 +131,10 @@ details.bc > summary:hover { background: var(--raise) }
 .bn { font: 400 12px var(--mono); color: var(--muted); white-space: nowrap }
 .bn .arch { display: block; margin-top: 3px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ok) }   /* a full recording exists (owner ticks it in edit mode) */
 .barch { display: flex; gap: 8px; align-items: center; margin: 8px 0; font-size: 13px }
+.chcard { max-width: 360px; margin: 4px 0 6px }   /* channel card: big 16:9 thumbnail, bold name (owner, like ABC's Guests & Specials) */
+.chcard img, .chnothumb { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #000; border-radius: 4px }
+.chnothumb { display: grid; place-items: center; color: var(--muted, #888); font-size: 12px; border: 1px dashed var(--line) }
+.chcard h4 { margin: 6px 0 0; font-size: 20px; font-weight: 800; color: var(--accent) }
 .chrow { border-top: 1px solid var(--line); padding: 8px 0 }   /* channel preparer (admin) */
 .chpick { border: 1px solid var(--line); border-radius: 6px; margin: 6px 0; padding: 4px 10px 8px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px }
 .chpick legend { font-weight: 600; padding: 0 4px }
@@ -3116,7 +3120,9 @@ ol.steps a { color: var(--accent) }
     const chs = chList(), counts = {};
     for (const list of Object.values(effective("chanSongs"))) for (const e of new Set(list.map(x => x.split("/")[0]))) counts[e] = (counts[e] || 0) + 1;
     $("ch-list").innerHTML = (chs.length ? chs.map(c => `<div class="chrow" data-chid="${esc(c.id)}">
-      <p class="lbl"><b>${esc(c.name)}</b> · ${counts[c.id] || 0} song${counts[c.id] === 1 ? "" : "s"} <button class="alink" type="button" data-chdel>remove channel</button></p>
+      <div class="chcard">${c.thumb ? `<img src="${esc(c.thumb)}" alt="">` : '<div class="chnothumb">No thumbnail yet</div>'}<h4>${esc(c.name)}</h4></div>
+      <p class="lbl">${counts[c.id] || 0} song${counts[c.id] === 1 ? "" : "s"} <button class="alink" type="button" data-chdel>remove channel</button></p>
+      <div class="line"><input type="url" data-thumb value="${esc(c.thumb || "")}" placeholder="Thumbnail image link (16:9)" aria-label="Thumbnail image link for ${esc(c.name)}" autocomplete="off"><button class="btn" type="button" data-thumbset>Set thumbnail</button></div>
       <div class="picks">${c.segs.map(g => `<button type="button" data-segdel="${esc(g)}">${esc(g)} <small>click to remove</small></button>`).join("") || '<p class="hint">No segments yet.</p>'}</div>
       <div class="line"><input type="text" data-segnew placeholder="New segment" aria-label="New segment for ${esc(c.name)}" autocomplete="off"><button class="btn" type="button" data-segadd>Add segment</button></div></div>`).join("")
       : `<p class="hint">No channels yet.</p><div class="actions"><button class="btn" type="button" id="ch-plan">Add the planned channels (${PLANNED_CHANNELS.join(", ")})</button></div>`);
@@ -3138,6 +3144,9 @@ ol.steps a { color: var(--accent) }
       if (!confirm(`Remove the channel "${c.name}"? Songs ticked for it lose that tick.`)) return;
       setDraft("channels", id, null);
       for (const [sid, list] of Object.entries(effective("chanSongs"))) { const keep = list.filter(x => x.split("/")[0] !== id); if (keep.length !== list.length) setDraft("chanSongs", sid, keep.length ? keep : null); }
+    } else if (e.target.closest("[data-thumbset]")) {
+      const u = row.querySelector("[data-thumb]").value.trim();
+      const { thumb, ...rest } = c; setDraft("channels", id, u ? { ...rest, thumb: u } : rest);
     } else if (e.target.closest("[data-segadd]")) {
       const inp = row.querySelector("[data-segnew]"), g = inp.value.trim();
       if (g && !segs.some(x => x.toLowerCase() === g.toLowerCase())) setDraft("channels", id, { ...c, segs: [...segs, g] });
