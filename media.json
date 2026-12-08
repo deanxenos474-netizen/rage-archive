@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08T09:40:29.489Z",
+ "saved": "2026-12-08T09:44:12.082Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -8821,7 +8821,9 @@
   "cmxe82ta9upr": {
    "name": "Rage 70s",
    "segs": [],
-   "ord": 2
+   "ord": 2,
+   "desc": "Relive the grooviest decade, and the songs that came with it!",
+   "thumb": "https://live-production.wcms.abc-cdn.net.au/a20c117c6816c49d44e4c2dada272dd2?impolicy=wcms_crop_resize&cropH=224&cropW=398&xPos=1&yPos=0&width=862&height=485"
   },
   "cmxe82wd09vd": {
    "name": "Rage 80s",
