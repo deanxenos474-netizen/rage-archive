@@ -3153,6 +3153,7 @@ ol.steps a { color: var(--accent) }
         <div class="segrows">${c.segs.map(g => { const o = (c.segOpts || {})[g] || {};
           return `<div class="segrow" data-seg="${esc(g)}"><b>${esc(g)}</b>
             <label><input type="checkbox" data-segshuf${o.shuffle ? " checked" : ""}> Shuffled</label>
+            <button class="alink" type="button" data-segren="${esc(g)}">rename</button>
             <button class="alink" type="button" data-segdel="${esc(g)}">remove</button>
             ${segSongsHTML(c.id, g)}</div>`; }).join("") || '<p class="hint">No segments yet.</p>'}</div>
         <div class="line"><input type="text" data-segnew placeholder="New segment" aria-label="New segment for ${esc(c.name)}" autocomplete="off"><button class="btn" type="button" data-segadd>Add segment</button></div>
@@ -3217,6 +3218,14 @@ ol.steps a { color: var(--accent) }
     } else if (e.target.closest("[data-segadd]")) {
       const inp = row.querySelector("[data-segnew]"), g = inp.value.trim();
       if (g && !segs.some(x => x.toLowerCase() === g.toLowerCase())) setDraft("channels", id, { ...c, segs: [...segs, g] });
+    } else if (e.target.closest("[data-segren]")) {   // rename a segment: its songs, settings and intros move with it
+      const g = e.target.closest("[data-segren]").dataset.segren, n = (prompt(`Rename the segment "${g}" to:`, g) || "").trim();
+      if (!n || n === g || n.includes("/") || segs.some(x => x !== g && x.toLowerCase() === n.toLowerCase())) return;
+      const opts = { ...(c.segOpts || {}) }; if (opts[g]) { opts[n] = opts[g]; delete opts[g]; }
+      setDraft("channels", id, { ...c, segs: segs.map(x => x === g ? n : x), segOpts: opts });
+      const from = `${id}/${g}`, to = `${id}/${n}`;
+      for (const [sid, list] of Object.entries(effective("chanSongs"))) if (list.includes(from)) setDraft("chanSongs", sid, list.map(x => x === from ? to : x));
+      for (const [sid, m] of Object.entries(effective("chanIntros"))) if (from in m) { const { [from]: v, ...rest } = m; setDraft("chanIntros", sid, { ...rest, [to]: v }); }
     } else if (e.target.closest("[data-segdel]")) {
       const g = e.target.closest("[data-segdel]").dataset.segdel;
       const opts = { ...(c.segOpts || {}) }; delete opts[g];
