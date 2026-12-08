@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08T12:37:34.920Z",
+ "saved": "2026-12-08T12:38:16.532Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -8905,7 +8905,8 @@
     "The Best Of 1984",
     "80s R&B Tracks",
     "The Best Of 1988",
-    "80s Country Tracks"
+    "80s Country Tracks",
+    "The Best Of 1982"
    ],
    "ord": 3,
    "thumb": "https://carriageworks.com.au/wp-content/uploads/9031.1390522269.1024.685.rage-celebrating-25-years-installation-at-Carriageworks-2012-Presented-by-Carriageworks-ABC-TV-and-Vivid-Festival-Image-Zan-Wimberley.png",
@@ -9601,6 +9602,11 @@
   ],
   "4451159bbf92": [
    "cmxe83euemr9/Live On Countdown"
+  ],
+  "4fb0bd93de10": [
+   "cmxe82wd09vd/The Best Of 1982",
+   "cmxe82wd09vd/80s Rock Tracks",
+   "cmxe82wd09vd/80s Local Artists"
   ]
  },
  "chanIntros": {}
