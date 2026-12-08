@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08T11:24:18.444Z",
+ "saved": "2026-12-08T11:25:23.805Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -8879,7 +8879,9 @@
    "name": "Rage 80s",
    "segs": [
     "The Best Of 1989",
-    "80s Hip-Hop Tracks"
+    "80s Hip-Hop Tracks",
+    "The Best Of 1983",
+    "80s Rock Tracks"
    ],
    "ord": 3,
    "thumb": "https://carriageworks.com.au/wp-content/uploads/9031.1390522269.1024.685.rage-celebrating-25-years-installation-at-Carriageworks-2012-Presented-by-Carriageworks-ABC-TV-and-Vivid-Festival-Image-Zan-Wimberley.png",
@@ -9018,6 +9020,10 @@
   "149ceaeeda41": [
    "cmxe82ta9upr/The Best Of 1972",
    "cmxe82ta9upr/70s R&B Tracks"
+  ],
+  "ab06c0173a76": [
+   "cmxe82wd09vd/The Best Of 1983",
+   "cmxe82wd09vd/80s Rock Tracks"
   ]
  },
  "chanIntros": {}
