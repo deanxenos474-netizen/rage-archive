@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08T13:56:05.379Z",
+ "saved": "2026-12-08T13:59:23.791Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -8849,6 +8849,39 @@
     },
     "Latest Hip-Hop Tracks": {
      "shuffle": true
+    },
+    "Latest Pop Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 2025": {
+     "shuffle": true
+    },
+    "The Best Of 2024": {
+     "shuffle": true
+    },
+    "Latest Rock Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 2021": {
+     "shuffle": true
+    },
+    "Latest Indie Tracks": {
+     "shuffle": true
+    },
+    "Latest R&B Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 2022": {
+     "shuffle": true
+    },
+    "Latest Classical & Jazz Tracks": {
+     "shuffle": true
+    },
+    "Latest Country Tracks": {
+     "shuffle": true
+    },
+    "Latest Metal Tracks": {
+     "shuffle": true
     }
    }
   },
@@ -8889,6 +8922,36 @@
     },
     "The Best Of 1976": {
      "shuffle": true
+    },
+    "The Best Of 1979": {
+     "shuffle": true
+    },
+    "The Best Of 1972": {
+     "shuffle": true
+    },
+    "70s R&B Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 1978": {
+     "shuffle": true
+    },
+    "The Best Of 1970": {
+     "shuffle": true
+    },
+    "70s Metal Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 1973": {
+     "shuffle": true
+    },
+    "The Best of 1971": {
+     "shuffle": true
+    },
+    "The Best Of 1977": {
+     "shuffle": true
+    },
+    "70s Electronic Tracks": {
+     "shuffle": true
     }
    }
   },
@@ -8923,6 +8986,54 @@
     },
     "The Best Of 1989": {
      "shuffle": true
+    },
+    "The Best Of 1983": {
+     "shuffle": true
+    },
+    "80s Rock Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 1981": {
+     "shuffle": true
+    },
+    "80s Pop Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 1980": {
+     "shuffle": true
+    },
+    "80s Local Artists": {
+     "shuffle": true
+    },
+    "The Best Of 1985": {
+     "shuffle": true
+    },
+    "The Best Of 1986": {
+     "shuffle": true
+    },
+    "The Best Of 1984": {
+     "shuffle": true
+    },
+    "80s R&B Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 1988": {
+     "shuffle": true
+    },
+    "80s Country Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 1982": {
+     "shuffle": true
+    },
+    "80s Classical & Jazz Tracks": {
+     "shuffle": true
+    },
+    "80s Electronic Tracks": {
+     "shuffle": true
+    },
+    "80s Metal Tracks": {
+     "shuffle": true
     }
    }
   },
@@ -8953,6 +9064,42 @@
     },
     "The Best Of 1992": {
      "shuffle": true
+    },
+    "The Best Of 1999": {
+     "shuffle": true
+    },
+    "90s Electronic Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 1998": {
+     "shuffle": true
+    },
+    "90s Hip-Hop Tracks": {
+     "shuffle": true
+    },
+    "90s Indie Tracks": {
+     "shuffle": true
+    },
+    "90s Local Artists": {
+     "shuffle": true
+    },
+    "The Best Of 1994": {
+     "shuffle": true
+    },
+    "90s Metal Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 1990": {
+     "shuffle": true
+    },
+    "The Best Of 1997": {
+     "shuffle": true
+    },
+    "90s Rock Tracks": {
+     "shuffle": true
+    },
+    "90s Country Tracks": {
+     "shuffle": true
     }
    }
   },
@@ -8974,7 +9121,45 @@
    ],
    "ord": 6,
    "thumb": "https://reraged.com/clips/00s%20Logo.png",
-   "desc": "Head back to the noughties with some of the best videos of the decade!"
+   "desc": "Head back to the noughties with some of the best videos of the decade!",
+   "segOpts": {
+    "The Best Of 2001": {
+     "shuffle": true
+    },
+    "00s Hip-Hop Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 2004": {
+     "shuffle": true
+    },
+    "00s Electronic Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 2006": {
+     "shuffle": true
+    },
+    "00s Local Artists": {
+     "shuffle": true
+    },
+    "00s Rock Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 2009": {
+     "shuffle": true
+    },
+    "00s Indie Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 2007": {
+     "shuffle": true
+    },
+    "The Best Of 2003": {
+     "shuffle": true
+    },
+    "The Best Of 2008": {
+     "shuffle": true
+    }
+   }
   },
   "cmxe834sj3zc": {
    "name": "Rage 2010s",
@@ -8997,7 +9182,54 @@
    ],
    "ord": 7,
    "thumb": "https://raw.githubusercontent.com/deanxenos474-netizen/rage-archive/refs/heads/main/clips/2010s%20Logo.png",
-   "desc": "Explore the greatest music videos of the 2010s!"
+   "desc": "Explore the greatest music videos of the 2010s!",
+   "segOpts": {
+    "The Best Of 2017": {
+     "shuffle": true
+    },
+    "2010s Pop Tracks": {
+     "shuffle": true
+    },
+    "2010s Local Artists": {
+     "shuffle": true
+    },
+    "The Best Of 2011": {
+     "shuffle": true
+    },
+    "2010s Indie Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 2014": {
+     "shuffle": true
+    },
+    "The Best Of 2013": {
+     "shuffle": true
+    },
+    "The Best Of 2012": {
+     "shuffle": true
+    },
+    "2010s Rock Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 2015": {
+     "shuffle": true
+    },
+    "2010s Hip-Hop Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 2018": {
+     "shuffle": true
+    },
+    "2010s Electronic Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 2010": {
+     "shuffle": true
+    },
+    "The Best Of 2019": {
+     "shuffle": true
+    }
+   }
   },
   "cmxe83euemr9": {
    "name": "Countdown",
@@ -9011,6 +9243,9 @@
    "segOpts": {
     "Countdown Interviews": {
      "shuffle": true
+    },
+    "Live On Countdown": {
+     "shuffle": true
     }
    }
   },
@@ -9021,7 +9256,12 @@
    ],
    "ord": 9,
    "thumb": "https://live-production.wcms.abc-cdn.net.au/d4715604ddf1b6ee1d8786c65879491a?impolicy=wcms_crop_resize&cropH=1125&cropW=1998&xPos=1&yPos=0&width=862&height=485",
-   "desc": "Check out your favourite artists performing a song they love, and a song of their own!"
+   "desc": "Check out your favourite artists performing a song they love, and a song of their own!",
+   "segOpts": {
+    "Live On Triple J's Like A": {
+     "shuffle": true
+    }
+   }
   },
   "cmxeicd7w13s": {
    "name": "Guest Programmers",
@@ -9048,12 +9288,30 @@
    ],
    "ord": 2,
    "thumb": "https://github.com/deanxenos474-netizen/rage-archive/blob/main/clips/60s%20Logo%20Fixed.png?raw=true",
-   "segOpts": {},
+   "segOpts": {
+    "The Best Of 1969": {
+     "shuffle": true
+    },
+    "60s Rock Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 1967": {
+     "shuffle": true
+    },
+    "The Best Of 1968": {
+     "shuffle": true
+    },
+    "60s Latin Tracks": {
+     "shuffle": true
+    }
+   },
    "desc": "Return to the days of black and white with the best songs of the 60s!"
   },
   "cmxerfsazjpj": {
    "name": "Flashez",
-   "segs": [],
+   "segs": [
+    "Flashez Interviews / Live Performances"
+   ],
    "ord": 12,
    "thumb": "https://nostalgiacentral.com/wp-content/uploads/2014/06/flashez000.jpg",
    "desc": "Rare footage from the short-lived 70s show Flashez."
