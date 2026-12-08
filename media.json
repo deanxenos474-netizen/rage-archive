@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08T11:40:36.597Z",
+ "saved": "2026-12-08T11:41:13.698Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -8889,7 +8889,9 @@
     "The Best Of 1983",
     "80s Rock Tracks",
     "The Best Of 1981",
-    "80s Pop Tracks"
+    "80s Pop Tracks",
+    "The Best Of 1980",
+    "80s Local Artists"
    ],
    "ord": 3,
    "thumb": "https://carriageworks.com.au/wp-content/uploads/9031.1390522269.1024.685.rage-celebrating-25-years-installation-at-Carriageworks-2012-Presented-by-Carriageworks-ABC-TV-and-Vivid-Festival-Image-Zan-Wimberley.png",
@@ -9124,6 +9126,11 @@
   "0ca923699fee": [
    "cmxe82ofe17r/The Best Of 2025",
    "cmxe82ofe17r/Latest Indie Tracks"
+  ],
+  "24b4b2784fc3": [
+   "cmxe82wd09vd/The Best Of 1980",
+   "cmxe82wd09vd/80s Rock Tracks",
+   "cmxe82wd09vd/80s Local Artists"
   ]
  },
  "chanIntros": {}
