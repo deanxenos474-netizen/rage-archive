@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08T11:51:50.835Z",
+ "saved": "2026-12-08T11:52:19.483Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -8858,7 +8858,9 @@
     "The Best Of 1979",
     "The Best Of 1972",
     "70s R&B Tracks",
-    "The Best Of 1978"
+    "The Best Of 1978",
+    "The Best Of 1970",
+    "70s Metal Tracks"
    ],
    "ord": 2,
    "desc": "Relive the grooviest decade, and the songs that came with it!",
@@ -9229,6 +9231,10 @@
   "528e2fbd735d": [
    "cmxe82ofe17r/The Best Of 2026",
    "cmxe82ofe17r/Latest Indie Tracks"
+  ],
+  "7509078d32a6": [
+   "cmxe82ta9upr/The Best Of 1970",
+   "cmxe82ta9upr/70s Metal Tracks"
   ]
  },
  "chanIntros": {}
