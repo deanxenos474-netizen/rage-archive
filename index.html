@@ -131,6 +131,10 @@ details.bc > summary:hover { background: var(--raise) }
 .bn { font: 400 12px var(--mono); color: var(--muted); white-space: nowrap }
 .bn .arch { display: block; margin-top: 3px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ok) }   /* a full recording exists (owner ticks it in edit mode) */
 .barch { display: flex; gap: 8px; align-items: center; margin: 8px 0; font-size: 13px }
+.chrow { border-top: 1px solid var(--line); padding: 8px 0 }   /* channel preparer (admin) */
+.chpick { border: 1px solid var(--line); border-radius: 6px; margin: 6px 0; padding: 4px 10px 8px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px }
+.chpick legend { font-weight: 600; padding: 0 4px }
+#ch-admin { padding: 0 18px 18px }
 .ginote { margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--warn); font-size: 13px }   /* guest intros missing: viewers asked to send them */
 .ginote .alink { text-decoration: underline; color: var(--accent) }
 details.bc[open] > summary { background: var(--raise) }
@@ -553,6 +557,11 @@ ol.steps a { color: var(--accent) }
       <div class="line"><input type="search" id="i-q" placeholder="Search for the song it also includes" aria-label="Search for the song it also includes" autocomplete="off"></div>
       <div class="picks" id="i-picks"></div>
     </section>
+    <section class="edit" id="d-chan" hidden aria-label="Channels">
+      <h3>Channels</h3>
+      <p class="hint">Tick the channels and segments this plays on. Set up channels and their segments in the Channels page (top of the site).</p>
+      <div id="c-list"></div>
+    </section>
     <section class="edit" id="d-intro" hidden aria-label="Intro before this song">
       <h3>Intro before this song</h3>
       <p class="hint">For broadcasts where a guest programmer or host introduced this song on air. The intro plays straight before the song in "Watch this broadcast", only on the broadcasts ticked below.</p>
@@ -656,6 +665,12 @@ ol.steps a { color: var(--accent) }
       <p>If you have requests for what segments should be on the channel, email us!</p>
       <div class="actions"><button class="btn primary" type="button" id="ch-go">Send us a segment idea</button></div>
     </div>
+    <section class="edit" id="ch-admin" hidden aria-label="Channel preparer">
+      <h3>Channel preparer</h3>
+      <p class="hint">Only you see this. Add channels and their segments here, then pick them for each song in its song window. Nothing is shown to visitors yet.</p>
+      <div id="ch-list"></div>
+      <div class="line"><input type="text" id="ch-new" placeholder="New channel name" aria-label="New channel name" autocomplete="off"><button class="btn" type="button" id="ch-add">Add channel</button></div>
+    </section>
   </div>
 </dialog>
 
@@ -792,16 +807,16 @@ ol.steps a { color: var(--accent) }
 
   /* ---------- covers, videos and merges (media.json + edits) ---------- */
   const DRAFT_KEY = "rage-media-drafts", TOKEN_KEY = "rage-gh-token";
-  const emptyDrafts = () => ({ media: {}, merges: {}, edits: {}, includes: {}, settings: {}, intros: {}, charts: {}, guides: {}, archived: {}, guestIntros: {} });
+  const emptyDrafts = () => ({ media: {}, merges: {}, edits: {}, includes: {}, settings: {}, intros: {}, charts: {}, guides: {}, archived: {}, guestIntros: {}, channels: {}, chanSongs: {} });
   let published = emptyDrafts();
   let drafts = emptyDrafts();
   try {
     const raw = clipLinks(JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"));
-    if (raw && (raw.media || raw.merges || raw.edits || raw.includes || raw.settings || raw.intros || raw.charts || raw.guides || raw.archived || raw.guestIntros)) drafts = { media: raw.media || {}, merges: raw.merges || {}, edits: raw.edits || {}, includes: raw.includes || {}, settings: raw.settings || {}, intros: raw.intros || {}, charts: raw.charts || {}, guides: raw.guides || {}, archived: raw.archived || {}, guestIntros: raw.guestIntros || {} };
+    if (raw && (raw.media || raw.merges || raw.edits || raw.includes || raw.settings || raw.intros || raw.charts || raw.guides || raw.archived || raw.guestIntros || raw.channels || raw.chanSongs)) drafts = { media: raw.media || {}, merges: raw.merges || {}, edits: raw.edits || {}, includes: raw.includes || {}, settings: raw.settings || {}, intros: raw.intros || {}, charts: raw.charts || {}, guides: raw.guides || {}, archived: raw.archived || {}, guestIntros: raw.guestIntros || {}, channels: raw.channels || {}, chanSongs: raw.chanSongs || {} };
     else if (raw) drafts.media = raw;           // older format: just media
   } catch {}
   const saveDrafts = () => { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts)); } catch {} };
-  const nDrafts = () => Object.keys(drafts.media).length + Object.keys(drafts.merges).length + Object.keys(drafts.edits).length + Object.keys(drafts.includes).length + Object.keys(drafts.settings).length + Object.keys(drafts.intros).length + Object.keys(drafts.charts).length + Object.keys(drafts.guides).length + Object.keys(drafts.archived).length + Object.keys(drafts.guestIntros).length;
+  const nDrafts = () => Object.keys(drafts.media).length + Object.keys(drafts.merges).length + Object.keys(drafts.edits).length + Object.keys(drafts.includes).length + Object.keys(drafts.settings).length + Object.keys(drafts.intros).length + Object.keys(drafts.charts).length + Object.keys(drafts.guides).length + Object.keys(drafts.archived).length + Object.keys(drafts.guestIntros).length + Object.keys(drafts.channels).length + Object.keys(drafts.chanSongs).length;
   // published data, plus this browser's unpublished changes when logged in as admin
   const effective = kind => { const out = {}; for (const [k, v] of Object.entries({ ...published[kind], ...(admin ? drafts[kind] : {}) })) if (v) out[k] = v; return out; };
 
@@ -2288,7 +2303,7 @@ ol.steps a { color: var(--accent) }
     $("d-copy").textContent = "Copy";
     status("");
     renderMedia();
-    renderMergeUI(); renderIncUI(); renderIntroUI();
+    renderMergeUI(); renderIncUI(); renderChanUI(); renderIntroUI();
     $("d-dates").innerHTML = '<span class="count">Loading…</span>';
     loadBroadcasts().then(() => {
       if (cur !== i) return;
@@ -3085,6 +3100,78 @@ ol.steps a { color: var(--accent) }
     status(`Removed “${t.a} – ${t.t}”. Click Publish to put it live.`, "ok");
   });
 
+  /* Channel preparer (admin only, 8 Dec 2026; nothing shown to visitors until the channels launch).
+     media.json "channels" = { channelId: { name, segs: [segment names], ord } }
+     media.json "chanSongs" = { songId: ["channelId/segment", ...] }  ("channelId/" = on the channel, no segment picked) */
+  const PLANNED_CHANNELS = ["Rage 24/7", "Rage 70s", "Rage 80s", "Rage 90s", "Rage 00s", "Rage 2010s", "Classic Countdown", "GTK", "Triple J's Like A Version"];
+  const chList = () => Object.entries(effective("channels")).map(([id, c]) => ({ id, ...c, segs: c.segs || [] })).sort((a, b) => (a.ord || 0) - (b.ord || 0));
+  function setDraft(kind, key, val) {
+    if (val != null) drafts[kind][key] = val;
+    else if (key in published[kind]) drafts[kind][key] = null; else delete drafts[kind][key];
+    saveDrafts(); updateBar();
+  }
+  const songChans = s => effective("chanSongs")[s.id] || [];
+  function renderChAdmin() {
+    if (!admin) return;
+    const chs = chList(), counts = {};
+    for (const list of Object.values(effective("chanSongs"))) for (const e of new Set(list.map(x => x.split("/")[0]))) counts[e] = (counts[e] || 0) + 1;
+    $("ch-list").innerHTML = (chs.length ? chs.map(c => `<div class="chrow" data-chid="${esc(c.id)}">
+      <p class="lbl"><b>${esc(c.name)}</b> · ${counts[c.id] || 0} song${counts[c.id] === 1 ? "" : "s"} <button class="alink" type="button" data-chdel>remove channel</button></p>
+      <div class="picks">${c.segs.map(g => `<button type="button" data-segdel="${esc(g)}">${esc(g)} <small>click to remove</small></button>`).join("") || '<p class="hint">No segments yet.</p>'}</div>
+      <div class="line"><input type="text" data-segnew placeholder="New segment" aria-label="New segment for ${esc(c.name)}" autocomplete="off"><button class="btn" type="button" data-segadd>Add segment</button></div></div>`).join("")
+      : `<p class="hint">No channels yet.</p><div class="actions"><button class="btn" type="button" id="ch-plan">Add the planned channels (${PLANNED_CHANNELS.join(", ")})</button></div>`);
+  }
+  function addChannel(name) {
+    name = name.trim(); if (!name) return;
+    if (chList().some(c => c.name.toLowerCase() === name.toLowerCase())) return;
+    const id = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    setDraft("channels", id, { name, segs: [], ord: Math.max(0, ...chList().map(c => c.ord || 0)) + 1 });
+  }
+  $("ch-add").onclick = () => { addChannel($("ch-new").value); $("ch-new").value = ""; renderChAdmin(); renderChanUI(); };
+  $("ch-new").addEventListener("keydown", e => { if (e.key === "Enter") $("ch-add").click(); });
+  $("ch-admin").addEventListener("click", e => {
+    if (e.target.id === "ch-plan") { for (const n of PLANNED_CHANNELS) addChannel(n); renderChAdmin(); renderChanUI(); return; }
+    const row = e.target.closest(".chrow"); if (!row) return;
+    const id = row.dataset.chid, c = effective("channels")[id]; if (!c) return;
+    const segs = c.segs || [];
+    if (e.target.closest("[data-chdel]")) {
+      if (!confirm(`Remove the channel "${c.name}"? Songs ticked for it lose that tick.`)) return;
+      setDraft("channels", id, null);
+      for (const [sid, list] of Object.entries(effective("chanSongs"))) { const keep = list.filter(x => x.split("/")[0] !== id); if (keep.length !== list.length) setDraft("chanSongs", sid, keep.length ? keep : null); }
+    } else if (e.target.closest("[data-segadd]")) {
+      const inp = row.querySelector("[data-segnew]"), g = inp.value.trim();
+      if (g && !segs.some(x => x.toLowerCase() === g.toLowerCase())) setDraft("channels", id, { ...c, segs: [...segs, g] });
+    } else if (e.target.closest("[data-segdel]")) {
+      const g = e.target.closest("[data-segdel]").dataset.segdel;
+      setDraft("channels", id, { ...c, segs: segs.filter(x => x !== g) });
+      for (const [sid, list] of Object.entries(effective("chanSongs"))) { const keep = list.map(x => x === `${id}/${g}` ? `${id}/` : x).filter((x, k, a) => a.indexOf(x) === k); if (keep.join() !== list.join()) setDraft("chanSongs", sid, keep); }
+    } else return;
+    renderChAdmin(); renderChanUI();
+  });
+  $("ch-admin").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("[data-segnew]")) e.target.closest(".chrow").querySelector("[data-segadd]").click(); });
+  function renderChanUI() {
+    if (!admin || cur < 0) return;
+    const s = S[cur], mine = new Set(songChans(s)), chs = chList();
+    $("c-list").innerHTML = chs.length ? chs.map(c => {
+      const on = [...mine].some(x => x.split("/")[0] === c.id);
+      return `<fieldset class="chpick"><legend><label><input type="checkbox" data-chon="${esc(c.id)}"${on ? " checked" : ""}> ${esc(c.name)}</label></legend>${c.segs.map(g =>
+        `<label><input type="checkbox" data-chseg="${esc(c.id)}/${esc(g)}"${mine.has(`${c.id}/${g}`) ? " checked" : ""}> ${esc(g)}</label>`).join("")}</fieldset>`;
+    }).join("") : '<p class="hint">No channels yet. Add them in the Channels page.</p>';
+  }
+  $("c-list").addEventListener("change", e => {
+    const s = S[cur]; if (!s) return;
+    let list = songChans(s).slice();
+    const ch = e.target.dataset.chon, seg = e.target.dataset.chseg;
+    if (ch != null) list = e.target.checked ? [...list.filter(x => x.split("/")[0] !== ch), `${ch}/`] : list.filter(x => x.split("/")[0] !== ch);
+    else if (seg != null) {
+      const id = seg.split("/")[0];
+      list = e.target.checked ? [...list.filter(x => x !== `${id}/` && x !== seg), seg] : list.filter(x => x !== seg);
+      if (!e.target.checked && !list.some(x => x.split("/")[0] === id)) list.push(`${id}/`);   // still on the channel, no segment
+    } else return;
+    setDraft("chanSongs", s.id, list.length ? list : null);
+    renderChanUI(); renderChAdmin();
+  });
+
   // merging duplicates
   function renderMergeUI() {
     if (!admin || cur < 0) return;
@@ -3127,13 +3214,14 @@ ol.steps a { color: var(--accent) }
     bar.hidden = !admin;
     document.body.style.paddingBottom = admin ? "70px" : "";
     $("adm-open").textContent = admin ? "Admin: logged in" : "Admin login";
-    for (const id of ["d-info", "d-edit", "d-merge", "d-inc", "d-intro"]) $(id).hidden = !admin;
+    for (const id of ["d-info", "d-edit", "d-merge", "d-inc", "d-chan", "d-intro", "ch-admin"]) $(id).hidden = !admin;
+    renderChAdmin();
     if (!admin) return;
     const n = nDrafts();
     $("edbar-n").textContent = n ? `${n} change${n === 1 ? "" : "s"} not published yet` : "Edit mode: open any song to fix its name, add a video or merge a duplicate";
     $("edbar-pub").disabled = !n; $("edbar-dl").disabled = !n; $("edbar-x").disabled = !n;
   }
-  const fileJSON = () => JSON.stringify({ saved: new Date().toISOString(), media: effective("media"), merges: effective("merges"), edits: effective("edits"), includes: effective("includes"), settings: effective("settings"), intros: effective("intros"), charts: effective("charts"), guides: effective("guides"), archived: effective("archived"), guestIntros: effective("guestIntros") }, null, 1);
+  const fileJSON = () => JSON.stringify({ saved: new Date().toISOString(), media: effective("media"), merges: effective("merges"), edits: effective("edits"), includes: effective("includes"), settings: effective("settings"), intros: effective("intros"), charts: effective("charts"), guides: effective("guides"), archived: effective("archived"), guestIntros: effective("guestIntros"), channels: effective("channels"), chanSongs: effective("chanSongs") }, null, 1);
   $("edbar-dl").onclick = () => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([fileJSON()], { type: "application/json" }));
@@ -3152,7 +3240,7 @@ ol.steps a { color: var(--accent) }
     return { owner: "deanxenos474-netizen", repo: "rage-archive" };
   }
   const b64 = str => { const bytes = new TextEncoder().encode(str); let bin = ""; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(bin); };
-  const PUB_KINDS = ["media", "merges", "edits", "includes", "settings", "intros", "charts", "guides", "archived", "guestIntros"];
+  const PUB_KINDS = ["media", "merges", "edits", "includes", "settings", "intros", "charts", "guides", "archived", "guestIntros", "channels", "chanSongs"];
   /* publish = the newest media.json on GitHub with this browser's drafts on top, so changes published since this page
      was opened (from another browser, or made straight in the repository) are kept instead of being written over */
   let publishedNow = null;
@@ -3411,7 +3499,7 @@ ol.steps a { color: var(--accent) }
     const ok = all.filter(d => d && typeof d === "object" && d.media);
     if (!ok.length) { $("media-note").textContent = "Videos didn't load. Reload the page to try again."; return; }
     const d = clipLinks(ok.reduce((best, x) => (x.saved || "") > (best.saved || "") ? x : best));   // newest publish (copies without a stamp count as oldest); old clip links moved to the one "clips" release
-    published = { media: d.media || {}, merges: d.merges || {}, edits: d.edits || {}, includes: d.includes || {}, settings: d.settings || {}, intros: d.intros || {}, charts: d.charts || {}, guides: d.guides || {}, archived: d.archived || {}, guestIntros: d.guestIntros || {} };
+    published = { media: d.media || {}, merges: d.merges || {}, edits: d.edits || {}, includes: d.includes || {}, settings: d.settings || {}, intros: d.intros || {}, charts: d.charts || {}, guides: d.guides || {}, archived: d.archived || {}, guestIntros: d.guestIntros || {}, channels: d.channels || {}, chanSongs: d.chanSongs || {} };
   });
   const songsP = fetch("songs.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
     const A = d.artists, L = d.labels;
