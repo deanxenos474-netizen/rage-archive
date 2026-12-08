@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08T10:11:02.717Z",
+ "saved": "2026-12-08T11:04:33.121Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -8813,7 +8813,11 @@
  "channels": {
   "cmxe82ofe17r": {
    "name": "Rage 24/7",
-   "segs": [],
+   "segs": [
+    "The Best Of 2027",
+    "Latest Electronic Tracks",
+    "Local Artists"
+   ],
    "ord": 1,
    "thumb": "https://cdn.iview.abc.net.au/thumbs/i/lr/LR2609H_695de0a205d95.jpg",
    "desc": "Get ready to 'rage' on, 24 hours a day! 7 days a week! Featuring everything from the classics, to the latest videos!"
@@ -8875,5 +8879,12 @@
    "desc": "Relax on the red couch with the best guest programmers of the show!"
   }
  },
- "chanSongs": {}
+ "chanSongs": {
+  "ccc3fb63ebd7": [
+   "cmxe82ofe17r/The Best Of 2027",
+   "cmxe82ofe17r/Latest Electronic Tracks",
+   "cmxe82ofe17r/Local Artists"
+  ]
+ },
+ "chanIntros": {}
 }
