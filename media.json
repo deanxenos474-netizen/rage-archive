@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08T09:44:12.082Z",
+ "saved": "2026-12-08T10:11:02.717Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -8849,7 +8849,9 @@
   "cmxe834sj3zc": {
    "name": "Rage 2010s",
    "segs": [],
-   "ord": 6
+   "ord": 6,
+   "thumb": "https://raw.githubusercontent.com/deanxenos474-netizen/rage-archive/refs/heads/main/clips/2010s%20Logo.png",
+   "desc": "Explore the greatest music videos of the 2010s!"
   },
   "cmxe83euemr9": {
    "name": "Classic Countdown",
