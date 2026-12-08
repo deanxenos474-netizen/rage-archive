@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08T13:53:42.259Z",
+ "saved": "2026-12-08T13:56:05.379Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -9005,7 +9005,7 @@
     "Countdown Interviews",
     "Live On Countdown"
    ],
-   "ord": 8,
+   "ord": 10,
    "desc": "Do yourself a favour, and watch some Classic Countdown! Featuring live performances, interviews and full episodes from the show's 13 year run!",
    "thumb": "https://acmi-website-media-prod.s3.amazonaws.com/media/original_images/183500_Countdown_FSF8.jpg.1200x1200_q85.jpg",
    "segOpts": {
@@ -9019,21 +9019,21 @@
    "segs": [
     "Live On Triple J's Like A"
    ],
-   "ord": 11,
+   "ord": 9,
    "thumb": "https://live-production.wcms.abc-cdn.net.au/d4715604ddf1b6ee1d8786c65879491a?impolicy=wcms_crop_resize&cropH=1125&cropW=1998&xPos=1&yPos=0&width=862&height=485",
    "desc": "Check out your favourite artists performing a song they love, and a song of their own!"
   },
   "cmxeicd7w13s": {
    "name": "Guest Programmers",
    "segs": [],
-   "ord": 10,
+   "ord": 8,
    "thumb": "https://www.nme.com/wp-content/uploads/2020/04/Rage-Program-ABC.jpg",
    "desc": "Relax on the red couch with the best guest programmers of the show!"
   },
   "cmxepn8nswpb": {
    "name": "GTK",
    "segs": [],
-   "ord": 9,
+   "ord": 11,
    "thumb": "https://m.media-amazon.com/images/M/MV5BNzQwYTg1YWMtOTYwYi00ZGUwLTk4ZWItODc0MDVlMGViZWM1XkEyXkFqcGc@._V1_.jpg",
    "desc": "'Get To Know' the remarkable artists of the early 70s with live performances and interviews."
   },
@@ -9050,6 +9050,13 @@
    "thumb": "https://github.com/deanxenos474-netizen/rage-archive/blob/main/clips/60s%20Logo%20Fixed.png?raw=true",
    "segOpts": {},
    "desc": "Return to the days of black and white with the best songs of the 60s!"
+  },
+  "cmxerfsazjpj": {
+   "name": "Flashez",
+   "segs": [],
+   "ord": 12,
+   "thumb": "https://nostalgiacentral.com/wp-content/uploads/2014/06/flashez000.jpg",
+   "desc": "Rare footage from the short-lived 70s show Flashez."
   }
  },
  "chanSongs": {
