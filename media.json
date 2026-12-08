@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08T11:17:58.826Z",
+ "saved": "2026-12-08T11:18:27.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -8818,7 +8818,8 @@
     "Latest Electronic Tracks",
     "Local Artists",
     "The Best Of 2026",
-    "Latest Hip-Hop Tracks"
+    "Latest Hip-Hop Tracks",
+    "Latest Pop Tracks"
    ],
    "ord": 1,
    "thumb": "https://cdn.iview.abc.net.au/thumbs/i/lr/LR2609H_695de0a205d95.jpg",
@@ -8988,6 +8989,10 @@
   "fc0065021da0": [
    "cmxe8300iybg/The Best Of 1992",
    "cmxe8300iybg/90s Pop Tracks"
+  ],
+  "12c70b814ae4": [
+   "cmxe82ofe17r/Latest Pop Tracks",
+   "cmxe82ofe17r/The Best Of 2026"
   ]
  },
  "chanIntros": {}
