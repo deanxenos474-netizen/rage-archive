@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08T11:05:58.864Z",
+ "saved": "2026-12-08T11:07:23.926Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -8832,7 +8832,10 @@
   },
   "cmxe82wd09vd": {
    "name": "Rage 80s",
-   "segs": [],
+   "segs": [
+    "The Best of 1989",
+    "80s Hip-Hop Tracks"
+   ],
    "ord": 3,
    "thumb": "https://carriageworks.com.au/wp-content/uploads/9031.1390522269.1024.685.rage-celebrating-25-years-installation-at-Carriageworks-2012-Presented-by-Carriageworks-ABC-TV-and-Vivid-Festival-Image-Zan-Wimberley.png",
    "desc": "Get ready for a nostalgia overload as you see the most iconic videos of the 80s!"
@@ -8889,6 +8892,10 @@
   "893ae74fdaf4": [
    "cmxe82ofe17r/The Best Of 2026",
    "cmxe82ofe17r/Latest Electronic Tracks"
+  ],
+  "33e61dee9e7e": [
+   "cmxe82wd09vd/The Best of 1989",
+   "cmxe82wd09vd/80s Hip-Hop Tracks"
   ]
  },
  "chanIntros": {}
