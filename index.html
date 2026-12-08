@@ -148,6 +148,12 @@ details.bc > summary:hover { background: var(--raise) }
 .segrows { display: grid; gap: 6px; margin: 4px 0 8px }
 .segrow { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px }
 .segrow input[type=url] { flex: 1 1 220px; min-width: 0 }
+.chsegpick { display: inline-flex; flex-wrap: wrap; gap: 4px 8px; align-items: center }
+.chintro { display: inline-flex; gap: 6px; align-items: center; font-size: 12px }
+.chintro input[type=url] { width: 200px; padding: 2px 6px; font-size: 12px }
+.chintro .btn { padding: 2px 8px; font-size: 12px }
+.segsongs { flex-basis: 100% } .segsongs summary { cursor: pointer; font-size: 12px; color: var(--muted) }
+.segsong { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; padding: 3px 0 3px 12px; font-size: 12px }
 .chsegadd { display: inline-flex; gap: 6px; align-items: center }
 .chsegadd input { width: 140px; padding: 3px 6px; font-size: 12px }
 .chsegadd .btn { padding: 3px 8px; font-size: 12px }
@@ -825,16 +831,16 @@ ol.steps a { color: var(--accent) }
 
   /* ---------- covers, videos and merges (media.json + edits) ---------- */
   const DRAFT_KEY = "rage-media-drafts", TOKEN_KEY = "rage-gh-token";
-  const emptyDrafts = () => ({ media: {}, merges: {}, edits: {}, includes: {}, settings: {}, intros: {}, charts: {}, guides: {}, archived: {}, guestIntros: {}, channels: {}, chanSongs: {} });
+  const emptyDrafts = () => ({ media: {}, merges: {}, edits: {}, includes: {}, settings: {}, intros: {}, charts: {}, guides: {}, archived: {}, guestIntros: {}, channels: {}, chanSongs: {}, chanIntros: {} });
   let published = emptyDrafts();
   let drafts = emptyDrafts();
   try {
     const raw = clipLinks(JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"));
-    if (raw && (raw.media || raw.merges || raw.edits || raw.includes || raw.settings || raw.intros || raw.charts || raw.guides || raw.archived || raw.guestIntros || raw.channels || raw.chanSongs)) drafts = { media: raw.media || {}, merges: raw.merges || {}, edits: raw.edits || {}, includes: raw.includes || {}, settings: raw.settings || {}, intros: raw.intros || {}, charts: raw.charts || {}, guides: raw.guides || {}, archived: raw.archived || {}, guestIntros: raw.guestIntros || {}, channels: raw.channels || {}, chanSongs: raw.chanSongs || {} };
+    if (raw && (raw.media || raw.merges || raw.edits || raw.includes || raw.settings || raw.intros || raw.charts || raw.guides || raw.archived || raw.guestIntros || raw.channels || raw.chanSongs || raw.chanIntros)) drafts = { media: raw.media || {}, merges: raw.merges || {}, edits: raw.edits || {}, includes: raw.includes || {}, settings: raw.settings || {}, intros: raw.intros || {}, charts: raw.charts || {}, guides: raw.guides || {}, archived: raw.archived || {}, guestIntros: raw.guestIntros || {}, channels: raw.channels || {}, chanSongs: raw.chanSongs || {}, chanIntros: raw.chanIntros || {} };
     else if (raw) drafts.media = raw;           // older format: just media
   } catch {}
   const saveDrafts = () => { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts)); } catch {} };
-  const nDrafts = () => Object.keys(drafts.media).length + Object.keys(drafts.merges).length + Object.keys(drafts.edits).length + Object.keys(drafts.includes).length + Object.keys(drafts.settings).length + Object.keys(drafts.intros).length + Object.keys(drafts.charts).length + Object.keys(drafts.guides).length + Object.keys(drafts.archived).length + Object.keys(drafts.guestIntros).length + Object.keys(drafts.channels).length + Object.keys(drafts.chanSongs).length;
+  const nDrafts = () => Object.keys(drafts.media).length + Object.keys(drafts.merges).length + Object.keys(drafts.edits).length + Object.keys(drafts.includes).length + Object.keys(drafts.settings).length + Object.keys(drafts.intros).length + Object.keys(drafts.charts).length + Object.keys(drafts.guides).length + Object.keys(drafts.archived).length + Object.keys(drafts.guestIntros).length + Object.keys(drafts.channels).length + Object.keys(drafts.chanSongs).length + Object.keys(drafts.chanIntros).length;
   // published data, plus this browser's unpublished changes when logged in as admin
   const effective = kind => { const out = {}; for (const [k, v] of Object.entries({ ...published[kind], ...(admin ? drafts[kind] : {}) })) if (v) out[k] = v; return out; };
 
@@ -3147,9 +3153,8 @@ ol.steps a { color: var(--accent) }
         <div class="segrows">${c.segs.map(g => { const o = (c.segOpts || {})[g] || {};
           return `<div class="segrow" data-seg="${esc(g)}"><b>${esc(g)}</b>
             <label><input type="checkbox" data-segshuf${o.shuffle ? " checked" : ""}> Shuffled</label>
-            <label><input type="checkbox" data-segintro${o.intro != null ? " checked" : ""}> Intro</label>
-            ${o.intro != null ? `<input type="url" data-segintrolink value="${esc(o.intro)}" placeholder="Intro video link" aria-label="Intro video link for ${esc(g)}" autocomplete="off"><button class="btn" type="button" data-segintroset>Save</button>` : ""}
-            <button class="alink" type="button" data-segdel="${esc(g)}">remove</button></div>`; }).join("") || '<p class="hint">No segments yet.</p>'}</div>
+            <button class="alink" type="button" data-segdel="${esc(g)}">remove</button>
+            ${segSongsHTML(c.id, g)}</div>`; }).join("") || '<p class="hint">No segments yet.</p>'}</div>
         <div class="line"><input type="text" data-segnew placeholder="New segment" aria-label="New segment for ${esc(c.name)}" autocomplete="off"><button class="btn" type="button" data-segadd>Add segment</button></div>
         <p class="lbl">Thumbnail</p>
         <div class="line"><input type="url" data-thumb value="${esc(c.thumb || "")}" placeholder="Image link (16:9)" aria-label="Thumbnail image link for ${esc(c.name)}" autocomplete="off"><button class="btn" type="button" data-thumbset>Save</button></div>
@@ -3203,10 +3208,6 @@ ol.steps a { color: var(--accent) }
     } else if (e.target.closest("[data-thumbset]")) {
       const u = row.querySelector("[data-thumb]").value.trim();
       const { thumb, ...rest } = c; setDraft("channels", id, u ? { ...rest, thumb: u } : rest);
-    } else if (e.target.closest("[data-segintroset]")) {   // a segment's intro video link
-      const g = e.target.closest(".segrow").dataset.seg, opts = { ...(c.segOpts || {}) };
-      opts[g] = { ...(opts[g] || {}), intro: e.target.closest(".segrow").querySelector("[data-segintrolink]").value.trim() };
-      setDraft("channels", id, { ...c, segOpts: opts });
     } else if (e.target.closest("[data-nameset]")) {
       const n = row.querySelector("[data-name]").value.trim();
       if (n && n !== c.name && !chList().some(x => x.id !== id && x.name.toLowerCase() === n.toLowerCase())) setDraft("channels", id, { ...c, name: n });
@@ -3224,24 +3225,51 @@ ol.steps a { color: var(--accent) }
     } else return;
     renderChAdmin(); renderChanUI();
   });
-  // per segment: Shuffled (play its songs in random order) and Intro (a clip before the segment starts)
+  // per segment: Shuffled (play its songs in random order)
   $("ch-admin").addEventListener("change", e => {
-    const box = e.target.closest("[data-segshuf], [data-segintro]"); if (!box) return;
+    const box = e.target.closest("[data-segshuf]"); if (!box) return;
     const row = e.target.closest(".chrow"), id = row && row.dataset.chid, c = id && effective("channels")[id]; if (!c) return;
     const g = e.target.closest(".segrow").dataset.seg, opts = { ...(c.segOpts || {}) }, o = { ...(opts[g] || {}) };
-    if (box.matches("[data-segshuf]")) { if (box.checked) o.shuffle = true; else delete o.shuffle; }
-    else if (box.checked) o.intro = o.intro || ""; else delete o.intro;
+    if (box.checked) o.shuffle = true; else delete o.shuffle;
     if (Object.keys(o).length) opts[g] = o; else delete opts[g];
     setDraft("channels", id, { ...c, segOpts: opts }); renderChAdmin();
   });
   $("ch-admin").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("[data-segnew]")) e.target.closest(".chrow").querySelector("[data-segadd]").click(); });
+  /* an intro clip for one song in one channel segment (owner, 8 Dec 2026): media.json "chanIntros" = { songId: { "channelId/segment": "video link" } }.
+     Set from the song window or from the segment's song list in the Channel preparer */
+  const chIntro = (sid, key) => (effective("chanIntros")[sid] || {})[key];
+  function setChIntro(sid, key, val) {
+    const m = { ...(effective("chanIntros")[sid] || {}) };
+    if (val == null) delete m[key]; else m[key] = val;
+    setDraft("chanIntros", sid, Object.keys(m).length ? m : null);
+  }
+  const introUI = (sid, key) => { const v = chIntro(sid, key);
+    return `<span class="chintro" data-isid="${esc(sid)}" data-ikey="${esc(key)}"><label><input type="checkbox" data-introon${v != null ? " checked" : ""}> Intro</label>${v != null
+      ? `<input type="url" data-introlink value="${esc(v)}" placeholder="Intro video link" aria-label="Intro video link" autocomplete="off"><button class="btn" type="button" data-introset>Save</button>` : ""}</span>`; };
+  function segSongsHTML(id, g) {
+    const key = `${id}/${g}`, sids = Object.entries(effective("chanSongs")).filter(([, l]) => l.includes(key)).map(([sid]) => sid);
+    return `<details class="segsongs"><summary>${sids.length} song${sids.length === 1 ? "" : "s"}</summary>${sids.map(sid => { const t = S[canon(idIndex.get(sid))];
+      return `<div class="segsong">${t ? `${esc(t.a)} – ${esc(t.t)}` : esc(sid)} ${introUI(sid, key)}</div>`; }).join("") || '<p class="hint">No songs yet.</p>'}</details>`;
+  }
+  function introEvt(e) {
+    const w = e.target.closest(".chintro"); if (!w) return false;
+    const sid = w.dataset.isid, key = w.dataset.ikey;
+    const open = [...document.querySelectorAll("#ch-list details.segsongs[open]")].map(d => d.closest(".segrow").dataset.seg);
+    if (e.type === "change" && e.target.matches("[data-introon]")) setChIntro(sid, key, e.target.checked ? (chIntro(sid, key) || "") : null);
+    else if (e.type === "click" && e.target.closest("[data-introset]")) setChIntro(sid, key, w.querySelector("[data-introlink]").value.trim());
+    else return false;
+    renderChanUI(); renderChAdmin();
+    document.querySelectorAll("#ch-list .segrow").forEach(r => { if (open.includes(r.dataset.seg)) r.querySelector("details.segsongs").open = true; });
+    return true;
+  }
+  for (const el of ["c-list", "ch-admin"]) { $(el).addEventListener("change", introEvt, true); $(el).addEventListener("click", e => { if (introEvt(e)) e.stopPropagation(); }, true); }
   function renderChanUI() {
     if (!admin || cur < 0) return;
     const s = S[cur], mine = new Set(songChans(s)), chs = chList();
     $("c-list").innerHTML = chs.length ? chs.map(c => {
       const on = [...mine].some(x => x.split("/")[0] === c.id);
       return `<fieldset class="chpick"><legend><label><input type="checkbox" data-chon="${esc(c.id)}"${on ? " checked" : ""}> ${esc(c.name)}</label></legend>${c.segs.map(g =>
-        `<label><input type="checkbox" data-chseg="${esc(c.id)}/${esc(g)}"${mine.has(`${c.id}/${g}`) ? " checked" : ""}> ${esc(g)}</label>`).join("")}<span class="chsegadd"><input type="text" data-csegnew="${esc(c.id)}" placeholder="New segment" aria-label="New segment for ${esc(c.name)}" autocomplete="off"><button class="btn" type="button" data-csegadd="${esc(c.id)}">+ Add</button></span></fieldset>`;
+        `<span class="chsegpick"><label><input type="checkbox" data-chseg="${esc(c.id)}/${esc(g)}"${mine.has(`${c.id}/${g}`) ? " checked" : ""}> ${esc(g)}</label>${mine.has(`${c.id}/${g}`) ? introUI(s.id, `${c.id}/${g}`) : ""}</span>`).join("")}<span class="chsegadd"><input type="text" data-csegnew="${esc(c.id)}" placeholder="New segment" aria-label="New segment for ${esc(c.name)}" autocomplete="off"><button class="btn" type="button" data-csegadd="${esc(c.id)}">+ Add</button></span></fieldset>`;
     }).join("") : '<p class="hint">No channels yet. Add them in the Channels page.</p>';
   }
   // add a segment to a channel straight from the song window; this song is ticked into it
@@ -3268,6 +3296,7 @@ ol.steps a { color: var(--accent) }
       if (!e.target.checked && !list.some(x => x.split("/")[0] === id)) list.push(`${id}/`);   // still on the channel, no segment
     } else return;
     setDraft("chanSongs", s.id, list.length ? list : null);
+    for (const k of Object.keys(effective("chanIntros")[s.id] || {})) if (!list.includes(k)) setChIntro(s.id, k, null);
     renderChanUI(); renderChAdmin();
   });
 
@@ -3320,7 +3349,7 @@ ol.steps a { color: var(--accent) }
     $("edbar-n").textContent = n ? `${n} change${n === 1 ? "" : "s"} not published yet` : "Edit mode: open any song to fix its name, add a video or merge a duplicate";
     $("edbar-pub").disabled = !n; $("edbar-dl").disabled = !n; $("edbar-x").disabled = !n;
   }
-  const fileJSON = () => JSON.stringify({ saved: new Date().toISOString(), media: effective("media"), merges: effective("merges"), edits: effective("edits"), includes: effective("includes"), settings: effective("settings"), intros: effective("intros"), charts: effective("charts"), guides: effective("guides"), archived: effective("archived"), guestIntros: effective("guestIntros"), channels: effective("channels"), chanSongs: effective("chanSongs") }, null, 1);
+  const fileJSON = () => JSON.stringify({ saved: new Date().toISOString(), media: effective("media"), merges: effective("merges"), edits: effective("edits"), includes: effective("includes"), settings: effective("settings"), intros: effective("intros"), charts: effective("charts"), guides: effective("guides"), archived: effective("archived"), guestIntros: effective("guestIntros"), channels: effective("channels"), chanSongs: effective("chanSongs"), chanIntros: effective("chanIntros") }, null, 1);
   $("edbar-dl").onclick = () => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([fileJSON()], { type: "application/json" }));
@@ -3339,7 +3368,7 @@ ol.steps a { color: var(--accent) }
     return { owner: "deanxenos474-netizen", repo: "rage-archive" };
   }
   const b64 = str => { const bytes = new TextEncoder().encode(str); let bin = ""; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(bin); };
-  const PUB_KINDS = ["media", "merges", "edits", "includes", "settings", "intros", "charts", "guides", "archived", "guestIntros", "channels", "chanSongs"];
+  const PUB_KINDS = ["media", "merges", "edits", "includes", "settings", "intros", "charts", "guides", "archived", "guestIntros", "channels", "chanSongs", "chanIntros"];
   /* publish = the newest media.json on GitHub with this browser's drafts on top, so changes published since this page
      was opened (from another browser, or made straight in the repository) are kept instead of being written over */
   let publishedNow = null;
@@ -3598,7 +3627,7 @@ ol.steps a { color: var(--accent) }
     const ok = all.filter(d => d && typeof d === "object" && d.media);
     if (!ok.length) { $("media-note").textContent = "Videos didn't load. Reload the page to try again."; return; }
     const d = clipLinks(ok.reduce((best, x) => (x.saved || "") > (best.saved || "") ? x : best));   // newest publish (copies without a stamp count as oldest); old clip links moved to the one "clips" release
-    published = { media: d.media || {}, merges: d.merges || {}, edits: d.edits || {}, includes: d.includes || {}, settings: d.settings || {}, intros: d.intros || {}, charts: d.charts || {}, guides: d.guides || {}, archived: d.archived || {}, guestIntros: d.guestIntros || {}, channels: d.channels || {}, chanSongs: d.chanSongs || {} };
+    published = { media: d.media || {}, merges: d.merges || {}, edits: d.edits || {}, includes: d.includes || {}, settings: d.settings || {}, intros: d.intros || {}, charts: d.charts || {}, guides: d.guides || {}, archived: d.archived || {}, guestIntros: d.guestIntros || {}, channels: d.channels || {}, chanSongs: d.chanSongs || {}, chanIntros: d.chanIntros || {} };
   });
   const songsP = fetch("songs.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
     const A = d.artists, L = d.labels;
