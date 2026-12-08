@@ -138,6 +138,8 @@ details.bc > summary:hover { background: var(--raise) }
 .chnothumb { display: grid; place-items: center; color: var(--muted, #888); font-size: 12px; border: 1px dashed var(--line) }
 .chcard h4 { margin: 8px 0 4px; font-size: 19px; line-height: 1.2; font-weight: 800 }
 .chcard:hover h4 { color: var(--accent); text-decoration: underline }
+.chcard.dragging { opacity: .4 }
+.chcard.dropto { outline: 2px dashed var(--accent); outline-offset: 4px }
 .chcard p { margin: 0 0 6px; font-size: 14px; line-height: 1.45 }
 .chcard small { color: var(--muted, #888); font-size: 12px }
 .chrow { border-top: 1px solid var(--line); padding: 8px 0 }   /* channel preparer (admin) */
@@ -677,7 +679,7 @@ ol.steps a { color: var(--accent) }
     </div>
     <section class="edit" id="ch-admin" hidden aria-label="Channel preparer">
       <h3>Channel preparer</h3>
-      <p class="hint">Only you see this. Click a channel to add its segments, thumbnail and description, then pick channels for each song in its song window. Nothing is shown to visitors yet.</p>
+      <p class="hint">Only you see this. Drag the cards to change their order. Click a channel to add its segments, thumbnail and description, then pick channels for each song in its song window. Nothing is shown to visitors yet.</p>
       <div id="ch-list"></div>
       <div class="line" id="ch-addline"><input type="text" id="ch-new" placeholder="New channel name" aria-label="New channel name" autocomplete="off"><button class="btn" type="button" id="ch-add">Add channel</button></div>
     </section>
@@ -3140,13 +3142,29 @@ ol.steps a { color: var(--accent) }
         <div class="line"><input type="url" data-thumb value="${esc(c.thumb || "")}" placeholder="Image link (16:9)" aria-label="Thumbnail image link for ${esc(c.name)}" autocomplete="off"><button class="btn" type="button" data-thumbset>Save</button></div>
         <p class="lbl">Description</p>
         <div class="line"><input type="text" data-desc value="${esc(c.desc || "")}" aria-label="Description for ${esc(c.name)}" autocomplete="off"><button class="btn" type="button" data-descset>Save</button></div>
+        <p class="lbl">Order</p>
+        <div class="line"><button class="btn" type="button" data-chmove="-1">◀ Move earlier</button><button class="btn" type="button" data-chmove="1">Move later ▶</button><span class="hint">${chs.indexOf(c) + 1} of ${chs.length}</span></div>
         <p><button class="alink" type="button" data-chdel>Remove this channel</button></p></div>`;
       return;
     }
     chOpen = null;
-    $("ch-list").innerHTML = chs.length ? `<div class="chgrid">${chs.map(c => `<button type="button" class="chcard" data-chopen="${esc(c.id)}">${chThumb(c)}<h4>${esc(c.name)}</h4>${c.desc ? `<p>${esc(c.desc)}</p>` : ""}<small>${songs(c.id)} · ${c.segs.length} segment${c.segs.length === 1 ? "" : "s"}</small></button>`).join("")}</div>`
+    $("ch-list").innerHTML = chs.length ? `<div class="chgrid">${chs.map(c => `<button type="button" class="chcard" draggable="true" data-chopen="${esc(c.id)}">${chThumb(c)}<h4>${esc(c.name)}</h4>${c.desc ? `<p>${esc(c.desc)}</p>` : ""}<small>${songs(c.id)} · ${c.segs.length} segment${c.segs.length === 1 ? "" : "s"}</small></button>`).join("")}</div>`
       : '<p class="hint">No channels yet.</p>';
   }
+  // channel order: drag a card onto another in the grid, or Move earlier / later inside a channel
+  function chOrder(ids) {
+    const all = effective("channels");
+    ids.forEach((id, k) => { if (all[id] && all[id].ord !== k + 1) setDraft("channels", id, { ...all[id], ord: k + 1 }); });
+  }
+  let chDrag = null;
+  $("ch-list").addEventListener("dragstart", e => { const c = e.target.closest("[data-chopen]"); if (!c) return; chDrag = c.dataset.chopen; e.dataTransfer.effectAllowed = "move"; c.classList.add("dragging"); });
+  $("ch-list").addEventListener("dragend", () => { chDrag = null; document.querySelectorAll(".chcard.dragging, .chcard.dropto").forEach(x => x.classList.remove("dragging", "dropto")); });
+  $("ch-list").addEventListener("dragover", e => { const c = e.target.closest("[data-chopen]"); if (!chDrag || !c) return; e.preventDefault();
+    document.querySelectorAll(".chcard.dropto").forEach(x => x !== c && x.classList.remove("dropto")); c.classList.add("dropto"); });
+  $("ch-list").addEventListener("drop", e => { const c = e.target.closest("[data-chopen]"); if (!chDrag || !c) return; e.preventDefault();
+    const ids = chList().map(x => x.id), from = ids.indexOf(chDrag), to = ids.indexOf(c.dataset.chopen);
+    if (from >= 0 && to >= 0 && from !== to) { ids.splice(to, 0, ids.splice(from, 1)[0]); chOrder(ids); }
+    chDrag = null; renderChAdmin(); });
   function addChannel(name) {
     name = name.trim(); if (!name) return;
     if (chList().some(c => c.name.toLowerCase() === name.toLowerCase())) return;
@@ -3159,6 +3177,9 @@ ol.steps a { color: var(--accent) }
     const op = e.target.closest("[data-chopen]");
     if (op) { chOpen = op.dataset.chopen; renderChAdmin(); return; }
     if (e.target.closest("[data-chback]")) { chOpen = null; renderChAdmin(); return; }
+    const mv = e.target.closest("[data-chmove]");
+    if (mv) { const ids = chList().map(c => c.id), k = ids.indexOf(chOpen), to = k + +mv.dataset.chmove;
+      if (k >= 0 && to >= 0 && to < ids.length) { ids.splice(to, 0, ids.splice(k, 1)[0]); chOrder(ids); } renderChAdmin(); return; }
     const row = e.target.closest(".chrow"); if (!row) return;
     const id = row.dataset.chid, c = effective("channels")[id]; if (!c) return;
     const segs = c.segs || [];
