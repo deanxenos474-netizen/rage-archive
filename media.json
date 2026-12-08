@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08T11:22:16.765Z",
+ "saved": "2026-12-08T11:22:57.282Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -8849,7 +8849,8 @@
     "70s Pop Tracks",
     "The Best Of 1975",
     "70s Rock Tracks",
-    "70s Local Artists"
+    "70s Local Artists",
+    "The Best Of 1979"
    ],
    "ord": 2,
    "desc": "Relive the grooviest decade, and the songs that came with it!",
@@ -9006,6 +9007,11 @@
   "c5a97fc86ce5": [
    "cmxe832tlbgn/The Best Of 2004",
    "cmxe832tlbgn/00s Electronic Tracks"
+  ],
+  "c270227c0535": [
+   "cmxe82ta9upr/The Best Of 1979",
+   "cmxe82ta9upr/70s Rock Tracks",
+   "cmxe82ta9upr/70s Local Artists"
   ]
  },
  "chanIntros": {}
