@@ -145,6 +145,9 @@ details.bc > summary:hover { background: var(--raise) }
 .chrow { border-top: 1px solid var(--line); padding: 8px 0 }   /* channel preparer (admin) */
 .chpick { border: 1px solid var(--line); border-radius: 6px; margin: 6px 0; padding: 4px 10px 8px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px }
 .chpick legend { font-weight: 600; padding: 0 4px }
+.segrows { display: grid; gap: 6px; margin: 4px 0 8px }
+.segrow { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px }
+.segrow input[type=url] { flex: 1 1 220px; min-width: 0 }
 .chsegadd { display: inline-flex; gap: 6px; align-items: center }
 .chsegadd input { width: 140px; padding: 3px 6px; font-size: 12px }
 .chsegadd .btn { padding: 3px 8px; font-size: 12px }
@@ -3141,7 +3144,12 @@ ol.steps a { color: var(--accent) }
         <p class="lbl">Name</p>
         <div class="line"><input type="text" data-name value="${esc(c.name)}" aria-label="Channel name" autocomplete="off"><button class="btn" type="button" data-nameset>Rename</button></div>
         <p class="lbl">Segments</p>
-        <div class="picks">${c.segs.map(g => `<button type="button" data-segdel="${esc(g)}">${esc(g)} <small>click to remove</small></button>`).join("") || '<p class="hint">No segments yet.</p>'}</div>
+        <div class="segrows">${c.segs.map(g => { const o = (c.segOpts || {})[g] || {};
+          return `<div class="segrow" data-seg="${esc(g)}"><b>${esc(g)}</b>
+            <label><input type="checkbox" data-segshuf${o.shuffle ? " checked" : ""}> Shuffled</label>
+            <label><input type="checkbox" data-segintro${o.intro != null ? " checked" : ""}> Intro</label>
+            ${o.intro != null ? `<input type="url" data-segintrolink value="${esc(o.intro)}" placeholder="Intro video link" aria-label="Intro video link for ${esc(g)}" autocomplete="off"><button class="btn" type="button" data-segintroset>Save</button>` : ""}
+            <button class="alink" type="button" data-segdel="${esc(g)}">remove</button></div>`; }).join("") || '<p class="hint">No segments yet.</p>'}</div>
         <div class="line"><input type="text" data-segnew placeholder="New segment" aria-label="New segment for ${esc(c.name)}" autocomplete="off"><button class="btn" type="button" data-segadd>Add segment</button></div>
         <p class="lbl">Thumbnail</p>
         <div class="line"><input type="url" data-thumb value="${esc(c.thumb || "")}" placeholder="Image link (16:9)" aria-label="Thumbnail image link for ${esc(c.name)}" autocomplete="off"><button class="btn" type="button" data-thumbset>Save</button></div>
@@ -3195,6 +3203,10 @@ ol.steps a { color: var(--accent) }
     } else if (e.target.closest("[data-thumbset]")) {
       const u = row.querySelector("[data-thumb]").value.trim();
       const { thumb, ...rest } = c; setDraft("channels", id, u ? { ...rest, thumb: u } : rest);
+    } else if (e.target.closest("[data-segintroset]")) {   // a segment's intro video link
+      const g = e.target.closest(".segrow").dataset.seg, opts = { ...(c.segOpts || {}) };
+      opts[g] = { ...(opts[g] || {}), intro: e.target.closest(".segrow").querySelector("[data-segintrolink]").value.trim() };
+      setDraft("channels", id, { ...c, segOpts: opts });
     } else if (e.target.closest("[data-nameset]")) {
       const n = row.querySelector("[data-name]").value.trim();
       if (n && n !== c.name && !chList().some(x => x.id !== id && x.name.toLowerCase() === n.toLowerCase())) setDraft("channels", id, { ...c, name: n });
@@ -3206,10 +3218,21 @@ ol.steps a { color: var(--accent) }
       if (g && !segs.some(x => x.toLowerCase() === g.toLowerCase())) setDraft("channels", id, { ...c, segs: [...segs, g] });
     } else if (e.target.closest("[data-segdel]")) {
       const g = e.target.closest("[data-segdel]").dataset.segdel;
-      setDraft("channels", id, { ...c, segs: segs.filter(x => x !== g) });
+      const opts = { ...(c.segOpts || {}) }; delete opts[g];
+      setDraft("channels", id, { ...c, segs: segs.filter(x => x !== g), segOpts: opts });
       for (const [sid, list] of Object.entries(effective("chanSongs"))) { const keep = list.map(x => x === `${id}/${g}` ? `${id}/` : x).filter((x, k, a) => a.indexOf(x) === k); if (keep.join() !== list.join()) setDraft("chanSongs", sid, keep); }
     } else return;
     renderChAdmin(); renderChanUI();
+  });
+  // per segment: Shuffled (play its songs in random order) and Intro (a clip before the segment starts)
+  $("ch-admin").addEventListener("change", e => {
+    const box = e.target.closest("[data-segshuf], [data-segintro]"); if (!box) return;
+    const row = e.target.closest(".chrow"), id = row && row.dataset.chid, c = id && effective("channels")[id]; if (!c) return;
+    const g = e.target.closest(".segrow").dataset.seg, opts = { ...(c.segOpts || {}) }, o = { ...(opts[g] || {}) };
+    if (box.matches("[data-segshuf]")) { if (box.checked) o.shuffle = true; else delete o.shuffle; }
+    else if (box.checked) o.intro = o.intro || ""; else delete o.intro;
+    if (Object.keys(o).length) opts[g] = o; else delete opts[g];
+    setDraft("channels", id, { ...c, segOpts: opts }); renderChAdmin();
   });
   $("ch-admin").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("[data-segnew]")) e.target.closest(".chrow").querySelector("[data-segadd]").click(); });
   function renderChanUI() {
