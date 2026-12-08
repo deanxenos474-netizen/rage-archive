@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-08T11:16:33.963Z",
+ "saved": "2026-12-08T11:17:58.826Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -8822,7 +8822,24 @@
    ],
    "ord": 1,
    "thumb": "https://cdn.iview.abc.net.au/thumbs/i/lr/LR2609H_695de0a205d95.jpg",
-   "desc": "Get ready to 'rage' on, 24 hours a day! 7 days a week! Featuring everything from the classics, to the latest videos!"
+   "desc": "Get ready to 'rage' on, 24 hours a day! 7 days a week! Featuring everything from the classics, to the latest videos!",
+   "segOpts": {
+    "The Best Of 2027": {
+     "shuffle": true
+    },
+    "Latest Electronic Tracks": {
+     "shuffle": true
+    },
+    "Local Artists": {
+     "shuffle": true
+    },
+    "The Best Of 2026": {
+     "shuffle": true
+    },
+    "Latest Hip-Hop Tracks": {
+     "shuffle": true
+    }
+   }
   },
   "cmxe82ta9upr": {
    "name": "Rage 70s",
@@ -8835,7 +8852,24 @@
    ],
    "ord": 2,
    "desc": "Relive the grooviest decade, and the songs that came with it!",
-   "thumb": "https://live-production.wcms.abc-cdn.net.au/a20c117c6816c49d44e4c2dada272dd2?impolicy=wcms_crop_resize&cropH=224&cropW=398&xPos=1&yPos=0&width=862&height=485"
+   "thumb": "https://live-production.wcms.abc-cdn.net.au/a20c117c6816c49d44e4c2dada272dd2?impolicy=wcms_crop_resize&cropH=224&cropW=398&xPos=1&yPos=0&width=862&height=485",
+   "segOpts": {
+    "70s Local Artists": {
+     "shuffle": true
+    },
+    "70s Rock Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 1975": {
+     "shuffle": true
+    },
+    "70s Pop Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 1976": {
+     "shuffle": true
+    }
+   }
   },
   "cmxe82wd09vd": {
    "name": "Rage 80s",
@@ -8846,7 +8880,14 @@
    "ord": 3,
    "thumb": "https://carriageworks.com.au/wp-content/uploads/9031.1390522269.1024.685.rage-celebrating-25-years-installation-at-Carriageworks-2012-Presented-by-Carriageworks-ABC-TV-and-Vivid-Festival-Image-Zan-Wimberley.png",
    "desc": "Get ready for a nostalgia overload as you see the most iconic videos of the 80s!",
-   "segOpts": {}
+   "segOpts": {
+    "80s Hip-Hop Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 1989": {
+     "shuffle": true
+    }
+   }
   },
   "cmxe8300iybg": {
    "name": "Rage 90s",
@@ -8856,7 +8897,15 @@
    ],
    "ord": 4,
    "thumb": "https://live-production.wcms.abc-cdn.net.au/5300c096023687fb66acb9d8555aece2?impolicy=wcms_crop_resize&cropH=506&cropW=900&xPos=0&yPos=0&width=862&height=485",
-   "desc": "Revisit some of the best videos of the 90s!"
+   "desc": "Revisit some of the best videos of the 90s!",
+   "segOpts": {
+    "90s Pop Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 1992": {
+     "shuffle": true
+    }
+   }
   },
   "cmxe832tlbgn": {
    "name": "Rage 00s",
@@ -8879,7 +8928,12 @@
    ],
    "ord": 7,
    "desc": "Do yourself a favour, and watch some Classic Countdown! Featuring live performances, interviews and full episodes from the show's 13 year run!",
-   "thumb": "https://acmi-website-media-prod.s3.amazonaws.com/media/original_images/183500_Countdown_FSF8.jpg.1200x1200_q85.jpg"
+   "thumb": "https://acmi-website-media-prod.s3.amazonaws.com/media/original_images/183500_Countdown_FSF8.jpg.1200x1200_q85.jpg",
+   "segOpts": {
+    "Countdown Interviews": {
+     "shuffle": true
+    }
+   }
   },
   "cmxe8k3lisrq": {
    "name": "Triple J's Like A Version",
