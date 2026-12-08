@@ -145,6 +145,9 @@ details.bc > summary:hover { background: var(--raise) }
 .chrow { border-top: 1px solid var(--line); padding: 8px 0 }   /* channel preparer (admin) */
 .chpick { border: 1px solid var(--line); border-radius: 6px; margin: 6px 0; padding: 4px 10px 8px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px }
 .chpick legend { font-weight: 600; padding: 0 4px }
+.chsegadd { display: inline-flex; gap: 6px; align-items: center }
+.chsegadd input { width: 140px; padding: 3px 6px; font-size: 12px }
+.chsegadd .btn { padding: 3px 8px; font-size: 12px }
 #ch-admin { padding: 0 18px 18px }
 .ginote { margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--warn); font-size: 13px }   /* guest intros missing: viewers asked to send them */
 .ginote .alink { text-decoration: underline; color: var(--accent) }
@@ -3215,9 +3218,22 @@ ol.steps a { color: var(--accent) }
     $("c-list").innerHTML = chs.length ? chs.map(c => {
       const on = [...mine].some(x => x.split("/")[0] === c.id);
       return `<fieldset class="chpick"><legend><label><input type="checkbox" data-chon="${esc(c.id)}"${on ? " checked" : ""}> ${esc(c.name)}</label></legend>${c.segs.map(g =>
-        `<label><input type="checkbox" data-chseg="${esc(c.id)}/${esc(g)}"${mine.has(`${c.id}/${g}`) ? " checked" : ""}> ${esc(g)}</label>`).join("")}</fieldset>`;
+        `<label><input type="checkbox" data-chseg="${esc(c.id)}/${esc(g)}"${mine.has(`${c.id}/${g}`) ? " checked" : ""}> ${esc(g)}</label>`).join("")}<span class="chsegadd"><input type="text" data-csegnew="${esc(c.id)}" placeholder="New segment" aria-label="New segment for ${esc(c.name)}" autocomplete="off"><button class="btn" type="button" data-csegadd="${esc(c.id)}">+ Add</button></span></fieldset>`;
     }).join("") : '<p class="hint">No channels yet. Add them in the Channels page.</p>';
   }
+  // add a segment to a channel straight from the song window; this song is ticked into it
+  function songSegAdd(id) {
+    const s = S[cur], c = effective("channels")[id], inp = $("c-list").querySelector(`[data-csegnew="${CSS.escape(id)}"]`);
+    if (!s || !c || !inp) return;
+    const g = inp.value.trim(); if (!g || g.includes("/")) return;
+    const segs = c.segs || [], have = segs.find(x => x.toLowerCase() === g.toLowerCase()), name = have || g;
+    if (!have) setDraft("channels", id, { ...c, segs: [...segs, g] });
+    const list = songChans(s).filter(x => x !== `${id}/` && x !== `${id}/${name}`);
+    setDraft("chanSongs", s.id, [...list, `${id}/${name}`]);
+    renderChanUI(); renderChAdmin();
+  }
+  $("c-list").addEventListener("click", e => { const b = e.target.closest("[data-csegadd]"); if (b) songSegAdd(b.dataset.csegadd); });
+  $("c-list").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("[data-csegnew]")) { e.preventDefault(); songSegAdd(e.target.dataset.csegnew); } });
   $("c-list").addEventListener("change", e => {
     const s = S[cur]; if (!s) return;
     let list = songChans(s).slice();
