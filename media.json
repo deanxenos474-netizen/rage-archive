@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-09T12:20:29.436Z",
+ "saved": "2026-12-09T12:21:11.512Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -8883,6 +8883,9 @@
     },
     "Latest Metal Tracks": {
      "shuffle": true
+    },
+    "Latest K-Pop Tracks": {
+     "shuffle": true
     }
    }
   },
@@ -9105,6 +9108,9 @@
      "shuffle": true
     },
     "The Best Of 1991": {
+     "shuffle": true
+    },
+    "The Best Of 1996": {
      "shuffle": true
     }
    }
