@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-09T16:46:03.073Z",
+ "saved": "2026-12-09T16:50:20.279Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5024,6 +5024,15 @@
    "aspect": "4:3-in-16:9",
    "burned": true,
    "verified": true
+  },
+  "e8e16033c13d": {
+   "artist": "The Whitlams",
+   "title": "Melbourne",
+   "yt": "SwrtmIzGXwQ",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/00/4d/58/004d58a5-f7d1-f97f-a4b2-7aeb849f4a2c/TI10736_cover.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -8253,6 +8262,12 @@
    "yr": 1982,
    "g": [
     "Rock"
+   ]
+  },
+  "e8e16033c13d": {
+   "yr": 1997,
+   "g": [
+    "Indie"
    ]
   }
  },
@@ -11744,6 +11759,11 @@
    "cmxe82wd09vd/80s Rock Tracks",
    "cmxe82wd09vd/The Best Of 1982",
    "cmxe82wd09vd/80s Local Artists"
+  ],
+  "e8e16033c13d": [
+   "cmxe8300iybg/The Best Of 1997",
+   "cmxe8300iybg/90s Local Artists",
+   "cmxe8300iybg/90s Indie Tracks"
   ]
  },
  "chanIntros": {}
