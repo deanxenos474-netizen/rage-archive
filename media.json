@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-09T16:50:44.894Z",
+ "saved": "2026-12-09T16:52:44.159Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5033,6 +5033,14 @@
    "aspect": "4:3",
    "logoAt": 12,
    "verified": true
+  },
+  "82e8154c943d": {
+   "artist": "West Thebarton Brothel Party",
+   "title": "Moving Out",
+   "yt": "0ZggOFN75eI",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/07/66/52/07665267-edfd-81a1-9166-6ecdaffafe7c/192562244166.png/1400x1400bb-100.jpg",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -8268,6 +8276,12 @@
    "yr": 1997,
    "g": [
     "Indie"
+   ]
+  },
+  "82e8154c943d": {
+   "yr": 2018,
+   "g": [
+    "Rock"
    ]
   }
  },
@@ -11764,6 +11778,11 @@
    "cmxe8300iybg/The Best Of 1997",
    "cmxe8300iybg/90s Local Artists",
    "cmxe8300iybg/90s Indie Tracks"
+  ],
+  "82e8154c943d": [
+   "cmxe834sj3zc/2010s Local Artists",
+   "cmxe834sj3zc/The Best Of 2018",
+   "cmxe834sj3zc/2010s Rock Tracks"
   ]
  },
  "chanIntros": {}
