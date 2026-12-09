@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-09T16:32:33.356Z",
+ "saved": "2026-12-09T16:46:03.073Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5015,6 +5015,15 @@
    "aspect": "4:3-in-16:9",
    "burned": true,
    "verified": true
+  },
+  "2cbf90bf16cf": {
+   "artist": "Mop & The Drop Outs",
+   "title": "Brisbane Blacks",
+   "yt": "VDo7p0xHOYM",
+   "cover": "https://i.discogs.com/C7gSgtMyCldaCXCkhvzBOpcDOVLi612bOSsoY0EacCY/rs:fit/g:sm/q:90/h:586/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExMjU4/MzcyLTE1MTI4OTYx/NTctMzU0Mi5qcGVn.jpeg",
+   "aspect": "4:3-in-16:9",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -8236,6 +8245,12 @@
   "e106e16cdd96": {
    "t": "Dreamworld (Live at Storey Hall, 1987)",
    "yr": 1987,
+   "g": [
+    "Rock"
+   ]
+  },
+  "2cbf90bf16cf": {
+   "yr": 1982,
    "g": [
     "Rock"
    ]
@@ -11724,6 +11739,11 @@
    "cmxe82wd09vd/80s Rock Tracks",
    "cmxe82wd09vd/80s Local Artists",
    "cmxe82wd09vd/The Best Of 1987"
+  ],
+  "2cbf90bf16cf": [
+   "cmxe82wd09vd/80s Rock Tracks",
+   "cmxe82wd09vd/The Best Of 1982",
+   "cmxe82wd09vd/80s Local Artists"
   ]
  },
  "chanIntros": {}
