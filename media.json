@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-09T15:55:31.638Z",
+ "saved": "2026-12-09T15:57:17.300Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -9295,7 +9295,8 @@
    "name": "Countdown",
    "segs": [
     "Countdown Interviews",
-    "Live On Countdown"
+    "Live On Countdown",
+    "Bonus Countdown Clips"
    ],
    "ord": 10,
    "desc": "Do yourself a favour, and watch some Classic Countdown! Featuring live performances, interviews and full episodes from the show's 13 year run!",
@@ -9305,6 +9306,9 @@
      "shuffle": true
     },
     "Live On Countdown": {
+     "shuffle": true
+    },
+    "Bonus Countdown Clips": {
      "shuffle": true
     }
    }
