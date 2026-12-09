@@ -153,6 +153,7 @@ details.bc > summary:hover { background: var(--raise) }
 .chintro input[type=url] { width: 200px; padding: 2px 6px; font-size: 12px }
 .chintro .btn { padding: 2px 8px; font-size: 12px }
 .segsongs { flex-basis: 100% } .segsongs summary { cursor: pointer; font-size: 12px; color: var(--muted) }
+.smove { display: inline-flex; gap: 2px } .smove .btn { padding: 0 6px; font-size: 10px; line-height: 18px }
 .segsong { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; padding: 3px 0 3px 12px; font-size: 12px }
 .chsegadd { display: inline-flex; gap: 6px; align-items: center }
 .chsegadd input { width: 140px; padding: 3px 6px; font-size: 12px }
@@ -3255,10 +3256,28 @@ ol.steps a { color: var(--accent) }
   const introUI = (sid, key) => { const v = chIntro(sid, key);
     return `<span class="chintro" data-isid="${esc(sid)}" data-ikey="${esc(key)}"><label><input type="checkbox" data-introon${v != null ? " checked" : ""}> Intro</label>${v != null
       ? `<input type="url" data-introlink value="${esc(v)}" placeholder="Intro video link" aria-label="Intro video link" autocomplete="off"><button class="btn" type="button" data-introset>Save</button>` : ""}</span>`; };
-  function segSongsHTML(id, g) {
+  // a segment's running order: segOpts[seg].order = [song ids]; songs not in it yet go at the end in the order they were added
+  function segOrder(id, g) {
     const key = `${id}/${g}`, sids = Object.entries(effective("chanSongs")).filter(([, l]) => l.includes(key)).map(([sid]) => sid);
+    const ord = (((effective("channels")[id] || {}).segOpts || {})[g] || {}).order || [];
+    return [...ord.filter(x => sids.includes(x)), ...sids.filter(x => !ord.includes(x))];
+  }
+  $("ch-admin").addEventListener("click", e => {
+    const mv = e.target.closest("[data-smove]"); if (!mv) return;
+    e.stopPropagation();
+    const id = mv.closest(".chrow").dataset.chid, g = mv.closest(".segrow").dataset.seg, sid = mv.closest(".segsong").dataset.ssid, c = effective("channels")[id];
+    const list = segOrder(id, g), k = list.indexOf(sid), to = k + +mv.dataset.smove;
+    if (!c || k < 0 || to < 0 || to >= list.length) return;
+    list.splice(to, 0, list.splice(k, 1)[0]);
+    const opts = { ...(c.segOpts || {}) }; opts[g] = { ...(opts[g] || {}), order: list };
+    setDraft("channels", id, { ...c, segOpts: opts });
+    renderChAdmin();
+    const row = [...document.querySelectorAll("#ch-list .segrow")].find(r => r.dataset.seg === g); if (row) row.querySelector("details.segsongs").open = true;
+  }, true);
+  function segSongsHTML(id, g) {
+    const key = `${id}/${g}`, sids = segOrder(id, g);
     return `<details class="segsongs"><summary>${sids.length} song${sids.length === 1 ? "" : "s"}</summary>${sids.map(sid => { const t = S[canon(idIndex.get(sid))];
-      return `<div class="segsong">${t ? `${esc(t.a)} – ${esc(t.t)}` : esc(sid)} ${introUI(sid, key)}</div>`; }).join("") || '<p class="hint">No songs yet.</p>'}</details>`;
+      return `<div class="segsong" data-ssid="${esc(sid)}"><span class="smove"><button class="btn" type="button" data-smove="-1" aria-label="Move up">▲</button><button class="btn" type="button" data-smove="1" aria-label="Move down">▼</button></span>${t ? `${esc(t.a)} – ${esc(t.t)}` : esc(sid)} ${introUI(sid, key)}</div>`; }).join("") || '<p class="hint">No songs yet.</p>'}</details>`;
   }
   function introEvt(e) {
     const w = e.target.closest(".chintro"); if (!w) return false;
