@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-09T13:27:49.368Z",
+ "saved": "2026-12-09T13:29:46.606Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -8890,6 +8890,9 @@
      "shuffle": true
     },
     "The Best Of 2023": {
+     "shuffle": true
+    },
+    "The Best Of 2020": {
      "shuffle": true
     }
    }
