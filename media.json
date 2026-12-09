@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-09T16:01:17.910Z",
+ "saved": "2026-12-09T16:32:33.356Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5006,6 +5006,15 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/a1/ba/94/a1ba948e-aee7-76f4-f334-5054b2251c2d/TI37478_cover.jpg/1500x1500bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "e106e16cdd96": {
+   "artist": "Midnight Oil",
+   "title": "Dreamworld (Live at Storey Hall, 1987)",
+   "yt": "gE6ZIqklRYY",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/b5/69/6e/b5696e21-00b4-d530-0499-18f11e02fed0/886447211403.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3-in-16:9",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -8222,6 +8231,13 @@
    "yr": 2012,
    "g": [
     "Hip-Hop"
+   ]
+  },
+  "e106e16cdd96": {
+   "t": "Dreamworld (Live at Storey Hall, 1987)",
+   "yr": 1987,
+   "g": [
+    "Rock"
    ]
   }
  },
@@ -11703,6 +11719,11 @@
   ],
   "6396a2580144": [
    "cmxe83euemr9/Bonus Countdown Clips"
+  ],
+  "e106e16cdd96": [
+   "cmxe82wd09vd/80s Rock Tracks",
+   "cmxe82wd09vd/80s Local Artists",
+   "cmxe82wd09vd/The Best Of 1987"
   ]
  },
  "chanIntros": {}
