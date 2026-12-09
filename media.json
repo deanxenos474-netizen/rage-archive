@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-09T13:14:35.859Z",
+ "saved": "2026-12-09T13:15:40.746Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -9121,6 +9121,9 @@
     },
     "The Best  Of 1993": {
      "shuffle": true
+    },
+    "The Best Of 1995": {
+     "shuffle": true
     }
    }
   },
@@ -9183,6 +9186,9 @@
      "shuffle": true
     },
     "00s Country Tracks": {
+     "shuffle": true
+    },
+    "The Best Of 2000": {
      "shuffle": true
     }
    }
