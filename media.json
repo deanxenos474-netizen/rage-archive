@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-09T12:18:43.743Z",
+ "saved": "2026-12-09T12:19:16.065Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -9055,7 +9055,8 @@
     "The Best Of 1997",
     "90s Rock Tracks",
     "90s Country Tracks",
-    "The Best Of 1991"
+    "The Best Of 1991",
+    "The Best Of 1996"
    ],
    "ord": 5,
    "thumb": "https://live-production.wcms.abc-cdn.net.au/5300c096023687fb66acb9d8555aece2?impolicy=wcms_crop_resize&cropH=506&cropW=900&xPos=0&yPos=0&width=862&height=485",
@@ -10471,6 +10472,14 @@
    "cmxe82ofe17r/The Best Of 2026",
    "cmxe82ofe17r/Local Artists",
    "cmxe82ofe17r/Latest Rock Tracks"
+  ],
+  "40cb4ce790c1": [
+   "cmxe82wd09vd/The Best Of 1989",
+   "cmxe82wd09vd/80s Rock Tracks"
+  ],
+  "1d3e59074b47": [
+   "cmxe8300iybg/The Best Of 1996",
+   "cmxe8300iybg/90s Rock Tracks"
   ]
  },
  "chanIntros": {}
