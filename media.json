@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-09T13:42:20.967Z",
+ "saved": "2026-12-09T13:43:06.316Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -9047,6 +9047,9 @@
     },
     "80s Metal Tracks": {
      "shuffle": true
+    },
+    "The Best Of 1987": {
+     "shuffle": true
     }
    }
   },
@@ -9344,6 +9347,12 @@
      "shuffle": true
     },
     "60s Latin Tracks": {
+     "shuffle": true
+    },
+    "60s Pop Tracks": {
+     "shuffle": true
+    },
+    "60s Local Artists": {
      "shuffle": true
     }
    },
