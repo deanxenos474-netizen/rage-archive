@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-09T16:52:44.159Z",
+ "saved": "2026-12-10T04:11:34.230Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5041,6 +5041,15 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/07/66/52/07665267-edfd-81a1-9166-6ecdaffafe7c/192562244166.png/1400x1400bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "6aec1f7876a8": {
+   "artist": "Cold Chisel",
+   "title": "Breakfast At Sweethearts",
+   "yt": "XklVahMDm1A",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/1f/17/85/1f178557-da69-d0a9-3f0c-e5e8e374a105/00602537562749.rgb.jpg/1500x1500bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -8280,6 +8289,12 @@
   },
   "82e8154c943d": {
    "yr": 2018,
+   "g": [
+    "Rock"
+   ]
+  },
+  "6aec1f7876a8": {
+   "yr": 1979,
    "g": [
     "Rock"
    ]
@@ -11783,6 +11798,11 @@
    "cmxe834sj3zc/2010s Local Artists",
    "cmxe834sj3zc/The Best Of 2018",
    "cmxe834sj3zc/2010s Rock Tracks"
+  ],
+  "6aec1f7876a8": [
+   "cmxe82ta9upr/The Best Of 1979",
+   "cmxe82ta9upr/70s Rock Tracks",
+   "cmxe82ta9upr/70s Local Artists"
   ]
  },
  "chanIntros": {}
