@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-10T04:15:30.101Z",
+ "saved": "2026-12-10T04:18:14.451Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5058,6 +5058,15 @@
    "cover": "https://i.scdn.co/image/ab67616d0000b273286b13647ad015f861968b5b",
    "logoAt": 16,
    "verified": true
+  },
+  "eff474caed22": {
+   "artist": "Icehouse",
+   "title": "Great Southern Land",
+   "yt": "pkU3cxLJxVg",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/18/da/e7/18dae749-73f0-ad52-a03f-423ae99954a1/12UMGIM36621.rgb.jpg/1500x1500bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -8311,6 +8320,12 @@
    "yr": 2018,
    "g": [
     "Classical & Jazz"
+   ]
+  },
+  "eff474caed22": {
+   "yr": 1982,
+   "g": [
+    "Rock"
    ]
   }
  },
@@ -11826,6 +11841,11 @@
    "cmxe834sj3zc/2010s Local Artists",
    "cmxe834sj3zc/The Best Of 2018",
    "cmxe834sj3zc/2010s Classical & Jazz Tracks"
+  ],
+  "eff474caed22": [
+   "cmxe82wd09vd/80s Rock Tracks",
+   "cmxe82wd09vd/The Best Of 1982",
+   "cmxe82wd09vd/80s Local Artists"
   ]
  },
  "chanIntros": {}
