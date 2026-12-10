@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-10T04:23:28.900Z",
+ "saved": "2026-12-10T04:23:40.128Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -9437,12 +9437,11 @@
   },
   "cmxeicd7w13s": {
    "name": "Guest Programmers",
-   "segs": [
-    "Kasey Chambers (2002)"
-   ],
+   "segs": [],
    "ord": 8,
    "thumb": "https://www.nme.com/wp-content/uploads/2020/04/Rage-Program-ABC.jpg",
-   "desc": "Relax on the red couch with the best guest programmers of the show!"
+   "desc": "Relax on the red couch with the best guest programmers of the show!",
+   "segOpts": {}
   },
   "cmxepn8nswpb": {
    "name": "GTK",
