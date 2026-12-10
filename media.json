@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-10T13:11:06.999Z",
+ "saved": "2026-12-10T13:13:12.197Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5101,6 +5101,15 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/39/b2/3d/mzi.smewkyrj.jpg/600x600bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "37a366cecd17": {
+   "artist": "Ammonia",
+   "title": "Drugs",
+   "yt": "-ofIBLd2n14",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/e3/03/81/mzi.hbdrvlzc.jpg/602x600bb-100.jpg",
+   "aspect": "4:3-in-16:9",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -8384,6 +8393,12 @@
    "yr": 1996,
    "g": [
     "Indie"
+   ]
+  },
+  "37a366cecd17": {
+   "yr": 1996,
+   "g": [
+    "Rock"
    ]
   }
  },
@@ -11944,6 +11959,11 @@
    "cmxe8300iybg/The Best Of 1996",
    "cmxe8300iybg/90s Local Artists",
    "cmxe8300iybg/90s Indie Tracks"
+  ],
+  "37a366cecd17": [
+   "cmxe8300iybg/90s Local Artists",
+   "cmxe8300iybg/The Best Of 1996",
+   "cmxe8300iybg/90s Rock Tracks"
   ]
  },
  "chanIntros": {}
