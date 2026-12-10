@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-10T13:13:12.197Z",
+ "saved": "2026-12-10T13:35:52.597Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5110,6 +5110,15 @@
    "aspect": "4:3-in-16:9",
    "burned": true,
    "verified": true
+  },
+  "89d4ea0f1f83": {
+   "artist": "Powderfinger",
+   "title": "Pick You Up",
+   "yt": "4Ha-dtNXTM8",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/82/f0/bf/82f0bfdf-d794-435d-fba3-4d352825b04e/00731453315327.rgb.jpg/1356x1398bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -8396,6 +8405,12 @@
    ]
   },
   "37a366cecd17": {
+   "yr": 1996,
+   "g": [
+    "Rock"
+   ]
+  },
+  "89d4ea0f1f83": {
    "yr": 1996,
    "g": [
     "Rock"
@@ -11963,6 +11978,11 @@
   "37a366cecd17": [
    "cmxe8300iybg/90s Local Artists",
    "cmxe8300iybg/The Best Of 1996",
+   "cmxe8300iybg/90s Rock Tracks"
+  ],
+  "89d4ea0f1f83": [
+   "cmxe8300iybg/The Best Of 1996",
+   "cmxe8300iybg/90s Local Artists",
    "cmxe8300iybg/90s Rock Tracks"
   ]
  },
