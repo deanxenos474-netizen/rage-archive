@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-10T07:45:09.116Z",
+ "saved": "2026-12-10T12:55:51.825Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5067,6 +5067,15 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "4d1d27ba188a": {
+   "artist": "Regurgitator",
+   "title": "Kong Foo Sing",
+   "yt": "jWAMsIxwt60",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/48/b7/a5/mzi.acetchhc.jpg/1424x1424bb-100.jpg",
+   "aspect": "4:3-stretched",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -8324,6 +8333,12 @@
   },
   "eff474caed22": {
    "yr": 1982,
+   "g": [
+    "Rock"
+   ]
+  },
+  "4d1d27ba188a": {
+   "yr": 1996,
    "g": [
     "Rock"
    ]
@@ -11850,6 +11865,11 @@
    "cmxe82wd09vd/80s Rock Tracks",
    "cmxe82wd09vd/The Best Of 1982",
    "cmxe82wd09vd/80s Local Artists"
+  ],
+  "4d1d27ba188a": [
+   "cmxe8300iybg/The Best Of 1996",
+   "cmxe8300iybg/90s Rock Tracks",
+   "cmxe8300iybg/90s Local Artists"
   ]
  },
  "chanIntros": {}
