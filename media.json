@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-10T12:55:51.825Z",
+ "saved": "2026-12-10T12:57:48.967Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5076,6 +5076,15 @@
    "aspect": "4:3-stretched",
    "logoAt": 8,
    "verified": true
+  },
+  "8962f9f66b45": {
+   "artist": "Spiderbait",
+   "title": "Monty",
+   "yt": "ONquUyIKlmw",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/e5/f4/5e/e5f45e86-b550-be8b-1b99-a6cc085d1d94/20UMGIM95426.rgb.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 16,
+   "verified": true
   }
  },
  "merges": {
@@ -8339,6 +8348,12 @@
   },
   "4d1d27ba188a": {
    "yr": 1996,
+   "g": [
+    "Rock"
+   ]
+  },
+  "8962f9f66b45": {
+   "yr": 1995,
    "g": [
     "Rock"
    ]
@@ -11870,6 +11885,11 @@
    "cmxe8300iybg/The Best Of 1996",
    "cmxe8300iybg/90s Rock Tracks",
    "cmxe8300iybg/90s Local Artists"
+  ],
+  "8962f9f66b45": [
+   "cmxe8300iybg/90s Rock Tracks",
+   "cmxe8300iybg/90s Local Artists",
+   "cmxe8300iybg/The Best Of 1995"
   ]
  },
  "chanIntros": {}
