@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-11T15:16:57.340Z",
+ "saved": "2026-12-11T15:25:47.374Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5349,6 +5349,15 @@
    "aspect": "4:3-in-16:9",
    "logoAt": 8,
    "verified": true
+  },
+  "14f3f116cdda": {
+   "artist": "Renegade Funk Train",
+   "title": "Renegade Funk Train",
+   "yt": "fC85DfiuIWM",
+   "cover": "https://i.discogs.com/j0qqruOziav2EGLV1qGBDUpf8HW84oji63zVzMWXewM/rs:fit/g:sm/q:90/h:600/w:595/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMwNzI0/ODAtMTQzMjM1MjU0/Ni0zNDcyLmpwZWc.jpeg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -8800,6 +8809,12 @@
    "yr": 1994,
    "g": [
     "Pop"
+   ]
+  },
+  "14f3f116cdda": {
+   "yr": 1995,
+   "g": [
+    "Hip-Hop"
    ]
   }
  },
@@ -12528,6 +12543,11 @@
    "cmxe8300iybg/90s Local Artists",
    "cmxe8300iybg/The Best Of 1994",
    "cmxe8300iybg/90s Pop Tracks"
+  ],
+  "14f3f116cdda": [
+   "cmxe8300iybg/90s Local Artists",
+   "cmxe8300iybg/The Best Of 1995",
+   "cmxe8300iybg/90s Hip-Hop Tracks"
   ]
  },
  "chanIntros": {}
