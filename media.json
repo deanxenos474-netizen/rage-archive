@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-11T11:42:05.765Z",
+ "saved": "2026-12-11T13:40:33.676Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5240,6 +5240,16 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "8a6f9a432f6d": {
+   "artist": "Christine Anu",
+   "title": "Come On",
+   "yt": "phgNY7sRylE",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/e0/c8/d5/mzi.joeqcjfv.jpg/1425x1425bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "start": 21,
+   "verified": true
   }
  },
  "merges": {
@@ -8619,6 +8629,12 @@
    "yr": 1996,
    "g": [
     "Rock"
+   ]
+  },
+  "8a6f9a432f6d": {
+   "yr": 1995,
+   "g": [
+    "Pop"
    ]
   }
  },
@@ -12269,6 +12285,11 @@
    "cmxe8300iybg/The Best Of 1996",
    "cmxe8300iybg/90s Rock Tracks",
    "cmxe8300iybg/90s Local Artists"
+  ],
+  "8a6f9a432f6d": [
+   "cmxe8300iybg/90s Local Artists",
+   "cmxe8300iybg/The Best Of 1995",
+   "cmxe8300iybg/90s Pop Tracks"
   ]
  },
  "chanIntros": {}
