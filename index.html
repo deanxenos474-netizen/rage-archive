@@ -1268,7 +1268,7 @@ ol.steps a { color: var(--accent) }
   const spHTML = b => b.kind ? spParts(b).map(([k, t]) => `<span class="sp-part">${partTag(k, t)}${esc(t)}</span>`).join(" ") + `<small>${esc(b.title || "Playlist")}</small>`
     : b.sp ? showTags(b) + `<small>${esc(b.title || "Playlist")}</small>` : esc(b.title || "Playlist");
   // a regular episode's tag: CHARTS / NEW MUSIC (like the SPECIAL tag), then its name
-  const showTags = b => [isCharts(b) && ["charts", "Charts"], isNew(b) && ["newm", "New Music"]].filter(Boolean)
+  const showTags = b => [isCharts(b) && ["charts", "Charts"], isNew(b) && ["newm", "New Music"], isVaultText(b.sp || "") && ["vault", "The VAULT"]].filter(Boolean)
     .map(([c, t]) => `<span class="badge ${c}">${t}</span>`).join("") + esc(b.sp);   // a regular episode's name from the ABC ("Charts", "New Music Show"): shown, not tagged as a special
 
   // a broadcast's running order as display items (aired: song indexes; upcoming: rows with their own text)
@@ -1371,7 +1371,7 @@ ol.steps a { color: var(--accent) }
     yearUI();
     const q = fold($("bq").value.trim()), inY = year == null ? "all years" : year;
     const items = B.filter(b => (year == null || Math.floor(b.date / 1e4) === year) && (!q || b.hay.includes(q))
-      && (bkind === "all" || (bkind === "sp" && b.kind) || (bkind === "guest" && b.kind === 2) || (bkind === "charts" && (isCharts(b) || hasPart(b, "charts"))) || (bkind === "new" && (isNew(b) || hasPart(b, "newm"))) || (bkind === "vault" && !!b.kind && spParts(b).some(([, t]) => isVaultText(t)))));
+      && (bkind === "all" || (bkind === "sp" && b.kind) || (bkind === "guest" && b.kind === 2) || (bkind === "charts" && (isCharts(b) || hasPart(b, "charts"))) || (bkind === "new" && (isNew(b) || hasPart(b, "newm"))) || (bkind === "vault" && (b.kind ? spParts(b).some(([, t]) => isVaultText(t)) : isVaultText(b.sp || "")))));
     const nsp = items.filter(b => b.kind).length;
     $("bcount").textContent = `${fmt(items.length)} broadcast${items.length === 1 ? "" : "s"} in ${inY} · ${fmt(nsp)} special${nsp === 1 ? "" : "s"} · ${fmt(items.reduce((t, b) => t + b.tr.length, 0))} plays`;
     if (!items.length) { bEl.innerHTML = `<div class="empty">No ${bkind === "guest" ? "guest programmer nights" : bkind === "sp" ? "specials" : bkind === "charts" ? "Charts episodes" : bkind === "new" ? "New Music episodes" : bkind === "vault" ? "VAULT nights" : "broadcasts"} in ${inY}${q ? ` match “${esc($("bq").value)}”` : ""}.</div>`; return; }
