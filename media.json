@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-11T06:18:27.715Z",
+ "saved": "2026-12-11T06:23:19.473Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5189,6 +5189,14 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "dba433ab3629": {
+   "artist": "The Finn Brothers",
+   "title": "Suffer Never",
+   "yt": "elJJmTdptf8",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/37/ea/8c/37ea8cad-dae5-7027-9667-346571531ef8/4050538748215.jpg/2000x2000bb-100.jpg",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -8529,6 +8537,12 @@
    ]
   },
   "a9ed75af1a81": {
+   "yr": 1995,
+   "g": [
+    "Rock"
+   ]
+  },
+  "dba433ab3629": {
    "yr": 1995,
    "g": [
     "Rock"
@@ -12146,6 +12160,10 @@
    "cmxe8300iybg/90s Local Artists",
    "cmxe8300iybg/90s Rock Tracks",
    "cmxe8300iybg/The Best Of 1995"
+  ],
+  "dba433ab3629": [
+   "cmxe8300iybg/The Best Of 1995",
+   "cmxe8300iybg/90s Rock Tracks"
   ]
  },
  "chanIntros": {}
