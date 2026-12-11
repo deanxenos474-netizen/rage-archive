@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-11T06:06:38.647Z",
+ "saved": "2026-12-11T06:16:47.204Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5171,6 +5171,15 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/59/bd/11/59bd11c1-9aae-eea6-c25b-68a7ea866f80/08UMGIM00495.rgb.jpg/1412x1419bb-100.jpg",
    "burned": true,
    "verified": true
+  },
+  "1a8bbc07c5e6": {
+   "artist": "Tex Perkins",
+   "title": "You're Too Beautiful",
+   "yt": "_KOaiqdE8mM",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/f8/19/aa/f819aa10-ec9d-3ea0-6a21-03af260e9481/00602527228372.rgb.jpg/1426x1408bb-100.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -8502,6 +8511,12 @@
    "yr": 1995,
    "g": [
     "Rock"
+   ]
+  },
+  "1a8bbc07c5e6": {
+   "yr": 1996,
+   "g": [
+    "Indie"
    ]
   }
  },
@@ -12106,6 +12121,11 @@
    "cmxe8300iybg/90s Local Artists",
    "cmxe8300iybg/The Best Of 1995",
    "cmxe8300iybg/90s Rock Tracks"
+  ],
+  "1a8bbc07c5e6": [
+   "cmxe8300iybg/The Best Of 1996",
+   "cmxe8300iybg/90s Local Artists",
+   "cmxe8300iybg/90s Indie Tracks"
   ]
  },
  "chanIntros": {}
