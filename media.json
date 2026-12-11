@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-11T13:40:33.676Z",
+ "saved": "2026-12-11T13:44:02.419Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5250,6 +5250,15 @@
    "logoAt": 8,
    "start": 21,
    "verified": true
+  },
+  "528c7346baba": {
+   "artist": "Deni Hines",
+   "title": "Imagination",
+   "yt": "7dS2mISdWCI",
+   "cover": "https://i.discogs.com/CnGB5cz18yrfPwTkbsOCTEOZfCiJdJTTS7KRghAMw_g/rs:fit/g:sm/q:90/h:600/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3NjI5/NjYtMTI5OTkzNzAy/Ny5qcGVn.jpeg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -8635,6 +8644,12 @@
    "yr": 1995,
    "g": [
     "Pop"
+   ]
+  },
+  "528c7346baba": {
+   "yr": 1996,
+   "g": [
+    "Electronic"
    ]
   }
  },
