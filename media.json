@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-11T06:16:47.204Z",
+ "saved": "2026-12-11T06:18:27.715Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5180,6 +5180,15 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "a9ed75af1a81": {
+   "artist": "The Cruel Sea",
+   "title": "Too Fast For Me",
+   "yt": "dv5slsaWfDM",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ab/78/05/ab780573-2302-e7a2-f06b-3459c04a1b03/06UMGIM41389.rgb.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -8517,6 +8526,12 @@
    "yr": 1996,
    "g": [
     "Indie"
+   ]
+  },
+  "a9ed75af1a81": {
+   "yr": 1995,
+   "g": [
+    "Rock"
    ]
   }
  },
@@ -12126,6 +12141,11 @@
    "cmxe8300iybg/The Best Of 1996",
    "cmxe8300iybg/90s Local Artists",
    "cmxe8300iybg/90s Indie Tracks"
+  ],
+  "a9ed75af1a81": [
+   "cmxe8300iybg/90s Local Artists",
+   "cmxe8300iybg/90s Rock Tracks",
+   "cmxe8300iybg/The Best Of 1995"
   ]
  },
  "chanIntros": {}
