@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-11T06:23:19.473Z",
+ "saved": "2026-12-11T06:30:24.578Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5197,6 +5197,14 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/37/ea/8c/37ea8cad-dae5-7027-9667-346571531ef8/4050538748215.jpg/2000x2000bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "b4a35276a020": {
+   "artist": "Crowded House",
+   "title": "Everything Is Good For You",
+   "yt": "dYWG97ISG1A",
+   "cover": "https://i.discogs.com/GEcuo9VCZm32CwfWpo4k-Pinh9A1AJTcM6inWCpwjE4/rs:fit/g:sm/q:90/h:526/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0MjE1/ODItMTI4Njg1MDIx/My5qcGVn.jpeg",
+   "aspect": "4:3",
+   "verified": true
   }
  },
  "merges": {
@@ -8544,6 +8552,12 @@
   },
   "dba433ab3629": {
    "yr": 1995,
+   "g": [
+    "Rock"
+   ]
+  },
+  "b4a35276a020": {
+   "yr": 1996,
    "g": [
     "Rock"
    ]
@@ -12164,6 +12178,11 @@
   "dba433ab3629": [
    "cmxe8300iybg/The Best Of 1995",
    "cmxe8300iybg/90s Rock Tracks"
+  ],
+  "b4a35276a020": [
+   "cmxe8300iybg/The Best Of 1996",
+   "cmxe8300iybg/90s Rock Tracks",
+   "cmxe8300iybg/90s Local Artists"
   ]
  },
  "chanIntros": {}
