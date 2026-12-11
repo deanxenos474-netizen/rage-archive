@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-11T13:44:21.926Z",
+ "saved": "2026-12-11T13:57:31.732Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5259,6 +5259,15 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "8fa602ad8551": {
+   "artist": "Kate Ceberano",
+   "title": "Change",
+   "yt": "zTIR0LcWkZI",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7d/1c/3d/7d1c3d39-2cf3-5202-c1ec-628150a31af6/25UM1IM21312.rgb.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -8650,6 +8659,12 @@
    "yr": 1996,
    "g": [
     "Electronic"
+   ]
+  },
+  "8fa602ad8551": {
+   "yr": 1996,
+   "g": [
+    "Pop"
    ]
   }
  },
@@ -12309,6 +12324,11 @@
   "528c7346baba": [
    "cmxe8300iybg/The Best Of 1996",
    "cmxe8300iybg/90s Electronic Tracks",
+   "cmxe8300iybg/90s Local Artists"
+  ],
+  "8fa602ad8551": [
+   "cmxe8300iybg/The Best Of 1996",
+   "cmxe8300iybg/90s Pop Tracks",
    "cmxe8300iybg/90s Local Artists"
   ]
  },
