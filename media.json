@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-11T09:21:28.450Z",
+ "saved": "2026-12-11T11:42:05.765Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5231,6 +5231,15 @@
    "cover": "https://i.discogs.com/ye8Ki0jOzTR6qpMQRzvjHzpZ0GoKCSvvBDewkUEYvec/rs:fit/g:sm/q:90/h:600/w:585/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI3OTU0/MjMtMTU5Mzk0MjU2/My0zOTgyLmpwZWc.jpeg",
    "burned": true,
    "verified": true
+  },
+  "71ed17b81149": {
+   "artist": "Warumpi Band",
+   "title": "Stompin' Ground",
+   "yt": "AfHV1o7qq8w",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/a0/7d/b7/a07db761-1519-ffc3-6ede-dcebcac5802d/825646365906.jpg/1425x1425bb-100.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -8602,6 +8611,12 @@
   },
   "382f00b8b0de": {
    "yr": 1995,
+   "g": [
+    "Rock"
+   ]
+  },
+  "71ed17b81149": {
+   "yr": 1996,
    "g": [
     "Rock"
    ]
@@ -12249,6 +12264,11 @@
    "cmxe8300iybg/90s Local Artists",
    "cmxe8300iybg/The Best Of 1995",
    "cmxe8300iybg/90s Rock Tracks"
+  ],
+  "71ed17b81149": [
+   "cmxe8300iybg/The Best Of 1996",
+   "cmxe8300iybg/90s Rock Tracks",
+   "cmxe8300iybg/90s Local Artists"
   ]
  },
  "chanIntros": {}
