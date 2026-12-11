@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-11T05:29:20.178Z",
+ "saved": "2026-12-11T05:46:43.429Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5136,6 +5136,14 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/ed/98/1b/ed981b61-7624-f685-ed3d-59c3adc8aa49/5059863203238_cover.jpg/3000x3000bb-100.jpg",
    "burned": true,
    "verified": true
+  },
+  "712cacce6033": {
+   "artist": "Rail",
+   "title": "Immune Deficiency",
+   "yt": "SPirN2UsepY",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/f9/f2/38/f9f23881-2772-b400-fbf0-535caf331433/9339718112554.jpg/2500x2500bb-100.jpg",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -8441,6 +8449,12 @@
   },
   "f0d6c67b5e8a": {
    "yr": 1996,
+   "g": [
+    "Indie"
+   ]
+  },
+  "712cacce6033": {
+   "yr": 1995,
    "g": [
     "Indie"
    ]
@@ -12025,6 +12039,11 @@
   ],
   "f0d6c67b5e8a": [
    "cmxe8300iybg/The Best Of 1996",
+   "cmxe8300iybg/90s Local Artists",
+   "cmxe8300iybg/90s Indie Tracks"
+  ],
+  "712cacce6033": [
+   "cmxe8300iybg/The Best Of 1995",
    "cmxe8300iybg/90s Local Artists",
    "cmxe8300iybg/90s Indie Tracks"
   ]
