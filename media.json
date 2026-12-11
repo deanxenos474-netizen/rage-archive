@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-11T14:55:39.072Z",
+ "saved": "2026-12-11T15:05:47.199Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5304,6 +5304,15 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "8d947a2ef5c5": {
+   "artist": "CDB",
+   "title": "Let's Groove",
+   "yt": "oYCx1WA072U",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/14/22/eb/1422ebeb-f135-16ec-ae87-05c8f18e1005/886447636992.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -8725,6 +8734,12 @@
    "yr": 1995,
    "g": [
     "Electronic"
+   ]
+  },
+  "8d947a2ef5c5": {
+   "yr": 1995,
+   "g": [
+    "Pop"
    ]
   }
  },
@@ -12422,6 +12437,11 @@
   "3e4744a4855a": [
    "cmxe8300iybg/90s Local Artists",
    "cmxe8300iybg/90s Electronic Tracks",
+   "cmxe8300iybg/The Best Of 1995"
+  ],
+  "8d947a2ef5c5": [
+   "cmxe8300iybg/90s Local Artists",
+   "cmxe8300iybg/90s Pop Tracks",
    "cmxe8300iybg/The Best Of 1995"
   ]
  },
