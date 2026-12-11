@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-11T06:30:24.578Z",
+ "saved": "2026-12-11T06:34:19.697Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5205,6 +5205,15 @@
    "cover": "https://i.discogs.com/GEcuo9VCZm32CwfWpo4k-Pinh9A1AJTcM6inWCpwjE4/rs:fit/g:sm/q:90/h:526/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0MjE1/ODItMTI4Njg1MDIx/My5qcGVn.jpeg",
    "aspect": "4:3",
    "verified": true
+  },
+  "e44ed65a0019": {
+   "artist": "Hoodoo Gurus",
+   "title": "Waking Up Tired",
+   "yt": "vYtiAFKhRg4",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/0c/02/e6/0c02e6a1-30f0-53dd-34a9-8de4deb7ed8d/00602567289074.rgb.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -8557,6 +8566,12 @@
    ]
   },
   "b4a35276a020": {
+   "yr": 1996,
+   "g": [
+    "Rock"
+   ]
+  },
+  "e44ed65a0019": {
    "yr": 1996,
    "g": [
     "Rock"
@@ -12183,6 +12198,11 @@
    "cmxe8300iybg/The Best Of 1996",
    "cmxe8300iybg/90s Rock Tracks",
    "cmxe8300iybg/90s Local Artists"
+  ],
+  "e44ed65a0019": [
+   "cmxe8300iybg/90s Rock Tracks",
+   "cmxe8300iybg/90s Local Artists",
+   "cmxe8300iybg/The Best Of 1996"
   ]
  },
  "chanIntros": {}
