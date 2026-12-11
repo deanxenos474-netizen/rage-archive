@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-11T05:46:43.429Z",
+ "saved": "2026-12-11T05:49:04.703Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5144,6 +5144,15 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/f9/f2/38/f9f23881-2772-b400-fbf0-535caf331433/9339718112554.jpg/2500x2500bb-100.jpg",
    "burned": true,
    "verified": true
+  },
+  "f13cbe060391": {
+   "artist": "Frente",
+   "title": "Sit On My Hands",
+   "yt": "ehiz2fvMUWY",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/f8/b7/45/mzi.okxdkdkd.jpg/1425x1425bb-100.jpg",
+   "aspect": "16:9-in-4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -8455,6 +8464,12 @@
   },
   "712cacce6033": {
    "yr": 1995,
+   "g": [
+    "Indie"
+   ]
+  },
+  "f13cbe060391": {
+   "yr": 1996,
    "g": [
     "Indie"
    ]
@@ -12044,6 +12059,11 @@
   ],
   "712cacce6033": [
    "cmxe8300iybg/The Best Of 1995",
+   "cmxe8300iybg/90s Local Artists",
+   "cmxe8300iybg/90s Indie Tracks"
+  ],
+  "f13cbe060391": [
+   "cmxe8300iybg/The Best Of 1996",
    "cmxe8300iybg/90s Local Artists",
    "cmxe8300iybg/90s Indie Tracks"
   ]
