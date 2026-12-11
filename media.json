@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-11T14:50:48.273Z",
+ "saved": "2026-12-11T14:55:39.072Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5295,6 +5295,15 @@
    "aspect": "4:3-stretched",
    "logoAt": 8,
    "verified": true
+  },
+  "3e4744a4855a": {
+   "artist": "Itch-E & Scratch-E",
+   "title": "Howlin' Dog",
+   "yt": "0iTft7ErncM",
+   "cover": "https://i.discogs.com/r-xNkTwCzu8lhVRuIzpgInAj2P6XooLkVA6_5Z805j8/rs:fit/g:sm/q:90/h:480/w:460/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyNjYz/OS0xMjk4MjE1NDQz/LmpwZWc.jpeg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -8710,6 +8719,12 @@
    "yr": 1995,
    "g": [
     "Rock"
+   ]
+  },
+  "3e4744a4855a": {
+   "yr": 1995,
+   "g": [
+    "Electronic"
    ]
   }
  },
@@ -12403,6 +12418,11 @@
    "cmxe8300iybg/The Best Of 1995",
    "cmxe8300iybg/90s Local Artists",
    "cmxe8300iybg/90s Rock Tracks"
+  ],
+  "3e4744a4855a": [
+   "cmxe8300iybg/90s Local Artists",
+   "cmxe8300iybg/90s Electronic Tracks",
+   "cmxe8300iybg/The Best Of 1995"
   ]
  },
  "chanIntros": {}
