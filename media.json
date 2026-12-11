@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-11T05:58:49.828Z",
+ "saved": "2026-12-11T06:06:38.647Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5163,6 +5163,14 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "810ac32a6470": {
+   "artist": "Dave Graney 'N' The Coral Snakes",
+   "title": "I'm Not Afraid To Be Heavy",
+   "yt": "mO9SSF7uD8k",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/59/bd/11/59bd11c1-9aae-eea6-c25b-68a7ea866f80/08UMGIM00495.rgb.jpg/1412x1419bb-100.jpg",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -8488,6 +8496,12 @@
    "yr": 1995,
    "g": [
     "Indie"
+   ]
+  },
+  "810ac32a6470": {
+   "yr": 1995,
+   "g": [
+    "Rock"
    ]
   }
  },
@@ -12087,6 +12101,11 @@
    "cmxe8300iybg/The Best Of 1995",
    "cmxe8300iybg/90s Local Artists",
    "cmxe8300iybg/90s Indie Tracks"
+  ],
+  "810ac32a6470": [
+   "cmxe8300iybg/90s Local Artists",
+   "cmxe8300iybg/The Best Of 1995",
+   "cmxe8300iybg/90s Rock Tracks"
   ]
  },
  "chanIntros": {}
