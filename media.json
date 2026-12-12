@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-12T10:07:44.782Z",
+ "saved": "2026-12-12T13:50:01.662Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5373,6 +5373,15 @@
     0.044,
     0.131
    ]
+  },
+  "d42bfb4633cc": {
+   "artist": "Vika & Linda",
+   "title": "House Of Love (Live)",
+   "yt": "g9QcD97e2Tk",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music69/v4/07/40/1c/07401c31-2532-61c4-1d58-da39c70fef7d/825646086559.jpg/1425x1425bb-100.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -8836,6 +8845,12 @@
    "yr": 1995,
    "g": [
     "Indie"
+   ]
+  },
+  "d42bfb4633cc": {
+   "yr": 1994,
+   "g": [
+    "Pop"
    ]
   }
  },
@@ -12579,6 +12594,11 @@
    "cmxe8300iybg/90s Local Artists",
    "cmxe8300iybg/90s Indie Tracks",
    "cmxe8300iybg/The Best Of 1995"
+  ],
+  "d42bfb4633cc": [
+   "cmxe8300iybg/The Best Of 1994",
+   "cmxe8300iybg/90s Local Artists",
+   "cmxe8300iybg/90s Pop Tracks"
   ]
  },
  "chanIntros": {}
