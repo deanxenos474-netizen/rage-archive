@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-12T14:02:13.724Z",
+ "saved": "2026-12-12T14:06:50.802Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5409,6 +5409,15 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "43be137f7117": {
+   "artist": "Paul Kelly & The Coloured Girls",
+   "title": "Darling It Hurts",
+   "yt": "p3zT--U512I",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/ad/59/71/ad597128-53be-484a-cad8-b584082cc9ed/10UMGIM09627.rgb.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -8894,6 +8903,12 @@
   },
   "be7c0728a555": {
    "yr": 1983,
+   "g": [
+    "Rock"
+   ]
+  },
+  "43be137f7117": {
+   "yr": 1986,
    "g": [
     "Rock"
    ]
@@ -12656,6 +12671,11 @@
   "be7c0728a555": [
    "cmxe82wd09vd/The Best Of 1983",
    "cmxe82wd09vd/80s Rock Tracks",
+   "cmxe82wd09vd/80s Local Artists"
+  ],
+  "43be137f7117": [
+   "cmxe82wd09vd/80s Rock Tracks",
+   "cmxe82wd09vd/The Best Of 1986",
    "cmxe82wd09vd/80s Local Artists"
   ]
  },
