@@ -1767,7 +1767,20 @@ ol.steps a { color: var(--accent) }
       else if (P.kind === "vimeo") { if (!P.want && P.endFired && P.vm) { P.vt = st; P.vtAt = performance.now(); P.vm.setCurrentTime(st).catch(() => {}); P.endFired = false; } P.want ? vmPause() : vmPlay(); }
       else if (P.kind === "video") { if (v.ended || P.endFired) { v.currentTime = st; P.endFired = false; } v.paused || v.ended ? (setLoading(true), v.play().catch(() => setLoading(false))) : v.pause(); }
     };
-    onV("error", () => { if (P.kind === "video" && v.getAttribute("src")) { problem("This video file couldn't be played."); reportBroken(P.song, P.m.video, `Video file: couldn't be played (error ${v.error && v.error.code})`); } });
+    /* a file that fails to load gets one fresh try before it counts as broken: GitHub sends release files from a
+       signed link that runs out after a few minutes, so a file got ready in the spare during a long song (an intro,
+       a card) can fail when its turn comes, then play fine on a fresh load (owner, 13 Dec 2026: "You And I" intro) */
+    onV("error", () => {
+      if (P.kind !== "video" || !v.getAttribute("src")) return;
+      if (!P.fileRetry) {
+        P.fileRetry = 1;
+        const [a, h] = fileUrl(P.m).split("#"), el = v, t = v.currentTime > (+P.m.start || 0) + 0.5 ? v.currentTime : 0;
+        el.src = a + (a.includes("?") ? "&" : "?") + "r=" + Date.now() + (h ? "#" + h : "");
+        if (t) el.addEventListener("loadedmetadata", () => { if (el === v) el.currentTime = t; }, { once: true });
+        if (P.want) el.play().catch(() => {});
+        return;
+      }
+      { problem("This video file couldn't be played."); reportBroken(P.song, P.m.video, `Video file: couldn't be played (error ${v.error && v.error.code})`); } });
 
     const frameEl = () => P.kind === "yt" ? ytbox : P.kind === "vimeo" ? vmbox : v;
     /* the YouTube player is kept between songs, so until the new video has started it still reports the last one's
@@ -2044,7 +2057,7 @@ ol.steps a { color: var(--accent) }
     function load(m, song, autoplay) {
       if (P.prep && m && P.prep.yt === m.yt) P.prep = null;   // it was waiting to be got ready, but it's on now
       P.song = song || {};
-      P.m = m || {}; P.bug = P.m.bug || false; P.L = P.m.bare || P.m.burned ? Infinity : (+P.m.start || 0) + (Number.isFinite(+P.m.logoAt) ? +P.m.logoAt : 8.2);   // bare: titles/credits; burned: logo already in the video
+      P.m = m || {}; P.fileRetry = 0; P.bug = P.m.bug || false; P.L = P.m.bare || P.m.burned ? Infinity : (+P.m.start || 0) + (Number.isFinite(+P.m.logoAt) ? +P.m.logoAt : 8.2);   // bare: titles/credits; burned: logo already in the video
       // capitals like rage's caption, but rage keeps "ft." (and "feat.") lower case: WHEELCHAIR SPORTS CAMP ft. JELLO BIAFRA
       l1.textContent = (song.a || "").toUpperCase().replace(/\b(FT|FEAT)(\.|(?= ))/g, m => m.toLowerCase()); l2.textContent = song.t || ""; P.noArt = song.kind === "clip";
       P.chart = song.rank && song.chart && !(m && (m.bare || m.burned)) ? +song.rank : 0; l0.textContent = P.chart ? `NO.${P.chart}` : "";
