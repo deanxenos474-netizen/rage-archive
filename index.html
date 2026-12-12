@@ -63,6 +63,12 @@ h1 em { font-style: normal; background: linear-gradient(100deg, var(--accent), v
 .views a.faq-tab:hover { border-color: var(--accent) }
 .views a.ch-tab { position: static; box-shadow: none }   /* only FAQ stays pinned when the tabs scroll on a phone */
 .views a.ch-tab + a.faq-tab { margin-left: 8px }
+.views a.faq-tab + a.acc-tab { margin-left: 8px }
+.acc { display: grid; gap: 12px }
+.acc h3 { margin: 8px 0 0; font-size: 15px }
+.acc form { display: grid; gap: 8px; max-width: 420px }
+.acc input[type=email] { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--raise); color: inherit }
+.acc .hint, .acc small { color: var(--muted, #9aa) }
 .ch-soon p { margin: 0 0 12px; line-height: 1.55 }
 .views .pill { font: 500 11px var(--mono); color: var(--bg); background: var(--hot); border-radius: 999px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px }
 
@@ -397,6 +403,7 @@ ol.steps a { color: var(--accent) }
     <button role="tab" id="v-up" aria-selected="false">Upcoming<span class="pill" id="up-n" hidden></span></button>
     <a class="faq-tab ch-tab" href="#channels">Channels<span class="pill">soon</span></a>
     <a class="faq-tab" href="#faq">FAQ</a>
+    <a class="faq-tab acc-tab" href="#account" id="acc-tab">Log in</a>
   </nav>
 </div>
 
@@ -633,6 +640,16 @@ ol.steps a { color: var(--accent) }
 </dialog>
 
 <!-- frequently asked questions -->
+<dialog id="account" aria-labelledby="acc-title">
+  <div class="d-in">
+    <div class="d-head nocover">
+      <div><h2 id="acc-title">Your account</h2></div>
+      <button class="x" id="acc-close" aria-label="Close">×</button>
+    </div>
+    <div class="acc" id="acc-body"></div>
+  </div>
+</dialog>
+
 <dialog id="faq" aria-labelledby="faq-title">
   <div class="d-in">
     <div class="d-head nocover">
@@ -1586,6 +1603,7 @@ ol.steps a { color: var(--accent) }
     else if (h === "wanted") { setMode("songs", true); setType("need"); if (S.length) apply(); window.scrollTo({ top: 0 }); }
     else if (h === "unconfirmed") { setMode("songs", true); setType("unconf"); if (S.length) apply(); window.scrollTo({ top: 0 }); }
     else if (h === "faq") { if (!$("faq").open) $("faq").showModal(); }
+    else if (h === "account") openAccount();
     else if (h === "channels") { if (!$("channels").open) $("channels").showModal(); }
     else if (h === "songs" || !h) setMode("songs", true);
   }
@@ -3541,6 +3559,56 @@ ol.steps a { color: var(--accent) }
   $("unconf-go").onclick = () => openFootage("", true);
   $("ff-close").onclick = () => $("ff").close();
   // FAQ: opened from the footer (#faq); closing it clears the hash so the link works again
+  /* ---------- visitor accounts (Supabase project "reraged", owner 12 Dec 2026) ----------
+     Stage 1: log in with an emailed link (no password) and a bare account page. Song reminders and request
+     tracking come next. Supabase's code loads only when someone opens Account or is already logged in, so the
+     site stays light. The key here is the public "publishable" one; each person's data is kept private by the
+     database's row level security rules, never by hiding this key. */
+  const SB_URL = "https://whtujvfbacjivpcnbhfi.supabase.co", SB_KEY = "sb_publishable_mF2LIyUoxpxx-tCCxL5C5g_oLCOo0iM";
+  let sbP = null, accSession = null;
+  const sbStored = () => { try { return Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k)); } catch { return false; } };
+  const sb = () => sbP || (sbP = import("https://esm.sh/@supabase/supabase-js@2").then(({ createClient }) => {
+    const c = createClient(SB_URL, SB_KEY, { auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true } });
+    c.auth.onAuthStateChange((ev, session) => accSet(session));
+    return c;
+  }));
+  function accSet(session) {
+    accSession = session || null;
+    $("acc-tab").textContent = accSession ? "Account" : "Log in";
+    if ($("account").open) accRender();
+  }
+  function accRender() {
+    const el = $("acc-body");
+    if (accSession) {
+      el.innerHTML = `<p>Logged in as <b>${esc(accSession.user.email || "")}</b></p>
+        <h3>Song reminders</h3><p class="hint">Coming soon: press "Remind me" on a song and we'll email you when it's coming back on rage.</p>
+        <h3>Your video requests</h3><p class="hint">Coming soon: see whether the videos you've sent in have been added.</p>
+        <div><button class="btn" id="acc-out">Log out</button></div>`;
+      $("acc-out").onclick = async () => { await (await sb()).auth.signOut(); accSet(null); };
+    } else {
+      el.innerHTML = `<p>Log in to set reminders for when a song is coming back on rage, and to follow the videos you've sent in. No password: we email you a link.</p>
+        <form id="acc-form"><label class="lbl2" for="acc-email">Email</label><input type="email" id="acc-email" required autocomplete="email"><button class="btn" type="submit">Email me a log-in link</button><small id="acc-msg"></small></form>
+        <p class="hint">We only keep your email address to log you in and send the reminders you ask for.</p>`;
+      $("acc-form").onsubmit = async e => {
+        e.preventDefault();
+        const msg = $("acc-msg"), btn = e.target.querySelector("button"); btn.disabled = true; msg.textContent = "Sending…";
+        try {
+          const { error } = await (await sb()).auth.signInWithOtp({ email: $("acc-email").value.trim(), options: { emailRedirectTo: location.origin + location.pathname } });
+          msg.textContent = error ? `Couldn't send it: ${error.message}` : "Check your email for the log-in link (it may land in spam).";
+        } catch { msg.textContent = "Couldn't reach the log-in service. Try again in a moment."; }
+        btn.disabled = false;
+      };
+    }
+  }
+  function openAccount() { accRender(); if (!$("account").open) $("account").showModal(); sb().catch(() => {}); }
+  $("acc-close").onclick = () => $("account").close();
+  $("account").addEventListener("close", () => { if (location.hash === "#account") { history.replaceState(null, "", location.pathname + location.search); lastHash = ""; } });
+  // back from the emailed link (?code=...): finish logging in, tidy the address, show the account page
+  if (/[?&]code=/.test(location.search)) sb().then(c => c.auth.getSession()).then(({ data }) => {
+    history.replaceState(null, "", location.pathname + location.hash); accSet(data.session); if (data.session) openAccount();
+  }).catch(() => {});
+  else if (sbStored()) sb().then(c => c.auth.getSession()).then(({ data }) => accSet(data.session)).catch(() => {});
+
   $("faq-close").onclick = () => $("faq").close();
   $("faq").addEventListener("close", () => { if (location.hash === "#faq") { history.replaceState(null, "", location.pathname + location.search); lastHash = ""; } });
   // 24/7 channels "coming soon" page (#channels), same open/close pattern as the FAQ
