@@ -67,7 +67,7 @@ h1 em { font-style: normal; background: linear-gradient(100deg, var(--accent), v
 .acc { display: grid; gap: 12px }
 .acc h3 { margin: 8px 0 0; font-size: 15px }
 .acc form { display: grid; gap: 8px; max-width: 420px }
-.acc input[type=email] { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--raise); color: inherit }
+.acc input[type=email], .acc input[type=password] { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--raise); color: inherit }
 .acc .hint, .acc small { color: var(--muted, #9aa) }
 .ch-soon p { margin: 0 0 12px; line-height: 1.55 }
 .views .pill { font: 500 11px var(--mono); color: var(--bg); background: var(--hot); border-radius: 999px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px }
@@ -643,7 +643,7 @@ ol.steps a { color: var(--accent) }
 <dialog id="account" aria-labelledby="acc-title">
   <div class="d-in">
     <div class="d-head nocover">
-      <div><h2 id="acc-title">Your account</h2></div>
+      <div><h2 id="acc-title">Log in</h2></div>
       <button class="x" id="acc-close" aria-label="Close">×</button>
     </div>
     <div class="acc" id="acc-body"></div>
@@ -3560,16 +3560,17 @@ ol.steps a { color: var(--accent) }
   $("ff-close").onclick = () => $("ff").close();
   // FAQ: opened from the footer (#faq); closing it clears the hash so the link works again
   /* ---------- visitor accounts (Supabase project "reraged", owner 12 Dec 2026) ----------
-     Stage 1: log in with an emailed link (no password) and a bare account page. Song reminders and request
-     tracking come next. Supabase's code loads only when someone opens Account or is already logged in, so the
-     site stays light. The key here is the public "publishable" one; each person's data is kept private by the
-     database's row level security rules, never by hiding this key. */
+     Accounts with an email address and a password (owner: no emailed log-in links). Create account, log in,
+     forgot password (emails a reset link), change password, log out. Features that use the account (song
+     reminders, tracking video requests, ...) come next. Supabase's code loads only when someone opens Account
+     or is already logged in, so the site stays light. The key here is the public "publishable" one; each
+     person's data is kept private by the database's row level security rules, never by hiding this key. */
   const SB_URL = "https://whtujvfbacjivpcnbhfi.supabase.co", SB_KEY = "sb_publishable_mF2LIyUoxpxx-tCCxL5C5g_oLCOo0iM";
-  let sbP = null, accSession = null;
+  let sbP = null, accSession = null, accMode = "login", accRecovery = false;
   const sbStored = () => { try { return Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k)); } catch { return false; } };
   const sb = () => sbP || (sbP = import("https://esm.sh/@supabase/supabase-js@2").then(({ createClient }) => {
     const c = createClient(SB_URL, SB_KEY, { auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true } });
-    c.auth.onAuthStateChange((ev, session) => accSet(session));
+    c.auth.onAuthStateChange((ev, session) => { if (ev === "PASSWORD_RECOVERY") { accRecovery = true; openAccount(); } accSet(session); });
     return c;
   }));
   function accSet(session) {
@@ -3577,33 +3578,64 @@ ol.steps a { color: var(--accent) }
     $("acc-tab").textContent = accSession ? "Account" : "Log in";
     if ($("account").open) accRender();
   }
+  const accBack = () => location.origin + location.pathname;
+  const pwField = (id, label, auto) => `<label class="lbl2" for="${id}">${label}</label><input type="password" id="${id}" required minlength="8" autocomplete="${auto}">`;
+  // one form handler: runs f, shows its message (or the error) under the button
+  const accForm = (f) => async e => {
+    e.preventDefault();
+    const form = e.target, msg = form.querySelector("small"), btn = form.querySelector("button[type=submit]");
+    btn.disabled = true; msg.textContent = "…";
+    try { const out = await f(await sb(), form); msg.textContent = out || ""; }
+    catch (err) { msg.textContent = err && err.message ? err.message : "Couldn't reach the account service. Try again in a moment."; }
+    btn.disabled = false;
+  };
   function accRender() {
     const el = $("acc-body");
-    if (accSession) {
+    $("acc-title").textContent = accSession ? "Your account" : accMode === "signup" ? "Create an account" : accMode === "forgot" ? "Forgot your password?" : "Log in";
+    if (accSession && accRecovery) {
+      $("acc-title").textContent = "Choose a new password";
+      el.innerHTML = `<form id="acc-f">${pwField("acc-pw", "New password (at least 8 characters)", "new-password")}<button class="btn" type="submit">Save new password</button><small></small></form>`;
+      $("acc-f").onsubmit = accForm(async c => { const { error } = await c.auth.updateUser({ password: $("acc-pw").value }); if (error) throw error; accRecovery = false; setTimeout(accRender, 1200); return "Password changed."; });
+    } else if (accSession) {
       el.innerHTML = `<p>Logged in as <b>${esc(accSession.user.email || "")}</b></p>
-        <h3>Song reminders</h3><p class="hint">Coming soon: press "Remind me" on a song and we'll email you when it's coming back on rage.</p>
-        <h3>Your video requests</h3><p class="hint">Coming soon: see whether the videos you've sent in have been added.</p>
+        <h3>Coming soon</h3><p class="hint">Song reminders (an email when a song is coming back on rage), following the videos you've sent in, and more.</p>
+        <details><summary>Change password</summary><form id="acc-f">${pwField("acc-pw", "New password (at least 8 characters)", "new-password")}<button class="btn" type="submit">Save new password</button><small></small></form></details>
         <div><button class="btn" id="acc-out">Log out</button></div>`;
-      $("acc-out").onclick = async () => { await (await sb()).auth.signOut(); accSet(null); };
+      $("acc-f").onsubmit = accForm(async (c, f) => { const { error } = await c.auth.updateUser({ password: $("acc-pw").value }); if (error) throw error; f.reset(); return "Password changed."; });
+      $("acc-out").onclick = async () => { await (await sb()).auth.signOut(); accMode = "login"; accSet(null); };
+    } else if (accMode === "forgot") {
+      el.innerHTML = `<p>Enter your email and we'll send you a link to choose a new password.</p>
+        <form id="acc-f"><label class="lbl2" for="acc-email">Email</label><input type="email" id="acc-email" required autocomplete="email"><button class="btn" type="submit">Send reset link</button><small></small></form>
+        <p><button class="alink" data-acc="login">Back to log in</button></p>`;
+      $("acc-f").onsubmit = accForm(async c => { const { error } = await c.auth.resetPasswordForEmail($("acc-email").value.trim(), { redirectTo: accBack() }); if (error) throw error; return "If there's an account with that email, a reset link is on its way (check spam too)."; });
     } else {
-      el.innerHTML = `<p>Log in to set reminders for when a song is coming back on rage, and to follow the videos you've sent in. No password: we email you a link.</p>
-        <form id="acc-form"><label class="lbl2" for="acc-email">Email</label><input type="email" id="acc-email" required autocomplete="email"><button class="btn" type="submit">Email me a log-in link</button><small id="acc-msg"></small></form>
-        <p class="hint">We only keep your email address to log you in and send the reminders you ask for.</p>`;
-      $("acc-form").onsubmit = async e => {
-        e.preventDefault();
-        const msg = $("acc-msg"), btn = e.target.querySelector("button"); btn.disabled = true; msg.textContent = "Sending…";
-        try {
-          const { error } = await (await sb()).auth.signInWithOtp({ email: $("acc-email").value.trim(), options: { emailRedirectTo: location.origin + location.pathname } });
-          msg.textContent = error ? `Couldn't send it: ${error.message}` : "Check your email for the log-in link (it may land in spam).";
-        } catch { msg.textContent = "Couldn't reach the log-in service. Try again in a moment."; }
-        btn.disabled = false;
-      };
+      const up = accMode === "signup";
+      el.innerHTML = `<p>${up ? "Make a free ReRaged account." : "Log in to your ReRaged account."}</p>
+        <form id="acc-f"><label class="lbl2" for="acc-email">Email</label><input type="email" id="acc-email" required autocomplete="email">
+        ${pwField("acc-pw", up ? "Password (at least 8 characters)" : "Password", up ? "new-password" : "current-password")}
+        ${up ? pwField("acc-pw2", "Password again", "new-password") : ""}
+        <button class="btn" type="submit">${up ? "Create account" : "Log in"}</button><small></small></form>
+        <p>${up ? '<button class="alink" data-acc="login">I already have an account</button>' : '<button class="alink" data-acc="signup">Create an account</button> · <button class="alink" data-acc="forgot">Forgot password?</button>'}</p>
+        <p class="hint">We only keep your email address to run your account. Your password is stored scrambled; nobody can read it, us included.</p>`;
+      $("acc-f").onsubmit = accForm(async c => {
+        const email = $("acc-email").value.trim(), password = $("acc-pw").value;
+        if (up) {
+          if (password !== $("acc-pw2").value) return "The two passwords don't match.";
+          const { data, error } = await c.auth.signUp({ email, password, options: { emailRedirectTo: accBack() } });
+          if (error) throw error;
+          return data.session ? "" : "Account made. Check your email to confirm it, then log in (check spam too).";
+        }
+        const { error } = await c.auth.signInWithPassword({ email, password });
+        if (error) throw /invalid/i.test(error.message) ? new Error("That email and password don't match.") : error;
+        return "";
+      });
     }
+    el.querySelectorAll("[data-acc]").forEach(b => b.onclick = () => { accMode = b.dataset.acc; accRender(); });
   }
   function openAccount() { accRender(); if (!$("account").open) $("account").showModal(); sb().catch(() => {}); }
   $("acc-close").onclick = () => $("account").close();
   $("account").addEventListener("close", () => { if (location.hash === "#account") { history.replaceState(null, "", location.pathname + location.search); lastHash = ""; } });
-  // back from the emailed link (?code=...): finish logging in, tidy the address, show the account page
+  // back from an emailed link (confirm account / reset password, ?code=...): finish, tidy the address, show the account page
   if (/[?&]code=/.test(location.search)) sb().then(c => c.auth.getSession()).then(({ data }) => {
     history.replaceState(null, "", location.pathname + location.hash); accSet(data.session); if (data.session) openAccount();
   }).catch(() => {});
