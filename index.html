@@ -2951,6 +2951,9 @@ ol.steps a { color: var(--accent) }
   function refreshAll() {
     applyMerges();
     updateVideoCount();
+    // "Unconfirmed video" filter only when there is at least one unverified video (owner, 12 Dec 2026: none right now)
+    { const n = S.reduce((c, x) => { const m = media.get(x.id); return c + (m && (m.yt || m.video) && !m.verified ? 1 : 0); }, 0);
+      $("t-unconf").hidden = !n; if (!n && type === "unconf") setType("all"); }
     if (S.length) {
       apply(); refreshOpenBroadcasts();
       if ($("dlg").open && cur >= 0) {        // redraw the open song (numbers may have changed), keeping the message
