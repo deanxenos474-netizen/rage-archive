@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ReRaged · Every song on rage</title>
 <meta name="description" content="ReRaged: every song, interview and clip played on ABC's rage since 1998, with play counts, every broadcast's playlist, and the music videos.">
-<link rel="icon" href="favicon.png?v=4" sizes="192x192">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+<link rel="icon" href="favicon.png?v=5" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://www.youtube.com">
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
@@ -48,6 +48,7 @@ header { padding-block: 36px 18px; display: grid; gap: 20px; grid-template-colum
 .kicker { font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px }
 h1 { font: 800 clamp(40px, 7vw, 72px)/.92 var(--display); letter-spacing: -.02em; margin: 0; text-wrap: balance }
 .tagline { font: 700 clamp(17px, 2.4vw, 22px)/1.2 var(--display); color: var(--muted); margin: 10px 0 0 }
+h1 img.logo { display: block; height: clamp(54px, 9vw, 92px); width: auto; max-width: 100%; object-fit: contain; object-position: left }
 h1 em { font-style: normal; background: linear-gradient(100deg, var(--accent), var(--hot)); -webkit-background-clip: text; background-clip: text; color: transparent }
 .stats { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 16px 0 0; font: 400 13px var(--mono); color: var(--muted) }
 .stats b { color: var(--fg); font-weight: 500; font-variant-numeric: tabular-nums }
@@ -382,7 +383,7 @@ ol.steps a { color: var(--accent) }
   <header>
     <div>
       <p class="kicker">ABC rage playlists · Jan 1998 to now<span id="s-upd"></span></p>
-      <h1>Re<em>Raged</em></h1>
+      <h1><img class="logo" src="rageaholic-logo.png?v=1" alt="rageaholic" width="900" height="174"></h1>
       <p class="tagline">Every song on rage</p>
       <p class="stats"><span><b id="s-songs">61,036</b> songs &amp; clips</span><span><b id="s-plays">436,016</b> plays</span><span><b id="s-lists">5,852</b> broadcasts</span><span><b id="s-vids">0/61,036</b> with videos</span></p>
     </div>
