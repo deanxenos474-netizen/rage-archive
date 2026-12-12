@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-12T08:27:31.693Z",
+ "saved": "2026-12-12T08:30:17.375Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5358,6 +5358,16 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "712cacce6033": {
+   "artist": "Rail",
+   "title": "Immune Deficiency",
+   "yt": "bW_mejlLhOI",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/f9/f2/38/f9f23881-2772-b400-fbf0-535caf331433/9339718112554.jpg/2500x2500bb-100.jpg",
+   "end": 215.8,
+   "burned": true,
+   "verified": true,
+   "lowq": true
   }
  },
  "merges": {
@@ -8815,6 +8825,12 @@
    "yr": 1995,
    "g": [
     "Hip-Hop"
+   ]
+  },
+  "712cacce6033": {
+   "yr": 1995,
+   "g": [
+    "Indie"
    ]
   }
  },
@@ -12553,6 +12569,11 @@
    "cmxe8300iybg/90s Local Artists",
    "cmxe8300iybg/The Best Of 1995",
    "cmxe8300iybg/90s Hip-Hop Tracks"
+  ],
+  "712cacce6033": [
+   "cmxe8300iybg/90s Local Artists",
+   "cmxe8300iybg/90s Indie Tracks",
+   "cmxe8300iybg/The Best Of 1995"
   ]
  },
  "chanIntros": {}
