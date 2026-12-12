@@ -66,6 +66,14 @@ h1 em { font-style: normal; background: linear-gradient(100deg, var(--accent), v
 .views a.faq-tab + a.acc-tab { margin-left: 8px }
 .acc { display: grid; gap: 12px }
 .acc h3 { margin: 8px 0 0; font-size: 15px }
+.acc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px }
+.acc li { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding: 6px 0 }
+.acc li .grow { flex: 1 1 200px }
+.acc .st { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line) }
+.acc .st.accepted { color: #7ddc8a; border-color: #7ddc8a } .acc .st.declined { color: #e88; border-color: #e88 }
+.acc textarea { font: inherit; width: 100%; min-height: 50px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--raise); color: inherit }
+#d-remind { justify-self: start; margin: 4px 0 }
+#d-remind.on { border-color: var(--accent); color: var(--accent) }
 .acc form { display: grid; gap: 8px; max-width: 420px }
 .acc input[type=email], .acc input[type=password], .acc input[type=text] { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--raise); color: inherit }
 .acc .hint, .acc small { color: var(--muted, #9aa) }
@@ -512,6 +520,7 @@ ol.steps a { color: var(--accent) }
     <p class="verified" id="d-verified" hidden>✓ Verified: this is the clip rage showed.</p>
     <p class="lowq" id="d-lowq" hidden>This is a low quality video. <button type="button" id="d-lowq-msg">Message us</button> if you have a high quality one.</p>
     <button class="flag" id="d-help" type="button" hidden>Got a recording of this on rage? Let us know</button>
+    <button class="btn" id="d-remind" type="button">🔔 Remind me when it's back on rage</button>
     <dl class="facts">
       <div><dt>Plays</dt><dd id="d-n"></dd></div>
       <div><dt>First</dt><dd id="d-first"></dd></div>
@@ -2366,6 +2375,7 @@ ol.steps a { color: var(--accent) }
       $("d-help").hidden = ok;
       $("d-help").textContent = has ? "Wrong video? Send us the right one" : "Got a recording of this on rage? Let us know";
       $("d-help").onclick = () => openFootage(`${s.a} – ${s.t}${s.l ? ` (${s.l})` : ""}`, has); }
+    remindBtn(s);
     $("d-meta").onclick = ev => { const b = ev.target.closest("[data-genre],[data-year]"); if (!b) return;
       qTouched = true; $("q").value = b.dataset.genre ? "genre: " + b.dataset.genre : "year: " + b.dataset.year; $("dlg").close(); setType("all"); setMode("songs"); apply(); window.scrollTo({ top: 0 }); };
     $("d-artist").onclick = () => { qTouched = true; $("q").value = "artist: " + s.a; $("dlg").close(); setType("all"); setMode("songs"); apply(); window.scrollTo({ top: 0 }); };
@@ -3553,6 +3563,7 @@ ol.steps a { color: var(--accent) }
     $("ff-link-l").textContent = channel ? "Link to an example, if there is one (optional)" : wrong ? "Link to the right video, if it's online (optional)" : "Link to it, if it's uploaded somewhere (archive.org, Google Drive, YouTube…) (optional)";
     $("ff-what").placeholder = channel ? "" : wrong ? "Which video did rage actually show, and how do you know?" : "";
     if ($("dlg").open) $("dlg").close();
+    if (accSession && accSession.user.email) $("ff-email").value = accSession.user.email;
     $("ff").showModal(); (entry ? $("ff-what") : $("ff-entry")).focus();
   }
   $("wanted-go").onclick = () => openFootage("");
@@ -3566,7 +3577,7 @@ ol.steps a { color: var(--accent) }
      or is already logged in, so the site stays light. The key here is the public "publishable" one; each
      person's data is kept private by the database's row level security rules, never by hiding this key. */
   const SB_URL = "https://whtujvfbacjivpcnbhfi.supabase.co", SB_KEY = "sb_publishable_mF2LIyUoxpxx-tCCxL5C5g_oLCOo0iM";
-  let sbP = null, accSession = null, accMode = "login", accRecovery = false, accName = null;   // accName: username, "" = not chosen yet, null = not loaded
+  let sbP = null, accSession = null, accMode = "login", accRecovery = false, accName = null, accRem = new Set(), accReqs = null, accAll = null;   // accName: username, "" = not chosen yet, null = not loaded
   const sbStored = () => { try { return Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k)); } catch { return false; } };
   const sb = () => sbP || (sbP = import("https://esm.sh/@supabase/supabase-js@2").then(({ createClient }) => {
     const c = createClient(SB_URL, SB_KEY, { auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true } });
@@ -3577,7 +3588,8 @@ ol.steps a { color: var(--accent) }
     const was = accSession && accSession.user.id;
     accSession = session || null;
     if (!accSession) accName = null;
-    else if (accSession.user.id !== was) { accName = null; accLoadName(); accCheckAdmin(); }
+    else if (accSession.user.id !== was) { accName = null; accReqs = accAll = null; accLoadName(); accCheckAdmin(); accLoadRem(); }
+    if (!accSession) { accRem = new Set(); accReqs = accAll = null; if (cur >= 0 && $("dlg").open) remindBtn(S[cur]); }
     if (!accSession && admin) setAdmin(false);
     $("acc-tab").textContent = accSession ? (accName || "Account") : "Log in";
     if ($("account").open) accRender();
@@ -3599,8 +3611,65 @@ ol.steps a { color: var(--accent) }
   async function accCheckAdmin() {
     try {
       const c = await sb(), { data } = await c.from("admins").select("user_id").eq("user_id", accSession.user.id).maybeSingle();
-      if (!!data !== admin) setAdmin(!!data);
+      if (!!data !== admin) { setAdmin(!!data); accReqs = accAll = null; if ($("account").open) accRender(); }
     } catch {}
+  }
+  /* song reminders (table "reminders", supabase/03-reminders-requests.sql): the site's 12-character song ids.
+     The emails go out from the playlist updater once the email service is connected. */
+  async function accLoadRem() {
+    try { const { data, error } = await (await sb()).from("reminders").select("song_id"); if (error) throw error; accRem = new Set(data.map(r => r.song_id)); }
+    catch { accRem = new Set(); }
+    if (cur >= 0 && $("dlg").open) remindBtn(S[cur]);
+    if ($("account").open) accRender();
+  }
+  function remindBtn(s) {
+    const b = $("d-remind"), on = !!accSession && accRem.has(s.id);
+    b.classList.toggle("on", on);
+    b.textContent = on ? "🔔 Reminder set: we'll email you when it's back (press to stop)" : "🔔 Remind me when it's back on rage";
+    b.onclick = async () => {
+      if (!accSession) { accMode = "login"; openAccount(); return; }
+      b.disabled = true;
+      try {
+        const c = await sb();
+        const { error } = accRem.has(s.id) ? await c.from("reminders").delete().eq("song_id", s.id) : await c.from("reminders").insert({ song_id: s.id });
+        if (error) throw error;
+        accRem.has(s.id) ? accRem.delete(s.id) : accRem.add(s.id);
+      } catch { b.textContent = "Couldn't save that. Try again in a moment."; b.disabled = false; return; }
+      b.disabled = false; remindBtn(s);
+    };
+  }
+  const songName = sid => { const i = idIndex.get(sid); return i != null ? `${S[i].a} – ${S[i].t}` : sid; };
+  // requests sent through the site's forms while logged in (table "requests"); admins see and answer them all
+  async function accLoadReqs() {
+    try {
+      const c = await sb();
+      const mine = await c.from("requests").select("*").eq("user_id", accSession.user.id).order("created_at", { ascending: false });
+      accReqs = mine.data || [];
+      if (admin) { const all = await c.from("requests").select("*").order("created_at", { ascending: false }).limit(200); accAll = all.data || []; }
+    } catch { accReqs = []; }
+    if ($("account").open) accRender();
+  }
+  const REQ_KIND = { footage: "Recording", wrong: "Wrong video", quality: "Better quality", channel: "Channel idea" };
+  const REQ_ST = { waiting: "Waiting", accepted: "Accepted", declined: "Declined" };
+  const reqLi = (r, adminView) => `<li><span class="st ${r.status}">${REQ_ST[r.status] || r.status}</span><span class="grow"><b>${esc(REQ_KIND[r.kind] || r.kind)}:</b> ${esc(r.about)}
+      <br><small>${new Date(r.created_at).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })}${r.link && safeLink(r.link) ? ` · <a href="${esc(r.link)}" target="_blank" rel="noopener">link</a>` : ""}</small>
+      ${adminView && r.message ? `<br><small>${esc(r.message)}</small>` : ""}${r.reply ? `<br><small>Reply: ${esc(r.reply)}</small>` : ""}</span>
+      ${adminView ? `<span data-req="${r.id}"><input type="text" placeholder="Reply (optional)" aria-label="Reply" value="${esc(r.reply || "")}"> <button class="btn" data-st="accepted">Accept</button> <button class="btn" data-st="declined">Decline</button></span>` : ""}</li>`;
+  function accLists(el) {
+    if (accReqs == null) { accLoadReqs(); }
+    const rem = [...accRem].map(sid => ({ sid, name: songName(sid) })).sort((a, b) => a.name.localeCompare(b.name));
+    el.insertAdjacentHTML("beforeend", `<h3>Song reminders</h3>${rem.length ? `<ul>${rem.map(r => `<li><span class="grow"><button class="alink" data-song="${r.sid}">${esc(r.name)}</button></span><button class="btn" data-unrem="${r.sid}">Remove</button></li>`).join("")}</ul>` : `<p class="hint">None yet. Open a song and press "Remind me when it's back on rage".</p>`}
+      <p class="hint">Reminder emails start once the site's email service is connected.</p>
+      <h3>Your requests</h3>${accReqs == null ? '<p class="hint">Loading…</p>' : accReqs.length ? `<ul>${accReqs.map(r => reqLi(r, false)).join("")}</ul>` : '<p class="hint">Nothing yet. Things you send us while logged in (recordings, wrong videos, better quality copies) show up here with their status.</p>'}
+      ${admin ? `<h3>All requests (edit mode)</h3>${accAll == null ? '<p class="hint">Loading…</p>' : accAll.length ? `<ul>${accAll.map(r => reqLi(r, true)).join("")}</ul>` : '<p class="hint">None yet.</p>'}` : ""}`);
+    el.querySelectorAll("[data-unrem]").forEach(b => b.onclick = async () => { b.disabled = true; try { const { error } = await (await sb()).from("reminders").delete().eq("song_id", b.dataset.unrem); if (error) throw error; accRem.delete(b.dataset.unrem); } catch {} accRender(); });
+    el.querySelectorAll("[data-song]").forEach(b => b.onclick = () => { const i = idIndex.get(b.dataset.song); if (i != null) { $("account").close(); openDetail(i); } });
+    el.querySelectorAll("[data-req] [data-st]").forEach(b => b.onclick = async () => {
+      const box = b.closest("[data-req]"); box.querySelectorAll("button").forEach(x => x.disabled = true);
+      try { const { error } = await (await sb()).from("requests").update({ status: b.dataset.st, reply: box.querySelector("input").value.trim() || null, updated_at: new Date().toISOString() }).eq("id", +box.dataset.req); if (error) throw error; }
+      catch { box.insertAdjacentHTML("beforeend", " <small>Didn't save.</small>"); }
+      accLoadReqs();
+    });
   }
   const NAME_OK = /^[A-Za-z0-9_]{3,20}$/;
   async function accSaveName(c, name) {
@@ -3639,11 +3708,12 @@ ol.steps a { color: var(--accent) }
     } else if (accSession) {
       el.innerHTML = `<p>Hi <b>${esc(accName)}</b> <span class="hint">(${esc(accSession.user.email || "")})</span></p>
         <details><summary>Change username</summary><form id="acc-fn"><label class="lbl2" for="acc-name">New username</label><input type="text" id="acc-name" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" spellcheck="false" value="${esc(accName)}"><button class="btn" type="submit">Save username</button><small></small></form></details>
-        <h3>Coming soon</h3><p class="hint">Song reminders (an email when a song is coming back on rage), following the videos you've sent in, and more.</p>
+        <div id="acc-lists"></div>
         <details><summary>Change password</summary><form id="acc-f">${pwField("acc-pw", "New password (at least 8 characters)", "new-password")}<button class="btn" type="submit">Save new password</button><small></small></form></details>
         <div><button class="btn" id="acc-out">Log out</button></div>`;
       $("acc-f").onsubmit = accForm(async (c, f) => { const { error } = await c.auth.updateUser({ password: $("acc-pw").value }); if (error) throw error; f.reset(); return "Password changed."; });
       $("acc-fn").onsubmit = accForm(c => { const n = $("acc-name").value.trim(); return n === accName ? "" : accSaveName(c, n); });
+      accLists($("acc-lists"));
       $("acc-out").onclick = async () => { await (await sb()).auth.signOut(); accMode = "login"; accSet(null); };
     } else if (accMode === "forgot") {
       el.innerHTML = `<p>Enter your email and we'll send you a link to choose a new password.</p>
@@ -3700,7 +3770,13 @@ ol.steps a { color: var(--accent) }
       const fd = new FormData($("ff-form")); fd.append("_subject", (ffChannel ? "ReRaged channel idea: " : "ReRaged footage: ") + ($("ff-entry").value || "general"));
       const r = await fetch(url, { method: "POST", body: fd, headers: { Accept: "application/json" } });
       if (!r.ok) throw new Error(r.status);
-      st("Thanks! Your message has been sent. We'll get back to you by email.", "ok");
+      let saved = false;
+      if (accSession) try {   // logged in: keep a copy on their account so they can follow it
+        const entry = $("ff-entry").value, kind = ffChannel ? "channel" : /\[WRONG VIDEO\]/.test(entry) ? "wrong" : /\[HIGHER QUALITY\]/.test(entry) ? "quality" : "footage";
+        const { error } = await (await sb()).from("requests").insert({ kind, about: (entry.replace(/\s*\[(WRONG VIDEO|HIGHER QUALITY)\]/, "") || "General").slice(0, 300), message: $("ff-what").value.slice(0, 3000), link: $("ff-link").value.slice(0, 500) || null });
+        saved = !error; accReqs = null;
+      } catch {}
+      st(saved ? "Thanks! Sent. You can follow it on your account page." : "Thanks! Your message has been sent. We'll get back to you by email.", "ok");
     } catch { st("That didn't send. Check your connection and try again.", "err"); $("ff-send").disabled = false; }
   });
   $("wanted-save").onclick = () => {
