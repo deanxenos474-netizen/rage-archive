@@ -1326,7 +1326,9 @@ ol.steps a { color: var(--accent) }
     const isGuest = !up && /guest|program/i.test(b.sp || ""), giKey = linkOf(b, false) + "/";
     const giHave = giV === "have" || (giV !== "missing" && Object.keys(effective("intros")).some(k => k.startsWith(giKey)));
     const giUI = isGuest && admin ? `<label class="barch">Guest programmer intros <select data-gi="${linkOf(b, false)}"><option value="1"${giHave ? " selected" : ""}>✓ we have them</option><option value="0"${giHave ? "" : " selected"}>✗ missing</option></select></label>` : "";
-    const giNote = isGuest && !giHave ? `<p class="ginote">The guest programmer segment of this broadcast is missing its intros. If you have them, <button class="alink" type="button" data-gi-send="${linkOf(b, false)}">let us know</button>.</p>` : "";
+    // owner, 12 Dec 2026: guest nights missing intros, and any other night nobody has archived, ask for the full broadcast
+    const giNote = isGuest && !giHave ? `<p class="ginote">The guest programmer segment of this broadcast is missing its intros. If you have the full broadcast of this episode, <button class="alink" type="button" data-gi-send="${linkOf(b, false)}">let us know</button>.</p>`
+      : !up && !isGuest && !arV ? `<p class="ginote">This episode hasn't been archived. If you have the full broadcast of this episode, <button class="alink" type="button" data-gi-send="${linkOf(b, false)}" data-gi-arch="1">let us know</button>.</p>` : "";
     const watch = `<div class="bwatch"><button class="btn primary" data-watch="${key}"${nv ? "" : " disabled"}>▶ Watch this broadcast</button><button class="btn" data-copy="${linkOf(b, up)}">Copy link</button><span>${nv ? `${nv} of ${items.length} have music videos` : "No music videos added for these songs yet"}</span></div>`;
     const lis = items.map(it => {
       const inner = `${thumbHTML(it.sid, it.a)}<span class="t"><span class="a">${it.rank ? `<span class="rank">${it.rank}.</span>` : ""}${esc(it.a)}${tagHTML(it.kind)}${it.i == null ? "" : vidTag(it.sid)}${isDebut(it) ? '<span class="tag debut">debut</span>' : ""}</span><span class="s">${esc(it.t)}${it.l ? ` <i>${esc(it.l)}</i>` : ""}</span></span><span class="n">${it.i == null ? "" : fmt(it.n) + "×"}</span>`;
@@ -1448,7 +1450,7 @@ ol.steps a { color: var(--accent) }
       const w = e.target.closest("button[data-watch]"); if (w) { watchBroadcast(w.dataset.watch); return; }
       const gs = e.target.closest("button[data-gi-send]");
       if (gs) { const b = B.find(x => linkOf(x, false) === gs.dataset.giSend);
-        openFootage(`Missing guest programmer intros: ${b ? `${b.title}${b.sp ? ` (${b.sp})` : ""}` : gs.dataset.giSend}`); return; }
+        openFootage(`${gs.dataset.giArch ? "Not archived" : "Missing guest programmer intros"}: ${b ? `${b.title}${b.sp ? ` (${b.sp})` : ""}` : gs.dataset.giSend}`); return; }
       const ns = e.target.closest("[data-nnl-save], [data-nnl-clear]");
       if (ns) {
         const box = ns.closest(".nnlg"), key = box.dataset.nnlg, msg = box.querySelector(".nnlbtn small");
