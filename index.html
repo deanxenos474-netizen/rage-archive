@@ -421,7 +421,7 @@ ol.steps a { color: var(--accent) }
           <button class="chip" id="t-misc" aria-pressed="false">Interviews &amp; clips</button>
           <button class="chip" id="t-media" aria-pressed="false">With video</button>
           <button class="chip" id="t-need" aria-pressed="false">Needs a video</button>
-          <button class="chip" id="t-unconf" aria-pressed="false">Unconfirmed video</button>
+          <button class="chip" id="t-unconf" aria-pressed="false" hidden>Unconfirmed video</button>   <!-- hidden for good (owner, 12 Dec 2026) -->
         </div>
       </div>
       <nav class="letters" id="letters" aria-label="Jump to letter"></nav>
@@ -2951,9 +2951,6 @@ ol.steps a { color: var(--accent) }
   function refreshAll() {
     applyMerges();
     updateVideoCount();
-    // "Unconfirmed video" filter only when there is at least one unverified video (owner, 12 Dec 2026: none right now)
-    { const n = S.reduce((c, x) => { const m = media.get(x.id); return c + (m && (m.yt || m.video) && !m.verified ? 1 : 0); }, 0);
-      $("t-unconf").hidden = !n; if (!n && type === "unconf") setType("all"); }
     if (S.length) {
       apply(); refreshOpenBroadcasts();
       if ($("dlg").open && cur >= 0) {        // redraw the open song (numbers may have changed), keeping the message
