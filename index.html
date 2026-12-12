@@ -286,9 +286,12 @@ ol.tracks .tr.noart { grid-template-columns: 34px minmax(0, 1fr) auto }
 .player .nnl-lab { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none }
 /* side art: the picture rage put in the sides of a 4:3 video (Fruit Salad's fruit), in place of black bars; never over an ad */
 .player .side { position: absolute; background-repeat: no-repeat; pointer-events: none }
-/* ABC TV logo blur (media "bug"): a frosted box over the corner logo of off-air uploads */
+/* ABC TV logo blur (media "bug"): a frosted box over the corner logo of off-air uploads; moved and resized in edit mode */
 .player .bug { position: absolute; pointer-events: none; backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); border-radius: 10px }
 .player.admode .bug { display: none }
+.player .bug.edit { pointer-events: auto; cursor: move; outline: 2px dashed #ffd400; z-index: 50; touch-action: none }
+.player .bug .bugh { display: none }
+.player .bug.edit .bugh { display: block; position: absolute; right: -7px; bottom: -7px; width: 14px; height: 14px; background: #ffd400; border-radius: 3px; cursor: nwse-resize }   /* drag to resize */
 .player.admode .side { display: none }
 .player .shield { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; background: transparent; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent }
 .player .bigplay { width: 68px; height: 68px; border-radius: 50%; background: rgb(0 0 0 / .55); border: 2px solid rgb(255 255 255 / .8); position: relative; transition: opacity .2s }
@@ -569,7 +572,7 @@ ol.steps a { color: var(--accent) }
       <label class="f" for="f-verified" style="text-transform:none;letter-spacing:0;font:13px/1.35 var(--body);align-items:flex-start"><input type="checkbox" id="f-verified" style="margin-top:2px"> Confirmed: this is the exact clip rage showed (shows "✓ Verified" in the song window and hides the "Wrong video?" button)</label>
       <label class="f" for="f-lowq" style="text-transform:none;letter-spacing:0;font:13px/1.35 var(--body);align-items:flex-start"><input type="checkbox" id="f-lowq" style="margin-top:2px"> Low quality: shows a note in the song window asking for a better copy</label>
       <label class="f" for="f-bw" style="text-transform:none;letter-spacing:0;font:13px/1.35 var(--body);align-items:flex-start"><input type="checkbox" id="f-bw" style="margin-top:2px"> Black and white: rage showed this in black and white, so play this colour copy in black and white</label>
-      <label class="f" for="f-bug" style="text-transform:none;letter-spacing:0;font:13px/1.35 var(--body);align-items:flex-start"><input type="checkbox" id="f-bug" style="margin-top:2px"> Blur the ABC TV logo in the corner</label>
+      <label class="f" for="f-bug" style="text-transform:none;letter-spacing:0;font:13px/1.35 var(--body);align-items:flex-start"><input type="checkbox" id="f-bug" style="margin-top:2px"> Blur the ABC TV logo (drag the yellow box in the video over the logo, and its yellow corner to resize it)</label>
       <div class="actions"><button class="btn primary" id="ed-save">Save</button><button class="btn danger" id="ed-clear">Remove video &amp; cover</button></div>
       <p class="hint">Pick the shape that matches what you see, so the logo and caption sit inside the picture.</p>
     </section>
@@ -1602,7 +1605,7 @@ ol.steps a { color: var(--accent) }
      Geometry measured from two real broadcasts (picture coordinates, 1080 high; x = text origin, y = baseline).
      Timing from the same clips: logo fades in over 0.55s, fades out 3.75-4.25s after it starts;
      the caption appears 7.35s after the logo and is gone 16.75s after it (both fade, like the logo). */
-  const BUG_AT = [0.9, 0.82], BUG_W = 0.09, BUG_H = 0.17;   // ABC TV logo blur box: usual top-left and size, parts of the video frame
+  const BUG_AT = [0.885, 0.815], BUG_W = 0.09, BUG_H = 0.17;   // ABC TV logo blur box: usual top-left and size, parts of the video frame
   const GEO = {
     // title line (l2) re-measured 3 Dec 2026 against an off-air frame (Black Sabbath, War Pigs (Live, 1970), Party Dozen
     // guest program, 8 Nov 2026): it was ~9% too short for its width (owner: "feels squashed"), now 64.5 high at 0.85 wide
@@ -1662,7 +1665,7 @@ ol.steps a { color: var(--accent) }
     const fid = "capsh" + (++fsCounter);
     // caption shadow as rage drew it: a hard black block extruded down and to the right, with a thin dark rim
     // (measured from an off-air frame, AC/DC "It's A Long Way To The Top")
-    host.innerHTML = `<div class="player"><div class="ytbox" hidden><div class="yslot"><div class="ytel"></div></div><div class="yslot spare"><div class="ytel2"></div></div></div><div class="ytbox vmbox" hidden></div><video playsinline preload="auto" disablepictureinpicture hidden></video><video playsinline preload="auto" disablepictureinpicture hidden></video><div class="side" hidden></div><div class="side" hidden></div><div class="bug" hidden></div><div class="poster" hidden></div>
+    host.innerHTML = `<div class="player"><div class="ytbox" hidden><div class="yslot"><div class="ytel"></div></div><div class="yslot spare"><div class="ytel2"></div></div></div><div class="ytbox vmbox" hidden></div><video playsinline preload="auto" disablepictureinpicture hidden></video><video playsinline preload="auto" disablepictureinpicture hidden></video><div class="side" hidden></div><div class="side" hidden></div><div class="bug" hidden><div class="bugh"></div></div><div class="poster" hidden></div>
       <svg class="ov" aria-hidden="true"><defs><filter id="${fid}" x="-5%" y="-20%" width="120%" height="175%"><feMorphology in="SourceAlpha" operator="dilate" radius="0.7" result="o"/><feOffset in="o" dx="0.65" dy="1.02" result="s1"/><feOffset in="o" dx="1.30" dy="2.05" result="s2"/><feOffset in="o" dx="1.95" dy="3.07" result="s3"/><feOffset in="o" dx="2.60" dy="4.10" result="s4"/><feOffset in="o" dx="3.25" dy="5.12" result="s5"/><feOffset in="o" dx="3.90" dy="6.15" result="s6"/><feOffset in="o" dx="4.55" dy="7.17" result="s7"/><feOffset in="o" dx="5.20" dy="8.20" result="s8"/><feMerge result="m"><feMergeNode in="o"/><feMergeNode in="s1"/><feMergeNode in="s2"/><feMergeNode in="s3"/><feMergeNode in="s4"/><feMergeNode in="s5"/><feMergeNode in="s6"/><feMergeNode in="s7"/><feMergeNode in="s8"/></feMerge><feFlood flood-color="#000"/><feComposite in2="m" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
         <filter id="${fid}L" x="-5%" y="-5%" width="115%" height="125%"></filter><image href="rage-logo.png" opacity="0" preserveAspectRatio="none" filter="url(#${fid}L)"/><g class="tfg" opacity="0" filter="url(#${fid}L)"><svg class="tf" viewBox="69 21 1533 408" preserveAspectRatio="none" overflow="visible"><path d="" fill="#ebebeb"/><image class="tfi" visibility="hidden" preserveAspectRatio="none"/></svg></g><g class="capg" opacity="0" filter="url(#${fid})"><text class="l0"></text><text class="l1"></text><text class="l2"></text></g></svg>
       <button class="shield" type="button" aria-label="Play"><span class="bigplay"></span></button>
@@ -1856,11 +1859,33 @@ ol.steps a { color: var(--accent) }
       P.G = G; P.sh = sh; fitCap();
       { const L = G.logo, vx = L.x + L.width * 17 / 552, vw = L.width * 526 / 552, vy = L.y + L.height * 10 / 203, k = vw / 371;
         Object.entries({ x: vx + vw + 93 * k, y: vy - 13 * k, width: 511 * k, height: 136 * k }).forEach(([a, v]) => tfa.setAttribute(a, v.toFixed(1))); }
-      // ABC TV logo blur: always the same corner (off-air frames: x 90-96%, y 84-96% of the frame; uploads cropped a
-      // little show it nearer the corner, so the box runs to 99%)
+      // ABC TV logo blur: P.bug true = the logo's usual corner (from off-air frames: x 90-96%, y 84-96% of the frame), or
+      // [x, y, w, h] = the box's top-left and size as parts of the video frame (moved and resized in edit mode)
       bugEl.hidden = !P.bug;
-      if (P.bug) Object.assign(bugEl.style, { left: (el.offsetLeft + (bw - cw) / 2 + BUG_AT[0] * cw) + "px", top: (el.offsetTop + (bh - ch) / 2 + BUG_AT[1] * ch) + "px", width: (BUG_W * cw) + "px", height: (BUG_H * ch) + "px" });
+      if (P.bug) {
+        const pos = bugPos();
+        P.bugBox = { x: el.offsetLeft + (bw - cw) / 2, y: el.offsetTop + (bh - ch) / 2, w: cw, h: ch };
+        Object.assign(bugEl.style, { left: (P.bugBox.x + pos[0] * cw) + "px", top: (P.bugBox.y + pos[1] * ch) + "px", width: (pos[2] * cw) + "px", height: (pos[3] * ch) + "px" });
+      }
+      bugEl.classList.toggle("edit", !!P.bug && admin && host.id === "d-video");
     }
+    function bugPos() { const a = Array.isArray(P.bug) ? P.bug : []; return [a[0] ?? BUG_AT[0], a[1] ?? BUG_AT[1], a[2] ?? BUG_W, a[3] ?? BUG_H]; }
+    // dragging the blur box (edit mode, song window): the box moves it, the yellow corner resizes it; the result goes into
+    // the video settings, saved with them
+    bugEl.addEventListener("pointerdown", e => {
+      if (!bugEl.classList.contains("edit") || !P.bugBox) return;
+      e.preventDefault(); e.stopPropagation(); bugEl.setPointerCapture(e.pointerId);
+      const sizing = e.target.classList.contains("bugh"), [sx, sy, sw, sh] = bugPos(), x0 = e.clientX, y0 = e.clientY;
+      const move = ev => {
+        const B = P.bugBox, dx = (ev.clientX - x0) / B.w, dy = (ev.clientY - y0) / B.h, r3 = v => +v.toFixed(3);
+        if (sizing) P.bug = [sx, sy, r3(Math.min(1 - sx, Math.max(0.02, sw + dx))), r3(Math.min(1 - sy, Math.max(0.02, sh + dy)))];
+        else P.bug = [r3(Math.min(1 - sw, Math.max(0, sx + dx))), r3(Math.min(1 - sh, Math.max(0, sy + dy))), sw, sh];
+        layout();
+        const cb = $("f-bug"); if (cb) cb.dataset.pos = JSON.stringify(P.bug);
+      };
+      const up = () => { bugEl.removeEventListener("pointermove", move); bugEl.removeEventListener("pointerup", up); bugEl.removeEventListener("pointercancel", up); };
+      bugEl.addEventListener("pointermove", move); bugEl.addEventListener("pointerup", up); bugEl.addEventListener("pointercancel", up);
+    });
     function setBug(v) { P.bug = v || false; layout(); }
     /* the caption lines, at rage's size; a line too long for the picture is squeezed narrower (not smaller) so it ends as far
        from the right edge as it starts from the left, the way rage's caption does: GRANDMASTER FLASH & THE FURIOUS FIVE
@@ -2412,7 +2437,7 @@ ol.steps a { color: var(--accent) }
       $("f-start").value = m.start || ""; $("f-end").value = m.end || ""; $("f-fade").value = m.fade || ""; $("f-fadein").value = m.fadeIn || "";
       $("f-logo").value = m.logoAt != null ? m.logoAt : 8.2;
       $("f-burned").checked = !!m.burned; $("f-logo").disabled = !!m.burned; $("f-verified").checked = !!m.verified; $("f-lowq").checked = !!m.lowq; $("f-bw").checked = !!m.bw;
-      $("f-bug").checked = !!m.bug;
+      $("f-bug").checked = !!m.bug; $("f-bug").dataset.pos = Array.isArray(m.bug) ? JSON.stringify(m.bug) : "";
     }
   }
   $("dlg").addEventListener("close", () => { if ($("dlg").open) return; if (songPlayer) songPlayer.pause(); songKey = ""; });   // kept (paused) for the next song
@@ -3001,13 +3026,13 @@ ol.steps a { color: var(--accent) }
     if ($("f-burned").checked) entry.burned = true;
     if ($("f-verified").checked) entry.verified = true;
     if ($("f-lowq").checked) entry.lowq = true; if ($("f-bw").checked) entry.bw = true;
-    if ($("f-bug").checked) entry.bug = true;
+    if ($("f-bug").checked) entry.bug = $("f-bug").dataset.pos ? JSON.parse($("f-bug").dataset.pos) : true;
     drafts.media[s.id] = (entry.yt || entry.video || entry.cover) ? entry : null;
     saveDrafts(); refreshAll();
     status("Saved. Click Publish at the bottom to put it live for everyone.", "ok");
   });
   $("f-burned").addEventListener("change", () => { $("f-logo").disabled = $("f-burned").checked; });
-  $("f-bug").addEventListener("change", () => { if (songPlayer) songPlayer.setBug($("f-bug").checked); });
+  $("f-bug").addEventListener("change", () => { const c = $("f-bug"); if (songPlayer) songPlayer.setBug(c.checked && (c.dataset.pos ? JSON.parse(c.dataset.pos) : true)); });
   $("ed-clear").addEventListener("click", () => {
     drafts.media[S[cur].id] = null; saveDrafts(); refreshAll();
     status("Removed. Click Publish at the bottom to put the change live.", "ok");
