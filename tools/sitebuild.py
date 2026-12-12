@@ -75,6 +75,26 @@ def is_caps(a):
 # a playlist's name type -> broadcasts.json kind: 0 = a regular episode's name ("Charts"), 1 = special, 2 = guest programmer
 KIND = {"Show": 0, "Special": 1, "Guest programmer": 2}
 
+# 2006-2018 the ABC titled guest nights with the guest's name alone ("Bluejuice", "Steve Albini"): those count as guest
+# programmers (owner, 13 Dec 2026: keep the titles, list them as guest programmers). A name-only title is one with none
+# of the words a special or theme night uses; the few themed names without such words are listed in NOT_GUEST.
+NAME_ONLY_SP = re.compile(r"(?i)special|tribute|vault|on rage|charts|guest|program|best of|retro|hottest|month|countdown|"
+                          r"live|memoriam|album|hosts?|selects|week|festival|awards|top \d|new music|year|night|day|"
+                          r"anniversary|marathon|aria|triple j|edition|repeat|\d{4}|rage |videos|music|songs|classics|"
+                          r"\d(am|pm)|blurb")
+NOT_GUEST = {"head to head", "let's dance!", "money money money", "passion of the rage", "six degrees of sepa-rage",
+             "splendour in the grass", "women with attitude", "rege fifty"}
+
+
+def kind_of(sp, date):
+    if not sp:
+        return 0
+    k = KIND.get(sp[0], 1)
+    if k == 1 and 2006 <= int(date[:4]) <= 2018 and sp[1] and not NAME_ONLY_SP.search(sp[1]) \
+            and sp[1].strip().lower() not in NOT_GUEST:
+        return 2
+    return k
+
 
 # artists with a set spelling that the listings don't always use ("MALI JOSE", "Asap Rocky", "Ty Dolla Sign").
 # Applied to the shown name after the capitals are fixed, so song ids stay the same.
@@ -706,7 +726,7 @@ def build(d, out_dir=ROOT):
             continue
         sp = p.get("sp")
         lists.append([int(p["date"].replace("-", "")), p.get("title") or "", p.get("url") or "", tracks[pi],
-                      sp[1] if sp else "", KIND.get(sp[0], 1) if sp else 0]
+                      sp[1] if sp else "", kind_of(sp, p["date"])]
                      + ([ranks[pi] or 0] if ranks[pi] or p.get("credit") else [])
                      + ([p["credit"]] if p.get("credit") else []))   # [7]: "Episode discovered by ..." for a recovered night
     lists.sort(key=lambda x: (x[0], x[1]))
@@ -744,7 +764,7 @@ def build(d, out_dir=ROOT):
         if rr:
             sp = p.get("sp")
             upcoming.append([int(p["date"].replace("-", "")), p.get("title") or "", p.get("url") or "", rr,
-                             sp[1] if sp else "", KIND.get(sp[0], 1) if sp else 0])
+                             sp[1] if sp else "", kind_of(sp, p["date"])])
 
     yearly = collections.Counter(int(dt[:4]) for *_, dt in plays)
     meta = {"songs": len(rows), "plays": len(plays), "playlists": len(lists),
