@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-12T13:54:35.120Z",
+ "saved": "2026-12-12T13:55:44.969Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5387,7 +5387,7 @@
    "artist": "Split Enz",
    "title": "I See Red",
    "yt": "TFIrKWg89r4",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/60/3a/db/mzi.tzttvyqu.jpg/1402x1396bb-100.jpg",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/34/8a/87/mzi.ilrnjgjg.jpg/1425x1268bb-100.jpg",
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
@@ -8863,7 +8863,7 @@
    ]
   },
   "8c37b5f006d9": {
-   "yr": 1985,
+   "yr": 1979,
    "g": [
     "Rock"
    ]
@@ -12616,8 +12616,8 @@
    "cmxe8300iybg/90s Pop Tracks"
   ],
   "8c37b5f006d9": [
-   "cmxe82wd09vd/The Best Of 1985",
-   "cmxe82wd09vd/80s Rock Tracks"
+   "cmxe82ta9upr/The Best Of 1979",
+   "cmxe82ta9upr/70s Rock Tracks"
   ]
  },
  "chanIntros": {}
