@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-12T14:28:39.852Z",
+ "saved": "2026-12-12T14:32:57.162Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5447,6 +5447,16 @@
    "aspect": "4:3-in-16:9",
    "logoAt": 23,
    "verified": true
+  },
+  "08eadc99d7dd": {
+   "artist": "Hunters & Collectors",
+   "title": "Talking To A Stranger",
+   "yt": "0jMSh30kn68",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/54/06/d1/5406d1dd-277b-ea6b-ca95-085bb15166b6/22UMGIM28326.rgb.jpg/1400x1400bb-100.jpg",
+   "aspect": "4:3-stretched",
+   "logoAt": 8,
+   "start": 32.5,
+   "verified": true
   }
  },
  "merges": {
@@ -8958,6 +8968,12 @@
    "yr": 1968,
    "g": [
     "R&B"
+   ]
+  },
+  "08eadc99d7dd": {
+   "yr": 1982,
+   "g": [
+    "Rock"
    ]
   }
  },
@@ -12738,6 +12754,11 @@
   "79f87d023dcf": [
    "cmxeqe0l3mo3/The Best Of 1968",
    "cmxeqe0l3mo3/60s R&B Tracks"
+  ],
+  "08eadc99d7dd": [
+   "cmxe82wd09vd/80s Local Artists",
+   "cmxe82wd09vd/80s Rock Tracks",
+   "cmxe82wd09vd/The Best Of 1982"
   ]
  },
  "chanIntros": {}
