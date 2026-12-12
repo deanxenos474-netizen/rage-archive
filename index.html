@@ -487,8 +487,8 @@ ol.steps a { color: var(--accent) }
     Only a few nights since 1998 are missing from both. Videos play from YouTube. A fan archive, not affiliated with the ABC.
     <span id="media-note"></span>
     <a href="#faq" style="color:var(--accent)">FAQ</a> ·
-    <a href="#wanted" style="color:var(--accent)">Got footage? Help fill the gaps</a> ·
-    <button class="admin" id="adm-open" type="button">Admin login</button>
+    <a href="#wanted" style="color:var(--accent)">Got footage? Help fill the gaps</a>
+    <button class="admin" id="adm-open" type="button" hidden>Admin login</button>
   </footer>
 </main>
 
@@ -3413,7 +3413,7 @@ ol.steps a { color: var(--accent) }
     const bar = $("edbar");
     bar.hidden = !admin;
     document.body.style.paddingBottom = admin ? "70px" : "";
-    $("adm-open").textContent = admin ? "Edit mode: on" : "Admin login";
+    $("adm-open").textContent = admin ? "Edit mode: on" : "Admin login"; $("adm-open").hidden = true;   // retired: edit mode comes from logging in (owner, 12 Dec 2026)
     for (const id of ["d-info", "d-edit", "d-merge", "d-inc", "d-chan", "d-intro", "ch-admin"]) $(id).hidden = !admin;
     renderChAdmin();
     if (!admin) return;
