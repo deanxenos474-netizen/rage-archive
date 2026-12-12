@@ -67,7 +67,7 @@ h1 em { font-style: normal; background: linear-gradient(100deg, var(--accent), v
 .acc { display: grid; gap: 12px }
 .acc h3 { margin: 8px 0 0; font-size: 15px }
 .acc form { display: grid; gap: 8px; max-width: 420px }
-.acc input[type=email], .acc input[type=password] { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--raise); color: inherit }
+.acc input[type=email], .acc input[type=password], .acc input[type=text] { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--raise); color: inherit }
 .acc .hint, .acc small { color: var(--muted, #9aa) }
 .ch-soon p { margin: 0 0 12px; line-height: 1.55 }
 .views .pill { font: 500 11px var(--mono); color: var(--bg); background: var(--hot); border-radius: 999px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px }
@@ -3566,7 +3566,7 @@ ol.steps a { color: var(--accent) }
      or is already logged in, so the site stays light. The key here is the public "publishable" one; each
      person's data is kept private by the database's row level security rules, never by hiding this key. */
   const SB_URL = "https://whtujvfbacjivpcnbhfi.supabase.co", SB_KEY = "sb_publishable_mF2LIyUoxpxx-tCCxL5C5g_oLCOo0iM";
-  let sbP = null, accSession = null, accMode = "login", accRecovery = false;
+  let sbP = null, accSession = null, accMode = "login", accRecovery = false, accName = null;   // accName: username, "" = not chosen yet, null = not loaded
   const sbStored = () => { try { return Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k)); } catch { return false; } };
   const sb = () => sbP || (sbP = import("https://esm.sh/@supabase/supabase-js@2").then(({ createClient }) => {
     const c = createClient(SB_URL, SB_KEY, { auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true } });
@@ -3574,9 +3574,31 @@ ol.steps a { color: var(--accent) }
     return c;
   }));
   function accSet(session) {
+    const was = accSession && accSession.user.id;
     accSession = session || null;
-    $("acc-tab").textContent = accSession ? "Account" : "Log in";
+    if (!accSession) accName = null;
+    else if (accSession.user.id !== was) { accName = null; accLoadName(); }
+    $("acc-tab").textContent = accSession ? (accName || "Account") : "Log in";
     if ($("account").open) accRender();
+  }
+  // usernames live in the "profiles" table (supabase/01-profiles.sql): unique whatever the capitals, 3-20 letters, numbers or _
+  async function accLoadName() {
+    try {
+      const c = await sb(), { data, error } = await c.from("profiles").select("username").eq("id", accSession.user.id).maybeSingle();
+      if (error) throw error;
+      accName = data ? data.username : "";
+    } catch { accName = ""; }
+    $("acc-tab").textContent = accName || "Account";
+    if ($("account").open) accRender();
+    else if (accName === "") openAccount();   // just logged in without one: ask for it
+  }
+  const NAME_OK = /^[A-Za-z0-9_]{3,20}$/;
+  async function accSaveName(c, name) {
+    if (!NAME_OK.test(name)) return "Use 3 to 20 letters, numbers or _ (no spaces).";
+    const row = { id: accSession.user.id, username: name };
+    const { error } = accName ? await c.from("profiles").update({ username: name }).eq("id", row.id) : await c.from("profiles").insert(row);
+    if (error) { if (error.code === "23505") return "That username is taken. Try another."; throw error; }
+    accName = name; $("acc-tab").textContent = name; setTimeout(accRender, 900); return "Saved.";
   }
   const accBack = () => location.origin + location.pathname;
   const pwField = (id, label, auto) => `<label class="lbl2" for="${id}">${label}</label><input type="password" id="${id}" required minlength="8" autocomplete="${auto}">`;
@@ -3596,12 +3618,22 @@ ol.steps a { color: var(--accent) }
       $("acc-title").textContent = "Choose a new password";
       el.innerHTML = `<form id="acc-f">${pwField("acc-pw", "New password (at least 8 characters)", "new-password")}<button class="btn" type="submit">Save new password</button><small></small></form>`;
       $("acc-f").onsubmit = accForm(async c => { const { error } = await c.auth.updateUser({ password: $("acc-pw").value }); if (error) throw error; accRecovery = false; setTimeout(accRender, 1200); return "Password changed."; });
+    } else if (accSession && accName === null) {
+      el.innerHTML = `<p class="hint">Loading your account…</p>`;
+    } else if (accSession && accName === "") {
+      $("acc-title").textContent = "Choose a username";
+      el.innerHTML = `<p>Pick a username for your ReRaged account. You can change it later.</p>
+        <form id="acc-f"><label class="lbl2" for="acc-name">Username</label><input type="text" id="acc-name" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" autocomplete="username" spellcheck="false"><button class="btn" type="submit">Save username</button><small></small></form>
+        <p class="hint">3 to 20 letters, numbers or _ . Usernames can be seen by other people.</p>`;
+      $("acc-f").onsubmit = accForm(c => accSaveName(c, $("acc-name").value.trim()));
     } else if (accSession) {
-      el.innerHTML = `<p>Logged in as <b>${esc(accSession.user.email || "")}</b></p>
+      el.innerHTML = `<p>Hi <b>${esc(accName)}</b> <span class="hint">(${esc(accSession.user.email || "")})</span></p>
+        <details><summary>Change username</summary><form id="acc-fn"><label class="lbl2" for="acc-name">New username</label><input type="text" id="acc-name" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" spellcheck="false" value="${esc(accName)}"><button class="btn" type="submit">Save username</button><small></small></form></details>
         <h3>Coming soon</h3><p class="hint">Song reminders (an email when a song is coming back on rage), following the videos you've sent in, and more.</p>
         <details><summary>Change password</summary><form id="acc-f">${pwField("acc-pw", "New password (at least 8 characters)", "new-password")}<button class="btn" type="submit">Save new password</button><small></small></form></details>
         <div><button class="btn" id="acc-out">Log out</button></div>`;
       $("acc-f").onsubmit = accForm(async (c, f) => { const { error } = await c.auth.updateUser({ password: $("acc-pw").value }); if (error) throw error; f.reset(); return "Password changed."; });
+      $("acc-fn").onsubmit = accForm(c => { const n = $("acc-name").value.trim(); return n === accName ? "" : accSaveName(c, n); });
       $("acc-out").onclick = async () => { await (await sb()).auth.signOut(); accMode = "login"; accSet(null); };
     } else if (accMode === "forgot") {
       el.innerHTML = `<p>Enter your email and we'll send you a link to choose a new password.</p>
