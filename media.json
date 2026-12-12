@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-12T14:32:57.162Z",
+ "saved": "2026-12-12T14:45:52.973Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5457,6 +5457,15 @@
    "logoAt": 8,
    "start": 32.5,
    "verified": true
+  },
+  "6847bd1df1a5": {
+   "artist": "Renee Geyer",
+   "title": "Say I Love You",
+   "yt": "ImX8Aou0GUg",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/43/a6/e1/mzi.idbnggis.jpg/1425x1425bb-100.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -8974,6 +8983,12 @@
    "yr": 1982,
    "g": [
     "Rock"
+   ]
+  },
+  "6847bd1df1a5": {
+   "yr": 1981,
+   "g": [
+    "Pop"
    ]
   }
  },
@@ -12759,6 +12774,11 @@
    "cmxe82wd09vd/80s Local Artists",
    "cmxe82wd09vd/80s Rock Tracks",
    "cmxe82wd09vd/The Best Of 1982"
+  ],
+  "6847bd1df1a5": [
+   "cmxe82wd09vd/80s Local Artists",
+   "cmxe82wd09vd/80s Pop Tracks",
+   "cmxe82wd09vd/The Best Of 1981"
   ]
  },
  "chanIntros": {}
