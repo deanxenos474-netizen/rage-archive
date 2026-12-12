@@ -3127,9 +3127,10 @@ ol.steps a { color: var(--accent) }
         return `<div class="nrow"><label><input type="checkbox" data-k="${esc(s.key)}"${mine ? " checked" : ""}> ${dow(s.b.date)} ${fmtDate(s.b.date)}<small>${esc(what)} · song ${s.p + 1}${twice}${note}</small></label>${edit}</div>`;
       }).join("") : '<span class="count">No broadcast listing found.</span>';
       $("n-new").hidden = !spots.some(s => all[s.key]);
+      introShown = spots.filter(s => all[s.key] && sameIntro(all[s.key], first)).map(s => s.key);   // ticked when shown
     }).catch(() => { $("n-dates").innerHTML = '<span class="count">The broadcast list didn’t load.</span>'; });
   }
-  let introPick = {};
+  let introPick = {}, introShown = [];
   $("n-dates").addEventListener("click", e => { const k = e.target.closest("[data-edit]")?.dataset.edit; if (k) { introPick = { i: cur, key: k }; renderIntroUI(); } });
   $("n-new").onclick = () => { introPick = { i: cur, key: null }; renderIntroUI(); };
   const tickedIntroKeys = () => [...$("n-dates").querySelectorAll("input[data-k]:checked")].map(x => x.dataset.k);
@@ -3156,9 +3157,13 @@ ol.steps a { color: var(--accent) }
       if (+$("n-bump").value) entry.bumper = +$("n-bump").value;
     }
     for (const k of keys) drafts.intros[k] = entry;
+    /* a night that had this intro and was unticked loses it (owner, 13 Dec 2026: unticking the original 2002 Kasey
+       Chambers and 2010 Bluejuice nights and saving left their intros on, since Save only wrote the ticked ones) */
+    const off = introShown.filter(k => !keys.includes(k));
+    for (const k of off) { if (published.intros[k]) drafts.intros[k] = null; else delete drafts.intros[k]; }
     introPick = { i: cur, key: keys[0] };   // keep showing the intro just saved
     saveDrafts(); refreshAll(); renderIntroUI();
-    status(`Intro saved for ${keys.length} broadcast${keys.length === 1 ? "" : "s"}. Click Publish at the bottom to put it live for everyone.`, "ok");
+    status(`Intro saved for ${keys.length} broadcast${keys.length === 1 ? "" : "s"}${off.length ? ` and removed from ${off.length} unticked` : ""}. Click Publish at the bottom to put it live for everyone.`, "ok");
   };
   $("n-del").onclick = () => {
     const keys = tickedIntroKeys();
