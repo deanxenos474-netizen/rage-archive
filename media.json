@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-12T14:11:27.543Z",
+ "saved": "2026-12-12T14:21:17.151Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5428,6 +5428,16 @@
    "logoAt": 8,
    "burned": true,
    "verified": true
+  },
+  "e43ea836bb0a": {
+   "artist": "Tina Turner",
+   "title": "Nutbush City Limits",
+   "yt": "OscxK1peH8s",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/4a/00/96/4a0096df-ce23-9b19-0561-14a889d25483/21UM1IM18936.rgb.jpg/3000x3000bb-100.jpg",
+   "start": 66,
+   "end": 217.8,
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -8927,6 +8937,12 @@
    "yr": 1988,
    "g": [
     "Rock"
+   ]
+  },
+  "e43ea836bb0a": {
+   "yr": 1973,
+   "g": [
+    "R&B"
    ]
   }
  },
@@ -12698,6 +12714,10 @@
    "cmxe82wd09vd/The Best Of 1988",
    "cmxe82wd09vd/80s Rock Tracks",
    "cmxe82wd09vd/80s Local Artists"
+  ],
+  "e43ea836bb0a": [
+   "cmxe82ta9upr/The Best Of 1973",
+   "cmxe82ta9upr/70s R&B Tracks"
   ]
  },
  "chanIntros": {}
