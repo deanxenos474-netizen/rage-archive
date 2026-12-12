@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-12T14:45:52.973Z",
+ "saved": "2026-12-12T14:49:38.660Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5466,6 +5466,15 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "a7a2b11869b3": {
+   "artist": "Vika & Linda",
+   "title": "Hard Love",
+   "yt": "JJBRpfYpwkI",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/75/c5/50/75c55009-a113-7cec-ac38-933a20361390/22UMGIM28575.rgb.jpg/1400x1400bb-100.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -8987,6 +8996,12 @@
   },
   "6847bd1df1a5": {
    "yr": 1981,
+   "g": [
+    "Pop"
+   ]
+  },
+  "a7a2b11869b3": {
+   "yr": 1994,
    "g": [
     "Pop"
    ]
@@ -12779,6 +12794,11 @@
    "cmxe82wd09vd/80s Local Artists",
    "cmxe82wd09vd/80s Pop Tracks",
    "cmxe82wd09vd/The Best Of 1981"
+  ],
+  "a7a2b11869b3": [
+   "cmxe8300iybg/90s Local Artists",
+   "cmxe8300iybg/The Best Of 1994",
+   "cmxe8300iybg/90s Pop Tracks"
   ]
  },
  "chanIntros": {}
