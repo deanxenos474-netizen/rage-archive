@@ -3413,7 +3413,7 @@ ol.steps a { color: var(--accent) }
     const bar = $("edbar");
     bar.hidden = !admin;
     document.body.style.paddingBottom = admin ? "70px" : "";
-    $("adm-open").textContent = admin ? "Admin: logged in" : "Admin login";
+    $("adm-open").textContent = admin ? "Edit mode: on" : "Admin login";
     for (const id of ["d-info", "d-edit", "d-merge", "d-inc", "d-chan", "d-intro", "ch-admin"]) $(id).hidden = !admin;
     renderChAdmin();
     if (!admin) return;
@@ -3577,7 +3577,8 @@ ol.steps a { color: var(--accent) }
     const was = accSession && accSession.user.id;
     accSession = session || null;
     if (!accSession) accName = null;
-    else if (accSession.user.id !== was) { accName = null; accLoadName(); }
+    else if (accSession.user.id !== was) { accName = null; accLoadName(); accCheckAdmin(); }
+    if (!accSession && admin) setAdmin(false);
     $("acc-tab").textContent = accSession ? (accName || "Account") : "Log in";
     if ($("account").open) accRender();
   }
@@ -3591,6 +3592,15 @@ ol.steps a { color: var(--accent) }
     $("acc-tab").textContent = accName || "Account";
     if ($("account").open) accRender();
     else if (accName === "") openAccount();   // just logged in without one: ask for it
+  }
+  /* edit mode belongs to the accounts listed in the "admins" table (supabase/02-admins.sql; only addable in
+     Supabase's SQL editor), replacing the old admin password (owner, 12 Dec 2026). As before, this only shows the
+     edit tools: publishing still needs the owner's GitHub token. */
+  async function accCheckAdmin() {
+    try {
+      const c = await sb(), { data } = await c.from("admins").select("user_id").eq("user_id", accSession.user.id).maybeSingle();
+      if (!!data !== admin) setAdmin(!!data);
+    } catch {}
   }
   const NAME_OK = /^[A-Za-z0-9_]{3,20}$/;
   async function accSaveName(c, name) {
@@ -3715,7 +3725,7 @@ ol.steps a { color: var(--accent) }
   }
   function setAdmin(on) {
     admin = on;
-    try { on ? localStorage.setItem(ADMIN_KEY, adminCfg.hash) : localStorage.removeItem(ADMIN_KEY); } catch {}
+    try { localStorage.removeItem(ADMIN_KEY); } catch {}   // the old password log-in's marker, no longer used
     if (!on && $("dlg").open) $("dlg").close();
     refreshAll();
   }
@@ -3748,8 +3758,8 @@ ol.steps a { color: var(--accent) }
   for (const f of document.querySelectorAll("form")) f.addEventListener("submit", e => e.preventDefault());
   $("adm-forgot").onclick = () => openAdmin(true);
   $("adm-close").onclick = () => $("adm").close();
-  $("adm-open").onclick = () => admin ? $("edbar").scrollIntoView() : openAdmin(false);
-  $("edbar-out").onclick = () => setAdmin(false);
+  $("adm-open").onclick = () => admin ? $("edbar").scrollIntoView() : openAccount();
+  $("edbar-out").onclick = async () => { setAdmin(false); try { await (await sb()).auth.signOut(); } catch {} accSet(null); };
   $("adm-set").addEventListener("submit", async () => {
     let tok = null; try { tok = localStorage.getItem(TOKEN_KEY); } catch {}
     if (!$("adm-tok-l").hidden) tok = $("adm-tok").value.trim();
@@ -3832,12 +3842,11 @@ ol.steps a { color: var(--accent) }
   });
   const adminP = fetch("admin.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
     adminCfg = d && d.hash && d.salt && d.iter ? d : null;
-    let mine = null; try { mine = localStorage.getItem(ADMIN_KEY); } catch {}
-    admin = !!(adminCfg && mine === adminCfg.hash);
+    // edit mode now comes from the logged-in account (accCheckAdmin), not the old password
   });
   Promise.all([songsP, mediaP, adminP]).then(() => { refreshAll();
     /* get YouTube's player ready before anyone presses play */ if ([...media.values()].some(m => m.yt)) loadYT().catch(() => {});
-    if (wantLogin && !admin) openAdmin(false); routeHash(); loadBroadcasts().catch(() => {}); })
+    if (wantLogin && !admin) openAccount(); routeHash(); loadBroadcasts().catch(() => {}); })
     .catch(err => { listEl.innerHTML = `<div class="empty">The song list didn't load (${esc(String(err.message || err))}). Reload the page to try again.</div>`; $("count").textContent = ""; });
 })();
 </script>
