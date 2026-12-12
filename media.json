@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-12T14:22:47.790Z",
+ "saved": "2026-12-12T14:28:39.852Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5438,6 +5438,15 @@
    "end": 217.9,
    "burned": true,
    "verified": true
+  },
+  "79f87d023dcf": {
+   "artist": "Etta James",
+   "title": "I'd Rather Go Blind",
+   "yt": "uZt1xKtPbUQ",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/12/66/3d/12663dea-0fd8-1dd1-2505-fdfc01ad6237/18UMGIM16425.rgb.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3-in-16:9",
+   "logoAt": 23,
+   "verified": true
   }
  },
  "merges": {
@@ -8944,6 +8953,12 @@
    "g": [
     "R&B"
    ]
+  },
+  "79f87d023dcf": {
+   "yr": 1968,
+   "g": [
+    "R&B"
+   ]
   }
  },
  "includes": {
@@ -10126,7 +10141,8 @@
     "The Best Of 1968",
     "60s Latin Tracks",
     "60s Pop Tracks",
-    "60s Local Artists"
+    "60s Local Artists",
+    "60s R&B Tracks"
    ],
    "ord": 2,
    "thumb": "https://github.com/deanxenos474-netizen/rage-archive/blob/main/clips/60s%20Logo%20Fixed.png?raw=true",
@@ -12718,6 +12734,10 @@
   "e43ea836bb0a": [
    "cmxe82ta9upr/The Best Of 1973",
    "cmxe82ta9upr/70s R&B Tracks"
+  ],
+  "79f87d023dcf": [
+   "cmxeqe0l3mo3/The Best Of 1968",
+   "cmxeqe0l3mo3/60s R&B Tracks"
   ]
  },
  "chanIntros": {}
