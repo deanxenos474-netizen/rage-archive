@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-13T13:56:12.248Z",
+ "saved": "2026-12-13T13:59:35.532Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5503,6 +5503,15 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "5737f4a742bd": {
+   "artist": "Donna Summer",
+   "title": "She Works Hard For The Money",
+   "yt": "N8EkGUm9q_A",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/8a/06/4d/8a064df7-5dcd-b5ab-0753-f2e8143172c8/06UMGIM02287.rgb.jpg/1398x1396bb-100.jpg",
+   "aspect": "4:3-in-16:9",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -9053,6 +9062,12 @@
    "yr": 1975,
    "g": [
     "R&B"
+   ]
+  },
+  "5737f4a742bd": {
+   "yr": 1983,
+   "g": [
+    "Pop"
    ]
   }
  },
@@ -12854,6 +12869,10 @@
   "598672ead2c6": [
    "cmxe82ta9upr/The Best Of 1975",
    "cmxe82ta9upr/70s R&B Tracks"
+  ],
+  "5737f4a742bd": [
+   "cmxe82wd09vd/The Best Of 1983",
+   "cmxe82wd09vd/80s Pop Tracks"
   ]
  },
  "chanIntros": {}
