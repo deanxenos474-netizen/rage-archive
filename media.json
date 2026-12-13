@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-13T14:18:10.096Z",
+ "saved": "2026-12-13T14:20:44.525Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5550,6 +5550,15 @@
    "aspect": "4:3-in-16:9",
    "burned": true,
    "verified": true
+  },
+  "0b0a44d05474": {
+   "artist": "Heart",
+   "title": "Barracuda",
+   "yt": "PeMvMNpvB5M",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/1b/83/f2/1b83f233-20c6-c876-ab7a-15757ad397b1/074643479929.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -9128,6 +9137,12 @@
   },
   "e5fcb3aa1fc3": {
    "yr": 1979,
+   "g": [
+    "Rock"
+   ]
+  },
+  "0b0a44d05474": {
+   "yr": 1977,
    "g": [
     "Rock"
    ]
@@ -12971,6 +12986,10 @@
   ],
   "e5fcb3aa1fc3": [
    "cmxe82ta9upr/The Best Of 1979",
+   "cmxe82ta9upr/70s Rock Tracks"
+  ],
+  "0b0a44d05474": [
+   "cmxe82ta9upr/The Best Of 1977",
    "cmxe82ta9upr/70s Rock Tracks"
   ]
  },
