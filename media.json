@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-13T13:40:28.683Z",
+ "saved": "2026-12-13T13:40:43.395Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -937,15 +937,6 @@
    "title": "White Rabbit",
    "yt": "m4ySxmrwpeM",
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/5c/bd/17/5cbd17d6-ceea-e185-e889-ee494cc650da/828765035125.jpg/1424x1424bb-100.jpg",
-   "aspect": "4:3-in-16:9",
-   "burned": true,
-   "verified": true
-  },
-  "3b998e452ded": {
-   "artist": "Metallica",
-   "title": "Master Of Puppets",
-   "yt": "eOUDnIAZDO8",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/69/f9/05/69f905ed-ff04-58a2-8de2-1b5338745f19/858978005226.png/1425x1425bb-100.jpg",
    "aspect": "4:3-in-16:9",
    "burned": true,
    "verified": true
@@ -5503,13 +5494,21 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "bd9c66b0b611": {
+   "artist": "Metallica",
+   "title": "Master Of Puppets (rage clean version)",
+   "yt": "eOUDnIAZDO8",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/69/f9/05/69f905ed-ff04-58a2-8de2-1b5338745f19/858978005226.png/1425x1425bb-100.jpg",
+   "aspect": "4:3-in-16:9",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
   "83ba254cf06d": "b1f003214c32",
   "8ea69846015c": "85750d57866b",
   "a21432a3f7a4": "9b4bdf572ef6",
-  "bd9c66b0b611": "1163a3db4e31",
   "598672ead2c6": "33cd08feb3f2",
   "1dd1ea04a7ab": "fe6e8b9bad18",
   "1d9aedea3f52": "0fb351757405",
@@ -5534,7 +5533,8 @@
   "27a94dae4a21": "02d463e154fb",
   "1c383f267e65": "4b20cf3088b0",
   "59cb20dd4af4": "00504f976713",
-  "0325be95f281": "24b4b2784fc3"
+  "0325be95f281": "24b4b2784fc3",
+  "3b998e452ded": "bd9c66b0b611"
  },
  "edits": {
   "35dce939c3f3": {
@@ -9049,6 +9049,9 @@
    "g": [
     "R&B"
    ]
+  },
+  "bd9c66b0b611": {
+   "t": "Master Of Puppets"
   }
  },
  "includes": {
