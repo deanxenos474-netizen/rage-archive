@@ -2476,15 +2476,41 @@ ol.steps a { color: var(--accent) }
   };
   // rage's short station bumpers, played between songs after every 3rd video (not listed in the running order)
   const STINGS = ["clips/bumper1.mp4", "clips/bumper2.mp4"], STING_EVERY = 3;
-  // rage's long (41 s) bumper plays between Saturday morning segments (owner, 5 Dec 2026), in place of the short one.
-  // OFF for now: the owner is working out where each segment starts first (it briefly played after the Like A
-  // Version clip). segmentEnds() returns the seams (items index, items[0] = titles); none until those are known.
+  // rage's long (41 s, King Crimson) bumper, in place of the short one, where a night leaves a special part for regular
+  // rage. Seen on air (owner, 13 Dec 2026): straight after No. 1 of rage FIFTY (12 Dec 2026) and after the Mike Love part
+  // of "Andy Taylor Tribute, Mike Love Tribute, New Music Show" (4 Dec 2026). Saturday morning segment seams stay off
+  // until the owner confirms them. segmentEnds() returns the seams (items index, items[0] = titles).
   const SEGMENT_BUMPER = "https://github.com/deanxenos474-netizen/rage-archive/releases/download/clips/rage-extended-bumper.mp4";
   /* rage's countdown number cards (10 down to 01, ~3 s each, the owner's off-air copies): one plays before each top-10 song of
      a Charts countdown, in place of the usual bumper. Not for the old Top 50 look (rg) or nights before the Charts shows */
   const chartCard = (b, it) => { const n = +it.rank; return n >= 1 && n <= 10 && b.date >= 20180101 && !(b.rg && b.rg.size)
     ? `https://github.com/deanxenos474-netizen/rage-archive/releases/download/clips/rage-chart-${String(n).padStart(2, "0")}.mp4` : null; };
-  const segmentEnds = (b, songs) => [];
+  function segmentEnds(b, songs) {
+    const out = [], ch = effective("charts")[linkOf(b, false)];
+    if (ch && ch.type === "fifty" && ch.to < songs.length) out.push(ch.to);   // after No. 1 (song ch.to = items[ch.to])
+    // tribute(s) then New Music ("Andy Taylor Tribute, Mike Love Tribute, New Music Show"): where the new videos start
+    // (two first aired in the last 180 days in a row, and most of the rest new too). Only that pattern for now (the one
+    // seen on air); nights with other parts in between are left alone
+    const sp = b.sp || "", parts = sp.split(/,|&|\+/).map(x => x.trim()).filter(Boolean);
+    if (parts.length > 1 && /new music/i.test(parts[parts.length - 1]) && parts.slice(0, -1).every(x => TRIBUTE_WORD.test(x))) {
+      const day = n => Date.UTC(n / 1e4 | 0, (n / 100 | 0) % 100 - 1, n % 100) / 864e5, today = day(+b.date);
+      const fresh = it => it && it.i != null && S[it.i] && (!it.kind || it.kind === "song") && today - day(S[it.i].first) <= 180;   // first aired in the last 180 days
+      let from = 1;   // and after the last song by a tribute's artist (data/tributes.json "match"; a news break can sit inside)
+      for (const t of TRIBUTES) {
+        try {
+          if (!new RegExp(t.sp, "i").test(sp)) continue;
+          const re = new RegExp(t.match, "i"), hit = j => re.test(songs[j].a + " " + songs[j].t);
+          const at = songs.findIndex((it, j) => hit(j)); if (at < 0) continue;
+          let last = at;
+          for (let j = at + 1, gap = 0; j < songs.length && gap <= 2; j++) if (hit(j)) { last = j; gap = 0; } else gap++;
+          from = Math.max(from, last + 1);
+        } catch {}
+      }
+      for (let p = from; p < songs.length - 1; p++)
+        if (fresh(songs[p]) && fresh(songs[p + 1]) && songs.slice(p).filter(fresh).length >= 0.7 * (songs.length - p)) { out.push(p); break; }   // seam before song p = items[p]
+    }
+    return out;
+  }
   // rage's "SPECIAL" card (from the Vault): on a night billed as a special it plays straight after the opening titles,
   // like a bumper (not listed in the running order)
   const SPECIAL_CARD = "clips/Rage%20Special%20Logo.mp4";
