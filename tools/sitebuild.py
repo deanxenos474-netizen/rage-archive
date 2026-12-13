@@ -100,6 +100,10 @@ def kind_of(sp, date):
 # Applied to the shown name after the capitals are fixed, so song ids stay the same.
 STYLED = [(re.compile(p, re.I), r) for p, r in [
     (r"\bmali jo[s$]e\b", "MALI JO$E"),
+    (r"\bmf doom\b", "MF DOOM"),   # owner, 13 Dec 2026; his other names are capitals too
+    (r"\bjj doom\b", "JJ DOOM"),
+    (r"\bdangerdoom\b", "DANGERDOOM"),
+    (r"(?<=\bft )doom$", "DOOM"),
     (r"\ba[s$]ap(?= )", "A$AP"),
     (r"\btravi[s$] scott\b", "Travis Scott"),
     (r"\bbbno[s$](?![\w$])", "bbno$"),
