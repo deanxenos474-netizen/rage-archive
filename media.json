@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-13T09:20:38.287Z",
+ "saved": "2026-12-13T13:18:42.873Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5475,6 +5475,15 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "e4570fb621e2": {
+   "artist": "Devo",
+   "title": "Girl U Want",
+   "yt": "g4-2onb62y8",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/90/5c/5d/905c5d90-8e7f-b151-7309-27612dc7a32b/mzi.bhnyrpue.jpg/1425x1425bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -9004,6 +9013,12 @@
    "yr": 1994,
    "g": [
     "Pop"
+   ]
+  },
+  "e4570fb621e2": {
+   "yr": 1980,
+   "g": [
+    "Rock"
    ]
   }
  },
@@ -12793,6 +12808,10 @@
    "cmxe8300iybg/90s Local Artists",
    "cmxe8300iybg/The Best Of 1994",
    "cmxe8300iybg/90s Pop Tracks"
+  ],
+  "e4570fb621e2": [
+   "cmxe82wd09vd/80s Rock Tracks",
+   "cmxe82wd09vd/The Best Of 1980"
   ]
  },
  "chanIntros": {}
