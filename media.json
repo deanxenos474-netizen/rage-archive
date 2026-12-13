@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-13T13:40:43.395Z",
+ "saved": "2026-12-13T13:47:21.641Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -1837,15 +1837,6 @@
    "title": "Interview with David Bowie, November 10th, 1978",
    "yt": "BoPWlCYW-WA",
    "cover": "https://cdn.iview.abc.net.au/thumbs/544/X0_60fe4b361bd4b_1920.jpg",
-   "aspect": "4:3",
-   "burned": true,
-   "verified": true
-  },
-  "33cd08feb3f2": {
-   "artist": "David Bowie",
-   "title": "Fame",
-   "yt": "aslj3YdSrYE",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/0a/a7/0c/0aa70c09-e325-3900-6a5e-1557ff7ce710/190295990329.jpg/4000x4000bb-100.jpg",
    "aspect": "4:3",
    "burned": true,
    "verified": true
@@ -5503,13 +5494,21 @@
    "aspect": "4:3-in-16:9",
    "burned": true,
    "verified": true
+  },
+  "598672ead2c6": {
+   "artist": "David Bowie - Live",
+   "title": "Fame",
+   "yt": "aslj3YdSrYE",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/a5/1f/36/a51f36e0-e2c4-c022-cf06-4bb003ef7a1a/190295842765.jpg/4000x4000bb-100.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
   "83ba254cf06d": "b1f003214c32",
   "8ea69846015c": "85750d57866b",
   "a21432a3f7a4": "9b4bdf572ef6",
-  "598672ead2c6": "33cd08feb3f2",
   "1dd1ea04a7ab": "fe6e8b9bad18",
   "1d9aedea3f52": "0fb351757405",
   "08303fe676d9": "c7606dd8e048",
@@ -10761,10 +10760,6 @@
   ],
   "1e8b0cdd6195": [
    "cmxe83euemr9/Countdown Interviews"
-  ],
-  "33cd08feb3f2": [
-   "cmxe82ta9upr/The Best Of 1975",
-   "cmxe82ta9upr/70s R&B Tracks"
   ],
   "762284929cc6": [
    "cmxe82ta9upr/The Best Of 1977",
