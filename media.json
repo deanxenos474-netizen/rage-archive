@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-13T14:04:20.992Z",
+ "saved": "2026-12-13T14:09:59.267Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5521,6 +5521,17 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "b7b1c1c56155": {
+   "artist": "Patti Smith",
+   "title": "Because The Night",
+   "yt": "PPTI_SGz3Mo",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/03/f1/ef/03f1ef13-2c3b-93f5-cd99-28db0e67141e/078221882620.jpg/1500x1500bb-100.jpg",
+   "aspect": "4:3-in-16:9",
+   "logoAt": 8,
+   "start": 25,
+   "end": 215.5,
+   "verified": true
   }
  },
  "merges": {
@@ -9081,6 +9092,12 @@
   },
   "956a1e30e3fe": {
    "yr": 1979,
+   "g": [
+    "Rock"
+   ]
+  },
+  "b7b1c1c56155": {
+   "yr": 1978,
    "g": [
     "Rock"
    ]
@@ -12904,6 +12921,10 @@
   "956a1e30e3fe": [
    "cmxe82ta9upr/The Best Of 1979",
    "cmxe82ta9upr/70s Rock Tracks"
+  ],
+  "b7b1c1c56155": [
+   "cmxe82ta9upr/70s Rock Tracks",
+   "cmxe82ta9upr/The Best Of 1978"
   ]
  },
  "chanIntros": {}
