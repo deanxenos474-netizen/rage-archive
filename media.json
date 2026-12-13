@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-13T14:13:57.833Z",
+ "saved": "2026-12-13T14:16:13.914Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5541,6 +5541,15 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "e5fcb3aa1fc3": {
+   "artist": "The Motels",
+   "title": "Total Control",
+   "yt": "kQhTOVZ56Zs",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/25/8c/32/258c3284-6fa3-cd4e-bb73-4ca8fa901f24/05099969419157.jpg/1500x1500bb-100.jpg",
+   "aspect": "4:3-in-16:9",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -9113,6 +9122,12 @@
   },
   "1c490945c388": {
    "yr": 1991,
+   "g": [
+    "Rock"
+   ]
+  },
+  "e5fcb3aa1fc3": {
+   "yr": 1979,
    "g": [
     "Rock"
    ]
@@ -12949,6 +12964,10 @@
    "cmxe8300iybg/The Best Of 1991",
    "cmxe8300iybg/90s Local Artists",
    "cmxe8300iybg/90s Rock Tracks"
+  ],
+  "e5fcb3aa1fc3": [
+   "cmxe82ta9upr/The Best Of 1979",
+   "cmxe82ta9upr/70s Rock Tracks"
   ]
  },
  "chanIntros": {}
