@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-13T13:22:35.340Z",
+ "saved": "2026-12-13T13:35:03.078Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5494,6 +5494,15 @@
    "aspect": "4:3-in-16:9",
    "logoAt": 8,
    "verified": true
+  },
+  "952c971446de": {
+   "artist": "Aretha Franklin",
+   "title": "Respect",
+   "yt": "Fcne6t5sXKI",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d1/31/ee/d131eec4-614c-d661-b580-3dc32b8547e8/603497896622.jpg/4000x4000bb-100.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -9035,6 +9044,12 @@
    "yr": 1989,
    "g": [
     "Pop"
+   ]
+  },
+  "952c971446de": {
+   "yr": 1967,
+   "g": [
+    "R&B"
    ]
   }
  },
@@ -12832,6 +12847,10 @@
   "7c8d1edbe8df": [
    "cmxe82wd09vd/80s Pop Tracks",
    "cmxe82wd09vd/The Best Of 1989"
+  ],
+  "952c971446de": [
+   "cmxeqe0l3mo3/The Best Of 1967",
+   "cmxeqe0l3mo3/60s R&B Tracks"
   ]
  },
  "chanIntros": {}
