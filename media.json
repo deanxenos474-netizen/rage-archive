@@ -9488,7 +9488,23 @@
    "video": "https://github.com/deanxenos474-netizen/rage-archive/releases/download/clips/vika-linda-i-see-red-intro.mp4"
   }
  },
- "charts": {},
+ "charts": {
+  "b-20241214-3": {
+   "from": 1,
+   "to": 50,
+   "type": "fifty"
+  },
+  "b-20251213-3": {
+   "from": 1,
+   "to": 50,
+   "type": "fifty"
+  },
+  "b-20261212-3": {
+   "from": 1,
+   "to": 50,
+   "type": "fifty"
+  }
+ },
  "guides": {
   "b-20261107-1/g14": {
    "p": [
