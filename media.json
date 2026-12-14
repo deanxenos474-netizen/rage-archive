@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-14T16:48:19.585Z",
+ "saved": "2026-12-14T16:50:25.938Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5972,7 +5972,7 @@
    "artist": "Split Enz",
    "title": "Stranger Than Fiction (March 24th, 1975)",
    "yt": "ib4GmvRksQc",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/a3/18/bb/mzi.mxxkeuui.jpg/1425x1267bb-100.jpg",
+   "cover": "https://i.discogs.com/Uok5WYCzKeaWuhYeqnbAiOsyY-5tP463LDEXQXBG6_A/rs:fit/g:sm/q:90/h:600/w:597/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyMjA0/ODQ5LTE1MzA0NDY2/MDAtNzQ5Ni5qcGVn.jpeg",
    "aspect": "4:3-in-16:9",
    "burned": true,
    "verified": true
@@ -13931,6 +13931,9 @@
   ],
   "72cfa026ec52": [
    "cmxe83euemr9/Live On Countdown"
+  ],
+  "39249137b4f4": [
+   "cmxepn8nswpb/Live On GTK"
   ]
  },
  "chanIntros": {}
