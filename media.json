@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-14T03:22:57.447Z",
+ "saved": "2026-12-14T03:25:05.138Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5604,6 +5604,15 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "224952939972": {
+   "artist": "Midnight Oil",
+   "title": "Beds Are Burning",
+   "yt": "ejorQVy3m8E",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1d/ae/99/1dae999a-8d53-a45a-d14e-7e811c752b12/886971827323.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -9221,6 +9230,12 @@
   },
   "e3aa061201bc": {
    "yr": 1977,
+   "g": [
+    "Rock"
+   ]
+  },
+  "224952939972": {
+   "yr": 1987,
    "g": [
     "Rock"
    ]
@@ -13095,6 +13110,11 @@
   "e3aa061201bc": [
    "cmxe82ta9upr/70s Rock Tracks",
    "cmxe82ta9upr/The Best Of 1977"
+  ],
+  "224952939972": [
+   "cmxe82wd09vd/80s Rock Tracks",
+   "cmxe82wd09vd/The Best Of 1987",
+   "cmxe82wd09vd/80s Local Artists"
   ]
  },
  "chanIntros": {}
