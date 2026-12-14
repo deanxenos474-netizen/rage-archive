@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-14T13:01:59.119Z",
+ "saved": "2026-12-14T13:08:23.674Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5698,6 +5698,15 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "06a1570b11e7": {
+   "artist": "Bonnie Raitt",
+   "title": "Thing Called Love",
+   "yt": "krF6LpUXODc",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/27/62/21/276221c4-ce64-af14-4ab1-0d95ba02852b/00094634106153.rgb.jpg/1500x1500bb-100.jpg",
+   "aspect": "4:3-in-16:9",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -9380,6 +9389,12 @@
    "yr": 1980,
    "g": [
     "R&B"
+   ]
+  },
+  "06a1570b11e7": {
+   "yr": 1989,
+   "g": [
+    "Rock"
    ]
   }
  },
@@ -13311,6 +13326,10 @@
   "321dfe7c827c": [
    "cmxe82wd09vd/80s R&B Tracks",
    "cmxe82wd09vd/The Best Of 1980"
+  ],
+  "06a1570b11e7": [
+   "cmxe82wd09vd/The Best Of 1989",
+   "cmxe82wd09vd/80s Rock Tracks"
   ]
  },
  "chanIntros": {}
