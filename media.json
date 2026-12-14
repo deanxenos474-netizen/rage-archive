@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-14T12:57:10.474Z",
+ "saved": "2026-12-14T12:57:55.988Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -10597,6 +10597,15 @@
      "shuffle": true
     },
     "60s Local Artists": {
+     "shuffle": true
+    },
+    "The Best Of 1964": {
+     "shuffle": true
+    },
+    "60s R&B Tracks": {
+     "shuffle": true
+    },
+    "60s Classical & Jazz Tracks": {
      "shuffle": true
     }
    },
