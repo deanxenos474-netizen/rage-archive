@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-14T13:25:15.521Z",
+ "saved": "2026-12-14T13:26:50.494Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5720,11 +5720,10 @@
   "43eea5df6e77": {
    "artist": "Linda Ronstadt",
    "title": "Desperado",
-   "yt": "V4cZpAwnY6k",
+   "yt": "RnG4I4vUQiY",
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/b1/fc/90/b1fc90fd-c39e-8b02-b0ea-654b6f7b6661/081227981976.jpg/1425x1425bb-100.jpg",
    "aspect": "4:3",
-   "logoAt": 8,
-   "start": 7,
+   "burned": true,
    "verified": true
   }
  },
