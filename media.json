@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-14T16:08:06.399Z",
+ "saved": "2026-12-14T16:10:25.195Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5930,6 +5930,15 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "eb7b78382a2a": {
+   "artist": "Paul Kelly & The Coloured Girls",
+   "title": "Sweet Guy",
+   "yt": "BOgHviNxMbY",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/16/5b/9f/165b9fd1-097d-0e2a-c48c-93e6052c279c/00602527397870.rgb.jpg/1500x1500bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -9768,6 +9777,12 @@
   },
   "77efb97262f2": {
    "yr": 1987,
+   "g": [
+    "Rock"
+   ]
+  },
+  "eb7b78382a2a": {
+   "yr": 1989,
    "g": [
     "Rock"
    ]
@@ -13837,6 +13852,11 @@
    "cmxe82wd09vd/80s Local Artists",
    "cmxe82wd09vd/80s Rock Tracks",
    "cmxe82wd09vd/The Best Of 1987"
+  ],
+  "eb7b78382a2a": [
+   "cmxe82wd09vd/The Best Of 1989",
+   "cmxe82wd09vd/80s Local Artists",
+   "cmxe82wd09vd/80s Rock Tracks"
   ]
  },
  "chanIntros": {}
