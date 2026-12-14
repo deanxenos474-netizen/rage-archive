@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-14T16:06:06.673Z",
+ "saved": "2026-12-14T16:08:06.399Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5921,6 +5921,15 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "77efb97262f2": {
+   "artist": "Paul Kelly & The Coloured Girls",
+   "title": "Dumb Things",
+   "yt": "ZR-eTR3Dcps",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/68/f8/b5/68f8b501-f88e-5247-d813-bf09bf717d98/10UMGIM09499.rgb.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -9753,6 +9762,12 @@
   },
   "ce2efb01bcff": {
    "yr": 1986,
+   "g": [
+    "Rock"
+   ]
+  },
+  "77efb97262f2": {
+   "yr": 1987,
    "g": [
     "Rock"
    ]
@@ -13817,6 +13832,11 @@
    "cmxe82wd09vd/80s Local Artists",
    "cmxe82wd09vd/80s Rock Tracks",
    "cmxe82wd09vd/The Best Of 1986"
+  ],
+  "77efb97262f2": [
+   "cmxe82wd09vd/80s Local Artists",
+   "cmxe82wd09vd/80s Rock Tracks",
+   "cmxe82wd09vd/The Best Of 1987"
   ]
  },
  "chanIntros": {}
