@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-14T03:12:03.361Z",
+ "saved": "2026-12-14T03:22:57.447Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5595,6 +5595,15 @@
    "aspect": "4:3-in-16:9",
    "burned": true,
    "verified": true
+  },
+  "e3aa061201bc": {
+   "artist": "Fox",
+   "title": "Single Bed",
+   "yt": "bOTxabsDd6g",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/95/0f/b6/950fb6b1-d47f-5e5c-88ce-51c8fabab706/190295009878.jpg/1425x1425bb-100.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -9208,6 +9217,12 @@
    "yr": 1982,
    "g": [
     "R&B"
+   ]
+  },
+  "e3aa061201bc": {
+   "yr": 1977,
+   "g": [
+    "Rock"
    ]
   }
  },
@@ -13076,6 +13091,10 @@
    "cmxe82wd09vd/80s Local Artists",
    "cmxe82wd09vd/The Best Of 1982",
    "cmxe82wd09vd/80s R&B Tracks"
+  ],
+  "e3aa061201bc": [
+   "cmxe82ta9upr/70s Rock Tracks",
+   "cmxe82ta9upr/The Best Of 1977"
   ]
  },
  "chanIntros": {}
