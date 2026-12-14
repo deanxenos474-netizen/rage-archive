@@ -640,7 +640,15 @@ def build(d, out_dir=ROOT):
             return " ".join(out)
         m = mixed.get(norm(a))
         if m:
-            return m.most_common(1)[0][0]
+            # borrow the mixed-case spelling, but keep this listing's own "The" or not ("DIVINYLS" stays Divinyls
+            # even though older listings wrote "The Divinyls"; owner, 14 Dec 2026)
+            b = m.most_common(1)[0][0]
+            the_a, the_b = a.lower().startswith("the "), b.lower().startswith("the ")
+            if the_a and not the_b:
+                b = "The " + b
+            elif the_b and not the_a:
+                b = b[4:]
+            return b
         return case_caps(a)
 
     def case_caps(a):
@@ -695,6 +703,11 @@ def build(d, out_dir=ROOT):
     for gk, g in groups.items():
         pick = lambda c: (collections.Counter({k: v for k, v in c.items() if not MARK.search(k)}) or c).most_common(1)[0][0]
         a = pick(g["a"])
+        # spellings that differ only by a leading "The": follow the ABC's latest listing (owner, 14 Dec 2026)
+        bare = lambda x: x[4:] if x.lower().startswith("the ") else x
+        twins = [x for x in g["a"] if x != a and bare(x) == bare(a)]
+        if twins:
+            a = max([a] + twins, key=lambda x: g["al"][x])
         amp = a.replace(" and ", " & ") if " and " in a else None   # the same name with "&": the ABC's later listings may credit it that way
         if amp and amp in g["a"] and g["al"][amp] >= g["al"][a]:
             a = amp   # the newest listing says "&" (NINAJIRACHI and DAINE in Feb 2026, & DAINE from Nov 2026): rage's caption shows "&" (owner, 6 Dec 2026)
