@@ -564,6 +564,7 @@ ol.steps a { color: var(--accent) }
           <option value="zoom-4:3-in-16:9-low">4:3 inside a 16:9 video, zoomed further to cut off a caption bar at the bottom</option>
           <option value="2:1">Wide 2:1 (thin black bars top &amp; bottom)</option>
           <option value="2.20:1">Wide film 2.20:1 or 2.35:1 (black bars top &amp; bottom)</option>
+          <option value="2.39:1">Widescreen film 2.39:1 (black bars top &amp; bottom; rage&#39;s usual logo size)</option>
           <option value="2.76:1">Very wide film 2.76:1 (thick black bars top &amp; bottom)</option>
         </select>
       </label>
@@ -1655,6 +1656,11 @@ ol.steps a { color: var(--accent) }
     // Never Dies, 6 Nov 2026): logo and caption the same sizes as 16:9, logo 22px higher, artist 23px, title 29px
     "2:1": { W: 1920, logo: { x: 180, y: 806, width: 486, height: 174 },
               l1: { x: 193, y: 863, size: 77.1, sx: 0.79 },  l2: { x: 193.2, y: 933.4, size: 64.5, sx: 0.873 } },
+    // 2.39:1 film letterboxed in 16:9, measured 15 Dec 2026 off air (Vika & Linda, My Heart Is In The Wrong Place, their
+    // guest program, 14 Nov 2026): rage used its usual 16:9 logo and caption sizes, all moved ~89px up (logo colours
+    // x 194-653, y 749-903; artist baseline 795, title 873). 2.20:1 (Santana) has bigger graphics, so it stays separate
+    "2.39:1": { W: 1920, logo: { x: 179, y: 741, width: 486, height: 174 },
+              l1: { x: 195, y: 795.2, size: 77.1, sx: 0.79 },  l2: { x: 195.2, y: 873.2, size: 64.5, sx: 0.873 } },
     "2.76:1": { W: 1920, logo: { x: 178.8, y: 687.5, width: 485.8, height: 178.8 },
               l1: { x: 197, y: 747.6, size: 76.5, sx: 0.794 }, l2: { x: 197.2, y: 822.8, size: 58, sx: 0.92 } },
     "2.20:1": { W: 1920, logo: { x: 185, y: 706, width: 531, height: 195 },
@@ -1834,7 +1840,7 @@ ol.steps a { color: var(--accent) }
       // the part of the 4:3 picture's height that shows: zt from the top, zh tall. Plain zoom: the middle 75%. "-low": 10% to
       // 75%, measured off air (Patti Smith, Horses/Hey Joe): rage cut the Old Grey Whistle Test's caption bar off the bottom
       const zt = shape === "zoom-4:3-in-16:9-low" ? 0.10 : 0.125, zh = shape === "zoom-4:3-in-16:9-low" ? 0.65 : 0.75;
-      const fileAR = zoom || shape === "2:1" || shape === "2.20:1" || shape === "2.76:1" ? 16 / 9 : P.kind === "yt" || P.kind === "vimeo" ? (shape === "4:3" || shape === "16:9-in-4:3" ? 4 / 3 : shape === "3:2" ? 1.47 : shape === "5:3" ? 1.65 : shape === "16:10" ? 1.6 : 16 / 9) : (v.videoWidth && v.videoHeight ? v.videoWidth / v.videoHeight : 16 / 9);
+      const fileAR = zoom || shape === "2:1" || shape === "2.20:1" || shape === "2.39:1" || shape === "2.76:1" ? 16 / 9 : P.kind === "yt" || P.kind === "vimeo" ? (shape === "4:3" || shape === "16:9-in-4:3" ? 4 / 3 : shape === "3:2" ? 1.47 : shape === "5:3" ? 1.65 : shape === "16:10" ? 1.6 : 16 / 9) : (v.videoWidth && v.videoHeight ? v.videoWidth / v.videoHeight : 16 / 9);
       const cw = Math.min(bw, bh * fileAR), ch = cw / fileAR;
       const ifr = P.kind === "yt" ? ytbox.querySelector(".yslot:not(.spare) iframe") : P.kind === "vimeo" && vmbox.querySelector("iframe");
       if (ifr && wrap.classList.contains("admode")) Object.assign(ifr.style, { width: bw + "px", height: bh + "px", left: "0px", top: "0px" });   // an ad: shown whole
