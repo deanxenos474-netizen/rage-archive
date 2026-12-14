@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-14T03:34:05.905Z",
+ "saved": "2026-12-14T03:40:56.120Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -2502,13 +2502,14 @@
    "verified": true
   },
   "1e9a2cb369ce": {
-   "artist": "The Divinyls",
+   "artist": "Divinyls",
    "title": "Pleasure and Pain",
    "yt": "5boYiMktOvs",
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/62/6d/17/626d17f9-7789-a746-4984-4222d3a8d260/00602567432906.rgb.jpg/3000x3000bb-100.jpg",
    "aspect": "4:3-in-16:9",
    "logoAt": 8,
    "start": 6,
+   "burned": true,
    "verified": true
   },
   "acdcf8213e95": {
@@ -7247,6 +7248,8 @@
    "type": "clip"
   },
   "1e9a2cb369ce": {
+   "a": "The Divinyls",
+   "t": "Pleasure & Pain",
    "yr": 1985,
    "g": [
     "Rock"
