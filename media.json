@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-14T04:08:23.421Z",
+ "saved": "2026-12-14T04:11:08.612Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5676,6 +5676,7 @@
    "artist": "Fun Boy Three featuring Bananarama",
    "title": "It Ain't What You Do...",
    "yt": "0_kjctTbMHA",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/91/4d/ab/914daba7-598a-c65b-e021-a0fe81b39f25/5054526645493.png/1650x1650bb-100.jpg",
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
@@ -9341,6 +9342,12 @@
   },
   "a58c9d09e303": {
    "yr": 1964,
+   "g": [
+    "Pop"
+   ]
+  },
+  "6c2aa4f8f842": {
+   "yr": 1982,
    "g": [
     "Pop"
    ]
@@ -13248,6 +13255,10 @@
   "a58c9d09e303": [
    "cmxeqe0l3mo3/The Best Of 1964",
    "cmxeqe0l3mo3/60s Pop Tracks"
+  ],
+  "6c2aa4f8f842": [
+   "cmxe82wd09vd/80s Pop Tracks",
+   "cmxe82wd09vd/The Best Of 1982"
   ]
  },
  "chanIntros": {}
