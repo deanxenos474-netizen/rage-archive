@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-14T13:46:43.258Z",
+ "saved": "2026-12-14T13:49:24.375Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5754,6 +5754,15 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "456a3b23025f": {
+   "artist": "Rowena Wise & Didirri",
+   "title": "No Cure For Love",
+   "yt": "KaH_T09GrvM",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/39/73/8e/39738efd-ba17-b3d6-aa4a-34c5582282ed/9332727130434.png/4000x4000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 16,
+   "verified": true
   }
  },
  "merges": {
@@ -9473,6 +9482,12 @@
    "yr": 1990,
    "g": [
     "Country"
+   ]
+  },
+  "456a3b23025f": {
+   "yr": 2025,
+   "g": [
+    "Indie"
    ]
   }
  },
@@ -13437,6 +13452,11 @@
    "cmxe8300iybg/90s Country Tracks",
    "cmxe8300iybg/90s Local Artists",
    "cmxe8300iybg/The Best Of 1990"
+  ],
+  "456a3b23025f": [
+   "cmxe82ofe17r/The Best Of 2025",
+   "cmxe82ofe17r/Local Artists",
+   "cmxe82ofe17r/Latest Indie Tracks"
   ]
  },
  "chanIntros": {}
