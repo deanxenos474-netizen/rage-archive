@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-14T13:29:38.645Z",
+ "saved": "2026-12-14T13:38:50.259Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5735,6 +5735,16 @@
    "logoAt": 8,
    "end": 197,
    "verified": true
+  },
+  "dabd3bb0820a": {
+   "artist": "Mahalia Jackson",
+   "title": "Just A Closer Walk With Thee",
+   "yt": "8C2cSMZ3Ftg",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/c6/2a/e5/mzi.envidaok.jpg/600x600bb-100.jpg",
+   "logoAt": 8,
+   "start": 25,
+   "end": 573,
+   "verified": true
   }
  },
  "merges": {
@@ -9443,6 +9453,12 @@
    "g": [
     "Pop"
    ]
+  },
+  "dabd3bb0820a": {
+   "yr": 1965,
+   "g": [
+    "R&B"
+   ]
   }
  },
  "includes": {
@@ -10654,7 +10670,8 @@
     "60s Local Artists",
     "60s R&B Tracks",
     "The Best Of 1964",
-    "60s Classical & Jazz Tracks"
+    "60s Classical & Jazz Tracks",
+    "The Best Of 1965"
    ],
    "ord": 2,
    "thumb": "https://github.com/deanxenos474-netizen/rage-archive/blob/main/clips/60s%20Logo%20Fixed.png?raw=true",
@@ -13393,6 +13410,10 @@
   "731fc0c052a9": [
    "cmxe82wd09vd/80s Pop Tracks",
    "cmxe82wd09vd/The Best Of 1980"
+  ],
+  "dabd3bb0820a": [
+   "cmxeqe0l3mo3/60s R&B Tracks",
+   "cmxeqe0l3mo3/The Best Of 1965"
   ]
  },
  "chanIntros": {}
