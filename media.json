@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-14T04:11:56.080Z",
+ "saved": "2026-12-14T12:57:10.474Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5680,6 +5680,15 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "1ff32a7539ff": {
+   "artist": "Nina Simone",
+   "title": "Ain't Got No, I Got Life",
+   "yt": "DtJzr1Wcy_s",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/54/75/94/5475940e-0777-6ab6-b04c-22611e1778e0/886443424104.jpg/1500x1500bb-100.jpg",
+   "aspect": "4:3-in-16:9",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -9351,6 +9360,12 @@
    "g": [
     "Pop"
    ]
+  },
+  "1ff32a7539ff": {
+   "yr": 1968,
+   "g": [
+    "Classical & Jazz"
+   ]
   }
  },
  "includes": {
@@ -10557,7 +10572,8 @@
     "60s Pop Tracks",
     "60s Local Artists",
     "60s R&B Tracks",
-    "The Best Of 1964"
+    "The Best Of 1964",
+    "60s Classical & Jazz Tracks"
    ],
    "ord": 2,
    "thumb": "https://github.com/deanxenos474-netizen/rage-archive/blob/main/clips/60s%20Logo%20Fixed.png?raw=true",
@@ -13263,6 +13279,10 @@
   "6c2aa4f8f842": [
    "cmxe82wd09vd/80s Pop Tracks",
    "cmxe82wd09vd/The Best Of 1982"
+  ],
+  "1ff32a7539ff": [
+   "cmxeqe0l3mo3/The Best Of 1968",
+   "cmxeqe0l3mo3/60s Classical & Jazz Tracks"
   ]
  },
  "chanIntros": {}
