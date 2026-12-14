@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-14T15:29:27.727Z",
+ "saved": "2026-12-14T15:31:42.005Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5868,6 +5868,14 @@
    "aspect": "2.20:1",
    "logoAt": 8,
    "verified": true
+  },
+  "47e00a6dad9e": {
+   "artist": "Davey Lane ft. Todd Rundgren & Vika & Linda",
+   "title": "Acceptance",
+   "yt": "HTDt-FyC2JQ",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c3/30/7d/c3307da4-f95e-15aa-23cd-ef735c1db4d8/5059580497095_cover.jpg/3000x3000bb-100.jpg",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -9665,6 +9673,12 @@
    "yr": 2021,
    "g": [
     "Pop"
+   ]
+  },
+  "47e00a6dad9e": {
+   "yr": 2020,
+   "g": [
+    "Rock"
    ]
   }
  },
@@ -13691,6 +13705,11 @@
    "cmxe82ofe17r/Local Artists",
    "cmxe82ofe17r/Latest Pop Tracks",
    "cmxe82ofe17r/The Best Of 2021"
+  ],
+  "47e00a6dad9e": [
+   "cmxe82ofe17r/Local Artists",
+   "cmxe82ofe17r/Latest Rock Tracks",
+   "cmxe82ofe17r/The Best Of 2020"
   ]
  },
  "chanIntros": {}
