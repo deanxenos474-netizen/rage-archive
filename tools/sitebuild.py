@@ -100,7 +100,6 @@ def kind_of(sp, date):
 # Applied to the shown name after the capitals are fixed, so song ids stay the same.
 STYLED = [(re.compile(p, re.I), r) for p, r in [
     (r"\bmali jo[s$]e\b", "MALI JO$E"),
-    (r"\bren[eé]e geyer\b", "Renée Geyer"),   # owner, 15 Dec 2026: rage's on-air caption; the ABC playlists write RENEE
     (r"\bmf doom\b", "MF DOOM"),   # owner, 13 Dec 2026; his other names are capitals too
     (r"\bjj doom\b", "JJ DOOM"),
     (r"\bdangerdoom\b", "DANGERDOOM"),
@@ -183,16 +182,6 @@ def styled(a):
     for rx, rep in STYLED:
         a = rx.sub(lambda m, r=rep: r, a)
     return a
-
-
-# names fixed inside song titles too (show clips: "Renee Geyer Interview & Performance"). Display only; ids use the raw title.
-TITLE_STYLED = [(re.compile(r"\bren[eé]e geyer\b", re.I), "Ren\u00e9e Geyer")]
-
-
-def styled_title(t):
-    for rx, rep in TITLE_STYLED:
-        t = rx.sub(rep, t)
-    return t
 
 
 def clean_row(r):
@@ -725,7 +714,7 @@ def build(d, out_dir=ROOT):
         a = unmark(a)
         clean = collections.Counter({k: v for k, v in g["t"].items() if not MARK.search(k)})
         t = (clean or g["t"]).most_common(1)[0][0]
-        t = styled_title(unmark(t.replace("\xa0", " ")))
+        t = unmark(t.replace("\xa0", " "))
         l = unmark(pick(g["l"]), amp=True) if g["l"] else ""
         rows.append((a, t, l, g["n"], g["first"], g["last"], g["y"], gk))
     rows.sort(key=lambda r: (fold(r[0]).lower(), fold(r[1]).lower()))
@@ -788,7 +777,7 @@ def build(d, out_dir=ROOT):
                 rank, a = split_rank(c[0])
                 trank, title = split_title_rank(c[1])
                 rank = rank or trank
-                rr.append([styled(smart_case(a)), styled_title(unmark(title)), c[2], song_id(a, title)] + ([rank] if rank else []))
+                rr.append([styled(smart_case(a)), unmark(title), c[2], song_id(a, title)] + ([rank] if rank else []))
         if rr:
             sp = p.get("sp")
             upcoming.append([int(p["date"].replace("-", "")), p.get("title") or "", p.get("url") or "", rr,
