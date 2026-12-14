@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-14T15:42:12.454Z",
+ "saved": "2026-12-14T15:44:03.751Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5885,6 +5885,15 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "0f47527d4f0c": {
+   "artist": "Vika & Linda",
+   "title": "Grandpa's Song",
+   "yt": "qgzsvBdRqMM",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/4b/9f/fd/4b9ffdda-98e9-463c-7757-b9ff82ab32b0/22UMGIM28566.rgb.jpg/1400x1400bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -9697,7 +9706,11 @@
    ]
   },
   "0f47527d4f0c": {
-   "a": "Vika & Linda"
+   "a": "Vika & Linda",
+   "yr": 1996,
+   "g": [
+    "Pop"
+   ]
   }
  },
  "includes": {
@@ -13740,6 +13753,11 @@
   ],
   "9b53b02b0295": [
    "cmxnfoskzkp2/Studio 22"
+  ],
+  "0f47527d4f0c": [
+   "cmxe8300iybg/90s Pop Tracks",
+   "cmxe8300iybg/90s Local Artists",
+   "cmxe8300iybg/The Best Of 1996"
   ]
  },
  "chanIntros": {}
