@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-14T15:36:25.545Z",
+ "saved": "2026-12-14T15:37:10.102Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -10933,25 +10933,20 @@
    },
    "desc": "Return to the days of black and white with the best songs of the 60s!"
   },
-  "cmxerfsazjpj": {
-   "name": "Flashez",
-   "segs": [
-    "Flashez Interviews / Live Performances"
-   ],
-   "ord": 12,
-   "desc": "Rare footage from the short-lived 70s show Flashez.",
-   "thumb": "https://i.ytimg.com/vi/eqTAy-dBhAw/sddefault.jpg"
-  },
   "cmxnfoskzkp2": {
    "name": "Other ABC Shows",
    "segs": [
-    "Studio 22"
+    "Studio 22",
+    "Flashez"
    ],
    "ord": 13,
    "desc": "Other classic ABC shows featuring the greatest hits!",
    "thumb": "https://live-production.wcms.abc-cdn.net.au/01de1fd649eae47669507f38e8e3148b?impolicy=wcms_crop_resize&cropH=485&cropW=862&xPos=0&yPos=0&width=862&height=485",
    "segOpts": {
     "Studio 22": {
+     "shuffle": true
+    },
+    "Flashez": {
      "shuffle": true
     }
    }
@@ -11962,9 +11957,6 @@
    "cmxe834sj3zc/The Best Of 2019",
    "cmxe834sj3zc/2010s Indie Tracks",
    "cmxe834sj3zc/2010s Local Artists"
-  ],
-  "3fa84c895ac5": [
-   "cmxerfsazjpj/Flashez Interviews / Live Performances"
   ],
   "0d2aee3af4a1": [
    "cmxe832tlbgn/The Best Of 2001",
