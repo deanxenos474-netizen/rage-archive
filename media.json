@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-14T03:44:37.102Z",
+ "saved": "2026-12-14T03:46:32.826Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5624,6 +5624,15 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "b83c0fe9a336": {
+   "artist": "Iggy Pop & Kate Pierson",
+   "title": "Candy",
+   "yt": "6bLOjmY--TA",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/b4/73/7b/b4737be4-f365-7766-6454-d695fed1710d/13UABIM49327.rgb.jpg/1401x1401bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -9255,6 +9264,12 @@
   },
   "6ddda2a0abc2": {
    "yr": 1988,
+   "g": [
+    "Rock"
+   ]
+  },
+  "b83c0fe9a336": {
+   "yr": 1992,
    "g": [
     "Rock"
    ]
@@ -13139,6 +13154,10 @@
    "cmxe82wd09vd/80s Local Artists",
    "cmxe82wd09vd/80s Rock Tracks",
    "cmxe82wd09vd/The Best Of 1988"
+  ],
+  "b83c0fe9a336": [
+   "cmxe8300iybg/90s Rock Tracks",
+   "cmxe8300iybg/The Best Of 1992"
   ]
  },
  "chanIntros": {}
