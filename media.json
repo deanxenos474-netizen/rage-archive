@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-14T15:44:03.751Z",
+ "saved": "2026-12-14T15:50:05.503Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5894,6 +5894,14 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "76d7366e4914": {
+   "artist": "The Honeymooners",
+   "title": "Are You Sure (Live on The Factory, 1987)",
+   "yt": "KJh0yG_3oEQ",
+   "aspect": "4:3-in-16:9",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -9711,6 +9719,12 @@
    "g": [
     "Pop"
    ]
+  },
+  "76d7366e4914": {
+   "yr": 1987,
+   "g": [
+    "R&B"
+   ]
   }
  },
  "includes": {
@@ -10968,7 +10982,8 @@
    "name": "Other ABC Shows",
    "segs": [
     "Studio 22",
-    "Flashez"
+    "Flashez",
+    "The Factory"
    ],
    "ord": 13,
    "desc": "Other classic ABC shows featuring the greatest hits!",
@@ -13758,6 +13773,9 @@
    "cmxe8300iybg/90s Pop Tracks",
    "cmxe8300iybg/90s Local Artists",
    "cmxe8300iybg/The Best Of 1996"
+  ],
+  "76d7366e4914": [
+   "cmxnfoskzkp2/The Factory"
   ]
  },
  "chanIntros": {}
