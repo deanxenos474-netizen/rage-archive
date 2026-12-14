@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-13T14:48:45.829Z",
+ "saved": "2026-12-14T03:11:09.218Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5586,6 +5586,15 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "37f86109d69f": {
+   "artist": "Jo Jo Zep ft. Jane Clifton",
+   "title": "Taxi Mary",
+   "yt": "ACResCAc09U",
+   "cover": "https://i.discogs.com/Vhyj2x2XaBVZlM8N43Unn4CRbBFoQdak5Ln7ucgKJSU/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwMDUy/NjAzLTE0OTA3OTMw/MTktMTI1My5qcGVn.jpeg",
+   "aspect": "4:3-in-16:9",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -9191,6 +9200,12 @@
    "yr": 1980,
    "g": [
     "Rock"
+   ]
+  },
+  "37f86109d69f": {
+   "yr": 1982,
+   "g": [
+    "R&B"
    ]
   }
  },
@@ -13054,6 +13069,11 @@
   "219351a8bec6": [
    "cmxe82wd09vd/80s Rock Tracks",
    "cmxe82wd09vd/The Best Of 1980"
+  ],
+  "37f86109d69f": [
+   "cmxe82wd09vd/80s Local Artists",
+   "cmxe82wd09vd/The Best Of 1982",
+   "cmxe82wd09vd/80s R&B Tracks"
   ]
  },
  "chanIntros": {}
