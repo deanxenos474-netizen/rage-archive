@@ -1257,7 +1257,7 @@ ol.steps a { color: var(--accent) }
   let quietOpen = false;      // opening a broadcast from code (not a click) shouldn't rewrite the address
   /* a guest night's label can also name other segments ("The VAULT: …, Party Dozen guest program rage"): split it so each part gets its own tag.
      Pieces that don't name a segment ("Jack Johnson, Donavon Frankenreiter & G Love guest program") stay with the next one, or the last one at the end. */
-  const SEG = /special|tribute|vault|on rage|charts|guest[- ]?program|programs? rage|best of|retro|hottest|month|countdown|live at/i;
+  const SEG = /special|tribute|vault|on rage|charts|guest[- ]?program|programs? rage|best of|retro|hottest|month|countdown|live at|\bfifty\b/i;
   // the ABC's regular parts of a night ("Charts", "The VAULT", "Best New Music Videos", "New Music Show"): titles keep
   // them (owner, 5 Dec 2026); they are shown as plain words, without a Special / Guest programmer badge
   const REGULAR = /^\s*(the\s+)?(best\s+)?(new\s+(music|releases?)(\s+(show|videos?))?|music\s+videos|charts?|vault|playlist)\s*$/i;
@@ -1273,6 +1273,8 @@ ol.steps a { color: var(--accent) }
   };
   const spPartsOf = (kind, sp) => {
     if (kind !== 2) return [[1, sp]];
+    // "Rage FIFTY 2019 + Best of the 2019 Guest Programmers": a "+" between two segments splits them like a comma (owner, 14 Dec 2026: that night is both)
+    sp = sp.replace(/\s+\+\s+/g, (m, i, all) => SEG.test(all.slice(0, i).split(/,\s*/).pop()) && SEG.test(all.slice(i + m.length).split(/,\s*/)[0]) ? ", " : m);
     const tok = sp.split(/(,?\s+followed by\s+|,\s*)/), out = [];
     let buf = "", lead = "";
     for (let i = 0; i < tok.length; i += 2) {
