@@ -2493,8 +2493,9 @@ ol.steps a { color: var(--accent) }
      a Charts countdown, in place of the usual bumper. Not for the old Top 50 look (rg) or nights before the Charts shows */
   /* rage FIFTY's own number cards (rainbow VHS look, 50 down to 01, ~10 s, the owner's off-air copies with the ABC TV tag
      cleaned off): one before each countdown song on a rage FIFTY night (media.json charts type "fifty"). Only the years
-     the look was seen on air (owner, 13 Dec 2026: 2024 and 2026; no 2025 footage to check) */
-  const FIFTY_CARD_YEARS = [];   // [2024, 2026] once the cleaned cards are uploaded as clips/rage-fifty-NN.mp4 (13 Dec 2026: not yet)
+     the look was seen on air (2024, 2026), plus 2025 (owner, 14 Dec 2026: all recent FIFTY nights). No footage of 2009-2023
+     FIFTY nights was found anywhere (archive.org, YouTube, Reddit, Instagram, ABC pages), so those get no cards */
+  const FIFTY_CARD_YEARS = [2024, 2025, 2026];   // cards uploaded 14 Dec 2026 as clips/rage-fifty-01..50.mp4
   const fiftyCard = (b, it) => { const n = +(it && it.rank), ch = effective("charts")[linkOf(b, false)];
     return ch && ch.type === "fifty" && n >= 1 && n <= 50 && FIFTY_CARD_YEARS.includes(Math.floor(b.date / 1e4))
       ? `https://github.com/deanxenos474-netizen/rage-archive/releases/download/clips/rage-fifty-${String(n).padStart(2, "0")}.mp4` : null; };
