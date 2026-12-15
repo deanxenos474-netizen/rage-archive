@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-15T08:13:47.235Z",
+ "saved": "2026-12-15T08:18:31.842Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6053,7 +6053,11 @@
    "a": "Mariah Carey - Live"
   },
   "b1f003214c32": {
-   "a": "The Pogues ft. Kirsty MacColl"
+   "a": "The Pogues ft. Kirsty MacColl",
+   "yr": 1988,
+   "g": [
+    "Rock"
+   ]
   },
   "2f53a926ac62": {
    "yr": 1981,
@@ -13907,6 +13911,10 @@
   "a71f8496451a": [
    "cmxeqe0l3mo3/The Best Of 1969",
    "cmxeqe0l3mo3/60s Rock Tracks"
+  ],
+  "b1f003214c32": [
+   "cmxe82wd09vd/80s Rock Tracks",
+   "cmxe82wd09vd/The Best Of 1988"
   ]
  },
  "chanIntros": {}
