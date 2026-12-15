@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-15T06:22:59.809Z",
+ "saved": "2026-12-15T06:24:21.156Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -218,15 +218,6 @@
    "yt": "IUwBx_eoPMc",
    "cover": "https://i.discogs.com/0WycuY3HTD7lDDMhi0TxXOAJf1o1B8OWLt1Xt5M6dHg/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ3ODc0/MzMtMTQxMDg1MzMy/MC02MzAzLmpwZWc.jpeg",
    "aspect": "4:3",
-   "logoAt": 7,
-   "verified": true
-  },
-  "85750d57866b": {
-   "artist": "D.N.A. featuring Suzanne Vega",
-   "title": "Tom's Diner",
-   "yt": "j4jtIDaeaWI",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/40/bf/4e/40bf4ed3-9d72-0035-23a2-e7ca121ea7a9/22UMGIM03860.rgb.jpg/3000x3000bb-100.jpg",
-   "aspect": "4:3-in-16:9",
    "logoAt": 7,
    "verified": true
   },
@@ -5976,11 +5967,19 @@
    "aspect": "4:3-in-16:9",
    "burned": true,
    "verified": true
+  },
+  "8ea69846015c": {
+   "artist": "DNA featuring Suzanne Vega",
+   "title": "Tom's Diner",
+   "yt": "j4jtIDaeaWI",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/40/bf/4e/40bf4ed3-9d72-0035-23a2-e7ca121ea7a9/22UMGIM03860.rgb.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3-in-16:9",
+   "logoAt": 7,
+   "verified": true
   }
  },
  "merges": {
   "83ba254cf06d": "b1f003214c32",
-  "8ea69846015c": "85750d57866b",
   "1d9aedea3f52": "0fb351757405",
   "08303fe676d9": "c7606dd8e048",
   "69595b7dbd31": "4fb0bd93de10",
@@ -6247,12 +6246,6 @@
   },
   "8ea69846015c": {
    "a": "DNA featuring Suzanne Vega"
-  },
-  "85750d57866b": {
-   "yr": 1990,
-   "g": [
-    "Electronic"
-   ]
   },
   "72cb3fc58ce8": {
    "a": "Kirsty MacColl"
@@ -11574,10 +11567,6 @@
    "cmxe82wd09vd/The Best Of 1983",
    "cmxe82wd09vd/80s Pop Tracks"
   ],
-  "85750d57866b": [
-   "cmxe8300iybg/The Best Of 1990",
-   "cmxe8300iybg/90s Electronic Tracks"
-  ],
   "43884ef02e36": [
    "cmxe82ta9upr/The Best of 1971",
    "cmxe82ta9upr/70s Rock Tracks",
@@ -13932,6 +13921,10 @@
   ],
   "39249137b4f4": [
    "cmxepn8nswpb/Live On GTK"
+  ],
+  "8ea69846015c": [
+   "cmxe8300iybg/90s Electronic Tracks",
+   "cmxe8300iybg/The Best Of 1990"
   ]
  },
  "chanIntros": {}
