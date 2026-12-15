@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-15T07:04:28.407Z",
+ "saved": "2026-12-15T07:07:32.934Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5470,15 +5470,6 @@
    "burned": true,
    "verified": true
   },
-  "33cd08feb3f2": {
-   "artist": "David Bowie",
-   "title": "Fame",
-   "yt": "aslj3YdSrYE",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/0a/a7/0c/0aa70c09-e325-3900-6a5e-1557ff7ce710/190295990329.jpg/4000x4000bb-100.jpg",
-   "aspect": "4:3",
-   "burned": true,
-   "verified": true
-  },
   "5737f4a742bd": {
    "artist": "Donna Summer",
    "title": "She Works Hard For The Money",
@@ -5985,6 +5976,15 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "598672ead2c6": {
+   "artist": "David Bowie - Live",
+   "title": "Fame",
+   "yt": "aslj3YdSrYE",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/7d/d8/19/7dd81945-5d59-abf0-2036-bf412af4a0fc/5054197245862.jpg/4000x4000bb-100.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -5997,7 +5997,6 @@
   "1c383f267e65": "4b20cf3088b0",
   "59cb20dd4af4": "00504f976713",
   "0325be95f281": "24b4b2784fc3",
-  "598672ead2c6": "33cd08feb3f2",
   "83ba254cf06d": "b1f003214c32"
  },
  "edits": {
@@ -7302,12 +7301,6 @@
    "yr": 1978,
    "g": [
     "Pop"
-   ]
-  },
-  "33cd08feb3f2": {
-   "yr": 1975,
-   "g": [
-    "R&B"
    ]
   },
   "077f210b0d82": {
