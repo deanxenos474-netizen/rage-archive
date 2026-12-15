@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-15T08:36:15.908Z",
+ "saved": "2026-12-15T09:38:03.415Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5983,6 +5983,16 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "4521d2655790": {
+   "artist": "Hunters & Collectors",
+   "title": "Betty's Worry (Or The Slab)",
+   "yt": "yMFDfZj_BmE",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m09/d23/h20/mzi.cwbbwtov.jpg/600x600bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "start": 6,
+   "verified": true
   }
  },
  "merges": {
@@ -9811,6 +9821,16 @@
   },
   "a71f8496451a": {
    "yr": 1969,
+   "g": [
+    "Rock"
+   ]
+  },
+  "be773f6b21a6": {
+   "a": "Hunters & Collectors - Live"
+  },
+  "4521d2655790": {
+   "t": "Betty's Worry (Or The Slab)",
+   "yr": 1984,
    "g": [
     "Rock"
    ]
@@ -13914,6 +13934,11 @@
   ],
   "a56f7141b248": [
    "cmxe83euemr9/Countdown Interviews"
+  ],
+  "4521d2655790": [
+   "cmxe82wd09vd/80s Local Artists",
+   "cmxe82wd09vd/The Best Of 1984",
+   "cmxe82wd09vd/80s Rock Tracks"
   ]
  },
  "chanIntros": {}
