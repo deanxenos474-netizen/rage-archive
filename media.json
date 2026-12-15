@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-15T07:41:33.134Z",
+ "saved": "2026-12-15T07:45:48.500Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3736,19 +3736,6 @@
    "logoAt": 8,
    "verified": true
   },
-  "fae55551ba25": {
-   "artist": "Santana",
-   "title": "Soul Sacrifice",
-   "video": "https://archive.org/download/woodstock-1970-theatrical-cut/Woodstock%20%5B1970%20Theatrical%20Cut%5D.mp4",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/bc/fd/23/bcfd234d-657d-3e51-b92d-762fb4301b6d/886444593021.jpg/1500x1500bb-100.jpg",
-   "aspect": "2.76:1",
-   "logoAt": 22,
-   "start": 8587.54,
-   "end": 9138.5,
-   "fade": 2,
-   "fadeIn": 2,
-   "verified": true
-  },
   "43884ef02e36": {
    "artist": "Daddy Cool",
    "title": "Eagle Rock",
@@ -5985,11 +5972,21 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "a71f8496451a": {
+   "artist": "Santana - Live",
+   "title": "Soul Sacrifice",
+   "video": "https://archive.org/download/woodstock-1970-theatrical-cut/Woodstock%20%5B1970%20Theatrical%20Cut%5D.mp4",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/cb/03/35/cb033590-66a8-1b7e-8568-cad468ef2de8/603497897681.jpg/2400x2400bb-100.jpg",
+   "aspect": "2.76:1",
+   "logoAt": 22,
+   "start": 8587.54,
+   "end": 9138.5,
+   "verified": true
   }
  },
  "merges": {
   "1ce7d854c7cc": "6a588159026a",
-  "a71f8496451a": "fae55551ba25",
   "edfff7fe0577": "b5c2ce1bab17",
   "59cb20dd4af4": "00504f976713",
   "83ba254cf06d": "b1f003214c32"
@@ -8304,12 +8301,6 @@
     "Rock"
    ]
   },
-  "fae55551ba25": {
-   "yr": 1969,
-   "g": [
-    "Rock"
-   ]
-  },
   "43884ef02e36": {
    "yr": 1971,
    "g": [
@@ -9818,6 +9809,12 @@
   },
   "69595b7dbd31": {
    "yr": 1982,
+   "g": [
+    "Rock"
+   ]
+  },
+  "a71f8496451a": {
+   "yr": 1969,
    "g": [
     "Rock"
    ]
@@ -12739,10 +12736,6 @@
    "cmxe82ofe17r/Latest Hip-Hop Tracks",
    "cmxe82ofe17r/Local Artists"
   ],
-  "fae55551ba25": [
-   "cmxeqe0l3mo3/The Best Of 1969",
-   "cmxeqe0l3mo3/60s Rock Tracks"
-  ],
   "c89c02f766be": [
    "cmxe832tlbgn/The Best Of 2008",
    "cmxe832tlbgn/00s Indie Tracks"
@@ -13905,6 +13898,10 @@
   ],
   "69595b7dbd31": [
    "cmxe83euemr9/Live On Countdown"
+  ],
+  "a71f8496451a": [
+   "cmxeqe0l3mo3/The Best Of 1969",
+   "cmxeqe0l3mo3/60s Rock Tracks"
   ]
  },
  "chanIntros": {}
