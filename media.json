@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-15T06:36:54.462Z",
+ "saved": "2026-12-15T06:47:51.537Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5975,6 +5975,15 @@
    "cover": "https://classicrockreview.wordpress.com/wp-content/uploads/2013/12/ledzep-thunder-down.jpg",
    "aspect": "4:3-blur",
    "burned": true,
+   "verified": true
+  },
+  "45c6e78e2bc6": {
+   "artist": "Molly Meldrum",
+   "title": "Molly Meldrum Interviews Billy Idol",
+   "yt": "2zLOsNwe5cY",
+   "cover": "https://cdn.iview.abc.net.au/thumbs/544/X0_60fe4b361bd4b_1920.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
    "verified": true
   }
  },
@@ -13925,6 +13934,9 @@
   "73dcaf038c4e": [
    "cmxe82ta9upr/The Best Of 1972",
    "cmxe82ta9upr/70s Rock Tracks"
+  ],
+  "45c6e78e2bc6": [
+   "cmxe83euemr9/Countdown Interviews"
   ]
  },
  "chanIntros": {}
