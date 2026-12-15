@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-15T10:03:31.518Z",
+ "saved": "2026-12-15T10:20:08.169Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -10355,7 +10355,11 @@
   },
   "b-20260718-3/19": {
    "sid": "4521d2655790",
-   "video": "https://github.com/deanxenos474-netizen/rage-archive/releases/download/clips/hunters-collectors-rock-arena-intro.mp4"
+   "video": "https://temp.com/temp.mp4",
+   "then": {
+    "video": "https://github.com/deanxenos474-netizen/rage-archive/releases/download/clips/hunters-collectors-rock-arena-intro.mp4"
+   },
+   "bumper": 1
   },
   "b-20261114-3/68": {
    "sid": "4521d2655790",
