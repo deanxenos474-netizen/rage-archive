@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-15T07:33:40.424Z",
+ "saved": "2026-12-15T07:41:33.134Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -2219,15 +2219,6 @@
    "title": "This Guy's In Love (With You) (Live on Countdown, 1982)",
    "yt": "fyzXEvXRk0w",
    "cover": "https://www.sanity.com.au/media/Images/fullimage/424152/SDC_2349847_2018-26-1--00-16-16.jpg",
-   "aspect": "4:3",
-   "burned": true,
-   "verified": true
-  },
-  "4fb0bd93de10": {
-   "artist": "Dragon",
-   "title": "Ramona",
-   "yt": "6T9wCxBAD4Y",
-   "cover": "https://i.discogs.com/YzqxtJTa9zJMA2AIJ6TRGD_aJ72kvej0vHzy-FHeHCM/rs:fit/g:sm/q:90/h:449/w:449/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0MDEw/MzEtMTIxNjYxOTMx/MS5qcGVn.jpeg",
    "aspect": "4:3",
    "burned": true,
    "verified": true
@@ -5985,10 +5976,18 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "69595b7dbd31": {
+   "artist": "Dragon",
+   "title": "Ramona (On Countdown, 1982)",
+   "yt": "wOIUJtoyHOo",
+   "cover": "https://www.sanity.com.au/media/Images/fullimage/424152/SDC_2349847_2018-26-1--00-16-16.jpg",
+   "aspect": "4:3",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
-  "69595b7dbd31": "4fb0bd93de10",
   "1ce7d854c7cc": "6a588159026a",
   "a71f8496451a": "fae55551ba25",
   "edfff7fe0577": "b5c2ce1bab17",
@@ -7468,11 +7467,7 @@
    ]
   },
   "4fb0bd93de10": {
-   "l": "EMI",
-   "yr": 1982,
-   "g": [
-    "Rock"
-   ]
+   "l": "EMI"
   },
   "95649873bdf8": {
    "yr": 1982,
@@ -9820,6 +9815,12 @@
    "g": [
     "Rock"
    ]
+  },
+  "69595b7dbd31": {
+   "yr": 1982,
+   "g": [
+    "Rock"
+   ]
   }
  },
  "includes": {
@@ -11660,11 +11661,6 @@
   ],
   "4451159bbf92": [
    "cmxe83euemr9/Live On Countdown"
-  ],
-  "4fb0bd93de10": [
-   "cmxe82wd09vd/The Best Of 1982",
-   "cmxe82wd09vd/80s Rock Tracks",
-   "cmxe82wd09vd/80s Local Artists"
   ],
   "fb2efa972833": [
    "cmxe82ofe17r/The Best Of 2026",
@@ -13905,6 +13901,9 @@
    "cmxe83euemr9/Live On Countdown"
   ],
   "08303fe676d9": [
+   "cmxe83euemr9/Live On Countdown"
+  ],
+  "69595b7dbd31": [
    "cmxe83euemr9/Live On Countdown"
   ]
  },
