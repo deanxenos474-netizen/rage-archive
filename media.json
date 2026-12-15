@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-15T07:11:05.922Z",
+ "saved": "2026-12-15T07:14:15.275Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -1840,15 +1840,6 @@
    "yt": "tSykXrHegdg",
    "cover": "https://www.sanity.com.au/media/Images/fullimage/424152/SDC_2349847_2018-26-1--00-16-16.jpg",
    "aspect": "4:3",
-   "burned": true,
-   "verified": true
-  },
-  "24b4b2784fc3": {
-   "artist": "Australian Crawl",
-   "title": "Beautiful People",
-   "yt": "Mv_hJkvw4vY",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/22/b0/47/22b04718-9717-7f7d-7014-d8c496674b10/13UAAIM12789.rgb.jpg/1500x1500bb-100.jpg",
-   "aspect": "4:3-in-16:9",
    "burned": true,
    "verified": true
   },
@@ -5985,6 +5976,15 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "0325be95f281": {
+   "artist": "Australian Crawl - Live On Countdown",
+   "title": "Beautiful People",
+   "yt": "Mv_hJkvw4vY",
+   "cover": "https://www.sanity.com.au/media/Images/fullimage/424152/SDC_2349847_2018-26-1--00-16-16.jpg",
+   "aspect": "4:3-in-16:9",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -5995,7 +5995,6 @@
   "a71f8496451a": "fae55551ba25",
   "edfff7fe0577": "b5c2ce1bab17",
   "59cb20dd4af4": "00504f976713",
-  "0325be95f281": "24b4b2784fc3",
   "83ba254cf06d": "b1f003214c32"
  },
  "edits": {
@@ -7304,12 +7303,6 @@
   },
   "077f210b0d82": {
    "yr": 1979,
-   "g": [
-    "Rock"
-   ]
-  },
-  "24b4b2784fc3": {
-   "yr": 1980,
    "g": [
     "Rock"
    ]
@@ -11243,11 +11236,6 @@
    "cmxe82ofe17r/The Best Of 2025",
    "cmxe82ofe17r/Latest Indie Tracks"
   ],
-  "24b4b2784fc3": [
-   "cmxe82wd09vd/The Best Of 1980",
-   "cmxe82wd09vd/80s Rock Tracks",
-   "cmxe82wd09vd/80s Local Artists"
-  ],
   "dbb37b8d2e4c": [
    "cmxe82wd09vd/The Best Of 1980",
    "cmxe82wd09vd/80s Local Artists",
@@ -13912,6 +13900,9 @@
   "bd9c66b0b611": [
    "cmxe82wd09vd/80s Metal Tracks",
    "cmxe82wd09vd/The Best Of 1986"
+  ],
+  "0325be95f281": [
+   "cmxe83euemr9/Live On Countdown"
   ]
  },
  "chanIntros": {}
