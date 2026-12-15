@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-15T07:03:55.937Z",
+ "saved": "2026-12-15T07:04:28.407Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6758,12 +6758,6 @@
     "Rock"
    ]
   },
-  "3b998e452ded": {
-   "yr": 1986,
-   "g": [
-    "Metal"
-   ]
-  },
   "fdcc8eb5b874": {
    "yr": 2026,
    "g": [
@@ -9501,7 +9495,11 @@
    ]
   },
   "bd9c66b0b611": {
-   "t": "Master Of Puppets"
+   "t": "Master Of Puppets",
+   "yr": 1986,
+   "g": [
+    "Metal"
+   ]
   },
   "598672ead2c6": {
    "yr": 1975,
@@ -12343,10 +12341,6 @@
    "cmxe82wd09vd/80s Rock Tracks",
    "cmxe82wd09vd/80s Local Artists"
   ],
-  "3b998e452ded": [
-   "cmxe82wd09vd/The Best Of 1986",
-   "cmxe82wd09vd/80s Metal Tracks"
-  ],
   "46b382437eda": [
    "cmxe832tlbgn/The Best Of 2004",
    "cmxe832tlbgn/00s Hip-Hop Tracks"
@@ -13926,6 +13920,10 @@
   ],
   "0fb351757405": [
    "cmxe83euemr9/Live On Countdown"
+  ],
+  "bd9c66b0b611": [
+   "cmxe82wd09vd/80s Metal Tracks",
+   "cmxe82wd09vd/The Best Of 1986"
   ]
  },
  "chanIntros": {}
