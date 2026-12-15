@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-15T07:07:32.934Z",
+ "saved": "2026-12-15T07:11:05.922Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3866,15 +3866,6 @@
    "logoAt": 8,
    "verified": true
   },
-  "4b20cf3088b0": {
-   "artist": "Iggy & The Stooges",
-   "title": "I Wanna Be Your Dog",
-   "yt": "77CYeqSRc9o",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/41/19/3b/41193bb2-ffc4-043f-4ddd-128c272d8f82/mzi.qimpmkxb.jpg/1420x1404bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 8,
-   "verified": true
-  },
   "ba1439ae9222": {
    "artist": "The Damned",
    "title": "Smash It Up",
@@ -5985,6 +5976,15 @@
    "aspect": "4:3",
    "burned": true,
    "verified": true
+  },
+  "1c383f267e65": {
+   "artist": "Iggy & The Stooges - Live",
+   "title": "I Wanna Be Your Dog",
+   "yt": "77CYeqSRc9o",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/56/8b/ad/568bada7-1741-c57f-e61a-c125a8de0309/5060446075227.png/1577x1585bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -5994,7 +5994,6 @@
   "1ce7d854c7cc": "6a588159026a",
   "a71f8496451a": "fae55551ba25",
   "edfff7fe0577": "b5c2ce1bab17",
-  "1c383f267e65": "4b20cf3088b0",
   "59cb20dd4af4": "00504f976713",
   "0325be95f281": "24b4b2784fc3",
   "83ba254cf06d": "b1f003214c32"
@@ -8385,12 +8384,6 @@
     "Rock"
    ]
   },
-  "4b20cf3088b0": {
-   "yr": 1969,
-   "g": [
-    "Rock"
-   ]
-  },
   "ba1439ae9222": {
    "yr": 1979,
    "g": [
@@ -9821,6 +9814,12 @@
   },
   "73dcaf038c4e": {
    "yr": 1972,
+   "g": [
+    "Rock"
+   ]
+  },
+  "1c383f267e65": {
+   "yr": 1969,
    "g": [
     "Rock"
    ]
@@ -11950,10 +11949,6 @@
   "e18df1d089e5": [
    "cmxe82wd09vd/The Best Of 1985",
    "cmxe82wd09vd/80s Pop Tracks"
-  ],
-  "4b20cf3088b0": [
-   "cmxeqe0l3mo3/The Best Of 1969",
-   "cmxeqe0l3mo3/60s Rock Tracks"
   ],
   "0b74c71ae172": [
    "cmxe83euemr9/Countdown Interviews"
