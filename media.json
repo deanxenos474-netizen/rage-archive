@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-15T07:32:39.803Z",
+ "saved": "2026-12-15T07:33:40.424Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -2066,15 +2066,6 @@
    "video": "https://archive.org/download/countdown-50th-clip-34/Countdown%2050th%20Clip%2034.mp4",
    "cover": "https://cdn.iview.abc.net.au/thumbs/544/X0_60fe4b361bd4b_1920.jpg",
    "aspect": "4:3",
-   "burned": true,
-   "verified": true
-  },
-  "c7606dd8e048": {
-   "artist": "Devo",
-   "title": "Workin' In A Coalmine",
-   "yt": "DzYNO9IiQyc",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/0e/0f/08/0e0f089c-cf0f-77a0-a510-29113e73e16c/mzi.ghxlxicy.jpg/1390x1403bb-100.jpg",
-   "aspect": "4:3-in-16:9",
    "burned": true,
    "verified": true
   },
@@ -7404,12 +7395,6 @@
     "R&B"
    ]
   },
-  "c7606dd8e048": {
-   "yr": 1981,
-   "g": [
-    "Rock"
-   ]
-  },
   "80c8141719d3": {
    "yr": 1980,
    "g": [
@@ -11626,10 +11611,6 @@
   ],
   "b3df0d8efb4a": [
    "cmxe82wd09vd/The Best Of 1980",
-   "cmxe82wd09vd/80s Rock Tracks"
-  ],
-  "c7606dd8e048": [
-   "cmxe82wd09vd/The Best Of 1981",
    "cmxe82wd09vd/80s Rock Tracks"
   ],
   "80c8141719d3": [
