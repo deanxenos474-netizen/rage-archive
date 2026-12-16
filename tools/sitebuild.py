@@ -699,12 +699,6 @@ def build(d, out_dir=ROOT):
         g["first"] = min(g["first"], dt)
         g["last"] = max(g["last"], dt)
 
-    artist_al = {}   # when each spelling of an artist was last listed, over all their songs
-    for gk, g in groups.items():
-        sp = artist_al.setdefault(gk[0], {})
-        for x, dt in g["al"].items():
-            sp[x] = max(sp.get(x, ""), dt)
-
     rows = []
     for gk, g in groups.items():
         pick = lambda c: (collections.Counter({k: v for k, v in c.items() if not MARK.search(k)}) or c).most_common(1)[0][0]
@@ -717,12 +711,9 @@ def build(d, out_dir=ROOT):
         amp = a.replace(" and ", " & ") if " and " in a else None   # the same name with "&": the ABC's later listings may credit it that way
         if amp and amp in g["a"] and g["al"][amp] >= g["al"][a]:
             a = amp   # the newest listing says "&" (NINAJIRACHI and DAINE in Feb 2026, & DAINE from Nov 2026): rage's caption shows "&" (owner, 6 Dec 2026)
-        # "&" or "and": the artist's newest listing on any song decides, so all their songs match
-        # (HUEY LEWIS & THE NEWS in 2021, AND THE NEWS in 2026: every song shows "and"; owner, 16 Dec 2026)
-        seen = artist_al.get(gk[0], {})
-        alts = [x for x in {a, a.replace(" & ", " and "), a.replace(" and ", " & ")} if x in seen]
-        if alts:
-            a = max(alts, key=lambda x: (seen[x], x == a))
+        andv = a.replace(" & ", " and ") if " & " in a else None   # and the other way: this song's newest listing says "and", so "and"
+        if andv and andv in g["a"] and g["al"][andv] > g["al"][a]:   # (each song follows its own latest listing; owner, 17 Dec 2026)
+            a = andv
         a = unmark(a)
         clean = collections.Counter({k: v for k, v in g["t"].items() if not MARK.search(k)})
         t = (clean or g["t"]).most_common(1)[0][0]
