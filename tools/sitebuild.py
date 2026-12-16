@@ -123,6 +123,10 @@ STYLED = [(re.compile(p, re.I), r) for p, r in [
     (r"\b1 ?tbsp\b", "1tbsp"),
     (r"\bjon hopkins\b", "Jon Hopkins"),
     (r"\bde la soul\b", "De La Soul"),
+    # names in capitals with a "!" on purpose (a trailing "!" no longer keeps a word in capitals; owner, 17 Dec 2026)
+    (r"\bmagic!", "MAGIC!"),
+    (r"^off!", "OFF!"),
+    (r"\bdie! die! die!", "DIE! DIE! DIE!"),
     (r"\bms\. dynamite\b", "Ms. Dynamite"),
     (r"\bmr hudson\b", "Mr Hudson"),
     (r"\bno ?fx\b", "NOFX"),
@@ -669,7 +673,7 @@ def build(d, out_dir=ROOT):
                 out.append(w[:k] + w[k:].capitalize())
             elif out and lw in ("jr", "jr.", "sr", "sr."):   # "GARY CLARK JR" -> Gary Clark Jr. (not a first word: SR 71 is a band)
                 out.append(lw[:1].upper() + lw[1:2] + ".")
-            elif re.search(r"[0-9/.$!]", w) or not re.search(r"[AEIOUY]", w) or len(w) <= 2 and w not in (
+            elif re.search(r"[0-9/.$]", w) or "!" in w.rstrip("!") or not re.search(r"[AEIOUY]", w) or len(w.rstrip("!")) <= 2 and w.rstrip("!") not in (
                     "OF", "IN", "ON", "TO", "MY", "ME", "WE", "BY", "AT", "IS", "IT", "OR", "NO", "SO", "DO", "GO",
                     "UP", "US", "OH", "AN", "AS", "BE", "HE", "DJ", "AL", "ED", "BO", "JO"):   # AL Green, ED Sheeran: first names, not initials
                 out.append(w)
