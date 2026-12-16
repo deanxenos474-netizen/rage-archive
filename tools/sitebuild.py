@@ -123,6 +123,7 @@ STYLED = [(re.compile(p, re.I), r) for p, r in [
     (r"\b1 ?tbsp\b", "1tbsp"),
     (r"\bjon hopkins\b", "Jon Hopkins"),
     (r"\bde la soul\b", "De La Soul"),
+    (r"^huey lewis (?:&|and) the news\b", "Huey Lewis and The News"),   # listings switch between & and "and" (owner, 16 Dec 2026)
     (r"\bms\. dynamite\b", "Ms. Dynamite"),
     (r"\bmr hudson\b", "Mr Hudson"),
     (r"\bno ?fx\b", "NOFX"),
