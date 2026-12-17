@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-17T08:19:39.590Z",
+ "saved": "2026-12-17T08:26:42.540Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5999,6 +5999,12 @@
    "title": "Thu 5 Nov 2026",
    "video": "https://archive.org/download/rage-charts-2026-11-05/Rage%20Charts%20-%202026-11-05.mp4",
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10"
+  },
+  "xmxrallw13h8": {
+   "artist": "Rage Thursday Block",
+   "title": "Fri 6 Nov 2026",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true
   }
  },
  "merges": {
@@ -9844,6 +9850,10 @@
   "xmxraebuhhqw": {
    "a": "Rage Charts",
    "t": "Thu 5 Nov 2026"
+  },
+  "xmxrallw13h8": {
+   "a": "Rage Thursday Block",
+   "t": "Fri 6 Nov 2026"
   }
  },
  "includes": {
@@ -14028,6 +14038,11 @@
    "kind": "ep",
    "date": "2026-11-05",
    "t": "Rage Charts"
+  },
+  "xmxrallw13h8": {
+   "kind": "ep",
+   "date": "2026-11-06",
+   "t": "Rage Thursday Block"
   }
  }
 }
