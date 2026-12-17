@@ -1274,7 +1274,7 @@ ol.steps a { color: var(--accent) }
       el.className = "item" + (s.kind === "clip" ? " noart" : ""); el.setAttribute("role", "listitem"); el.style.top = (k * ROW) + "px"; el.dataset.i = view[k];
       const y1 = Math.floor(s.first / 1e4), y2 = Math.floor(s.last / 1e4);
       const yrs = y1 === y2 ? String(y1) : `${y1}–${String(y2).slice(2)}`;
-      el.innerHTML = `${thumbHTML(s.id, s.a)}<span class="t"><span class="a">${esc(s.a)}${tagHTML(s.kind)}${vidTag(s.id)}</span><span class="s">${esc(s.t)}${s.note ? ` <small class="note">${esc(s.note)}</small>` : ""}${s.l ? ` <i>${esc(s.l)}</i>` : ""}</span></span>${s.x ? (s.yr ? `<span class="n"><small>${s.yr}</small></span>` : "") : `<span class="n">${fmt(s.n)}×<small>${yrs}</small></span>`}`;   // Not played on rage / Full broadcasts: no play count
+      el.innerHTML = `${thumbHTML(s.id, s.a)}<span class="t"><span class="a">${esc(s.a)}${tagHTML(s.kind)}${vidTag(s.id)}</span><span class="s">${esc(s.t)}${s.note ? ` <small class="note">(${esc(s.note)})</small>` : ""}${s.l ? ` <i>${esc(s.l)}</i>` : ""}</span></span>${s.x ? (s.yr ? `<span class="n"><small>${s.yr}</small></span>` : "") : `<span class="n">${fmt(s.n)}×<small>${yrs}</small></span>`}`;   // Not played on rage / Full broadcasts: no play count
       listEl.appendChild(el); pool.set(k, el);
     }
   }
@@ -1422,7 +1422,7 @@ ol.steps a { color: var(--accent) }
       : !up && !isGuest && !arV ? `<p class="ginote">This episode hasn't been archived. If you have the full broadcast of this episode, <button class="alink" type="button" data-gi-send="${linkOf(b, false)}" data-gi-arch="1">let us know</button>.</p>` : "";
     const watch = `<div class="bwatch"><button class="btn primary" data-watch="${key}"${nv ? "" : " disabled"}>▶ Watch this broadcast</button><button class="btn" data-copy="${linkOf(b, up)}">Copy link</button><span>${nv ? `${nv} of ${items.length} have music videos` : "No music videos added for these songs yet"}</span></div>`;
     const lis = items.map(it => {
-      const inner = `${thumbHTML(it.sid, it.a)}<span class="t"><span class="a">${it.rank ? `<span class="rank">${it.rank}.</span>` : ""}${esc(it.a)}${tagHTML(it.kind)}${it.i == null ? "" : vidTag(it.sid)}${isDebut(it) ? '<span class="tag debut">debut</span>' : ""}</span><span class="s">${esc(it.t)}${it.note ? ` <small class="note">${esc(it.note)}</small>` : ""}${it.l ? ` <i>${esc(it.l)}</i>` : ""}</span></span><span class="n">${it.i == null ? "" : fmt(it.n) + "×"}</span>`;
+      const inner = `${thumbHTML(it.sid, it.a)}<span class="t"><span class="a">${it.rank ? `<span class="rank">${it.rank}.</span>` : ""}${esc(it.a)}${tagHTML(it.kind)}${it.i == null ? "" : vidTag(it.sid)}${isDebut(it) ? '<span class="tag debut">debut</span>' : ""}</span><span class="s">${esc(it.t)}${it.note ? ` <small class="note">(${esc(it.note)})</small>` : ""}${it.l ? ` <i>${esc(it.l)}</i>` : ""}</span></span><span class="n">${it.i == null ? "" : fmt(it.n) + "×"}</span>`;
       const cls = "tr" + (it.kind === "clip" ? " noart" : "");
       return it.i == null ? `<li><div class="${cls}">${inner}</div></li>` : `<li><button class="${cls}" data-s="${it.i}">${inner}</button></li>`;
     }).join("");
