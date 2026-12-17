@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-17T09:11:41.623Z",
+ "saved": "2026-12-17T10:47:51.275Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4057,15 +4057,6 @@
    "end": 569.5,
    "verified": true
   },
-  "00504f976713": {
-   "artist": "Amyl and The Sniffers",
-   "title": "Jerkin'",
-   "video": "https://iframe.mediadelivery.net/embed/318921/bf621f32-aa53-49b3-99c8-4932e37a6655",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f3/3a/df/f33adfb3-8000-7c39-25a1-ca56a02f453b/24UMGIM87380.rgb.jpg/3000x3000bb-100.jpg",
-   "aspect": "4:3",
-   "logoAt": 12,
-   "verified": true
-  },
   "14d10271939c": {
    "artist": "Tropical Fuck Storm",
    "title": "You Let My Tires Down",
@@ -6727,15 +6718,35 @@
   },
   "1ce7d854c7cc": {
    "artist": "The Living End",
-   "title": "Don't Lose It (short version)",
+   "title": "Don't Lose It",
+   "yt": "hBDpj0i8nAk",
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/35/b8/5a/35b85a59-cf8a-d42b-bec9-bde1130fdad9/4050538426687.jpg/3600x3600bb-100.jpg",
    "aspect": "2.20:1",
    "logoAt": 41,
+   "burned": true,
    "verified": true
+  },
+  "59cb20dd4af4": {
+   "artist": "Amyl and The Sniffers",
+   "title": "Jerkin'",
+   "video": "https://iframe.mediadelivery.net/embed/318921/bf621f32-aa53-49b3-99c8-4932e37a6655",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f3/3a/df/f33adfb3-8000-7c39-25a1-ca56a02f453b/24UMGIM87380.rgb.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 12,
+   "verified": true
+  },
+  "e2774c9b1e83": {
+   "artist": "Yng Martyr ft. 1900RUGRAT",
+   "title": "BODYCOUNT",
+   "yt": "WbsIz6UD5O0",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a9/a8/1f/a9a81f1a-7142-708b-44ad-1f15c90c2055/423303.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true,
+   "lowq": true
   }
  },
  "merges": {
-  "59cb20dd4af4": "00504f976713",
   "83ba254cf06d": "b1f003214c32"
  },
  "edits": {
@@ -9274,12 +9285,6 @@
     "Rock"
    ]
   },
-  "00504f976713": {
-   "yr": 2024,
-   "g": [
-    "Rock"
-   ]
-  },
   "14d10271939c": {
    "yr": 2018,
    "g": [
@@ -10999,6 +11004,12 @@
    "g": [
     "Rock"
    ]
+  },
+  "e2774c9b1e83": {
+   "yr": 2026,
+   "g": [
+    "Hip-Hop"
+   ]
   }
  },
  "includes": {
@@ -12440,11 +12451,6 @@
   "f9a7c6eaeea4": [
    "cmxe82ofe17r/The Best Of 2026",
    "cmxe82ofe17r/Latest Electronic Tracks"
-  ],
-  "00504f976713": [
-   "cmxe82ofe17r/The Best Of 2024",
-   "cmxe82ofe17r/Latest Rock Tracks",
-   "cmxe82ofe17r/Local Artists"
   ],
   "75b0cf34e69e": [
    "cmxe82ofe17r/The Best Of 2021",
@@ -15196,6 +15202,16 @@
    "cmxe834sj3zc/2010s Rock Tracks",
    "cmxe834sj3zc/The Best Of 2018",
    "cmxe834sj3zc/2010s Local Artists"
+  ],
+  "59cb20dd4af4": [
+   "cmxe82ofe17r/Local Artists",
+   "cmxe82ofe17r/The Best Of 2024",
+   "cmxe82ofe17r/Latest Rock Tracks"
+  ],
+  "e2774c9b1e83": [
+   "cmxe82ofe17r/The Best Of 2026",
+   "cmxe82ofe17r/Local Artists",
+   "cmxe82ofe17r/Latest Hip-Hop Tracks"
   ]
  },
  "chanIntros": {},
