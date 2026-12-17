@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-17T08:27:15.161Z",
+ "saved": "2026-12-17T08:28:25.125Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6006,6 +6006,13 @@
    "video": "https://archive.org/download/rage-2026-11-06/Rage%20-%202026-11-06.mp4",
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true
+  },
+  "xmxraqx2l25o": {
+   "artist": "Vault Guest Programmer: Kasey Chambers",
+   "title": "Fri 6 Nov 2026",
+   "video": "https://archive.org/download/rage-vault-guest-programmer-kasey-chambers-2026-11-6/Rage%20Vault%20Guest%20Programmer%20Kasey%20Chambers%20-%202026-11-6.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true
   }
  },
  "merges": {
@@ -9854,6 +9861,10 @@
   },
   "xmxrallw13h8": {
    "a": "Rage Thursday Block",
+   "t": "Fri 6 Nov 2026"
+  },
+  "xmxraqx2l25o": {
+   "a": "Vault Guest Programmer: Kasey Chambers",
    "t": "Fri 6 Nov 2026"
   }
  },
@@ -14044,6 +14055,11 @@
    "kind": "ep",
    "date": "2026-11-06",
    "t": "Rage Thursday Block"
+  },
+  "xmxraqx2l25o": {
+   "kind": "ep",
+   "date": "2026-11-06",
+   "t": "Vault Guest Programmer: Kasey Chambers"
   }
  }
 }
