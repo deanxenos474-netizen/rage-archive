@@ -1232,7 +1232,8 @@ ol.steps a { color: var(--accent) }
       last: (a, b) => S[b].last - S[a].last || S[b].n - S[a].n,
       first: (a, b) => S[a].first - S[b].first || S[b].n - S[a].n,
     }[sort];
-    view.sort(by);
+    // Full broadcasts: always in date order, oldest first (owner, 17 Dec 2026)
+    view.sort(type === "xep" ? (a, b) => S[a].first - S[b].first || (S[a].ak < S[b].ak ? -1 : 1) : by);
     const total = view.reduce((t, i) => t + S[i].n, 0);
     $("count").textContent = `${fmt(view.length)} ${view.length === 1 ? "entry" : "entries"} · ${fmt(total)} plays`;
     listEl.style.height = Math.max(view.length * ROW, 120) + "px";
