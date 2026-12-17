@@ -161,7 +161,7 @@ details.bc > summary:hover { background: var(--raise) }
 .chsegadd .btn { padding: 3px 8px; font-size: 12px }
 #ch-admin { padding: 0 18px 18px }
 .note { color: var(--muted); font-size: .85em }   /* Additional info after a title in the lists */
-#d-note { margin: 2px 0 0; color: var(--muted); font-size: 13px }
+#d-title .note { font-weight: 500; font-size: .6em; vertical-align: .15em }
 #dlg.xep :is(label[for="f-note"], label[for="f-label"], label[for="f-year"], #f-genres, #f-logo-l, label[for="f-burned"], label[for="f-verified"], label[for="f-lowq"], label[for="f-bw"], label[for="f-hue"], label[for="f-bug"]) { display: none !important }
 #dlg.xentry :is(.facts, .d-chart, div:has(> #d-dates), .line:has(#d-line), #d-help, #d-intro, #d-merge, #d-inc) { display: none !important }
 .ginote { margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--warn); font-size: 13px }   /* guest intros missing: viewers asked to send them */
@@ -514,7 +514,7 @@ ol.steps a { color: var(--accent) }
   <div class="d-in">
     <div class="d-head">
       <div class="d-cover" id="d-cover" aria-hidden="true"></div>
-      <div><h2 id="d-title"></h2><p id="d-sub"><button type="button" class="alink" id="d-artist" title="All by this artist"></button><span id="d-label"></span></p><p class="d-meta" id="d-meta" hidden></p><p class="d-note" id="d-note" hidden></p></div>
+      <div><h2 id="d-title"></h2><p id="d-sub"><button type="button" class="alink" id="d-artist" title="All by this artist"></button><span id="d-label"></span></p><p class="d-meta" id="d-meta" hidden></p></div>
       <button class="x" id="d-close" aria-label="Close">×</button>
     </div>
     <div id="d-video"></div>
@@ -2471,8 +2471,8 @@ ol.steps a { color: var(--accent) }
       if (m) { $("x-origb").textContent = "…"; $("x-origb").dataset.link = xb;
         loadBroadcasts().then(() => { const b = B.filter(x => x.date === +m[1])[+m[2] - 1]; if (b && $("x-origb").dataset.link === xb) $("x-origb").textContent = b.title + (b.sp ? ` · ${b.sp}` : ""); }).catch(() => {}); } }   // full broadcasts: no label, year or genres (owner, 17 Dec 2026)   // Not played on rage / Full broadcasts: no plays, dates or rage-only tools
     const s = S[i];
-    $("d-title").textContent = s.t;
-    $("d-note").hidden = !s.note; $("d-note").textContent = s.note ? `Additional info: ${s.note}` : "";
+    $("d-title").textContent = s.t;   // the note in brackets right after the title, like the playlists (owner, 17 Dec 2026)
+    if (s.note) $("d-title").insertAdjacentHTML("beforeend", ` <span class="note">(${esc(s.note)})</span>`);
     $("d-artist").textContent = s.a;
     $("d-artist").setAttribute("aria-label", `${s.a}: show everything by this artist`);
     $("d-label").textContent = s.l ? ` · ${s.l}` : "";
