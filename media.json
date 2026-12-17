@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-16T14:59:34.914Z",
+ "saved": "2026-12-17T08:19:39.590Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5993,6 +5993,12 @@
    "logoAt": 8,
    "start": 6,
    "verified": true
+  },
+  "xmxraebuhhqw": {
+   "artist": "Rage Charts",
+   "title": "Thu 5 Nov 2026",
+   "video": "https://archive.org/download/rage-charts-2026-11-05/Rage%20Charts%20-%202026-11-05.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10"
   }
  },
  "merges": {
@@ -9834,6 +9840,10 @@
    "g": [
     "Rock"
    ]
+  },
+  "xmxraebuhhqw": {
+   "a": "Rage Charts",
+   "t": "Thu 5 Nov 2026"
   }
  },
  "includes": {
@@ -14012,5 +14022,12 @@
    "cmxe83euemr9/Countdown Interviews"
   ]
  },
- "chanIntros": {}
+ "chanIntros": {},
+ "extras": {
+  "xmxraebuhhqw": {
+   "kind": "ep",
+   "date": "2026-11-05",
+   "t": "Rage Charts"
+  }
+ }
 }
