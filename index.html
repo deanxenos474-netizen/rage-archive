@@ -518,6 +518,7 @@ ol.steps a { color: var(--accent) }
     <div id="d-video"></div>
     <p class="verified" id="d-verified" hidden>✓ Verified: this is the clip rage showed.</p>
     <p class="lowq" id="d-lowq" hidden>This is a low quality video. <button type="button" id="d-lowq-msg">Message us</button> if you have a high quality one.</p>
+    <p class="src" id="x-orig" hidden>Original broadcast: <button type="button" class="alink" id="x-origb"></button></p>   <!-- Full broadcasts only -->
     <button class="flag" id="d-help" type="button" hidden>Got a recording of this on rage? Let us know</button>
     <dl class="facts">
       <div><dt>Plays</dt><dd id="d-n"></dd></div>
@@ -1007,6 +1008,8 @@ ol.steps a { color: var(--accent) }
     if (idIndex.has(id)) openDetail(idIndex.get(id));
   };
 
+  $("x-origb").onclick = () => { const m = /^b-(\d{8})-(\d+)$/.exec($("x-origb").dataset.link || ""); if (m) openLink("b", +m[1], +m[2]); };
+  document.addEventListener("click", e => { const o = e.target.closest("[data-xopen]"); if (o && idIndex.has(o.dataset.xopen)) { e.stopPropagation(); openDetail(idIndex.get(o.dataset.xopen)); } }, true);
   $("x-del").onclick = () => {
     const s = S[cur]; if (!s || !s.x) return;
     if (!confirm(`Remove "${s.a} – ${s.t}"? Its video, cover and channel ticks go too.`)) return;
@@ -1393,6 +1396,9 @@ ol.steps a { color: var(--accent) }
     const arV = up ? null : effective("archived")[linkOf(b, false)];   // true, or the name of who archived it
     const archUI = !up && admin ? `<label class="barch"><input type="checkbox" data-arch="${linkOf(b, false)}"${arV ? " checked" : ""}> Archived: a full recording of this broadcast exists</label><label class="barch">Archived by <input type="text" data-archby="${linkOf(b, false)}" value="${typeof arV === "string" ? esc(arV) : ""}"></label>` : "";
     const archBy = typeof arV === "string" && arV ? `<p class="src arby">Archived by ${esc(arV)}</p>` : "";
+    // Full broadcasts recorded from this night (admin only; media.json extras[x].b = this broadcast's link; owner, 17 Dec 2026)
+    const recs = !up && admin ? Object.entries(effective("extras")).filter(([, x]) => x.kind === "ep" && x.b === linkOf(b, false)) : [];
+    const recHTML = recs.length ? `<p class="src xrecs">Full recording${recs.length > 1 ? "s" : ""}: ${recs.map(([id, x]) => `<button type="button" class="alink" data-xopen="${esc(id)}">${esc((effective("edits")[id] || {}).a || x.t || "Full broadcast")}</button>`).join(" · ")}</p>` : "";
     // guest programmer intros: the owner marks each guest night "have" (✓) or "missing" (✗: viewers are asked for them)
     const giV = up ? undefined : effective("guestIntros")[linkOf(b, false)];
     // default is "missing" (owner, 8 Dec 2026), except broadcasts that already have intros set up, which count as "have"
@@ -1423,7 +1429,7 @@ ol.steps a { color: var(--accent) }
         }).join("")}<span class="nnlbtn"><button class="btn" data-nnl-save>Save this guide</button>${all[key] ? '<button class="btn" data-nnl-clear>Back to default</button>' : ""}<small></small></span></details>`;
       }).join("")}</div>`;
     }
-    el.insertAdjacentHTML("beforeend", `${watch}${giNote}${archUI}${giUI}${chartUI}${guideUI}<ol class="tracks">${lis}</ol>${archBy}${b.credit ? `<p class="src">Episode discovered by ${esc(b.credit)}</p>`   // a night the ABC never published, found in a recording
+    el.insertAdjacentHTML("beforeend", `${watch}${giNote}${archUI}${giUI}${chartUI}${guideUI}<ol class="tracks">${lis}</ol>${archBy}${recHTML}${b.credit ? `<p class="src">Episode discovered by ${esc(b.credit)}</p>`   // a night the ABC never published, found in a recording
       : b.url ? `<p class="src">Original playlist: <a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.url.replace(/^https?:\/\//, ""))}</a></p>` : ""}`);
   }
   /* "debut": the song's first day on rage. Aired: the first date it's in any playlist (every playlist that day gets the tag,
@@ -2447,7 +2453,11 @@ ol.steps a { color: var(--accent) }
     i = canon(i);
     cur = i;
     $("dlg").classList.toggle("xentry", !!S[i].x);
-    $("dlg").classList.toggle("xep", S[i].x === "xep");   // full broadcasts: no label, year or genres (owner, 17 Dec 2026)   // Not played on rage / Full broadcasts: no plays, dates or rage-only tools
+    $("dlg").classList.toggle("xep", S[i].x === "xep");
+    { const xb = S[i].x === "xep" && (effective("extras")[S[i].id] || {}).b, m = xb && /^b-(\d{8})-(\d+)$/.exec(xb);
+      $("x-orig").hidden = !m;
+      if (m) { $("x-origb").textContent = "…"; $("x-origb").dataset.link = xb;
+        loadBroadcasts().then(() => { const b = B.filter(x => x.date === +m[1])[+m[2] - 1]; if (b && $("x-origb").dataset.link === xb) $("x-origb").textContent = b.title + (b.sp ? ` · ${b.sp}` : ""); }).catch(() => {}); } }   // full broadcasts: no label, year or genres (owner, 17 Dec 2026)   // Not played on rage / Full broadcasts: no plays, dates or rage-only tools
     const s = S[i];
     $("d-title").textContent = s.t;
     $("d-artist").textContent = s.a;
