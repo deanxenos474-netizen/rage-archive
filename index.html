@@ -160,7 +160,9 @@ details.bc > summary:hover { background: var(--raise) }
 .chsegadd input { width: 140px; padding: 3px 6px; font-size: 12px }
 .chsegadd .btn { padding: 3px 8px; font-size: 12px }
 #ch-admin { padding: 0 18px 18px }
-#dlg.xep :is(label[for="f-label"], label[for="f-year"], #f-genres, #f-logo-l, label[for="f-burned"], label[for="f-verified"], label[for="f-lowq"], label[for="f-bw"], label[for="f-hue"], label[for="f-bug"]) { display: none !important }
+.note { color: var(--muted); font-size: .85em }   /* Additional info after a title in the lists */
+#d-note { margin: 2px 0 0; color: var(--muted); font-size: 13px }
+#dlg.xep :is(label[for="f-note"], label[for="f-label"], label[for="f-year"], #f-genres, #f-logo-l, label[for="f-burned"], label[for="f-verified"], label[for="f-lowq"], label[for="f-bw"], label[for="f-hue"], label[for="f-bug"]) { display: none !important }
 #dlg.xentry :is(.facts, .d-chart, div:has(> #d-dates), .line:has(#d-line), #d-help, #d-intro, #d-merge, #d-inc) { display: none !important }
 .ginote { margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--warn); font-size: 13px }   /* guest intros missing: viewers asked to send them */
 .ginote .alink { text-decoration: underline; color: var(--accent) }
@@ -512,7 +514,7 @@ ol.steps a { color: var(--accent) }
   <div class="d-in">
     <div class="d-head">
       <div class="d-cover" id="d-cover" aria-hidden="true"></div>
-      <div><h2 id="d-title"></h2><p id="d-sub"><button type="button" class="alink" id="d-artist" title="All by this artist"></button><span id="d-label"></span></p><p class="d-meta" id="d-meta" hidden></p></div>
+      <div><h2 id="d-title"></h2><p id="d-sub"><button type="button" class="alink" id="d-artist" title="All by this artist"></button><span id="d-label"></span></p><p class="d-meta" id="d-meta" hidden></p><p class="d-note" id="d-note" hidden></p></div>
       <button class="x" id="d-close" aria-label="Close">×</button>
     </div>
     <div id="d-video"></div>
@@ -532,6 +534,7 @@ ol.steps a { color: var(--accent) }
       <h3>Song details</h3>
       <label class="lbl2" for="f-artist">Artist<input type="text" id="f-artist" autocomplete="off"></label>
       <label class="lbl2" for="f-title">Song title<input type="text" id="f-title" autocomplete="off"></label>
+      <label class="lbl2" for="f-note">Additional info (about rage's copy, e.g. "rage clean version"; shows in the playlists and here, not on screen)<input type="text" id="f-note" autocomplete="off"></label>
       <label class="lbl2" for="f-label">Label (the record company in brackets; leave empty for none)<input type="text" id="f-label" autocomplete="off"></label>
       <label class="lbl2" for="f-year">Year released (leave empty if unknown)<input type="number" id="f-year" min="1900" max="2100" step="1" autocomplete="off"></label>
       <fieldset class="genres" id="f-genres"><legend>Genres (tick any that fit)</legend></fieldset>
@@ -954,11 +957,20 @@ ol.steps a { color: var(--accent) }
   const GENRES = ["Pop", "Hip-Hop", "Indie", "K-Pop", "Rock", "R&B", "Latin", "Country", "Metal", "Electronic", "Classical & Jazz"];
   $("f-genres").insertAdjacentHTML("beforeend", GENRES.map(g => `<label><input type="checkbox" value="${esc(g)}"> ${esc(g)}</label>`).join(""));
   $("f-type").addEventListener("change", () => { $("f-genres").hidden = $("f-year").closest("label").hidden = $("f-type").value === "clip"; });   // clips don't have a year or genres
+  /* Additional info (owner, 17 Dec 2026): notes about rage's copy rather than the song ("(rage clean version)", "(censored
+     version)", "(short version)", "(warning card version)", "(no credits version)"...) come off the title: they show in the
+     playlists and the song window, never in the on-screen caption. media.json edits[id].n sets it by hand ("" = none). */
+  const NOTE_RE = /\s*[(\[]((?:rage |extra )?(?:clean|censored|censorship|uncensored|explicit|dirty|pg|short|longer|extended|warning card|(?:censored )?no credits)(?: version)?|no credits|director'?s cut|uncensored - director'?s cut|radio edit|unedited)[)\]]/gi;
+  const noteSplit = t => { const n = []; const out = String(t).replace(NOTE_RE, (m, x) => { n.push(x); return ""; }).trim(); return out ? { t: out, n: n.join(", ") } : { t: String(t), n: "" }; };
   function applyEdits() {
     const ed = effective("edits");
     for (const s of S) {
       const e = ed[s.id];
-      const a = (e && e.a) || s.a0, t = (e && e.t) || s.t0;
+      if (s.tn0 == null) { const o = noteSplit(s.t0); s.tn0 = o.t; s.note0 = o.n; }   // the original title without its note
+      const sp = noteSplit((e && e.t) || s.t0);
+      const note = e && typeof e.n === "string" ? e.n : sp.n || s.note0;
+      if (note !== (s.note || "")) { s.note = note; s.hay = ""; }
+      const a = (e && e.a) || s.a0, t = sp.t;
       const l = e && typeof e.l === "string" ? e.l : s.l0;        // "" is allowed: no label
       s.kind = (e && KINDS[e.type] != null && e.type) || (s.misc0 ? "clip" : "song");
       s.misc = isMisc(s.kind) ? 1 : 0;
@@ -967,7 +979,7 @@ ol.steps a { color: var(--accent) }
       if (a !== s.a || t !== s.t || l !== s.l || !s.hay || extra !== (s.extra || "")) {
         s.yr = yr; s.g = g; s.extra = extra;
         s.a = a; s.t = t; s.l = l; s.ak = sortKey(a); s.tk = sortKey(t);
-        s.hay = fold(`${a} ${t} ${l}` + (a !== s.a0 || t !== s.t0 || l !== s.l0 ? ` ${s.a0} ${s.t0} ${s.l0}` : "") + extra);   // old names still find it
+        s.hay = fold(`${a} ${t} ${l}` + (a !== s.a0 || t !== s.tn0 || l !== s.l0 ? ` ${s.a0} ${s.t0} ${s.l0}` : "") + extra + (s.note ? ` ${s.note}` : ""));   // old names (and the note) still find it
       }
     }
   }
@@ -1262,7 +1274,7 @@ ol.steps a { color: var(--accent) }
       el.className = "item" + (s.kind === "clip" ? " noart" : ""); el.setAttribute("role", "listitem"); el.style.top = (k * ROW) + "px"; el.dataset.i = view[k];
       const y1 = Math.floor(s.first / 1e4), y2 = Math.floor(s.last / 1e4);
       const yrs = y1 === y2 ? String(y1) : `${y1}–${String(y2).slice(2)}`;
-      el.innerHTML = `${thumbHTML(s.id, s.a)}<span class="t"><span class="a">${esc(s.a)}${tagHTML(s.kind)}${vidTag(s.id)}</span><span class="s">${esc(s.t)}${s.l ? ` <i>${esc(s.l)}</i>` : ""}</span></span>${s.x ? (s.yr ? `<span class="n"><small>${s.yr}</small></span>` : "") : `<span class="n">${fmt(s.n)}×<small>${yrs}</small></span>`}`;   // Not played on rage / Full broadcasts: no play count
+      el.innerHTML = `${thumbHTML(s.id, s.a)}<span class="t"><span class="a">${esc(s.a)}${tagHTML(s.kind)}${vidTag(s.id)}</span><span class="s">${esc(s.t)}${s.note ? ` <small class="note">${esc(s.note)}</small>` : ""}${s.l ? ` <i>${esc(s.l)}</i>` : ""}</span></span>${s.x ? (s.yr ? `<span class="n"><small>${s.yr}</small></span>` : "") : `<span class="n">${fmt(s.n)}×<small>${yrs}</small></span>`}`;   // Not played on rage / Full broadcasts: no play count
       listEl.appendChild(el); pool.set(k, el);
     }
   }
@@ -1360,7 +1372,7 @@ ol.steps a { color: var(--accent) }
 
   // a broadcast's running order as display items (aired: song indexes; upcoming: rows with their own text)
   function itemsOf(b, upcoming) {
-    const item = c => { const s = S[c]; return { i: c, sid: s.id, a: s.a, t: s.t, l: s.l, n: s.n, kind: s.kind }; };
+    const item = c => { const s = S[c]; return { i: c, sid: s.id, a: s.a, t: s.t, note: s.note || "", l: s.l, n: s.n, kind: s.kind }; };
     const withIncluded = (i, rank, chart) => [{ ...item(canon(i)), rank, chart: !!(rank && chart), lt: rank && chart ? "top50" : "" }, ...(includesOf.get(i) || []).map(item)];
     if (!upcoming) {
       const list = b.tr.flatMap((i, p) => withIncluded(i, b.rk && b.rk.get(p), b.rg && b.rg.has(p)));
@@ -1410,7 +1422,7 @@ ol.steps a { color: var(--accent) }
       : !up && !isGuest && !arV ? `<p class="ginote">This episode hasn't been archived. If you have the full broadcast of this episode, <button class="alink" type="button" data-gi-send="${linkOf(b, false)}" data-gi-arch="1">let us know</button>.</p>` : "";
     const watch = `<div class="bwatch"><button class="btn primary" data-watch="${key}"${nv ? "" : " disabled"}>▶ Watch this broadcast</button><button class="btn" data-copy="${linkOf(b, up)}">Copy link</button><span>${nv ? `${nv} of ${items.length} have music videos` : "No music videos added for these songs yet"}</span></div>`;
     const lis = items.map(it => {
-      const inner = `${thumbHTML(it.sid, it.a)}<span class="t"><span class="a">${it.rank ? `<span class="rank">${it.rank}.</span>` : ""}${esc(it.a)}${tagHTML(it.kind)}${it.i == null ? "" : vidTag(it.sid)}${isDebut(it) ? '<span class="tag debut">debut</span>' : ""}</span><span class="s">${esc(it.t)}${it.l ? ` <i>${esc(it.l)}</i>` : ""}</span></span><span class="n">${it.i == null ? "" : fmt(it.n) + "×"}</span>`;
+      const inner = `${thumbHTML(it.sid, it.a)}<span class="t"><span class="a">${it.rank ? `<span class="rank">${it.rank}.</span>` : ""}${esc(it.a)}${tagHTML(it.kind)}${it.i == null ? "" : vidTag(it.sid)}${isDebut(it) ? '<span class="tag debut">debut</span>' : ""}</span><span class="s">${esc(it.t)}${it.note ? ` <small class="note">${esc(it.note)}</small>` : ""}${it.l ? ` <i>${esc(it.l)}</i>` : ""}</span></span><span class="n">${it.i == null ? "" : fmt(it.n) + "×"}</span>`;
       const cls = "tr" + (it.kind === "clip" ? " noart" : "");
       return it.i == null ? `<li><div class="${cls}">${inner}</div></li>` : `<li><button class="${cls}" data-s="${it.i}">${inner}</button></li>`;
     }).join("");
@@ -2460,6 +2472,7 @@ ol.steps a { color: var(--accent) }
         loadBroadcasts().then(() => { const b = B.filter(x => x.date === +m[1])[+m[2] - 1]; if (b && $("x-origb").dataset.link === xb) $("x-origb").textContent = b.title + (b.sp ? ` · ${b.sp}` : ""); }).catch(() => {}); } }   // full broadcasts: no label, year or genres (owner, 17 Dec 2026)   // Not played on rage / Full broadcasts: no plays, dates or rage-only tools
     const s = S[i];
     $("d-title").textContent = s.t;
+    $("d-note").hidden = !s.note; $("d-note").textContent = s.note ? `Additional info: ${s.note}` : "";
     $("d-artist").textContent = s.a;
     $("d-artist").setAttribute("aria-label", `${s.a}: show everything by this artist`);
     $("d-label").textContent = s.l ? ` · ${s.l}` : "";
@@ -2470,7 +2483,7 @@ ol.steps a { color: var(--accent) }
     $("d-n").textContent = fmt(s.n);
     $("d-first").textContent = fmtDate(s.first);
     $("d-last").textContent = fmtDate(s.last);
-    $("d-line").textContent = `${s.a} - ${s.t}${s.l ? ` (${s.l})` : ""} (${fmt(s.n)} ${s.n === 1 ? "Time" : "Times"})`;
+    $("d-line").textContent = `${s.a} - ${s.t}${s.note ? ` (${s.note})` : ""}${s.l ? ` (${s.l})` : ""} (${fmt(s.n)} ${s.n === 1 ? "Time" : "Times"})`;
     const counts = new Array(Y1 - Y0 + 1).fill(0);
     s.y.split(",").filter(Boolean).forEach(p => { const [k, c] = p.split(":"); counts[+k] = +c; });
     yearlyChart($("d-chart"), counts, 500, 120, 4);
@@ -2518,11 +2531,11 @@ ol.steps a { color: var(--accent) }
       else if (songPlayer) songPlayer.pause();
     }
     if (admin) {
-      $("f-artist").value = s.a; $("f-title").value = s.t; $("f-label").value = s.l; $("f-type").value = s.kind;
+      $("f-artist").value = s.a; $("f-title").value = s.t; $("f-note").value = s.note || ""; $("f-label").value = s.l; $("f-type").value = s.kind;
       $("f-year").value = s.yr || "";
       $("f-genres").querySelectorAll("input").forEach(c => { c.checked = (s.g || []).some(g => g.toLowerCase() === c.value.toLowerCase()); });
       $("f-genres").hidden = $("f-year").closest("label").hidden = s.kind === "clip";
-      const changed = s.a !== s.a0 || s.t !== s.t0 || s.l !== s.l0 || s.kind !== (s.misc0 ? "clip" : "song");
+      const changed = s.a !== s.a0 || s.t !== s.tn0 || (s.note || "") !== (s.note0 || "") || s.l !== s.l0 || s.kind !== (s.misc0 ? "clip" : "song");
       $("i-orig").textContent = changed ? `Original listing: ${s.a0} – ${s.t0}${s.l0 ? ` (${s.l0})` : " (no label)"}, ${s.misc0 ? "interview or clip" : "song"}` : "Change how this entry shows everywhere on the site.";
       $("i-reset").disabled = !changed;
       $("f-link").value = m.yt ? "https://www.youtube.com/watch?v=" + m.yt : (m.video || "");
@@ -3177,7 +3190,9 @@ ol.steps a { color: var(--accent) }
     if (!a || !t) { status("The artist and song title can't be empty.", "err"); return; }
     const e = {};
     if (a !== s.a0) e.a = a;
-    if (t !== s.t0) e.t = t;
+    if (t !== s.tn0) e.t = t;
+    const nv = $("f-note").value.trim().replace(/\s+/g, " ");
+    if (nv !== (s.note0 || "")) e.n = nv;
     const lab = $("f-label").value.trim().replace(/\s+/g, " ");
     if (lab !== s.l0) e.l = lab;
     if (k !== (s.misc0 ? "clip" : "song")) e.type = k;
