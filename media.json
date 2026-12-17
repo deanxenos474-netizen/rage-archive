@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-17T12:37:15.817Z",
+ "saved": "2026-12-17T15:03:33.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6813,6 +6813,13 @@
    "logoAt": 8,
    "start": 7.4,
    "verified": true
+  },
+  "xmxrovvlvqls": {
+   "artist": "Charts",
+   "title": "Thu 17 Dec 2026",
+   "video": "https://archive.org/download/rage-charts-2026-12-17/Rage%20Charts%20-%202026-12-17.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true
   }
  },
  "merges": {
@@ -11127,6 +11134,10 @@
    "g": [
     "Rock"
    ]
+  },
+  "xmxrovvlvqls": {
+   "a": "Charts",
+   "t": "Thu 17 Dec 2026"
   }
  },
  "includes": {
@@ -11881,7 +11892,9 @@
   "b-20261214-1": "Rage AUS Archive",
   "b-20261214-2": "Rage AUS Archive",
   "b-20261215-1": "Rage AUS Archive",
-  "b-20261216-1": "Rage AUS Archive"
+  "b-20261216-1": "Rage AUS Archive",
+  "b-20261217-1": "Rage AUS Archive",
+  "b-20261127-2": "Rage AUS Archive"
  },
  "guestIntros": {
   "b-20261114-3": "have",
@@ -15998,6 +16011,12 @@
    "date": "2026-11-10",
    "t": "Ausmusic Month Special",
    "b": "b-20261110-1"
+  },
+  "xmxrovvlvqls": {
+   "kind": "ep",
+   "date": "2026-12-17",
+   "t": "Charts",
+   "b": "b-20261217-1"
   }
  }
 }

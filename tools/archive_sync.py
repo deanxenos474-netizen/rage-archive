@@ -1,0 +1,204 @@
+"""Add the owner's new archive.org recordings (account "Rage AUS Archive") to the site as full broadcasts.
+
+Runs in the twice-daily update job after update.py, so the newest ABC playlists are already in broadcasts.json.
+For each new upload it:
+  - reads the setlist in the item description and finds the ABC playlist it belongs to (the archive date or the night before),
+  - adds a "Full broadcasts" entry (media.json extras/media/edits) dated and named like that playlist, with the owner's cover,
+  - links it to that broadcast and marks the broadcast as archived by Rage AUS Archive.
+Plain "Rage (date)" uploads are blocks: named "Rage <Day> Block" ("Saturday Morning Block" for the Saturday morning show).
+Blocks with no ABC playlist are dated to the night before (they air after midnight) and left unlinked.
+Uploads whose playlist isn't out yet are left for the next run.
+Owner's rules, 17-18 Dec 2026.  Run by hand:  python tools/archive_sync.py [--dry]
+"""
+import datetime as dt, hashlib, json, random, re, string, sys, time, urllib.parse, urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+MEDIA, BROADCASTS = ROOT / "media.json", ROOT / "broadcasts.json"
+# the account's uploader id, hashed so it isn't published here
+OWNER = "21d7f04bb6731ab14ab05ead5900fe4779ba8da15291a64aa4f1c0066ac965d9"
+BY = "Rage AUS Archive"
+COVER = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10"
+LOOKBACK_DAYS = 30
+UA = {"User-Agent": "rage-archive-site/1.0"}
+STOP = {"rage", "the", "of", "a", "and", "special", "guest", "programmer", "programs", "new"}
+
+
+def get(url, tries=3):
+    for n in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                return json.load(r)
+        except Exception as e:
+            if n == tries - 1:
+                raise
+            time.sleep(5)
+
+
+def norm(s):
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+def words(s):
+    return {w for w in re.findall(r"[a-z0-9']+", s.lower()) if w not in STOP}
+
+
+def clean_name(title):
+    """'Rage - Guest Programmer: Daine (2026-11-22)' -> 'Guest Programmer: Daine'; 'Rage (2026-12-17) [#1]' -> ''"""
+    t = re.sub(r"\(\d{4}-\d{2}-\d{2}\)|\[#\d+\]", "", title)
+    t = re.sub(r"^\s*rage\b\s*[-:]?\s*", "", t, flags=re.I)
+    return t.strip(" -:")
+
+
+def setlist(desc):
+    desc = desc or ""
+    if "Setlist:" not in desc:
+        return []
+    body = desc.split("Setlist:", 1)[1]
+    rows = [re.sub(r"<[^>]+>", "", x) for x in re.split(r"</div>|<br\s*/?>", body)]
+    out = []
+    for r in rows:
+        r = r.replace("&amp;", "&").replace("�", "").strip()
+        if " - " in r:
+            t = r.split(" - ", 1)[1]
+            t = re.sub(r"\s*\([^()]*\)\s*$", "", t)  # label
+            out.append(norm(t))
+    return [t for t in out if t]
+
+
+def day_title(d):
+    return f"{d:%a} {d.day} {d:%b %Y}"
+
+
+def main(dry=False):
+    media = json.loads(MEDIA.read_text(encoding="utf-8"))
+    bc = json.loads(BROADCASTS.read_text(encoding="utf-8"))
+    s = json.loads((ROOT / "songs.json").read_text(encoding="utf-8"))
+    titles = [r[1] for r in s["songs"]]
+    lists = bc["lists"]
+    latest = max(r[0] for r in lists)
+    known = set(re.findall(r"archive\.org/download/([^/\"]+)/", MEDIA.read_text(encoding="utf-8")))
+
+    since = (dt.date.today() - dt.timedelta(days=LOOKBACK_DAYS)).isoformat()
+    q = f"identifier:rage* AND mediatype:movies AND addeddate:[{since} TO 9999-12-31]"
+    res = get("https://archive.org/advancedsearch.php?" + urllib.parse.urlencode(
+        {"q": q, "fl[]": ["identifier", "addeddate"], "rows": 500, "output": "json", "sort[]": "addeddate asc"}, doseq=True))
+    added = 0
+    for doc in res["response"]["docs"]:
+        ident = doc["identifier"]
+        if ident in known:
+            continue
+        meta = get(f"https://archive.org/metadata/{urllib.parse.quote(ident)}")
+        m = meta.get("metadata", {})
+        if hashlib.sha256(str(m.get("uploader", "")).strip().lower().encode()).hexdigest() != OWNER:
+            continue
+        vids = [f for f in meta.get("files", []) if f["name"].lower().endswith(".mp4")]
+        vids.sort(key=lambda f: (f.get("source") != "original", f["name"].endswith(".ia.mp4")))
+        if not vids:
+            print(f"{ident}: no mp4 yet, next run")
+            continue
+        title = m.get("title", "")
+        dm = re.search(r"\d{4}-\d{2}-\d{2}", m.get("date", "") + " " + title)
+        if not dm:
+            print(f"{ident}: no date, skipped")
+            continue
+        d = dt.date.fromisoformat(dm.group())
+        name = clean_name(title)
+        plain = name == ""
+        desc = m.get("description", "")
+        desc = " ".join(desc) if isinstance(desc, list) else desc
+        chan = re.search(r"on (ABC [A-Za-z]+)", desc or "")
+        chan = chan.group(1) if chan else ""
+        sl = setlist(desc)
+
+        num = re.search(r"\[#(\d+)\]", title)
+        morning = plain and num and num.group(1) == "2" and d.weekday() == 5   # Saturday's 2nd upload = Saturday morning show
+
+        def score(r):
+            have = {norm(titles[j]) for j in r[3]}
+            return sum(t in have for t in sl)
+
+        def lists_on(day):
+            k = int(f"{day:%Y%m%d}")
+            return [(i, r) for i, r in enumerate(lists) if r[0] == k]
+
+        best = None   # (hits, i, date)
+        if sl and plain:
+            # blocks air after midnight on ABC TV: the night before, or the same day's night when the night before has none
+            # (never a Friday list for a Thursday block: ABC leaves Thursday blocks off)
+            days = [d] if morning else [d - dt.timedelta(days=1)] + ([d] if d.weekday() <= 3 else [])
+            for day in days:
+                c = [(score(r), i, day) for i, r in lists_on(day)
+                     if "ABC TV" in r[1] and (("morning" in r[1].lower()) == bool(morning))]
+                c = [x for x in c if x[0] >= max(3, len(sl) // 2)]
+                if c:
+                    best = max(c)
+                    break
+        elif sl:
+            c = []
+            for day in (d, d - dt.timedelta(days=1)):
+                for i, r in lists_on(day):
+                    h = score(r)
+                    c.append(((h, h / max(1, len(r[3])), bool(chan) and chan in r[1], day == d), i, day))
+            c = [x for x in c if x[0][0] >= max(3, len(sl) // 4)]
+            if c:
+                sc, i, day = max(c)
+                best = (sc[0], i, day)
+
+        if best:
+            hits, i, rd = best
+            r = lists[i]
+            ordn = sum(1 for x in lists[:i] if x[0] == r[0]) + 1
+            b = f"b-{r[0]}-{ordn}"
+            if plain:
+                t = f"Rage {rd:%A}{' Morning' if morning else ''} Block"
+            elif hits >= 0.6 * len(r[3]):
+                t = str(r[4] or "") or name          # the recording is the whole list: ABC's full title
+            else:
+                parts = [p.strip() for p in str(r[4] or "").split(", ") if p.strip()]
+                pick = max(parts, key=lambda p: len(words(p) & words(name)), default="")
+                t = pick if pick and words(pick) & words(name) else name
+        else:
+            waiting = latest < int(f"{d:%Y%m%d}") if plain else latest <= int(f"{d:%Y%m%d}")
+            if waiting:
+                print(f"{ident}: no ABC playlist yet, next run")
+                continue
+            b = None
+            rd = d if (morning or not plain) else d - dt.timedelta(days=1)
+            t = f"Rage {rd:%A}{' Morning' if morning else ''} Block" if plain else name
+            print(f"{ident}: no matching playlist, added unlinked")
+        if "partial" in title.lower() and "PARTIAL" not in t:
+            t += " [PARTIAL]"
+
+        f = vids[0]["name"]
+        url = f"https://archive.org/download/{ident}/{urllib.parse.quote(f)}"
+        xid = "x" + base36(int(time.time() * 1000)) + "".join(random.choices(string.ascii_lowercase + string.digits, k=3))
+        e = {"kind": "ep", "date": rd.isoformat(), "t": t}
+        if b:
+            e["b"] = b
+        media["extras"][xid] = e
+        media["media"][xid] = {"artist": t, "title": day_title(rd), "video": url, "cover": COVER, "burned": True}
+        media["edits"][xid] = {"a": t, "t": day_title(rd)}
+        if b and b not in media["archived"]:
+            media["archived"][b] = BY
+        known.add(ident)
+        added += 1
+        print(f"{ident}: added '{t}' {rd} {b or ''}")
+        time.sleep(1)
+
+    if added and not dry:
+        media["saved"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.") + "000Z"
+        MEDIA.write_text(json.dumps(media, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{added} new recording(s){' (dry run, nothing saved)' if dry else ''}")
+
+
+def base36(n):
+    s = ""
+    while n:
+        n, r = divmod(n, 36)
+        s = "0123456789abcdefghijklmnopqrstuvwxyz"[r] + s
+    return s or "0"
+
+
+if __name__ == "__main__":
+    main(dry="--dry" in sys.argv)
