@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-17T10:54:53.514Z",
+ "saved": "2026-12-17T11:01:56.509Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6753,6 +6753,15 @@
    "aspect": "4:3-in-16:9",
    "logoAt": 10,
    "verified": true
+  },
+  "842189e074b4": {
+   "artist": "The Avalanches",
+   "title": "Frankie Sinatra",
+   "yt": "SjfspM5sDIA",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/11/95/31/119531ec-3e6f-2be3-e163-eda3e457734c/16UMGIM31859.rgb.jpg/3000x3000bb-100.jpg",
+   "aspect": "2.76:1",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -11025,6 +11034,12 @@
    "g": [
     "Pop"
    ]
+  },
+  "842189e074b4": {
+   "yr": 2016,
+   "g": [
+    "Hip-Hop"
+   ]
   }
  },
  "includes": {
@@ -12185,7 +12200,8 @@
     "The Best Of 2010",
     "The Best Of 2019",
     "2010s R&B Tracks",
-    "2010s Classical & Jazz Tracks"
+    "2010s Classical & Jazz Tracks",
+    "The Best Of 2016"
    ],
    "ord": 7,
    "thumb": "https://raw.githubusercontent.com/deanxenos474-netizen/rage-archive/refs/heads/main/clips/2010s%20Logo.png",
@@ -15232,6 +15248,11 @@
    "cmxe82ofe17r/The Best Of 2026",
    "cmxe82ofe17r/Local Artists",
    "cmxe82ofe17r/Latest Pop Tracks"
+  ],
+  "842189e074b4": [
+   "cmxe834sj3zc/2010s Local Artists",
+   "cmxe834sj3zc/2010s Hip-Hop Tracks",
+   "cmxe834sj3zc/The Best Of 2016"
   ]
  },
  "chanIntros": {},
