@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-17T10:17:58.028Z",
+ "saved": "2026-12-17T10:22:16.389Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6718,10 +6718,12 @@
   },
   "1ce7d854c7cc": {
    "artist": "The Living End",
-   "title": "Don't Lose It (short version)",
+   "title": "Don't Lose It",
+   "yt": "hBDpj0i8nAk",
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/35/b8/5a/35b85a59-cf8a-d42b-bec9-bde1130fdad9/4050538426687.jpg/3600x3600bb-100.jpg",
    "aspect": "2.20:1",
    "logoAt": 41,
+   "burned": true,
    "verified": true
   },
   "59cb20dd4af4": {
