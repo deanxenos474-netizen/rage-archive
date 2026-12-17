@@ -160,13 +160,7 @@ details.bc > summary:hover { background: var(--raise) }
 .chsegadd input { width: 140px; padding: 3px 6px; font-size: 12px }
 .chsegadd .btn { padding: 3px 8px; font-size: 12px }
 #ch-admin { padding: 0 18px 18px }
-#x-admin { border-top: 2px solid var(--line); margin-top: 18px; padding-top: 4px }   /* "Not played on rage" songs and full broadcasts (admin) */
-.xform .line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0 }
-.xform .line input[type=text], .xform .line input[type=url] { flex: 1 1 220px; min-width: 0 }
-.xform .xnum { width: 110px }
-.xrow { border-top: 1px solid var(--line); padding: 8px 0 }
-.xrow .xhead { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline }
-.xrow .xhead small { color: var(--muted) }
+#dlg.xentry :is(.facts, .d-chart, div:has(> #d-dates), .line:has(#d-line), #d-help, #d-intro, #d-merge, #d-inc) { display: none !important }
 .ginote { margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--warn); font-size: 13px }   /* guest intros missing: viewers asked to send them */
 .ginote .alink { text-decoration: underline; color: var(--accent) }
 details.bc[open] > summary { background: var(--raise) }
@@ -437,6 +431,10 @@ ol.steps a { color: var(--accent) }
           <button class="chip" id="t-media" aria-pressed="false">With video</button>
           <button class="chip" id="t-need" aria-pressed="false">Needs a video</button>
           <button class="chip" id="t-unconf" aria-pressed="false" hidden>Unconfirmed video</button>   <!-- hidden for good (owner, 12 Dec 2026) -->
+          <!-- admin only (owner, 17 Dec 2026): songs rage never played, and full broadcasts, kept ready for the channels; never in All -->
+          <button class="chip" id="t-xsong" aria-pressed="false" hidden>Not played on rage</button>
+          <button class="chip" id="t-xep" aria-pressed="false" hidden>Full broadcasts</button>
+          <button class="chip" id="x-add" type="button" hidden>+ Add</button>
         </div>
       </div>
       <nav class="letters" id="letters" aria-label="Jump to letter"></nav>
@@ -604,6 +602,7 @@ ol.steps a { color: var(--accent) }
       <h3>Channels</h3>
       <p class="hint">Tick the channels and segments this plays on. Set up channels and their segments in the Channels page (top of the site).</p>
       <div id="c-list"></div>
+      <div class="actions" id="x-delrow" hidden><button class="btn danger" type="button" id="x-del">Remove this entry</button></div>   <!-- Not played on rage / Full broadcasts entries only -->
     </section>
     <section class="edit" id="d-intro" hidden aria-label="Intro before this song">
       <h3>Intro before this song</h3>
@@ -717,21 +716,6 @@ ol.steps a { color: var(--accent) }
       <p class="hint">Only you see this. Drag the cards to change their order. Click a channel to add its segments, thumbnail and description, then pick channels for each song in its song window. Nothing is shown to visitors yet.</p>
       <div id="ch-list"></div>
       <div class="line" id="ch-addline"><input type="text" id="ch-new" placeholder="New channel name" aria-label="New channel name" autocomplete="off"><button class="btn" type="button" id="ch-add">Add channel</button></div>
-      <!-- songs rage never played, and full broadcasts, for the channels (owner, 17 Dec 2026). Admin only -->
-      <div id="x-admin">
-        <h3>Not played on rage</h3>
-        <p class="hint">Only you see this. Songs that never aired on rage but deserve a spot on a channel, and full broadcasts for the Full Rage Episodes channel. Add one, then tick its channels and segments below.</p>
-        <div class="xform">
-          <div class="line"><label><input type="radio" name="x-kind" value="song" checked> Song</label><label><input type="radio" name="x-kind" value="ep"> Full broadcast</label></div>
-          <div class="line" data-xsong><input type="text" id="x-a" placeholder="Artist" aria-label="Artist" autocomplete="off"><input type="text" id="x-y" placeholder="Year" aria-label="Year" inputmode="numeric" autocomplete="off" class="xnum"></div>
-          <div class="line" data-xep hidden><input type="date" id="x-date" aria-label="Broadcast date"></div>
-          <div class="line"><input type="text" id="x-t" placeholder="Title" aria-label="Title" autocomplete="off"></div>
-          <div class="line"><input type="url" id="x-link" placeholder="YouTube or Vimeo link (or a direct .mp4 link)" aria-label="Video link" autocomplete="off"></div>
-          <div class="line"><input type="number" id="x-start" min="0" step="0.01" placeholder="Start (s)" aria-label="Start time in seconds" class="xnum"><input type="number" id="x-end" min="0" step="0.01" placeholder="Stop (s)" aria-label="Stop time in seconds" class="xnum"><input type="url" id="x-cover" placeholder="Cover image link (optional)" aria-label="Cover image link" autocomplete="off"></div>
-          <div class="actions"><button class="btn primary" type="button" id="x-save">Add</button><button class="btn" type="button" id="x-clear" hidden>Cancel editing</button><span class="hint" id="x-msg"></span></div>
-        </div>
-        <div id="x-list"></div>
-      </div>
     </section>
   </div>
 </dialog>
@@ -986,7 +970,51 @@ ol.steps a { color: var(--accent) }
     }
   }
 
+  /* Not played on rage / Full broadcasts (owner, 17 Dec 2026; admin only, nothing shown to visitors).
+     media.json "extras" = { "x…": { kind: "song", a, t, y } | { kind: "ep", date: "YYYY-MM-DD", t } }. Each one is an entry
+     at the end of S (s.x = "xsong" / "xep"), opened in the normal song window for its video, cover and channels
+     (media / chanSongs / chanIntros under its "x…" id, like any song). Listed only under its own chip. */
+  function syncExtras() {
+    while (S.length && S[S.length - 1].x) idIndex.delete(S.pop().id);
+    if (!admin) return;
+    for (const [id, x] of Object.entries(effective("extras"))) {
+      const ep = x.kind === "ep", d = ep && x.date ? +x.date.replace(/-/g, "") : 0;
+      const a = ep ? "Full broadcast" : x.a || "?", t = ep ? `${d ? `${dow(d)} ${fmtDate(d)}` : "No date"}${x.t ? ` · ${x.t}` : ""}` : x.t || "?";
+      idIndex.set(id, S.length);
+      S.push({ a, t, l: "", a0: a, t0: t, l0: "", misc0: 0, n0: 0, first0: d, last0: d, y0: "", n: 0, first: d, last: d, y: "", misc: 0, kind: "song", id, x: ep ? "xep" : "xsong", hidden: false,
+        ak: sortKey(a), tk: sortKey(t), hay: fold(`${a} ${t}`), ...(x.y ? { yr: +x.y } : {}) });
+    }
+  }
+  $("x-add").onclick = () => {
+    const ep = type === "xep", id = "x" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    let e;
+    if (ep) {
+      const date = (prompt("Date of the broadcast (YYYY-MM-DD):") || "").trim(); if (!date) return;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { alert("Type the date like 2025-07-19."); return; }
+      const t = (prompt("Title (e.g. Marlon Williams guest program), or leave blank:") || "").trim();
+      e = { kind: "ep", date, ...(t ? { t } : {}) };
+    } else {
+      const a = (prompt("Artist:") || "").trim(); if (!a) return;
+      const t = (prompt("Song title:") || "").trim(); if (!t) return;
+      e = { kind: "song", a, t };
+    }
+    setDraft("extras", id, e);
+    // a new full broadcast goes straight on the Full Rage Episodes channel, if there is one (untick it in its window to take it off)
+    const fre = ep && chList().find(c => /full rage episodes/i.test(c.name));
+    if (fre) setDraft("chanSongs", id, [`${fre.id}/`]);
+    refreshAll();
+    if (idIndex.has(id)) openDetail(idIndex.get(id));
+  };
+
+  $("x-del").onclick = () => {
+    const s = S[cur]; if (!s || !s.x) return;
+    if (!confirm(`Remove "${s.a} – ${s.t}"? Its video, cover and channel ticks go too.`)) return;
+    for (const k of ["extras", "media", "chanSongs", "chanIntros", "edits"]) if (effective(k)[s.id]) setDraft(k, s.id, null);
+    $("dlg").close(); refreshAll();
+  };
+
   function applyMerges() {
+    syncExtras();
     applyEdits();
     // reset every song to its own numbers, then fold each duplicate into its original
     for (const s of S) { s.n = s.n0; s.first = s.first0; s.last = s.last0; s.y = s.y0; s.hidden = false; }
@@ -1183,6 +1211,7 @@ ol.steps a { color: var(--accent) }
     for (let i = 0; i < S.length; i++) {
       const s = S[i];
       if (s.hidden) continue;
+      if (s.x ? type !== s.x : type === "xsong" || type === "xep") continue;   // Not played on rage / Full broadcasts: their own lists only
       if (type === "songs" && s.misc) continue;
       if (type === "misc" && !s.misc) continue;
       const vid = media.get(s.id) && (media.get(s.id).yt || media.get(s.id).video);
@@ -1228,7 +1257,7 @@ ol.steps a { color: var(--accent) }
       el.className = "item" + (s.kind === "clip" ? " noart" : ""); el.setAttribute("role", "listitem"); el.style.top = (k * ROW) + "px"; el.dataset.i = view[k];
       const y1 = Math.floor(s.first / 1e4), y2 = Math.floor(s.last / 1e4);
       const yrs = y1 === y2 ? String(y1) : `${y1}–${String(y2).slice(2)}`;
-      el.innerHTML = `${thumbHTML(s.id, s.a)}<span class="t"><span class="a">${esc(s.a)}${tagHTML(s.kind)}${vidTag(s.id)}</span><span class="s">${esc(s.t)}${s.l ? ` <i>${esc(s.l)}</i>` : ""}</span></span><span class="n">${fmt(s.n)}×<small>${yrs}</small></span>`;
+      el.innerHTML = `${thumbHTML(s.id, s.a)}<span class="t"><span class="a">${esc(s.a)}${tagHTML(s.kind)}${vidTag(s.id)}</span><span class="s">${esc(s.t)}${s.l ? ` <i>${esc(s.l)}</i>` : ""}</span></span>${s.x ? (s.yr ? `<span class="n"><small>${s.yr}</small></span>` : "") : `<span class="n">${fmt(s.n)}×<small>${yrs}</small></span>`}`;   // Not played on rage / Full broadcasts: no play count
       listEl.appendChild(el); pool.set(k, el);
     }
   }
@@ -2415,6 +2444,7 @@ ol.steps a { color: var(--accent) }
   function openDetail(i) {
     i = canon(i);
     cur = i;
+    $("dlg").classList.toggle("xentry", !!S[i].x);   // Not played on rage / Full broadcasts: no plays, dates or rage-only tools
     const s = S[i];
     $("d-title").textContent = s.t;
     $("d-artist").textContent = s.a;
@@ -3305,7 +3335,6 @@ ol.steps a { color: var(--accent) }
     const songs = id => `${counts[id] || 0} song${counts[id] === 1 ? "" : "s"}`;
     const c = chOpen && chs.find(x => x.id === chOpen);
     $("ch-addline").hidden = !!c;
-    $("x-admin").hidden = !!c; renderXList();   // Not played on rage: under the grid of channels, not inside one
     if (c) {   // one channel: its card, then thumbnail, description and segments
       $("ch-list").innerHTML = `<div class="chrow chopen" data-chid="${esc(c.id)}">
         <button class="alink" type="button" data-chback>← All channels</button>
@@ -3439,7 +3468,7 @@ ol.steps a { color: var(--accent) }
   function segSongsHTML(id, g) {
     const key = `${id}/${g}`, sids = segOrder(id, g);
     return `<details class="segsongs"><summary>${sids.length} song${sids.length === 1 ? "" : "s"}</summary>${sids.map(sid => { const t = S[canon(idIndex.get(sid))];
-      return `<div class="segsong" data-ssid="${esc(sid)}"><span class="smove"><button class="btn" type="button" data-smove="-1" aria-label="Move up">▲</button><button class="btn" type="button" data-smove="1" aria-label="Move down">▼</button></span>${t ? `${esc(t.a)} – ${esc(t.t)}` : esc(xName(sid) || sid)} ${introUI(sid, key)}</div>`; }).join("") || '<p class="hint">No songs yet.</p>'}</details>`;
+      return `<div class="segsong" data-ssid="${esc(sid)}"><span class="smove"><button class="btn" type="button" data-smove="-1" aria-label="Move up">▲</button><button class="btn" type="button" data-smove="1" aria-label="Move down">▼</button></span>${t ? `${esc(t.a)} – ${esc(t.t)}` : esc(sid)} ${introUI(sid, key)}</div>`; }).join("") || '<p class="hint">No songs yet.</p>'}</details>`;
   }
   function introEvt(e) {
     const w = e.target.closest(".chintro"); if (!w) return false;
@@ -3463,9 +3492,9 @@ ol.steps a { color: var(--accent) }
     }).join("") : '<p class="hint">No channels yet. Add them in the Channels page.</p>';
   }
   function renderChanUI() {
-    renderXList();
     if (!admin || cur < 0) return;
     $("c-list").innerHTML = chanPickHTML(S[cur].id);
+    $("x-delrow").hidden = !S[cur].x;
   }
   // add a segment to a channel straight from a song's ticks; the song is ticked into it
   function songSegAdd(sid, id, box) {
@@ -3492,80 +3521,14 @@ ol.steps a { color: var(--accent) }
     renderChanUI(); renderChAdmin();
     return true;
   }
-  // song window (c-list: the open song) and the Not played on rage list (x-list: each row's own id)
-  const pickSid = el => el.closest("#c-list") ? (S[cur] || {}).id : (el.closest(".xrow") || {}).dataset?.xid;
-  for (const el of ["c-list", "x-list"]) {
+  // song window: the open song's ticks
+  const pickSid = () => (S[cur] || {}).id;
+  for (const el of ["c-list"]) {
     $(el).addEventListener("click", e => { const b = e.target.closest("[data-csegadd]"); if (b) songSegAdd(pickSid(b), b.dataset.csegadd, b.closest(".chpick")); });
     $(el).addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("[data-csegnew]")) { e.preventDefault(); songSegAdd(pickSid(e.target), e.target.dataset.csegnew, e.target.closest(".chpick")); } });
     $(el).addEventListener("change", e => { const sid = pickSid(e.target); if (sid) chanTick(sid, e.target); });
   }
 
-  /* ---------- Not played on rage (owner, 17 Dec 2026; admin only, nothing shown to visitors) ----------
-     Songs rage never aired, and full broadcasts, kept ready for the channels.
-     media.json "extras" = { "x…": { kind: "song", a, t, y, yt|video, start, end, cover } | { kind: "ep", date: "YYYY-MM-DD", t, yt|video, start, end, cover } }
-     Their channel ticks live in "chanSongs" and "chanIntros" under the same "x…" id, like a site song's. */
-  const xName = (sid, x = effective("extras")[sid]) => !x ? null : x.kind === "ep"
-    ? `Full broadcast · ${x.date ? `${dow(+x.date.replace(/-/g, ""))} ${fmtDate(+x.date.replace(/-/g, ""))}` : "no date"}${x.t ? ` · ${x.t}` : ""}`
-    : `${x.a || "?"} – ${x.t || "?"}${x.y ? ` (${x.y})` : ""}`;
-  let xEditing = null;   // the "x…" id being edited, or null for a new one
-  const xKind = () => document.querySelector('input[name="x-kind"]:checked').value;
-  function xShowKind() { const ep = xKind() === "ep"; document.querySelector("[data-xsong]").hidden = ep; document.querySelector("[data-xep]").hidden = !ep; $("x-t").placeholder = ep ? "Title (e.g. Marlon Williams guest program)" : "Title"; }
-  document.querySelectorAll('input[name="x-kind"]').forEach(r => r.addEventListener("change", xShowKind));
-  function xFill(x) {
-    document.querySelector(`input[name="x-kind"][value="${x && x.kind === "ep" ? "ep" : "song"}"]`).checked = true; xShowKind();
-    $("x-a").value = x && x.a || ""; $("x-y").value = x && x.y || ""; $("x-date").value = x && x.date || ""; $("x-t").value = x && x.t || "";
-    $("x-link").value = x ? (x.yt ? "https://www.youtube.com/watch?v=" + x.yt : x.video || "") : "";
-    $("x-start").value = x && x.start || ""; $("x-end").value = x && x.end || ""; $("x-cover").value = x && x.cover || "";
-    $("x-save").textContent = xEditing ? "Save changes" : "Add"; $("x-clear").hidden = !xEditing;
-  }
-  function renderXList() {
-    if (!admin) return;
-    const all = Object.entries(effective("extras"));
-    // full broadcasts by date, then songs by artist
-    all.sort(([, a], [, b]) => (a.kind === "ep") !== (b.kind === "ep") ? (a.kind === "ep" ? 1 : -1)
-      : a.kind === "ep" ? (a.date || "").localeCompare(b.date || "") : `${a.a} ${a.t}`.localeCompare(`${b.a} ${b.t}`));
-    const open = new Set([...$("x-list").querySelectorAll("details[open]")].map(d => d.closest(".xrow").dataset.xid));
-    $("x-list").innerHTML = all.length ? all.map(([id, x]) => { const n = (effective("chanSongs")[id] || []).length;
-      return `<div class="xrow" data-xid="${esc(id)}"><div class="xhead"><b>${esc(xName(id, x))}</b><small>${x.yt ? "YouTube" : x.video ? "video file" : "no video"}${x.start || x.end ? ` · ${x.start || 0}–${x.end || "end"} s` : ""}</small>
-        <button class="alink" type="button" data-xedit>edit</button><button class="alink" type="button" data-xdel>remove</button></div>
-        <details${open.has(id) ? " open" : ""}><summary class="hint">${n ? `On ${new Set((effective("chanSongs")[id] || []).map(k => k.split("/")[0])).size} channel(s)` : "No channels yet"}: tick channels</summary>${chanPickHTML(id)}</details></div>`; }).join("")
-      : '<p class="hint">Nothing added yet.</p>';
-  }
-  $("x-save").onclick = () => {
-    const kind = xKind(), t = $("x-t").value.trim(), raw = $("x-link").value.trim(), msg = m => { $("x-msg").textContent = m; };
-    const id = raw ? ytId(raw) : null, direct = raw && !id ? safeLink(raw) : null;
-    if (kind === "song" && (!$("x-a").value.trim() || !t)) return msg("Fill in the artist and title.");
-    if (kind === "ep" && !$("x-date").value) return msg("Pick the broadcast's date.");
-    if (!id && !direct) return msg("Paste a YouTube or Vimeo link, or a web link to a video file.");
-    const st = $("x-start").value === "" ? 0 : +$("x-start").value, en = $("x-end").value === "" ? 0 : +$("x-end").value;
-    if (!Number.isFinite(st) || !Number.isFinite(en) || st < 0 || en < 0 || (en && en <= st)) return msg("Check the start and stop times (stop has to be after start).");
-    const cov = $("x-cover").value.trim(), cover = cov ? safeLink(cov) : null;
-    if (cov && !cover) return msg("The cover link isn't a web link.");
-    const e = { kind };
-    if (kind === "song") { e.a = $("x-a").value.trim(); e.t = t; const y = $("x-y").value.trim(); if (y) e.y = y; }
-    else { e.date = $("x-date").value; if (t) e.t = t; }
-    if (id) e.yt = id; else e.video = direct;
-    if (st) e.start = st; if (en) e.end = en; if (cover) e.cover = cover;
-    const xid = xEditing || "x" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-    setDraft("extras", xid, e);
-    // a new full broadcast goes straight on the Full Rage Episodes channel, if there is one (untick it to take it off)
-    const fre = chList().find(c => /full rage episodes/i.test(c.name));
-    if (!xEditing && kind === "ep" && fre && !(effective("chanSongs")[xid] || []).length) setDraft("chanSongs", xid, [`${fre.id}/`]);
-    msg(`${xEditing ? "Saved" : "Added"}: ${xName(xid)}. Click Publish at the bottom to keep it.`);
-    xEditing = null; xFill(null); renderXList(); renderChAdmin();
-  };
-  $("x-clear").onclick = () => { xEditing = null; xFill(null); $("x-msg").textContent = ""; };
-  $("x-list").addEventListener("click", e => {
-    const row = e.target.closest(".xrow"); if (!row) return;
-    const xid = row.dataset.xid, x = effective("extras")[xid]; if (!x) return;
-    if (e.target.closest("[data-xedit]")) { xEditing = xid; xFill(x); $("x-msg").textContent = `Editing ${xName(xid)}`; $("x-admin").scrollIntoView({ block: "start" }); }
-    else if (e.target.closest("[data-xdel]")) {
-      if (!confirm(`Remove "${xName(xid)}"? Its channel ticks go too.`)) return;
-      setDraft("extras", xid, null); setDraft("chanSongs", xid, null); setDraft("chanIntros", xid, null);
-      if (xEditing === xid) { xEditing = null; xFill(null); }
-      renderXList(); renderChAdmin();
-    }
-  });
 
   // merging duplicates
   function renderMergeUI() {
@@ -3609,7 +3572,8 @@ ol.steps a { color: var(--accent) }
     bar.hidden = !admin;
     document.body.style.paddingBottom = admin ? "70px" : "";
     $("adm-open").textContent = admin ? "Admin: logged in" : "Admin login";
-    for (const id of ["d-info", "d-edit", "d-merge", "d-inc", "d-chan", "d-intro", "ch-admin"]) $(id).hidden = !admin;
+    for (const id of ["d-info", "d-edit", "d-merge", "d-inc", "d-chan", "d-intro", "ch-admin", "t-xsong", "t-xep"]) $(id).hidden = !admin;
+    if (!admin && (type === "xsong" || type === "xep")) { setType("all"); apply(); }
     renderChAdmin();
     if (!admin) return;
     const n = nDrafts();
@@ -3857,11 +3821,14 @@ ol.steps a { color: var(--accent) }
 
   /* ---------- filters ---------- */
   function setType(t) {
+    if ((t === "xsong" || t === "xep") && !admin) t = "all";
     type = t;
-    for (const [id, v] of [["t-all", "all"], ["t-songs", "songs"], ["t-misc", "misc"], ["t-media", "media"], ["t-need", "need"], ["t-unconf", "unconf"]]) $(id).setAttribute("aria-pressed", String(v === t));
+    $("x-add").hidden = !(admin && (t === "xsong" || t === "xep"));
+    $("x-add").textContent = t === "xep" ? "+ Add a full broadcast" : "+ Add a song";
+    for (const [id, v] of [["t-all", "all"], ["t-songs", "songs"], ["t-misc", "misc"], ["t-media", "media"], ["t-need", "need"], ["t-unconf", "unconf"], ["t-xsong", "xsong"], ["t-xep", "xep"]]) $(id).setAttribute("aria-pressed", String(v === t));
     showWanted();
   }
-  for (const [id, v] of [["t-all", "all"], ["t-songs", "songs"], ["t-misc", "misc"], ["t-media", "media"], ["t-need", "need"], ["t-unconf", "unconf"]]) $(id).onclick = () => { setType(v); apply(); setHash(v === "need" ? "wanted" : v === "unconf" ? "unconfirmed" : "songs"); };
+  for (const [id, v] of [["t-all", "all"], ["t-songs", "songs"], ["t-misc", "misc"], ["t-media", "media"], ["t-need", "need"], ["t-unconf", "unconf"], ["t-xsong", "xsong"], ["t-xep", "xep"]]) $(id).onclick = () => { setType(v); apply(); setHash(v === "need" ? "wanted" : v === "unconf" ? "unconfirmed" : "songs"); };
   $("sort").addEventListener("change", e => { sort = e.target.value; try { localStorage.setItem("rage-sort", sort); } catch {} apply(); window.scrollTo({ top: 0 }); });
   let deb; $("q").addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(apply, 140); });
   // browser autofill sometimes drops a saved value into the search right after loading; clear anything not typed by the visitor
