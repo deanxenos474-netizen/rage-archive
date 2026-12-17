@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-17T08:26:42.540Z",
+ "saved": "2026-12-17T08:27:15.161Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6003,6 +6003,7 @@
   "xmxrallw13h8": {
    "artist": "Rage Thursday Block",
    "title": "Fri 6 Nov 2026",
+   "video": "https://archive.org/download/rage-2026-11-06/Rage%20-%202026-11-06.mp4",
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true
   }
