@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-17T12:00:06.423Z",
+ "saved": "2026-12-17T12:05:16.585Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6803,6 +6803,16 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/55/41/57/5541578e-7cd1-8cae-8f1d-b00eeb5cf6d6/199806964736.jpg/3000x3000bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "06a68783ed8f": {
+   "artist": "Courbe",
+   "title": "Roses",
+   "yt": "0-k3xx5ISaE",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e0/b9/38/e0b938ec-8166-8f16-ea1c-cf652a733e0a/artwork.jpg/3000x3000bb-100.jpg",
+   "aspect": "2.39:1",
+   "logoAt": 8,
+   "start": 7.4,
+   "verified": true
   }
  },
  "merges": {
@@ -11111,6 +11121,12 @@
    "g": [
     "Metal"
    ]
+  },
+  "06a68783ed8f": {
+   "yr": 2026,
+   "g": [
+    "Rock"
+   ]
   }
  },
  "includes": {
@@ -15352,6 +15368,11 @@
    "cmxe82ofe17r/The Best Of 2026",
    "cmxe82ofe17r/Local Artists",
    "cmxe82ofe17r/Latest Metal Tracks"
+  ],
+  "06a68783ed8f": [
+   "cmxe82ofe17r/The Best Of 2026",
+   "cmxe82ofe17r/Local Artists",
+   "cmxe82ofe17r/Latest Rock Tracks"
   ]
  },
  "chanIntros": {},
