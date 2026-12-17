@@ -3112,7 +3112,7 @@ ol.steps a { color: var(--accent) }
   const status = (msg, kind) => { $("ed-status").textContent = msg; $("ed-status").className = "status" + (kind ? " " + kind : ""); };
   function updateVideoCount() {
     let total = 0, withVid = 0;
-    for (const s of S) { if (s.hidden) continue; total++; const m = media.get(s.id); if (m && (m.yt || m.video)) withVid++; }
+    for (const s of S) { if (s.hidden || s.x) continue; total++; const m = media.get(s.id); if (m && (m.yt || m.video)) withVid++; }
     if (S.length) $("s-songs").textContent = fmt(total);   // merged duplicates aren't counted twice
     $("s-vids").textContent = `${fmt(withVid)}/${fmt(total)}`;
     $("s-vids").parentElement.title = total ? `${(withVid / total * 100).toFixed(1)}% of entries have a music video` : "";
@@ -3705,7 +3705,7 @@ ol.steps a { color: var(--accent) }
     const on = type === "need";
     $("wanted").hidden = !on;
     if (!on) return;
-    let n = 0, total = 0; for (const s of S) { if (s.hidden) continue; total++; const m = media.get(s.id); if (!(m && (m.yt || m.video))) n++; }
+    let n = 0, total = 0; for (const s of S) { if (s.hidden || s.x) continue; total++; const m = media.get(s.id); if (!(m && (m.yt || m.video))) n++; }
     $("wanted-n").textContent = total ? `${fmt(n)} of ${fmt(total)} entries still need a video` : "";
     $("wanted-go").disabled = !formUrl();
     $("wanted-go").textContent = formUrl() ? "Tell us about your recording" : "Contact form coming soon";
