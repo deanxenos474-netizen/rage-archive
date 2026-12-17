@@ -160,6 +160,7 @@ details.bc > summary:hover { background: var(--raise) }
 .chsegadd input { width: 140px; padding: 3px 6px; font-size: 12px }
 .chsegadd .btn { padding: 3px 8px; font-size: 12px }
 #ch-admin { padding: 0 18px 18px }
+#dlg.xep :is(label[for="f-label"], label[for="f-year"], #f-genres, #f-logo-l, label[for="f-burned"]) { display: none !important }
 #dlg.xentry :is(.facts, .d-chart, div:has(> #d-dates), .line:has(#d-line), #d-help, #d-intro, #d-merge, #d-inc) { display: none !important }
 .ginote { margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--warn); font-size: 13px }   /* guest intros missing: viewers asked to send them */
 .ginote .alink { text-decoration: underline; color: var(--accent) }
@@ -2444,7 +2445,8 @@ ol.steps a { color: var(--accent) }
   function openDetail(i) {
     i = canon(i);
     cur = i;
-    $("dlg").classList.toggle("xentry", !!S[i].x);   // Not played on rage / Full broadcasts: no plays, dates or rage-only tools
+    $("dlg").classList.toggle("xentry", !!S[i].x);
+    $("dlg").classList.toggle("xep", S[i].x === "xep");   // full broadcasts: no label, year or genres (owner, 17 Dec 2026)   // Not played on rage / Full broadcasts: no plays, dates or rage-only tools
     const s = S[i];
     $("d-title").textContent = s.t;
     $("d-artist").textContent = s.a;
@@ -3142,7 +3144,7 @@ ol.steps a { color: var(--accent) }
     const fi = $("f-fadein").value === "" ? 0 : +$("f-fadein").value;
     if (!Number.isFinite(fi) || fi < 0) { status("Enter the fade-in length in seconds, like 2", "err"); return; }
     if (fi && (id || direct)) entry.fadeIn = fi;
-    if ($("f-burned").checked) entry.burned = true;
+    if ($("f-burned").checked || S[cur].x === "xep") entry.burned = true;   // full broadcasts already carry rage's own logo: never add ours
     if ($("f-verified").checked) entry.verified = true;
     if ($("f-lowq").checked) entry.lowq = true; if ($("f-bw").checked) entry.bw = true; { const h = Math.round(+$("f-hue").value) % 360; if (h) entry.hue = h; }
     if ($("f-bug").checked) entry.bug = $("f-bug").dataset.pos ? JSON.parse($("f-bug").dataset.pos) : true;
