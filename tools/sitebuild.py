@@ -131,6 +131,7 @@ STYLED = [(re.compile(p, re.I), r) for p, r in [
     (r"\bmr hudson\b", "Mr Hudson"),
     (r"\bno ?fx\b", "NOFX"),
     (r"\bsitg\b", "SITG"),   # Splendour in the Grass
+    (r"\b1900rugrat\b", "1900Rugrat"),     # ABC lists the name in caps (owner, 17 Dec 2026)
     (r"\bmac demarco\b", "Mac DeMarco"),   # "HAAi & JON HOPKINS": HAAi's small i stops the case fixer seeing the name as capitals
     # band names written in capitals (the listings often have them in capitals, so the case fixer lowered them)
     (r"\binxs\b", "INXS"),
