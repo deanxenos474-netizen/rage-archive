@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-18T09:28:36.493Z",
+ "saved": "2026-12-18T15:42:47.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6829,6 +6829,13 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "xmxt5q6mwd9q": {
+   "artist": "Rage Thursday Block",
+   "title": "Thu 17 Dec 2026",
+   "video": "https://archive.org/download/rage-2026-12-18/Rage%20-%202026-12-18.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true
   }
  },
  "merges": {
@@ -11153,6 +11160,10 @@
    "g": [
     "Rock"
    ]
+  },
+  "xmxt5q6mwd9q": {
+   "a": "Rage Thursday Block",
+   "t": "Thu 17 Dec 2026"
   }
  },
  "includes": {
@@ -16040,6 +16051,11 @@
    "date": "2026-12-17",
    "t": "Charts",
    "b": "b-20261217-1"
+  },
+  "xmxt5q6mwd9q": {
+   "kind": "ep",
+   "date": "2026-12-17",
+   "t": "Rage Thursday Block"
   }
  }
 }
