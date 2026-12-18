@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-18T05:53:36.818Z",
+ "saved": "2026-12-18T05:57:00.829Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6820,6 +6820,15 @@
    "video": "https://archive.org/download/rage-charts-2026-12-17/Rage%20Charts%20-%202026-12-17.mp4",
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true
+  },
+  "f4d1eb5a8c38": {
+   "artist": "Foo Fighters",
+   "title": "My Hero",
+   "yt": "EqWRaAF6_WY",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/68/f5/86/68f586ca-a375-9965-a864-9e227e77ef5b/884977570328.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3-in-16:9",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -11138,6 +11147,12 @@
   "xmxrovvlvqls": {
    "a": "Charts",
    "t": "Thu 17 Dec 2026"
+  },
+  "f4d1eb5a8c38": {
+   "yr": 1997,
+   "g": [
+    "Rock"
+   ]
   }
  },
  "includes": {
@@ -15422,6 +15437,10 @@
    "cmxe82ofe17r/The Best Of 2026",
    "cmxe82ofe17r/Local Artists",
    "cmxe82ofe17r/Latest Rock Tracks"
+  ],
+  "f4d1eb5a8c38": [
+   "cmxe8300iybg/The Best Of 1997",
+   "cmxe8300iybg/90s Rock Tracks"
   ]
  },
  "chanIntros": {},
