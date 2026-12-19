@@ -73,8 +73,12 @@ def air_pos(sl, names):
     return at[len(at) // 2] if at else None
 
 
-def day_title(d):
-    return f"{d:%a} {d.day} {d:%b %Y}"
+def day_title(d, show=""):
+    """'Fri 6 Nov 2026'; Saturdays have two shows, so 'Sat morning 7 Nov 2026' / 'Sat night 7 Nov 2026' (owner, 19 Dec 2026)"""
+    part = ""
+    if d.weekday() == 5:
+        part = " morning" if "morning" in show.lower() else " night"
+    return f"{d:%a}{part} {d.day} {d:%b %Y}"
 
 
 def main(dry=False):
@@ -179,6 +183,7 @@ def main(dry=False):
 
         f = vids[0]["name"]
         url = f"https://archive.org/download/{ident}/{urllib.parse.quote(f)}"
+        day = day_title(rd, lists[best[1]][1] if best else "morning" if morning else "")
         xid = "x" + base36(int(time.time() * 1000)) + "".join(random.choices(string.ascii_lowercase + string.digits, k=3))
         e = {"kind": "ep", "date": rd.isoformat(), "t": t}
         if b:
@@ -187,8 +192,8 @@ def main(dry=False):
             if o is not None:
                 e["o"] = o
         media["extras"][xid] = e
-        media["media"][xid] = {"artist": t, "title": day_title(rd), "video": url, "cover": COVER, "burned": True}
-        media["edits"][xid] = {"a": t, "t": day_title(rd)}
+        media["media"][xid] = {"artist": t, "title": day, "video": url, "cover": COVER, "burned": True}
+        media["edits"][xid] = {"a": t, "t": day}
         # every episode goes on the one Full Rage Episodes channel, if there is one (the site keeps it in air order)
         for cid, c in media.get("channels", {}).items():
             if "full rage episodes" in c.get("name", "").lower():
