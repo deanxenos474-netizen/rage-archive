@@ -4,7 +4,7 @@ Runs in the twice-daily update job after update.py, so the newest ABC playlists 
 For each new upload it:
   - reads the setlist in the item description and finds the ABC playlist it belongs to (the archive date or the night before),
   - adds a "Full broadcasts" entry (media.json extras/media/edits) dated and named like that playlist, with the owner's cover,
-  - links it to that broadcast and marks the broadcast as archived by Rage AUS Archive.
+  - links it to that broadcast, with its place in the running order ("o"), and marks the broadcast as archived by Rage AUS Archive.
 Plain "Rage (date)" uploads are blocks: named "Rage <Day> Block" ("Saturday Morning Block" for the Saturday morning show).
 Blocks with no ABC playlist are dated to the night before (they air after midnight) and left unlinked.
 Uploads whose playlist isn't out yet are left for the next run.
@@ -64,6 +64,13 @@ def setlist(desc):
             t = re.sub(r"\s*\([^()]*\)\s*$", "", t)  # label
             out.append(norm(t))
     return [t for t in out if t]
+
+
+def air_pos(sl, names):
+    """Where a recording sits in its playlist: the middle of the places its songs are found (songs listed twice skipped).
+    The site shows a broadcast's recordings in this order (owner, 19 Dec 2026)."""
+    at = sorted(names.index(t) for t in set(sl) if names.count(t) == 1)
+    return at[len(at) // 2] if at else None
 
 
 def day_title(d):
@@ -176,9 +183,17 @@ def main(dry=False):
         e = {"kind": "ep", "date": rd.isoformat(), "t": t}
         if b:
             e["b"] = b
+            o = air_pos(sl, [norm(titles[j]) for j in lists[best[1]][3]])
+            if o is not None:
+                e["o"] = o
         media["extras"][xid] = e
         media["media"][xid] = {"artist": t, "title": day_title(rd), "video": url, "cover": COVER, "burned": True}
         media["edits"][xid] = {"a": t, "t": day_title(rd)}
+        # every episode goes on the one Full Rage Episodes channel, if there is one (the site keeps it in air order)
+        for cid, c in media.get("channels", {}).items():
+            if "full rage episodes" in c.get("name", "").lower():
+                media["chanSongs"][xid] = [f"{cid}/{(c.get('segs') or [''])[0]}"]
+                break
         if b and b not in media["archived"]:
             media["archived"][b] = BY
         known.add(ident)

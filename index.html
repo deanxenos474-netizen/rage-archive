@@ -396,7 +396,7 @@ ol.steps a { color: var(--accent) }
       <p class="kicker">ABC rage playlists · Jan 1998 to now<span id="s-upd"></span></p>
       <h1><img class="logo" src="rageaholic-logo.png?v=1" alt="rageaholic" width="900" height="174"></h1>
       <p class="tagline">Every song on rage</p>
-      <p class="stats"><span><b id="s-songs">61,036</b> songs &amp; clips</span><span><b id="s-plays">436,016</b> plays</span><span><b id="s-lists">5,852</b> broadcasts</span><span><b id="s-vids">0/61,036</b> with videos</span></p>
+      <p class="stats"><span><b id="s-songs">…</b> songs &amp; clips</span><span><b id="s-plays">…</b> plays</span><span><b id="s-lists">…</b> broadcasts</span><span><b id="s-vids">…</b> with videos</span></p>
     </div>
     <figure class="signal">
       <figcaption>Plays logged per year</figcaption>
@@ -999,6 +999,10 @@ ol.steps a { color: var(--accent) }
         ak: sortKey(a), tk: sortKey(t), hay: fold(`${a} ${t}`), ...(x.y ? { yr: +x.y } : {}) });
     }
   }
+  // full broadcasts in the order they aired: date, then which of that date's broadcasts, then "o", the recording's place in
+  // that broadcast's playlist (set from its setlist by tools/archive_sync.py); unlinked late-night blocks go last (owner, 19 Dec 2026)
+  const airCmp = (p, q) => { const ex = effective("extras"), x = ex[p] || {}, y = ex[q] || {}, n = e => +((/-(\d+)$/.exec(e.b || "") || [])[1] || 99);
+    return (x.date || "").localeCompare(y.date || "") || n(x) - n(y) || (x.o ?? 999) - (y.o ?? 999); };
   $("x-add").onclick = () => {
     const ep = type === "xep", id = "x" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
     let e;
@@ -1015,7 +1019,7 @@ ol.steps a { color: var(--accent) }
     setDraft("extras", id, e);
     // a new full broadcast goes straight on the Full Rage Episodes channel, if there is one (untick it in its window to take it off)
     const fre = ep && chList().find(c => /full rage episodes/i.test(c.name));
-    if (fre) setDraft("chanSongs", id, [`${fre.id}/`]);
+    if (fre) setDraft("chanSongs", id, [`${fre.id}/${fre.segs[0] || ""}`]);
     refreshAll();
     if (idIndex.has(id)) openDetail(idIndex.get(id));
   };
@@ -1248,7 +1252,7 @@ ol.steps a { color: var(--accent) }
       first: (a, b) => S[a].first - S[b].first || S[b].n - S[a].n,
     }[sort];
     // Full broadcasts: always in date order, oldest first (owner, 17 Dec 2026)
-    view.sort(type === "xep" ? (a, b) => S[a].first - S[b].first || (S[a].ak < S[b].ak ? -1 : 1) : by);
+    view.sort(type === "xep" ? (a, b) => airCmp(S[a].id, S[b].id) || (S[a].ak < S[b].ak ? -1 : 1) : by);
     const total = view.reduce((t, i) => t + S[i].n, 0);
     $("count").textContent = `${fmt(view.length)} ${view.length === 1 ? "entry" : "entries"} · ${fmt(total)} plays`;
     listEl.style.height = Math.max(view.length * ROW, 120) + "px";
@@ -1409,7 +1413,7 @@ ol.steps a { color: var(--accent) }
     const archUI = !up && admin ? `<label class="barch"><input type="checkbox" data-arch="${linkOf(b, false)}"${arV ? " checked" : ""}> Archived: a full recording of this broadcast exists</label><label class="barch">Archived by <input type="text" data-archby="${linkOf(b, false)}" value="${typeof arV === "string" ? esc(arV) : ""}"></label>` : "";
     const archBy = typeof arV === "string" && arV ? `<p class="src arby">Archived by ${esc(arV)}</p>` : "";
     // Full broadcasts recorded from this night (admin only; media.json extras[x].b = this broadcast's link; owner, 17 Dec 2026)
-    const recs = !up && admin ? Object.entries(effective("extras")).filter(([, x]) => x.kind === "ep" && x.b === linkOf(b, false)) : [];
+    const recs = !up && admin ? Object.entries(effective("extras")).filter(([, x]) => x.kind === "ep" && x.b === linkOf(b, false)).sort(([p], [q]) => airCmp(p, q)) : [];
     const recHTML = recs.length ? `<p class="src xrecs">Full recording${recs.length > 1 ? "s" : ""}: ${recs.map(([id, x]) => `<button type="button" class="alink" data-xopen="${esc(id)}">${esc((effective("edits")[id] || {}).a || x.t || "Full broadcast")}</button>`).join(" · ")}</p>` : "";
     // guest programmer intros: the owner marks each guest night "have" (✓) or "missing" (✗: viewers are asked for them)
     const giV = up ? undefined : effective("guestIntros")[linkOf(b, false)];
@@ -3479,7 +3483,8 @@ ol.steps a { color: var(--accent) }
   function segOrder(id, g) {
     const key = `${id}/${g}`, sids = Object.entries(effective("chanSongs")).filter(([, l]) => l.includes(key)).map(([sid]) => sid);
     const ord = (((effective("channels")[id] || {}).segOpts || {})[g] || {}).order || [];
-    return [...ord.filter(x => sids.includes(x)), ...sids.filter(x => !ord.includes(x))];
+    const isEp = x => (effective("extras")[x] || {}).kind === "ep";   // full broadcasts line up in the order they aired
+    return [...ord.filter(x => sids.includes(x)), ...sids.filter(x => !ord.includes(x)).sort((p, q) => isEp(p) && isEp(q) ? airCmp(p, q) : 0)];
   }
   $("ch-admin").addEventListener("click", e => {
     const mv = e.target.closest("[data-smove]"); if (!mv) return;
