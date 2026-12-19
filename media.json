@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-18T15:42:47.000Z",
+ "saved": "2026-12-19T00:00:42.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6836,6 +6836,13 @@
    "video": "https://archive.org/download/rage-2026-12-18/Rage%20-%202026-12-18.mp4",
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true
+  },
+  "xmxtniijp0od": {
+   "artist": "Vault Guest Programmer: Panic! At The Disco (2006)",
+   "title": "Fri 18 Dec 2026",
+   "video": "https://archive.org/download/rage-2026-12-18-panic-at-the-disco/Rage%20-%20Vault%20Guest%20Programmer%20-%20Panic%21%20At%20The%20Disco%20-%202026-12-18.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true
   }
  },
  "merges": {
@@ -11164,6 +11171,10 @@
   "xmxt5q6mwd9q": {
    "a": "Rage Thursday Block",
    "t": "Thu 17 Dec 2026"
+  },
+  "xmxtniijp0od": {
+   "a": "Vault Guest Programmer: Panic! At The Disco (2006)",
+   "t": "Fri 18 Dec 2026"
   }
  },
  "includes": {
@@ -11924,7 +11935,8 @@
   "b-20261215-1": "Rage AUS Archive",
   "b-20261216-1": "Rage AUS Archive",
   "b-20261217-1": "Rage AUS Archive",
-  "b-20261127-2": "Rage AUS Archive"
+  "b-20261127-2": "Rage AUS Archive",
+  "b-20261218-1": "Rage AUS Archive"
  },
  "guestIntros": {
   "b-20261114-3": "have",
@@ -16056,6 +16068,12 @@
    "kind": "ep",
    "date": "2026-12-17",
    "t": "Rage Thursday Block"
+  },
+  "xmxtniijp0od": {
+   "kind": "ep",
+   "date": "2026-12-18",
+   "t": "Vault Guest Programmer: Panic! At The Disco (2006)",
+   "b": "b-20261218-1"
   }
  }
 }
