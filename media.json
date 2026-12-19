@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-19T03:11:20.000Z",
+ "saved": "2026-12-19T14:57:43.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6843,6 +6843,41 @@
    "video": "https://archive.org/download/rage-2026-12-18-panic-at-the-disco/Rage%20-%20Vault%20Guest%20Programmer%20-%20Panic%21%20At%20The%20Disco%20-%202026-12-18.mp4",
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true
+  },
+  "xmxujjxcswxi": {
+   "artist": "Best Music Videos of 2026",
+   "title": "Fri 18 Dec 2026",
+   "video": "https://archive.org/download/rage-new-music-2026-12-19/Rage%20New%20Music%20-%202026-12-19.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true
+  },
+  "xmxujjyomnct": {
+   "artist": "Rage Friday Block",
+   "title": "Fri 18 Dec 2026",
+   "video": "https://archive.org/download/rage-2026-12-19-1/Rage%20-%202026-12-19%20%28%231%29.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true
+  },
+  "xmxujk03uc6f": {
+   "artist": "Best of the Charts 2026",
+   "title": "Sat morning 19 Dec 2026",
+   "video": "https://archive.org/download/rage-best-of-the-charts-2026-12-19/Rage%20-%20Best%20Of%20The%20Charts%202026%20-%202026-12-19.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true
+  },
+  "xmxujk1t24g7": {
+   "artist": "Rage Saturday Morning Block",
+   "title": "Sat morning 19 Dec 2026",
+   "video": "https://archive.org/download/rage-2026-12-19-2/Rage%20-%202026-12-19%20%28%232%29.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true
+  },
+  "xmxujk3lphpa": {
+   "artist": "Aussie Songwriter Special",
+   "title": "Sat morning 19 Dec 2026",
+   "video": "https://archive.org/download/rage-aussie-songwriters-special-2026-12-19/Rage%20-%20Aussie%20Songwriters%20Special%20-%202026-12-19.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true
   }
  },
  "merges": {
@@ -11175,6 +11210,26 @@
   "xmxtniijp0od": {
    "a": "Vault Guest Programmer: Panic! At The Disco (2006)",
    "t": "Fri 18 Dec 2026"
+  },
+  "xmxujjxcswxi": {
+   "a": "Best Music Videos of 2026",
+   "t": "Fri 18 Dec 2026"
+  },
+  "xmxujjyomnct": {
+   "a": "Rage Friday Block",
+   "t": "Fri 18 Dec 2026"
+  },
+  "xmxujk03uc6f": {
+   "a": "Best of the Charts 2026",
+   "t": "Sat morning 19 Dec 2026"
+  },
+  "xmxujk1t24g7": {
+   "a": "Rage Saturday Morning Block",
+   "t": "Sat morning 19 Dec 2026"
+  },
+  "xmxujk3lphpa": {
+   "a": "Aussie Songwriter Special",
+   "t": "Sat morning 19 Dec 2026"
   }
  },
  "includes": {
@@ -11936,7 +11991,9 @@
   "b-20261216-1": "Rage AUS Archive",
   "b-20261217-1": "Rage AUS Archive",
   "b-20261127-2": "Rage AUS Archive",
-  "b-20261218-1": "Rage AUS Archive"
+  "b-20261218-1": "Rage AUS Archive",
+  "b-20261218-2": "Rage AUS Archive",
+  "b-20261219-1": "Rage AUS Archive"
  },
  "guestIntros": {
   "b-20261114-3": "have",
@@ -15783,6 +15840,21 @@
   ],
   "xmxtniijp0od": [
    "cfullrageeps/All Episodes"
+  ],
+  "xmxujjxcswxi": [
+   "cfullrageeps/All Episodes"
+  ],
+  "xmxujjyomnct": [
+   "cfullrageeps/All Episodes"
+  ],
+  "xmxujk03uc6f": [
+   "cfullrageeps/All Episodes"
+  ],
+  "xmxujk1t24g7": [
+   "cfullrageeps/All Episodes"
+  ],
+  "xmxujk3lphpa": [
+   "cfullrageeps/All Episodes"
   ]
  },
  "chanIntros": {},
@@ -16479,6 +16551,41 @@
    "t": "Vault Guest Programmer: Panic! At The Disco (2006)",
    "b": "b-20261218-1",
    "o": 5
+  },
+  "xmxujjxcswxi": {
+   "kind": "ep",
+   "date": "2026-12-18",
+   "t": "Best Music Videos of 2026",
+   "b": "b-20261218-2",
+   "o": 33
+  },
+  "xmxujjyomnct": {
+   "kind": "ep",
+   "date": "2026-12-18",
+   "t": "Rage Friday Block",
+   "b": "b-20261218-2",
+   "o": 80
+  },
+  "xmxujk03uc6f": {
+   "kind": "ep",
+   "date": "2026-12-19",
+   "t": "Best of the Charts 2026",
+   "b": "b-20261219-1",
+   "o": 8
+  },
+  "xmxujk1t24g7": {
+   "kind": "ep",
+   "date": "2026-12-19",
+   "t": "Rage Saturday Morning Block",
+   "b": "b-20261219-1",
+   "o": 28
+  },
+  "xmxujk3lphpa": {
+   "kind": "ep",
+   "date": "2026-12-19",
+   "t": "Aussie Songwriter Special",
+   "b": "b-20261219-1",
+   "o": 50
   }
  }
 }
