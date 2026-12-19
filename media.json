@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-19T14:57:43.000Z",
+ "saved": "2026-12-19T23:39:05.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6878,6 +6878,13 @@
    "video": "https://archive.org/download/rage-aussie-songwriters-special-2026-12-19/Rage%20-%20Aussie%20Songwriters%20Special%20-%202026-12-19.mp4",
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true
+  },
+  "xmxv26kgerht": {
+   "artist": "rage Conceptually Speaking Special",
+   "title": "Sat night 19 Dec 2026",
+   "video": "https://archive.org/download/rage-conceptually-speaking-special-2026-12-19/Rage%20-%20Conceptually%20Speaking%20Special%20-%202026-12-19.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true
   }
  },
  "merges": {
@@ -11230,6 +11237,10 @@
   "xmxujk3lphpa": {
    "a": "Aussie Songwriter Special",
    "t": "Sat morning 19 Dec 2026"
+  },
+  "xmxv26kgerht": {
+   "a": "rage Conceptually Speaking Special",
+   "t": "Sat night 19 Dec 2026"
   }
  },
  "includes": {
@@ -11993,7 +12004,8 @@
   "b-20261127-2": "Rage AUS Archive",
   "b-20261218-1": "Rage AUS Archive",
   "b-20261218-2": "Rage AUS Archive",
-  "b-20261219-1": "Rage AUS Archive"
+  "b-20261219-1": "Rage AUS Archive",
+  "b-20261219-2": "Rage AUS Archive"
  },
  "guestIntros": {
   "b-20261114-3": "have",
@@ -15855,6 +15867,9 @@
   ],
   "xmxujk3lphpa": [
    "cfullrageeps/All Episodes"
+  ],
+  "xmxv26kgerht": [
+   "cfullrageeps/All Episodes"
   ]
  },
  "chanIntros": {},
@@ -16586,6 +16601,13 @@
    "t": "Aussie Songwriter Special",
    "b": "b-20261219-1",
    "o": 50
+  },
+  "xmxv26kgerht": {
+   "kind": "ep",
+   "date": "2026-12-19",
+   "t": "rage Conceptually Speaking Special",
+   "b": "b-20261219-2",
+   "o": 7
   }
  }
 }
