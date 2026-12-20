@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-20T15:09:50.251Z",
+ "saved": "2026-12-20T15:12:46.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6939,6 +6939,13 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "xmxvzjao9fob": {
+   "artist": "Aussie Songwriter Special",
+   "title": "Sat night 19 Dec 2026",
+   "video": "https://archive.org/download/rage-aussie-songwriters-special-2026-12-20/Rage%20-%20Aussie%20Songwriters%20Special%20-%202026-12-20.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true
   }
  },
  "merges": {
@@ -11331,6 +11338,10 @@
    "g": [
     "Indie"
    ]
+  },
+  "xmxvzjao9fob": {
+   "a": "Aussie Songwriter Special",
+   "t": "Sat night 19 Dec 2026"
   }
  },
  "includes": {
@@ -15996,6 +16007,9 @@
   "f13c41d75f0f": [
    "cmxe8300iybg/90s Indie Tracks",
    "cmxe8300iybg/The Best Of 1993"
+  ],
+  "xmxvzjao9fob": [
+   "cfullrageeps/All Episodes"
   ]
  },
  "chanIntros": {},
@@ -16734,6 +16748,13 @@
    "t": "rage Conceptually Speaking Special",
    "b": "b-20261219-2",
    "o": 7
+  },
+  "xmxvzjao9fob": {
+   "kind": "ep",
+   "date": "2026-12-19",
+   "t": "Aussie Songwriter Special",
+   "b": "b-20261219-3",
+   "o": 54
   }
  }
 }
