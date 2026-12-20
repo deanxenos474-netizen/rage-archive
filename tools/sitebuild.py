@@ -36,8 +36,8 @@ def norm(s):
 
 
 # "(clean version)", "(censored)", "(rage clean version)", "(extra censored version)", "(uncensored)", "(PG version)", and one cut
-# off as "(Clean V": always the same song as the plain title, and the label is never shown (owner, 21 Dec 2026)
-CLEAN = re.compile(r"(?i)\s*[\(\[]\s*(?:(?:rage|extra)\s+)?(?:clean|censored|censorship|uncensored|explicit|dirty version|pg version)"
+# off as "(Clean V", and "(no credits version)" (its credits left off): always the same song as the plain title, and the label is never shown (owner, 21 Dec 2026)
+CLEAN = re.compile(r"(?i)\s*[\(\[]\s*(?:(?:rage|extra)\s+)?(?:clean|censored|censorship|uncensored|explicit|dirty version|pg version|no credits)"
                    r"(?:\s+no credits)?(?:\s+(?:version|edit|v))?(?:\s*-\s*director'?s cut)?\s*(?:[\)\]]|$)")
 
 
