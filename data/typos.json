@@ -1,0 +1,1803 @@
+{
+ "note": "The ABC's typos, fixed on every rebuild (owner, 21 Dec 2026). artists: [wrong, right], found anywhere in the name as whole words, any capitals; ^ = only at the start, $ = only at the end. titles: [artist as fixed, wrong title, right title].",
+ "artists": [
+  [
+   "Kayne West",
+   "Kanye West"
+  ],
+  [
+   "Wurramurra",
+   "Wurramara"
+  ],
+  [
+   "Warramurra",
+   "Wurramara"
+  ],
+  [
+   "^Sugarbabes",
+   "Sugababes"
+  ],
+  [
+   "Caroline Polacheck",
+   "Caroline Polachek"
+  ],
+  [
+   "Siouxisie",
+   "Siouxsie"
+  ],
+  [
+   "Siouxie",
+   "Siouxsie"
+  ],
+  [
+   "Michele Branch",
+   "Michelle Branch"
+  ],
+  [
+   "Frenza Rhomb",
+   "Frenzal Rhomb"
+  ],
+  [
+   "^Flock Of Seagulls",
+   "A Flock Of Seagulls"
+  ],
+  [
+   "featuring Steve Tyler",
+   "featuring Steven Tyler"
+  ],
+  [
+   "Neheh Cherry",
+   "Neneh Cherry"
+  ],
+  [
+   "Goldie presents Metalheads",
+   "Goldie presents Metalheadz"
+  ],
+  [
+   "^Midlife$",
+   "Mildlife"
+  ],
+  [
+   "Dmas's",
+   "Dma's"
+  ],
+  [
+   "Missy Elliot",
+   "Missy Elliott"
+  ],
+  [
+   "Cerys Mathews",
+   "Cerys Matthews"
+  ],
+  [
+   "Justin Bieber and M$",
+   "Justin Bieber and MO"
+  ],
+  [
+   "Snakehips and M$",
+   "Snakehips and MO"
+  ],
+  [
+   "Tkay Maidza ft. Duckworth",
+   "Tkay Maidza ft. Duckwrth"
+  ],
+  [
+   "Rhianna",
+   "Rihanna"
+  ],
+  [
+   "Hampton The Hamster",
+   "Hampton The Hampster"
+  ],
+  [
+   "Koey McIntyre",
+   "Joey McIntyre"
+  ],
+  [
+   "Jean Michael Jarre",
+   "Jean Michel Jarre"
+  ],
+  [
+   "Joanna Newson",
+   "Joanna Newsom"
+  ],
+  [
+   "Pete Shelly",
+   "Pete Shelley"
+  ],
+  [
+   "Kid Kudi",
+   "Kid Cudi"
+  ],
+  [
+   "Fedde Le Grande",
+   "Fedde Le Grand"
+  ],
+  [
+   "Marianne Faithful",
+   "Marianne Faithfull"
+  ],
+  [
+   "Ugly Ducking",
+   "Ugly Duckling"
+  ],
+  [
+   "Bob Sinclair",
+   "Bob Sinclar"
+  ],
+  [
+   "Arradhna",
+   "Aaradhna"
+  ],
+  [
+   "Bangra Knights",
+   "Bhangra Knights"
+  ],
+  [
+   "Cuco ft. J-Kwest",
+   "Cuco ft. J-KWE$T"
+  ],
+  [
+   "Les Savvy Fav",
+   "Les Savy Fav"
+  ],
+  [
+   "Amitty Affliction",
+   "Amity Affliction"
+  ],
+  [
+   "Rex Orange Country",
+   "Rex Orange County"
+  ],
+  [
+   "R?yksopp",
+   "Röyksopp"
+  ],
+  [
+   "Bleakhearts",
+   "Blackhearts"
+  ],
+  [
+   "Lynard Skynard",
+   "Lynyrd Skynyrd"
+  ],
+  [
+   "Methyl Ethyl",
+   "Methyl Ethel"
+  ],
+  [
+   "Teksey Brothers",
+   "Teskey Brothers"
+  ],
+  [
+   "Artic Monkeys",
+   "Arctic Monkeys"
+  ],
+  [
+   "Peking Duck",
+   "Peking Duk"
+  ],
+  [
+   "^Hardnox",
+   "Hardknox"
+  ],
+  [
+   "Regurgiator",
+   "Regurgitator"
+  ],
+  [
+   "Handsome Boy Modelling School",
+   "Handsome Boy Modeling School"
+  ],
+  [
+   "Malcom McClaren",
+   "Malcolm McLaren"
+  ],
+  [
+   "Children Of Bodem",
+   "Children Of Bodom"
+  ],
+  [
+   "Ariane Grande",
+   "Ariana Grande"
+  ],
+  [
+   "Gia Farrrell",
+   "Gia Farrell"
+  ],
+  [
+   "Kameliza",
+   "Kamaliza"
+  ],
+  [
+   "Natalie Kills",
+   "Natalia Kills"
+  ],
+  [
+   "Paul Mac featuring Ngaire",
+   "Paul Mac featuring Ngaiire"
+  ],
+  [
+   "Arno Farajo",
+   "Arno Faraji"
+  ],
+  [
+   "Claire Bowditch",
+   "Clare Bowditch"
+  ],
+  [
+   "Joshn Abrahams",
+   "Josh Abrahams"
+  ],
+  [
+   "Cedric Gervaise",
+   "Cedric Gervais"
+  ],
+  [
+   "^Moody Beach$",
+   "Moody Beaches"
+  ],
+  [
+   "Mob Dee$",
+   "Mob Deep"
+  ],
+  [
+   "Bonde De Role",
+   "Bonde Do Role"
+  ],
+  [
+   "Dananananakroyd",
+   "Dananananaykroyd"
+  ],
+  [
+   "Dave Graney & The Coral Snakes",
+   "Dave Graney 'N' The Coral Snakes"
+  ],
+  [
+   "Dave Graney and The Coral Snakes",
+   "Dave Graney 'N' The Coral Snakes"
+  ],
+  [
+   "Deap Valley",
+   "Deap Vally"
+  ],
+  [
+   "Dinosaur Jnr",
+   "Dinosaur Jr."
+  ],
+  [
+   "Laura Viers",
+   "Laura Veirs"
+  ],
+  [
+   "MJ Cole featuring Elizabeth Troy",
+   "MJ Cole featuring Elisabeth Troy"
+  ],
+  [
+   "Olivia Newtown-John",
+   "Olivia Newton-John"
+  ],
+  [
+   "^Videodrome$",
+   "Videodrone"
+  ],
+  [
+   "The Child Of Love$",
+   "The Child Of Lov"
+  ],
+  [
+   "Donovan Frankenreiter",
+   "Donavon Frankenreiter"
+  ],
+  [
+   "Donavan Frankenreiter",
+   "Donavon Frankenreiter"
+  ],
+  [
+   "Beiber",
+   "Bieber"
+  ],
+  [
+   "Eves Kaydas",
+   "Eves Karydas"
+  ],
+  [
+   "Megadeath",
+   "Megadeth"
+  ],
+  [
+   "Stone Soar",
+   "Stone Sour"
+  ],
+  [
+   "Snowdroppres",
+   "Snowdroppers"
+  ],
+  [
+   "^The Versus$",
+   "The Verses"
+  ],
+  [
+   "Dillion Francis",
+   "Dillon Francis"
+  ],
+  [
+   "Alanis Morrisette",
+   "Alanis Morissette"
+  ],
+  [
+   "Jesse Reyez",
+   "Jessie Reyez"
+  ],
+  [
+   "Rebel Motorcyle",
+   "Rebel Motorcycle"
+  ],
+  [
+   "Inside The Crysalis",
+   "Inside The Chrysalis"
+  ],
+  [
+   "Clavin Harris",
+   "Calvin Harris"
+  ],
+  [
+   "featuring Tech9ne",
+   "featuring Tech N9ne"
+  ],
+  [
+   "Livid Featival",
+   "Livid Festival"
+  ],
+  [
+   "John Grant ft Tracy Thorn",
+   "John Grant ft. Tracey Thorn"
+  ],
+  [
+   "Charli 2NA",
+   "Chali 2NA"
+  ],
+  [
+   "^Rosalita$",
+   "Rosalia"
+  ],
+  [
+   "Jocoby Shaddix",
+   "Jacoby Shaddix"
+  ],
+  [
+   "Cee-Loo",
+   "Cee-Lo"
+  ],
+  [
+   "Alityan Childs",
+   "Altiyan Childs"
+  ],
+  [
+   "Beabedoobee",
+   "Beabadoobee"
+  ],
+  [
+   "Chance The Ripper",
+   "Chance The Rapper"
+  ],
+  [
+   "^Freemason$",
+   "Freemasons"
+  ],
+  [
+   "Joseph Gathhau",
+   "Joseph Gatehau"
+  ],
+  [
+   "^The Smith$",
+   "The Smiths"
+  ],
+  [
+   "Angelli & Nelson",
+   "Agnelli & Nelson"
+  ],
+  [
+   "Troy Sivian",
+   "Troye Sivan"
+  ],
+  [
+   "G-Ezy",
+   "G-Eazy"
+  ],
+  [
+   "Obongjayr",
+   "Obongjayar"
+  ],
+  [
+   "Pat Benetar",
+   "Pat Benatar"
+  ],
+  [
+   "^The Buoy$",
+   "The Buoys"
+  ],
+  [
+   "Tropical F**k Storm",
+   "Tropical Fuck Storm"
+  ],
+  [
+   "Sunni Col?n",
+   "Sunni Colón"
+  ],
+  [
+   "^Arkana$",
+   "Arkarna"
+  ],
+  [
+   "Avaber?e",
+   "Avaberée"
+  ],
+  [
+   "Ebonyivory",
+   "Ebonivory"
+  ],
+  [
+   "Gillian Moss",
+   "Gilligan Moss"
+  ],
+  [
+   "Greentheif",
+   "Greenthief"
+  ],
+  [
+   "Shack Wes",
+   "Sheck Wes"
+  ],
+  [
+   "Jimmy Buffet",
+   "Jimmy Buffett"
+  ],
+  [
+   "^Lemmon Heads",
+   "The Lemonheads"
+  ],
+  [
+   "^Pusha featuring",
+   "Pusha T featuring"
+  ],
+  [
+   "Straightjacket Fits",
+   "Straitjacket Fits"
+  ],
+  [
+   "^The Twerp$",
+   "The Twerps"
+  ],
+  [
+   "Touch? Amor$",
+   "Touché Amoré"
+  ],
+  [
+   "Frank Bennet",
+   "Frank Bennett"
+  ],
+  [
+   "George Smilovich",
+   "George Smilovici"
+  ],
+  [
+   "Mikhaila",
+   "Mikaila"
+  ],
+  [
+   "Peter Mor?n",
+   "Peter Morén"
+  ],
+  [
+   "^The Breakfast Clu$",
+   "The Breakfast Club"
+  ],
+  [
+   "Upper Hut Posse",
+   "Upper Hutt Posse"
+  ],
+  [
+   "Upper Hutt Possee",
+   "Upper Hutt Posse"
+  ],
+  [
+   "John Reznick",
+   "John Rzeznik"
+  ],
+  [
+   "Balanesqu Quartet",
+   "Balanescu Quartet"
+  ],
+  [
+   "featuring ?nders",
+   "featuring ánders"
+  ],
+  [
+   "Emeli Sand$",
+   "Emeli Sandé"
+  ],
+  [
+   "^Sola Rasa$",
+   "Sola Rosa"
+  ],
+  [
+   "^Girls School$",
+   "Girlschool"
+  ],
+  [
+   "Maria Sondheim",
+   "Maria Solheim"
+  ],
+  [
+   "Rythme Fatel",
+   "Rythme Fatal"
+  ],
+  [
+   "featuring Kanob$",
+   "featuring Kanobby"
+  ],
+  [
+   "Square Pusher",
+   "Squarepusher"
+  ],
+  [
+   "Young M.C.",
+   "Young MC"
+  ],
+  [
+   "^Nycc",
+   "N.Y.C.C."
+  ],
+  [
+   "^Tatu$",
+   "T.A.T.U."
+  ],
+  [
+   "kd lang",
+   "k.d. Lang"
+  ],
+  [
+   "Ru Paul",
+   "RuPaul"
+  ],
+  [
+   "M.C. Hammer",
+   "MC Hammer"
+  ],
+  [
+   "Gang Gajang",
+   "Ganggajang"
+  ],
+  [
+   "^Presidents Of The Usa$",
+   "The Presidents Of The U.S.A"
+  ],
+  [
+   "The Presidents Of The Usa$",
+   "The Presidents Of The U.S.A"
+  ],
+  [
+   "Ariana Gr&e",
+   "Ariana Grande"
+  ],
+  [
+   "V&al",
+   "Vandal"
+  ],
+  [
+   "Franz Ferdin&",
+   "Franz Ferdinand"
+  ],
+  [
+   "Stereo Lab",
+   "Stereolab"
+  ],
+  [
+   "Motorace",
+   "Motor Ace"
+  ],
+  [
+   "Sugar Hill Gang",
+   "Sugarhill Gang"
+  ],
+  [
+   "^Sonic Animation",
+   "sonicanimation"
+  ],
+  [
+   "Gangstarr",
+   "Gang Starr"
+  ],
+  [
+   "^Pop Strangers",
+   "Popstrangers"
+  ],
+  [
+   "^Glass Jaw$",
+   "Glassjaw"
+  ],
+  [
+   "Lil'Wayne",
+   "Lil' Wayne"
+  ],
+  [
+   "Lil'Jon",
+   "Lil' Jon"
+  ],
+  [
+   "Coco Rosie",
+   "CocoRosie"
+  ],
+  [
+   "Bagraiders",
+   "Bag Raiders"
+  ],
+  [
+   "D.N.A. featuring",
+   "DNA featuring"
+  ],
+  [
+   "^A.B.C.$",
+   "ABC"
+  ],
+  [
+   "Jungle Bro Thers",
+   "Jungle Brothers"
+  ],
+  [
+   "Aalia S$",
+   "Aalias"
+  ],
+  [
+   "1,000 Clowns",
+   "1000 Clowns"
+  ],
+  [
+   "Peewee Ferris",
+   "Pee Wee Ferris"
+  ],
+  [
+   "Mac De Marco",
+   "Mac DeMarco"
+  ],
+  [
+   "^Antiflag$",
+   "Anti-Flag"
+  ],
+  [
+   "BB King",
+   "B.B. King"
+  ],
+  [
+   "^Kos$",
+   "K-Os"
+  ],
+  [
+   "^Sos Band",
+   "The S.O.S. Band"
+  ],
+  [
+   "Bucke Theads",
+   "Bucketheads"
+  ],
+  [
+   "Super Chunk",
+   "Superchunk"
+  ],
+  [
+   "Aluna George",
+   "AlunaGeorge"
+  ],
+  [
+   "JS-16",
+   "JS16"
+  ],
+  [
+   "K.P. & Envyi",
+   "KP and Envyi"
+  ],
+  [
+   "M C Lyte",
+   "MC Lyte"
+  ],
+  [
+   "SUM41",
+   "Sum 41"
+  ],
+  [
+   "^Elo$",
+   "E.L.O."
+  ],
+  [
+   "Kool AD$",
+   "Kool A.D."
+  ],
+  [
+   "^Oscar Lima$",
+   "Oscarlima"
+  ],
+  [
+   "P.J. Harvey",
+   "PJ Harvey"
+  ],
+  [
+   "Royce Da 5' 9\"",
+   "Royce Da 5'9\""
+  ],
+  [
+   "All Day x C",
+   "Allday x C"
+  ],
+  [
+   "Black Level Embassy",
+   "Blacklevel Embassy"
+  ],
+  [
+   "a.k.a. Bulgari",
+   "aka Bulgari"
+  ],
+  [
+   "Lost Prophets",
+   "Lostprophets"
+  ],
+  [
+   "^A.F.I.$",
+   "AFI"
+  ],
+  [
+   "Ben Harper and Relentless7",
+   "Ben Harper and Relentless 7"
+  ],
+  [
+   "Blek Bala Mujik",
+   "Blekbala Mujik"
+  ],
+  [
+   "Red Hook ft. Sly",
+   "RedHook ft. Sly"
+  ],
+  [
+   "^Redink$",
+   "Red Ink"
+  ],
+  [
+   "^The Animal House$",
+   "The Animalhouse"
+  ],
+  [
+   "Black-Eyed Susans",
+   "Blackeyed Susans"
+  ],
+  [
+   "Dili All Stars",
+   "Dili Allstars"
+  ],
+  [
+   "Meatloaf",
+   "Meat Loaf"
+  ]
+ ],
+ "titles": [
+  [
+   "Outkast",
+   "Miss Jackson",
+   "Ms. Jackson"
+  ],
+  [
+   "De La Soul",
+   "A Rollerskating Jam Named Saturday",
+   "A Rollerskating Jam Named Saturdays"
+  ],
+  [
+   "Weezer",
+   "Island In The Sun (Spike Jones version)",
+   "Island In The Sun (Spike Jonze version)"
+  ],
+  [
+   "Lifehouse",
+   "Hanging In A Moment",
+   "Hanging By A Moment"
+  ],
+  [
+   "Las Ketchup",
+   "The Ketchup Song (Aserje)",
+   "The Ketchup Song (Asereje)"
+  ],
+  [
+   "The Flaming Lips",
+   "Do You Realise",
+   "Do You Realize??"
+  ],
+  [
+   "KISS",
+   "I Was Made For Loving You",
+   "I Was Made For Lovin' You"
+  ],
+  [
+   "Destiny's Child",
+   "Independent Woman",
+   "Independent Women"
+  ],
+  [
+   "David Bowie",
+   "Jean Geanie",
+   "Jean Genie"
+  ],
+  [
+   "Ween",
+   "Push Tha' Little Daisies",
+   "Push Th' Little Daisies"
+  ],
+  [
+   "Malcolm McLaren",
+   "Buffalo Girls",
+   "Buffalo Gals"
+  ],
+  [
+   "Creedence Clearwater Revival",
+   "Looking Out My Back Door",
+   "Lookin' Out My Back Door"
+  ],
+  [
+   "Eskimo Joe",
+   "vRuby Wednesday",
+   "Ruby Wednesday"
+  ],
+  [
+   "The Knife",
+   "Heartbeat",
+   "Heartbeats"
+  ],
+  [
+   "Billie",
+   "Honey To The B",
+   "Honey To The Bee"
+  ],
+  [
+   "KISS",
+   "Rock 'N' Roll All Nite",
+   "Rock And Roll All Nite"
+  ],
+  [
+   "Spiderbait",
+   "Gloken Pop",
+   "Glokenpop"
+  ],
+  [
+   "Spiderbait",
+   "Glocken Pop",
+   "Glokenpop"
+  ],
+  [
+   "Stacie Orrico",
+   "(There's Got To Be) More To Life",
+   "(There's Gotta Be) More To Life"
+  ],
+  [
+   "The Calling",
+   "Where Ever You Will Go",
+   "Wherever You Will Go"
+  ],
+  [
+   "Evermore",
+   "Lights Surrounding You",
+   "Light Surrounding You"
+  ],
+  [
+   "The Bee Gees",
+   "How Deep Is our Love",
+   "How Deep Is Your Love"
+  ],
+  [
+   "Lindsay Lohan",
+   "Rumours",
+   "Rumors"
+  ],
+  [
+   "The Rolling Stones",
+   "It's Only Rock and Roll",
+   "It's Only Rock 'n Roll"
+  ],
+  [
+   "Invertigo",
+   "Desensitised",
+   "Desensitized"
+  ],
+  [
+   "Gomez",
+   "Got Myself Arrested",
+   "Get Myself Arrested"
+  ],
+  [
+   "Magic Dirt",
+   "Plastic Loveless Letters",
+   "Plastic Loveless Letter"
+  ],
+  [
+   "Toto",
+   "Roseanna",
+   "Rosanna"
+  ],
+  [
+   "The Dissociatives",
+   "Young Man,Old Man (You Ain't Better Than The Res",
+   "Young Man,Old Man (You Ain't Better Than The Rest)"
+  ],
+  [
+   "The Streets",
+   "Blinded By The Light",
+   "Blinded By The Lights"
+  ],
+  [
+   "Fergie",
+   "Fergilicious",
+   "Fergalicious"
+  ],
+  [
+   "Run The Jewels",
+   "A Christmas F**king Miracle",
+   "A Christmas Fucking Miracle"
+  ],
+  [
+   "Eamon",
+   "F**k It (I Don't Want You Back)",
+   "Fuck It (I Don't Want You Back)"
+  ],
+  [
+   "Poltergeist 9000",
+   "Doppleganger",
+   "Doppelganger"
+  ],
+  [
+   "Blink 182",
+   "Stay Together For The Kid",
+   "Stay Together For The Kids"
+  ],
+  [
+   "Digable Planets",
+   "Rebith Of Slick (Cool Like Dat)",
+   "Rebirth Of Slick (Cool Like Dat)"
+  ],
+  [
+   "My Chemical Romance",
+   "I'm Not OK (I Promise)",
+   "I'm Not Okay (I Promise)"
+  ],
+  [
+   "Pennywise",
+   "F**K Authority",
+   "Fuck Authority"
+  ],
+  [
+   "Shawn Mullins",
+   "Shimme",
+   "Shimmer"
+  ],
+  [
+   "Tamara",
+   "Ooh Ahh",
+   "Ooh Aah"
+  ],
+  [
+   "Pink Floyd",
+   "Arnold Lane",
+   "Arnold Layne"
+  ],
+  [
+   "Warpaint",
+   "Disc/Very - Keep It Healthy",
+   "Disco//Very - Keep It Healthy"
+  ],
+  [
+   "Gnarls Barkley",
+   "Gone Daddy Done",
+   "Gone Daddy Gone"
+  ],
+  [
+   "Loki",
+   "vTalking Back",
+   "Talking Back"
+  ],
+  [
+   "The Flaming Lips",
+   "Spongebob & Patrick Confront The Ps Wall O Energ",
+   "Spongebob & Patrick Confront The Ps Wall O Energy"
+  ],
+  [
+   "Akon",
+   "Belly Dancer (Bonanza)",
+   "Belly Dancer (Bananza)"
+  ],
+  [
+   "Art Of Noise",
+   "Close To The Edge",
+   "Close To The Edit"
+  ],
+  [
+   "The Bee Gees",
+   "Spics & Specks",
+   "Spicks and Specks"
+  ],
+  [
+   "The Sleepy Jackson",
+   "I Understand What You Want But I Just Don't Agre",
+   "I Understand What You Want But I Just Don't Agree"
+  ],
+  [
+   "Beats International",
+   "Dubb Be Good To Me",
+   "Dub Be Good To Me"
+  ],
+  [
+   "N.W.A",
+   "100 Miles & Running",
+   "100 Miles and Runnin'"
+  ],
+  [
+   "The Last Kinection",
+   "Ballooraman",
+   "Balooraman"
+  ],
+  [
+   "Adam Lambert",
+   "Whadaya Want From Me",
+   "Whataya Want From Me"
+  ],
+  [
+   "Beenie Man featuring Mya",
+   "Girls Dem Suga",
+   "Girls Dem Sugar"
+  ],
+  [
+   "Elvis Costello",
+   "(What's So Funny 'Bout)Peace,Love & Understandin",
+   "(What's So Funny 'Bout)Peace,Love & Understanding"
+  ],
+  [
+   "Mastodon",
+   "Iron Tust",
+   "Iron Tusk"
+  ],
+  [
+   "The KLF",
+   "Last Train To Transcentral",
+   "Last Train To Trancentral"
+  ],
+  [
+   "TISM",
+   "If You're Not Famous At Fourteen, You're Finishe",
+   "If You're Not Famous At Fourteen, You're Finished"
+  ],
+  [
+   "Devo",
+   "The Day My Baby Gave Me A Surprise",
+   "The Day My Baby Gave Me A Surprize"
+  ],
+  [
+   "John Mayer",
+   "Waiting For The World To Change",
+   "Waiting On The World To Change"
+  ],
+  [
+   "Ozzy Osbourne",
+   "A Shot In The Dark",
+   "Shot In The Dark"
+  ],
+  [
+   "Suede",
+   "v She's In Fashion",
+   "She's In Fashion"
+  ],
+  [
+   "Tears For Fears",
+   "Heads Over Heels",
+   "Head Over Heels"
+  ],
+  [
+   "Thundamentals",
+   "Smile Don't Lie",
+   "Smiles Don't Lie"
+  ],
+  [
+   "Coldplay",
+   "Sky Full Of Stars",
+   "A Sky Full Of Stars"
+  ],
+  [
+   "Fall Out Boy",
+   "Sugar, We're Going Down",
+   "Sugar, We're Goin' Down"
+  ],
+  [
+   "Frente",
+   "Accidentally Kelly Street",
+   "Accidently Kelly Street"
+  ],
+  [
+   "Incubus",
+   "Stella",
+   "Stellar"
+  ],
+  [
+   "James Blake ft. Bon Iver",
+   "I Need A Forrest Fire",
+   "I Need A Forest Fire"
+  ],
+  [
+   "Super Furry Animals",
+   "Juxtapozed With You",
+   "Juxtapozed With U"
+  ],
+  [
+   "Ja Rule",
+   "Down A** Chick",
+   "Down Ass Chick"
+  ],
+  [
+   "Jamiroquai",
+   "Feel Just Like It Should",
+   "Feels Just Like It Should"
+  ],
+  [
+   "Janet Jackson",
+   "What Have U Done For Me Lately?",
+   "What Have You Done For Me Lately"
+  ],
+  [
+   "Killing Joke",
+   "Loose Canon",
+   "Loose Cannon"
+  ],
+  [
+   "Lemar",
+   "Dance (With You)",
+   "Dance (With U)"
+  ],
+  [
+   "Snoop Doggy Dogg",
+   "Murder Is The Case",
+   "Murder Was The Case"
+  ],
+  [
+   "The Wu-Tang Clan",
+   "Da Mystery Of Cheesboxin'",
+   "Da Mystery Of Chessboxin'"
+  ],
+  [
+   "Corona",
+   "The Rythm of the Night",
+   "The Rhythm of the Night"
+  ],
+  [
+   "Editors",
+   "Smokers Outside The Hospital Door",
+   "Smokers Outside The Hospital Doors"
+  ],
+  [
+   "Hachiku",
+   "Bridging Visa",
+   "Bridging Visa B"
+  ],
+  [
+   "KISS",
+   "World Without Heroes",
+   "A World Without Heroes"
+  ],
+  [
+   "Ozzy Osbourne",
+   "Get Me Through",
+   "Gets Me Through"
+  ],
+  [
+   "Pink Floyd",
+   "Wish You Where Here",
+   "Wish You Were Here"
+  ],
+  [
+   "Faith No More",
+   "Annie's Song",
+   "Anne's Song"
+  ],
+  [
+   "Foals",
+   "Mountain At My Gate",
+   "Mountain At My Gates"
+  ],
+  [
+   "Kate Nash",
+   "Doo Wah Doo",
+   "Do-Wah-Doo"
+  ],
+  [
+   "Muse",
+   "Stockolm Syndrome",
+   "Stockholm Syndrome"
+  ],
+  [
+   "New Kids On The Block",
+   "You've Got It (The Right Stuff)",
+   "You Got It (The Right Stuff)"
+  ],
+  [
+   "Sigur Ros",
+   "Viorar Vel Til Loftarasa",
+   "Vidrar Vel Til Loftarasa"
+  ],
+  [
+   "Animal Collective",
+   "We Could Win A Rabbit",
+   "Who Could Win A Rabbit"
+  ],
+  [
+   "Buscabulla",
+   "M?tele",
+   "Metele"
+  ],
+  [
+   "DMA's",
+   "Round & Round",
+   "Round & Around"
+  ],
+  [
+   "Nicolas Godin",
+   "Widerstehe Doch Der S?nde",
+   "Widerstehe Doch Der Sünde"
+  ],
+  [
+   "Skegss",
+   "Sping Has Spring",
+   "Spring Has Sprung"
+  ],
+  [
+   "Skegss",
+   "Sping Has Sprung",
+   "Spring Has Sprung"
+  ],
+  [
+   "Spacey Jane",
+   "Whateverrr",
+   "Whateverrrr"
+  ],
+  [
+   "Stone Roses",
+   "Ten Story Love Song",
+   "Ten Storey Love Song"
+  ],
+  [
+   "The Ramones",
+   "Psychotheraphy",
+   "Psycho Therapy"
+  ],
+  [
+   "The Ramones",
+   "Psychotherapy",
+   "Psycho Therapy"
+  ],
+  [
+   "The Sweet",
+   "Love Is Like Oxygene",
+   "Love Is Like Oxygen"
+  ],
+  [
+   "Alpine",
+   "Villagers",
+   "Villages"
+  ],
+  [
+   "Belle & Sebastian",
+   "The Blue Are Still Blue",
+   "The Blues Are Still Blue"
+  ],
+  [
+   "Buck 65",
+   "Kennnedy Killed The Hat",
+   "Kennedy Killed The Hat"
+  ],
+  [
+   "Fox",
+   "S-S-Single Bed",
+   "S-S-S-Single Bed"
+  ],
+  [
+   "MC Hammer",
+   "You Can't Touch This",
+   "U Can't Touch This"
+  ],
+  [
+   "Sly & Robbie",
+   "Boops Here We Go",
+   "Boops (Here To Go)"
+  ],
+  [
+   "Suicidal Tendencies",
+   "Trip To The Brain",
+   "Trip At The Brain"
+  ],
+  [
+   "The Cardigans",
+   "I Need Some Fine Wine And You,You Need To Be Nic",
+   "I Need Some Fine Wine And You,You Need To Be Nicer"
+  ],
+  [
+   "DJ Format",
+   "Vicious Battle Rap",
+   "Vicious Battle Raps"
+  ],
+  [
+   "Fidlar",
+   "Cheep Beer",
+   "Cheap Beer"
+  ],
+  [
+   "Gogol Bordello",
+   "Immigradiana (We Comin' Rougher)",
+   "Immigraniada (We Comin' Rougher)"
+  ],
+  [
+   "Jentina",
+   "Bad A** Strippa",
+   "Bad Ass Strippa"
+  ],
+  [
+   "Kyu",
+   "Pixypony",
+   "Pixyphony"
+  ],
+  [
+   "Paramore",
+   "That's What You Got",
+   "That's What You Get"
+  ],
+  [
+   "Pet Shop Boys",
+   "Miracle",
+   "Miracles"
+  ],
+  [
+   "The Creatures",
+   "Prettiest Things",
+   "Prettiest Thing"
+  ],
+  [
+   "Butterfingers",
+   "Nothing Much Happens",
+   "Nothin' Much Happens"
+  ],
+  [
+   "Cold Chisel",
+   "You've Got Nothing I Want",
+   "You Got Nothing I Want"
+  ],
+  [
+   "Dropkick Murphys",
+   "Spicy McHiggis Jig",
+   "Spicy McHaggis Jig"
+  ],
+  [
+   "Iron On",
+   "Learn Today Earn Tommorrow",
+   "Learn Today Earn Tomorrow"
+  ],
+  [
+   "Pink",
+   "F**kin Perfect",
+   "Fuckin Perfect"
+  ],
+  [
+   "Pink Floyd",
+   "Careful With The Axe Eugene",
+   "Careful With That Axe Eugene"
+  ],
+  [
+   "Rufus Wainwright",
+   "Rules & Regulation",
+   "Rules & Regulations"
+  ],
+  [
+   "Starburst",
+   "Get Your Juices Goin'",
+   "Get Your Juices Going"
+  ],
+  [
+   "The Grates",
+   "Holiday House",
+   "Holiday Home"
+  ],
+  [
+   "Candy Flip",
+   "Strawberry Fields Forvever",
+   "Strawberry Fields Forever"
+  ],
+  [
+   "King Princess",
+   "Pussy Is Gold",
+   "Pussy Is God"
+  ],
+  [
+   "Orville Peck",
+   "Nothing Fases Like The Light",
+   "Nothing Fades Like The Light"
+  ],
+  [
+   "Soma Rasa featuring Digital Underground",
+   "Say Whay You Say",
+   "Say What You Say"
+  ],
+  [
+   "Sound Unlimited Posse",
+   "Kickin' To The Underground",
+   "Kickin' To The Undersound"
+  ],
+  [
+   "Blondie",
+   "Islands Of Lost Souls",
+   "Island Of Lost Souls"
+  ],
+  [
+   "Harts",
+   "All To Real",
+   "All Too Real"
+  ],
+  [
+   "Royal Gigalos",
+   "Californian Dreamin'",
+   "California Dreamin'"
+  ],
+  [
+   "Scribe",
+   "My Sh*t",
+   "My Shit"
+  ],
+  [
+   "The Veils",
+   "Levinia",
+   "Lavinia"
+  ],
+  [
+   "AC/DC",
+   "Big Guns",
+   "Big Gun"
+  ],
+  [
+   "Clutch",
+   "Burning Bed",
+   "Burning Beard"
+  ],
+  [
+   "Clypso",
+   "D.F.S (Defend Your Situation)",
+   "D.Y.S (Defend Your Situation)"
+  ],
+  [
+   "Echo & The Bunnymen",
+   "Bedbugs And Ballyhou",
+   "Bedbugs And Ballyhoo"
+  ],
+  [
+   "Faith Evans",
+   "You Get No Love",
+   "You Gets No Love"
+  ],
+  [
+   "Harry Styles",
+   "Late Night Calling",
+   "Late Night Talking"
+  ],
+  [
+   "Russell Morris",
+   "Rachael's Coming Home",
+   "Rachel's Coming Home"
+  ],
+  [
+   "The Damned - Live",
+   "Elouise",
+   "Eloise"
+  ],
+  [
+   "The Source featuring Candi Staton",
+   "You've Got The Love",
+   "You Got The Love"
+  ],
+  [
+   "Countdown",
+   "April 11, 1982 (323: Ross and Jo from Starstruck)",
+   "April 11th, 1982 (323: Ross and Jo from Starstruck)"
+  ],
+  [
+   "Serj Tankian",
+   "Left Of Centre",
+   "Left Of Center"
+  ],
+  [
+   "Slugbug",
+   "Legobrath / The Tiniest Trombone",
+   "Legobreath / The Tiniest Trombone"
+  ],
+  [
+   "Stromae",
+   "Tous Les M?mes",
+   "Tous Les Mêmes"
+  ],
+  [
+   "The Ramones",
+   "Howling At The Moon",
+   "Howlin' At The Moon"
+  ],
+  [
+   "Within Temptation",
+   "Sin?ad",
+   "Sinéad"
+  ],
+  [
+   "Annie Lennox",
+   "Whiter Shade Of Pale",
+   "A Whiter Shade Of Pale"
+  ],
+  [
+   "Big Scary",
+   "Come As Your Are (On triple j's Like A Version)",
+   "Come As You Are (On triple j's Like A Version)"
+  ],
+  [
+   "Countdown",
+   "October 12th, 1980 (Hall and Oats)",
+   "October 12th, 1980 (Hall and Oates)"
+  ],
+  [
+   "Him",
+   "Scared The Death",
+   "Scared To Death"
+  ],
+  [
+   "Kim Wilde",
+   "Hey Mister Headache",
+   "Hey Mister Heartache"
+  ],
+  [
+   "Morrissey",
+   "The Yongest Was The Most Loved",
+   "The Youngest Was The Most Loved"
+  ],
+  [
+   "Nursery Crimes",
+   "Elenor Rigby",
+   "Eleanor Rigby"
+  ],
+  [
+   "Teenage Dads",
+   "Video Killed The Radio Star (On triple j's Like A Verison)",
+   "Video Killed The Radio Star (On triple j's Like A Version)"
+  ],
+  [
+   "Tom Morello",
+   "Black Sparticus Heart Attack Machine",
+   "Black Spartacus Heart Attack Machine"
+  ],
+  [
+   "The Verve",
+   "Bitter Sweet Symphony",
+   "Bittersweet Symphony"
+  ],
+  [
+   "Bronski Beat",
+   "Small Town Boy",
+   "Smalltown Boy"
+  ],
+  [
+   "Herbie Hancock",
+   "Rock It",
+   "Rockit"
+  ],
+  [
+   "Beck",
+   "Sexxlaws",
+   "Sexx Laws"
+  ],
+  [
+   "Mariah Carey",
+   "Heart Breaker",
+   "Heartbreaker"
+  ],
+  [
+   "The Cure",
+   "Love Cats",
+   "The Lovecats"
+  ],
+  [
+   "The Avalanches",
+   "Frontier Psychiatrist (UK version)",
+   "Frontier Psychiatrist (U.K. version)"
+  ],
+  [
+   "Motley Crue",
+   "Kick Start My Heart",
+   "Kickstart My Heart"
+  ],
+  [
+   "Jungle Brothers",
+   "VIP",
+   "V.I.P."
+  ],
+  [
+   "Neneh Cherry",
+   "Man Child",
+   "Manchild"
+  ],
+  [
+   "The Village People",
+   "YMCA",
+   "Y.M.C.A."
+  ],
+  [
+   "Died Pretty",
+   "D.C.",
+   "DC"
+  ],
+  [
+   "Limp Bizkit",
+   "Rearranged",
+   "Re-Arranged"
+  ],
+  [
+   "Deborah Harry",
+   "French Kissing In The U.S.A.",
+   "French Kissing In The USA"
+  ],
+  [
+   "No Doubt",
+   "Bath Water",
+   "Bathwater"
+  ],
+  [
+   "Tex Perkins",
+   "I Know Y'Know I Know",
+   "I Know Y' Know I Know"
+  ],
+  [
+   "Hachiku",
+   "Moonface",
+   "Moon Face"
+  ],
+  [
+   "Rihanna",
+   "SandM",
+   "S&M"
+  ],
+  [
+   "The Rolling Stones",
+   "Under Cover Of The Night",
+   "Undercover Of The Night"
+  ],
+  [
+   "Cypress Hill",
+   "Low Rider",
+   "Lowrider"
+  ],
+  [
+   "Dope Lemon ft. Winston Surfshirt",
+   "Everyday Is A Holiday",
+   "Every Day Is A Holiday"
+  ],
+  [
+   "Dr. Dre",
+   "Still Dre",
+   "Still D.R.E."
+  ],
+  [
+   "Iggy Pop with David Bowie",
+   "Fun Time",
+   "Funtime"
+  ],
+  [
+   "Headless Chickens",
+   "Gaskrankin Station",
+   "Gaskrankinstation"
+  ],
+  [
+   "Cabaret Voltaire",
+   "Crack Down",
+   "Crackdown"
+  ],
+  [
+   "Ed Schrader's Music Beat",
+   "Emperor?s New Chair",
+   "Emperor's New Chair"
+  ],
+  [
+   "Rex Orange County",
+   "Alex&er",
+   "Alexander"
+  ],
+  [
+   "The Fratellis",
+   "Creepin' Up The Back Stairs",
+   "Creepin' Up The Backstairs"
+  ],
+  [
+   "The Ramones",
+   "Warthog",
+   "Wart Hog"
+  ],
+  [
+   "Damien Rice",
+   "Cannon Ball",
+   "Cannonball"
+  ],
+  [
+   "Monster Magnet",
+   "Power Trip",
+   "Powertrip"
+  ],
+  [
+   "Run The Jewels",
+   "Oh My Darling (Don?t Meow) (Just Blaze remix)",
+   "Oh My Darling (Don't Meow) (Just Blaze remix)"
+  ],
+  [
+   "Clint Mansell",
+   "piR2",
+   "pi R2"
+  ],
+  [
+   "Depeche Mode",
+   "Strange Love",
+   "Strangelove"
+  ],
+  [
+   "k.d. Lang",
+   "Summer Fling",
+   "Summerfling"
+  ],
+  [
+   "A Perfect Circle",
+   "CountingBodiesLikeSheepToTheRhythmOfWarDrums",
+   "Counting Bodies Like Sheep To The Rhythm Of War Drums"
+  ],
+  [
+   "Gang Of Four featuring Alison Mosshart",
+   "England?s In My Bones",
+   "England's In My Bones"
+  ],
+  [
+   "Lianne La Havas",
+   "What You Don?t Do",
+   "What You Don't Do"
+  ],
+  [
+   "Mark Van Dale with Enrico",
+   "Waterwave",
+   "Water Wave"
+  ],
+  [
+   "Midnite",
+   "Mongst l&l",
+   "Mongst I&I"
+  ],
+  [
+   "Midnite",
+   "Mongst landl",
+   "Mongst I&I"
+  ],
+  [
+   "Acid Eyeliner",
+   "Pennylane",
+   "Penny Lane"
+  ],
+  [
+   "Bill Withers",
+   "Interviewed on Hitscene, 1972",
+   "Interviewed on Hit Scene, 1972"
+  ],
+  [
+   "Cornershop",
+   "Goodships",
+   "Good Ships"
+  ],
+  [
+   "Texas",
+   "Every Day Now",
+   "Everyday Now"
+  ]
+ ]
+}

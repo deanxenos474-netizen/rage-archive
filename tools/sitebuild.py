@@ -191,6 +191,13 @@ STYLED = [(re.compile(p, re.I), r) for p, r in [
     (r"\bckay\b", "CKay"),
     (r"\biio\b", "iiO"),
     (r"^nwa\b", "N.W.A"),
+    (r"^n\.w\.a\.(?=$| )", "N.W.A"),
+    (r"\bcocorosie\b", "CocoRosie"),
+    (r"\brupaul\b", "RuPaul"),
+    (r"\balunageorge\b", "AlunaGeorge"),
+    (r"^redhook\b", "RedHook"),
+    (r"^sonicanimation\b", "sonicanimation"),
+    (r"\bk\.d\. lang\b", "k.d. Lang"),
     (r"^kiss\b(?! facility)", "KISS"),
     (r"(?<!the )\babc\b(?! news)", "ABC"),
 ]]
@@ -215,6 +222,30 @@ def clean_row(r):
     artist = re.sub(r"(?i)\bBeyonc(?=\s|$)", "Beyoncé", artist)   # a listing that cut off the "é"
     artist = re.sub(r"(?i)^humankind(?= ft\. kalmi\b)", "HANUMANKIND", artist)   # the ABC's typo, Aug 2024
     return artist, title, (label or "").strip()
+
+
+# data/typos.json: the ABC's typos in artist names and titles (owner, 21 Dec 2026)
+def _typo(w):
+    body = re.escape(w.strip("^$"))
+    return re.compile((r"^" if w[0] == "^" else r"(?<![\w&])") + body + (r"$" if w[-1] == "$" else r"(?!\w)"), re.I)
+
+
+with open(os.path.join(ROOT, "data", "typos.json"), encoding="utf-8") as _fh:
+    _t = json.load(_fh)
+TYPO_A = [(_typo(w), g) for w, g in _t["artists"]]
+TYPO_T = {(norm(a), norm_title(w)): g for a, w, g in _t["titles"]}
+
+
+def _as_listed(m, g):   # a name in capitals stays in capitals, so it's styled like any other ("SANTANA featuring STEVE TYLER")
+    if re.search(r"[A-Z][a-zé]", m.group(0)):
+        return g
+    return " ".join(w if w in ("featuring", "feat", "ft.", "and", "with", "vs", "vs.", "presents", "aka") else w.upper() for w in g.split(" "))
+
+
+def fix_typos(artist, title):
+    for rx, g in TYPO_A:
+        artist = rx.sub(lambda m, g=g: _as_listed(m, g), artist)
+    return artist, TYPO_T.get((norm(artist), norm_title(title)), title)
 
 
 # the old ABC pages were split at the first hyphen, so a hyphen inside a title pushed the rest into the artist:
@@ -530,6 +561,8 @@ def saturday_segments(lists, songs, artists):
         n1 = {_n1(ARIA_ONES[c]) for c in (_n1_date(D, 5), _n1_date(D, 12)) if c}
         if lastc >= 0 and n1:
             near = [k for k in range(max(9, lastc - 3), min(len(tr), lastc + 4)) if _n1(songs[tr[k]][1]) in n1]
+            if not near and 20180101 <= l[0] < 20200101:   # new songs straight after the charts can join the run (May-June 2019): look back further
+                near = [k for k in range(max(9, lastc - 8), lastc - 3) if _n1(songs[tr[k]][1]) in n1]
             if near:
                 lastc = min(near, key=lambda k: abs(k - lastc))
             elif l[0] < 20180101:
@@ -622,6 +655,7 @@ def build(d, out_dir=ROOT):
             if c:
                 rank, a = split_rank(c[0])
                 trank, title = split_title_rank(c[1])
+                a, title = fix_typos(a, title)
                 plays.append((a, title, c[2], p["date"]))
                 play_page.append(pi)
                 n, top50 = numbers.get(pi, {}).get(ri, (0, False))
@@ -798,6 +832,7 @@ def build(d, out_dir=ROOT):
             if c:
                 rank, a = split_rank(c[0])
                 trank, title = split_title_rank(c[1])
+                a, title = fix_typos(a, title)
                 rank = rank or trank
                 rr.append([styled(smart_case(a)), unclean(unmark(title)), c[2], song_id(a, title)] + ([rank] if rank else []))
         if rr:
