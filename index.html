@@ -810,12 +810,13 @@ ol.steps a { color: var(--accent) }
   const fold = s => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const sortKey = s => fold(s).replace(/^[^a-z0-9]+/, "");
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
-  /* intro clips play from Cloudflare (R2 bucket "reraged-clips" behind reraged-media.pages.dev, 20 Dec 2026): GitHub sends
+  /* intro clips play from Cloudflare (R2 bucket "reraged-clips" behind rageaholic-media.pages.dev, 20 Dec 2026): GitHub sends
      release files as downloads, which phones won't play. Any GitHub clip link, from the one "clips" release or the older
      one per show (clips-party-dozen...), becomes the same file there. GitHub keeps a hidden backup copy: a clip not on
      Cloudflare yet is sent on to it by Cloudflare, and a failed load tries it here (fileRetry) */
-  const CLIP_HOST = "https://reraged-media.pages.dev/", CLIP_BACKUP = "https://github.com/deanxenos474-netizen/rage-archive/releases/download/clips/";
-  const GH_CLIP = /https:\/\/github\.com\/deanxenos474-netizen\/rage-archive\/releases\/download\/clips(?:-[a-z0-9-]+)?\//gi;
+  const CLIP_HOST = "https://rageaholic-media.pages.dev/", CLIP_BACKUP = "https://github.com/deanxenos474-netizen/rage-archive/releases/download/clips/";
+  // also the address's first name, reraged-media (renamed 21 Dec 2026)
+  const GH_CLIP = /https:\/\/(?:reraged-media\.pages\.dev|github\.com\/deanxenos474-netizen\/rage-archive\/releases\/download\/clips(?:-[a-z0-9-]+)?)\//gi;
   const clipLink = u => typeof u === "string" ? u.replace(GH_CLIP, CLIP_HOST) : u;
   const clipBackup = u => { const c = clipLink(u); return typeof c === "string" && c.startsWith(CLIP_HOST) ? CLIP_BACKUP + c.slice(CLIP_HOST.length) : c; };
   // the same for every GitHub clip link in saved data (media.json, this browser's drafts), so the edit forms show the
