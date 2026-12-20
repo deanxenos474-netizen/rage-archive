@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-20T16:58:53.000Z",
+ "saved": "2026-12-20T17:12:13.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6983,6 +6983,13 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "xmxw3sx2p7ic": {
+   "artist": "Best Music Videos of 2026",
+   "title": "Sun 20 Dec 2026",
+   "video": "https://archive.org/download/rage-best-music-videos-of-2026-2026-12-20/Rage%20-%20Best%20Music%20Videos%20Of%202026%20-%202026-12-20.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true
   }
  },
  "merges": {
@@ -11403,6 +11410,10 @@
    "g": [
     "Rock"
    ]
+  },
+  "xmxw3sx2p7ic": {
+   "a": "Best Music Videos of 2026",
+   "t": "Sun 20 Dec 2026"
   }
  },
  "includes": {
@@ -12216,7 +12227,8 @@
   "b-20261218-2": "Rage AUS Archive",
   "b-20261219-1": "Rage AUS Archive",
   "b-20261219-2": "Rage AUS Archive",
-  "b-20261219-3": "Rage AUS Archive"
+  "b-20261219-3": "Rage AUS Archive",
+  "b-20261220-1": "Rage AUS Archive"
  },
  "guestIntros": {
   "b-20261114-3": "have",
@@ -16135,6 +16147,9 @@
   "6c20513b22e1": [
    "cmxe8300iybg/90s Rock Tracks",
    "cmxe8300iybg/The Best Of 1999"
+  ],
+  "xmxw3sx2p7ic": [
+   "cfullrageeps/All Episodes"
   ]
  },
  "chanIntros": {},
@@ -16880,6 +16895,13 @@
    "t": "Aussie Songwriter Special",
    "b": "b-20261219-3",
    "o": 54
+  },
+  "xmxw3sx2p7ic": {
+   "kind": "ep",
+   "date": "2026-12-20",
+   "t": "Best Music Videos of 2026",
+   "b": "b-20261220-1",
+   "o": 7
   }
  }
 }
