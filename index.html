@@ -813,6 +813,10 @@ ol.steps a { color: var(--accent) }
   /* every clip file now sits in one GitHub release, "clips" (owner, 6 Dec 2026; they were in one release per show:
      clips-party-dozen, clips-kasey-chambers...). Links saved before that are sent to the same file there */
   const clipLink = u => typeof u === "string" ? u.replace(/(\/rage-archive\/releases\/download\/)clips-[a-z0-9-]+\//i, "$1clips/") : u;
+  /* what actually plays: the same files on Cloudflare (R2 bucket "reraged-clips" behind reraged-media.pages.dev, 20 Dec
+     2026). GitHub sends release files as downloads, which phones won't play. Saved links stay the GitHub ones: a clip not
+     on Cloudflare yet is sent on to GitHub by Cloudflare, and a failed load falls back to GitHub here (fileRetry) */
+  const clipFile = u => { const c = clipLink(u); return typeof c === "string" ? c.replace(/^https:\/\/github\.com\/deanxenos474-netizen\/rage-archive\/releases\/download\/clips\//i, "https://reraged-media.pages.dev/") : c; };
   // the same for every old clip link in saved data (media.json, this browser's drafts), so the edit forms show the new
   // address and the next Publish saves it
   const clipLinks = o => { try { return JSON.parse(JSON.stringify(o).replace(/(\/rage-archive\/releases\/download\/)clips-[a-z0-9-]+\//gi, "$1clips/")); } catch { return o; } };
@@ -1769,7 +1773,7 @@ ol.steps a { color: var(--accent) }
        onV(): a listener on both that only acts for the one playing */
     let [v, vs] = vids;
     const onV = (ev, f, o) => vids.forEach(el => el.addEventListener(ev, e => { if (el === v) f(e); }, o));
-    const fileUrl = m => clipLink(m.video) + (+m.start > 0 && !m.video.includes("#") ? "#t=" + +m.start : "");
+    const fileUrl = (m, link = clipFile) => link(m.video) + (+m.start > 0 && !m.video.includes("#") ? "#t=" + +m.start : "");
     const img = svg.querySelector("image"), capg = svg.querySelector(".capg"), l1 = svg.querySelector(".l1"), l2 = svg.querySelector(".l2"), l0 = svg.querySelector(".l0"), tfa = svg.querySelector(".tf"), tfg = svg.querySelector(".tfg"), tfp = tfa.querySelector("path"), tfi = tfa.querySelector(".tfi");
     const P = { stop: false, raf: 0, iv: 0, yt: null, ytReady: false, kind: null, m: {}, L: 8.2, pending: null, noSpare: new Set() };
     const shield = wrap.querySelector(".shield"), poster = wrap.querySelector(".poster");
@@ -1866,7 +1870,7 @@ ol.steps a { color: var(--accent) }
       if (P.kind !== "video" || !v.getAttribute("src")) return;
       if (!P.fileRetry) {
         P.fileRetry = 1;
-        const [a, h] = fileUrl(P.m).split("#"), el = v, t = v.currentTime > (+P.m.start || 0) + 0.5 ? v.currentTime : 0;
+        const [a, h] = fileUrl(P.m, clipLink).split("#"), el = v, t = v.currentTime > (+P.m.start || 0) + 0.5 ? v.currentTime : 0;
         el.src = a + (a.includes("?") ? "&" : "?") + "r=" + Date.now() + (h ? "#" + h : "");
         if (t) el.addEventListener("loadedmetadata", () => { if (el === v) el.currentTime = t; }, { once: true });
         if (P.want) el.play().catch(() => {});
@@ -2750,7 +2754,7 @@ ol.steps a { color: var(--accent) }
       if (!file) return null;
       return { kind: "file", url: `https://archive.org/download/${ia[1]}/${file.split("/").map(encodeURIComponent).join("/")}`, start: st, thumb: `https://archive.org/services/img/${ia[1]}` };
     }
-    const u = safeLink(clipLink(link));
+    const u = safeLink(clipFile(link));
     return u ? { kind: "file", url: u, start: st, thumb: "" } : null;
   }
   // the window while a segment has no guide video set: the owner's placeholder picture (5 Dec 2026)
