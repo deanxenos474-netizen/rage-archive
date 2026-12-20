@@ -604,7 +604,9 @@ def saturday_segments(lists, songs, artists):
                 segs.append([lav, "lav"])
             segs.append([nw, "new"])
             g = next((k for k in range(nw, len(tr) - 1) if tr[k] in night and tr[k] not in newm
-                      and tr[k + 1] in night), None)
+                      and tr[k + 1] in night
+                      # still new music: a new video only the Saturday night show repeats isn't the guest yet (17 Jan, 4 Apr 2026)
+                      and sum(i in newm and (D - day(songs[i][4])).days <= 180 for i in tr[k:k + 10]) < 6), None)
             if g:
                 segs.append([g, "guest"])
         elif sat and (lastc >= 9 or lastc == -1 or c0 >= 0 or not segs):
