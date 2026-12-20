@@ -56,26 +56,6 @@ def song_id(a, t):
     return hashlib.sha1("\x1f".join((norm(a), norm_title(t))).encode("utf-8")).hexdigest()[:12]
 
 
-# Every spelling the site would show differently is its own song (owner, 20 Dec 2026: no more joins that admin can't undo);
-# the owner joins the ones that belong together with admin's merge. Only capitals, quote marks and spacing don't count.
-# One spelling keeps the plain song_id (saved videos, edits and channels hang on it): data/main_spellings.json holds which,
-# for songs that had several when they were split; for any other song it's the spelling rage listed first.
-MAIN_SPELLINGS = os.path.join(ROOT, "data", "main_spellings.json")
-
-
-QUOTES = {0x2018: "'", 0x2019: "'", 0x60: "'", 0xb4: "'", 0x201c: '"', 0x201d: '"'}
-
-
-def spelling(a, t):
-    s = unicodedata.normalize("NFC", a + "\x1f" + t).translate(QUOTES)
-    s = re.sub("[\u200b-\u200f\u2060\ufeff\u00ad]", "", s)   # characters nobody can see
-    return re.sub(r"[^\S\x1f]+", " ", s).strip().lower()
-
-
-def spelling_id(sid, sp):
-    return hashlib.sha1((sid + "\x1f" + sp).encode("utf-8")).hexdigest()[:12]
-
-
 def is_caps(a):
     # all capitals, also counting older ABC spellings in half capitals: "The WEEKND", "PAUL McCARTNEY",
     # "FOO FIGHTERS - Live from ..." (only the name before " - " counts; a leading "The" and Mc/Mac are ignored)
@@ -707,42 +687,45 @@ def build(d, out_dir=ROOT):
         s = " ".join(out) + sep + tail
         return s[:1].upper() + s[1:]
 
-    try:
-        with open(MAIN_SPELLINGS, encoding="utf-8") as fh:
-            mains = json.load(fh)
-    except FileNotFoundError:
-        mains = {}
-    shown = lambda a, t: (unmark(styled(smart_case(a))), unmark(t.replace("\xa0", " ")))
-    groups, play_key, seen = {}, [], collections.defaultdict(dict)
-    for a, t, l, dt in plays:   # plays run from oldest to newest, so seen[] keeps the order the spellings turned up in
-        sa, st = shown(a, t)
-        k = (song_id(a, t), spelling(sa, st))
+    groups, play_key = {}, []
+    for a, t, l, dt in plays:
+        k = (norm(a), norm_title(t))
         play_key.append(k)
-        seen[k[0]].setdefault(k[1])
         g = groups.get(k)
         if g is None:
             g = groups[k] = {"a": collections.Counter(), "t": collections.Counter(), "l": collections.Counter(),
                              "n": 0, "first": dt, "last": dt, "y": collections.Counter()}
         g["y"][int(dt[:4])] += 1
-        g["a"][sa] += 1
-        g["t"][st] += 1
+        sa = styled(smart_case(a)); g["a"][sa] += 1
+        g.setdefault("al", {})[sa] = max(g.get("al", {}).get(sa, ""), dt)   # when each spelling was last listed
+        g["t"][t] += 1
         if l:
             g["l"][l] += 1
         g["n"] += 1
         g["first"] = min(g["first"], dt)
         g["last"] = max(g["last"], dt)
-    main = {sid: mains[sid] if mains.get(sid) in sps else next(iter(sps)) for sid, sps in seen.items()}
-
-    def shown_id(sid, sp):
-        return sid if main.get(sid, sp) == sp else spelling_id(sid, sp)
 
     rows = []
     for gk, g in groups.items():
         pick = lambda c: (collections.Counter({k: v for k, v in c.items() if not MARK.search(k)}) or c).most_common(1)[0][0]
-        # only the capitals can differ here: the most used, not "THE B-52's"
-        cased = lambda c: max(c, key=lambda k: (not k.startswith("THE "), c[k]))
+        a = pick(g["a"])
+        # spellings that differ only by a leading "The": follow the ABC's latest listing (owner, 14 Dec 2026)
+        bare = lambda x: x[4:] if x.lower().startswith("the ") else x
+        twins = [x for x in g["a"] if x != a and bare(x) == bare(a)]
+        if twins:
+            a = max([a] + twins, key=lambda x: g["al"][x])
+        amp = a.replace(" and ", " & ") if " and " in a else None   # the same name with "&": the ABC's later listings may credit it that way
+        if amp and amp in g["a"] and g["al"][amp] >= g["al"][a]:
+            a = amp   # the newest listing says "&" (NINAJIRACHI and DAINE in Feb 2026, & DAINE from Nov 2026): rage's caption shows "&" (owner, 6 Dec 2026)
+        andv = a.replace(" & ", " and ") if " & " in a else None   # and the other way: this song's newest listing says "and", so "and"
+        if andv and andv in g["a"] and g["al"][andv] > g["al"][a]:   # (each song follows its own latest listing; owner, 17 Dec 2026)
+            a = andv
+        a = unmark(a)
+        clean = collections.Counter({k: v for k, v in g["t"].items() if not MARK.search(k)})
+        t = (clean or g["t"]).most_common(1)[0][0]
+        t = unmark(t.replace("\xa0", " "))
         l = unmark(pick(g["l"]), amp=True) if g["l"] else ""
-        rows.append((cased(g["a"]), cased(g["t"]), l, g["n"], g["first"], g["last"], g["y"], gk))
+        rows.append((a, t, l, g["n"], g["first"], g["last"], g["y"], gk))
     rows.sort(key=lambda r: (fold(r[0]).lower(), fold(r[1]).lower()))
 
     artists, aidx, labels, lidx, songs = [], {}, [], {}, []
@@ -754,7 +737,8 @@ def build(d, out_dir=ROOT):
         yc = ",".join(f"{yy - 1998}:{c}" for yy, c in sorted(y.items()))
         misc = 1 if (MISC.search(a + " | " + t) or SHOW.search(a) or SHOW_T.search(t)
                      or (re.search(r"(?i)\bcountdown\s*$|rock awards|rocktober", a) and not re.search(r"(?i)\bon countdown", a))) else 0
-        songs.append([aidx[a], t, lidx[l], n, int(first.replace("-", "")), int(last.replace("-", "")), yc, misc, shown_id(*gk)])
+        sid = hashlib.sha1("\x1f".join(gk).encode("utf-8")).hexdigest()[:12]
+        songs.append([aidx[a], t, lidx[l], n, int(first.replace("-", "")), int(last.replace("-", "")), yc, misc, sid])
 
     ridx = {r[7]: i for i, r in enumerate(rows)}
     tracks, ranks = collections.defaultdict(list), collections.defaultdict(list)
@@ -778,9 +762,7 @@ def build(d, out_dir=ROOT):
                 l.append(0)
             if not l[6]:
                 l[6] = [[k, len(l[3]) - k] for k in range(len(l[3]) - 10, len(l[3]))]
-    # (the Saturday parts are found by matching songs between nights, so there every spelling counts as the same song)
-    same = [ridx[(r[7][0], main[r[7][0]])] for r in rows]
-    for li, (segs, top) in saturday_segments([l[:3] + [[same[i] for i in l[3]]] + l[4:] for l in lists], songs, artists).items():   # [8]: Saturday morning segments; top 10 as chart numbers
+    for li, (segs, top) in saturday_segments(lists, songs, artists).items():   # [8]: Saturday morning segments; top 10 as chart numbers
         l = lists[li]
         while len(l) < 7:
             l.append(0)
@@ -804,8 +786,7 @@ def build(d, out_dir=ROOT):
                 rank, a = split_rank(c[0])
                 trank, title = split_title_rank(c[1])
                 rank = rank or trank
-                ua, ut = shown(a, title)
-                rr.append([ua, ut, c[2], shown_id(song_id(a, title), spelling(ua, ut))] + ([rank] if rank else []))
+                rr.append([styled(smart_case(a)), unmark(title), c[2], song_id(a, title)] + ([rank] if rank else []))
         if rr:
             sp = p.get("sp")
             upcoming.append([int(p["date"].replace("-", "")), p.get("title") or "", p.get("url") or "", rr,
