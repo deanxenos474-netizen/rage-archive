@@ -810,16 +810,17 @@ ol.steps a { color: var(--accent) }
   const fold = s => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const sortKey = s => fold(s).replace(/^[^a-z0-9]+/, "");
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
-  /* every clip file now sits in one GitHub release, "clips" (owner, 6 Dec 2026; they were in one release per show:
-     clips-party-dozen, clips-kasey-chambers...). Links saved before that are sent to the same file there */
-  const clipLink = u => typeof u === "string" ? u.replace(/(\/rage-archive\/releases\/download\/)clips-[a-z0-9-]+\//i, "$1clips/") : u;
-  /* what actually plays: the same files on Cloudflare (R2 bucket "reraged-clips" behind reraged-media.pages.dev, 20 Dec
-     2026). GitHub sends release files as downloads, which phones won't play. Saved links stay the GitHub ones: a clip not
-     on Cloudflare yet is sent on to GitHub by Cloudflare, and a failed load falls back to GitHub here (fileRetry) */
-  const clipFile = u => { const c = clipLink(u); return typeof c === "string" ? c.replace(/^https:\/\/github\.com\/deanxenos474-netizen\/rage-archive\/releases\/download\/clips\//i, "https://reraged-media.pages.dev/") : c; };
-  // the same for every old clip link in saved data (media.json, this browser's drafts), so the edit forms show the new
-  // address and the next Publish saves it
-  const clipLinks = o => { try { return JSON.parse(JSON.stringify(o).replace(/(\/rage-archive\/releases\/download\/)clips-[a-z0-9-]+\//gi, "$1clips/")); } catch { return o; } };
+  /* intro clips play from Cloudflare (R2 bucket "reraged-clips" behind reraged-media.pages.dev, 20 Dec 2026): GitHub sends
+     release files as downloads, which phones won't play. Any GitHub clip link, from the one "clips" release or the older
+     one per show (clips-party-dozen...), becomes the same file there. GitHub keeps a hidden backup copy: a clip not on
+     Cloudflare yet is sent on to it by Cloudflare, and a failed load tries it here (fileRetry) */
+  const CLIP_HOST = "https://reraged-media.pages.dev/", CLIP_BACKUP = "https://github.com/deanxenos474-netizen/rage-archive/releases/download/clips/";
+  const GH_CLIP = /https:\/\/github\.com\/deanxenos474-netizen\/rage-archive\/releases\/download\/clips(?:-[a-z0-9-]+)?\//gi;
+  const clipLink = u => typeof u === "string" ? u.replace(GH_CLIP, CLIP_HOST) : u;
+  const clipBackup = u => { const c = clipLink(u); return typeof c === "string" && c.startsWith(CLIP_HOST) ? CLIP_BACKUP + c.slice(CLIP_HOST.length) : c; };
+  // the same for every GitHub clip link in saved data (media.json, this browser's drafts), so the edit forms show the
+  // Cloudflare address and the next Publish saves it
+  const clipLinks = o => { try { return JSON.parse(JSON.stringify(o).replace(GH_CLIP, CLIP_HOST)); } catch { return o; } };
   const safeLink = u => { try { const x = new URL(u); return x.protocol === "https:" || x.protocol === "http:" ? x.href : null; } catch { return null; } };
   // admin: logged in with the admin password (only shows the edit tools; publishing still needs the GitHub token)
   let admin = false;
@@ -1773,7 +1774,7 @@ ol.steps a { color: var(--accent) }
        onV(): a listener on both that only acts for the one playing */
     let [v, vs] = vids;
     const onV = (ev, f, o) => vids.forEach(el => el.addEventListener(ev, e => { if (el === v) f(e); }, o));
-    const fileUrl = (m, link = clipFile) => link(m.video) + (+m.start > 0 && !m.video.includes("#") ? "#t=" + +m.start : "");
+    const fileUrl = (m, link = clipLink) => link(m.video) + (+m.start > 0 && !m.video.includes("#") ? "#t=" + +m.start : "");
     const img = svg.querySelector("image"), capg = svg.querySelector(".capg"), l1 = svg.querySelector(".l1"), l2 = svg.querySelector(".l2"), l0 = svg.querySelector(".l0"), tfa = svg.querySelector(".tf"), tfg = svg.querySelector(".tfg"), tfp = tfa.querySelector("path"), tfi = tfa.querySelector(".tfi");
     const P = { stop: false, raf: 0, iv: 0, yt: null, ytReady: false, kind: null, m: {}, L: 8.2, pending: null, noSpare: new Set() };
     const shield = wrap.querySelector(".shield"), poster = wrap.querySelector(".poster");
@@ -1870,7 +1871,7 @@ ol.steps a { color: var(--accent) }
       if (P.kind !== "video" || !v.getAttribute("src")) return;
       if (!P.fileRetry) {
         P.fileRetry = 1;
-        const [a, h] = fileUrl(P.m, clipLink).split("#"), el = v, t = v.currentTime > (+P.m.start || 0) + 0.5 ? v.currentTime : 0;
+        const [a, h] = fileUrl(P.m, clipBackup).split("#"), el = v, t = v.currentTime > (+P.m.start || 0) + 0.5 ? v.currentTime : 0;
         el.src = a + (a.includes("?") ? "&" : "?") + "r=" + Date.now() + (h ? "#" + h : "");
         if (t) el.addEventListener("loadedmetadata", () => { if (el === v) el.currentTime = t; }, { once: true });
         if (P.want) el.play().catch(() => {});
@@ -2580,7 +2581,7 @@ ol.steps a { color: var(--accent) }
   // rage. Seen on air (owner, 13 Dec 2026): straight after No. 1 of rage FIFTY (12 Dec 2026) and after the Mike Love part
   // of "Andy Taylor Tribute, Mike Love Tribute, New Music Show" (4 Dec 2026). Saturday morning segment seams stay off
   // until the owner confirms them. segmentEnds() returns the seams (items index, items[0] = titles).
-  const SEGMENT_BUMPER = "https://github.com/deanxenos474-netizen/rage-archive/releases/download/clips/rage-extended-bumper.mp4";
+  const SEGMENT_BUMPER = CLIP_HOST + "rage-extended-bumper.mp4";
   /* rage's countdown number cards (10 down to 01, ~3 s each, the owner's off-air copies): one plays before each top-10 song of
      a Charts countdown, in place of the usual bumper. Not for the old Top 50 look (rg) or nights before the Charts shows */
   /* rage FIFTY's own number cards (rainbow VHS look, 50 down to 01, ~10 s, the owner's off-air copies with the ABC TV tag
@@ -2590,10 +2591,10 @@ ol.steps a { color: var(--accent) }
   const FIFTY_CARD_YEARS = [2024, 2025, 2026];   // cards uploaded 14 Dec 2026 as clips/rage-fifty-01..50.mp4
   const fiftyCard = (b, it) => { const n = +(it && it.rank), ch = effective("charts")[linkOf(b, false)];
     return ch && ch.type === "fifty" && n >= 1 && n <= 50 && FIFTY_CARD_YEARS.includes(Math.floor(b.date / 1e4))
-      ? `https://github.com/deanxenos474-netizen/rage-archive/releases/download/clips/rage-fifty-${String(n).padStart(2, "0")}.mp4` : null; };
+      ? `${CLIP_HOST}rage-fifty-${String(n).padStart(2, "0")}.mp4` : null; };
   const chartCard = (b, it) => { const ch = effective("charts")[linkOf(b, false)]; if (ch && ch.type === "fifty") return fiftyCard(b, it);   // never the Charts 10..1 cards on a FIFTY night
     const n = +it.rank; return n >= 1 && n <= 10 && b.date >= 20180101 && !(b.rg && b.rg.size)
-    ? `https://github.com/deanxenos474-netizen/rage-archive/releases/download/clips/rage-chart-${String(n).padStart(2, "0")}.mp4` : null; };
+    ? `${CLIP_HOST}rage-chart-${String(n).padStart(2, "0")}.mp4` : null; };
   function segmentEnds(b, songs) {
     const out = [], ch = effective("charts")[linkOf(b, false)];
     if (ch && ch.type === "fifty" && ch.to < songs.length) out.push(ch.to);   // after No. 1 (song ch.to = items[ch.to])
@@ -2754,7 +2755,7 @@ ol.steps a { color: var(--accent) }
       if (!file) return null;
       return { kind: "file", url: `https://archive.org/download/${ia[1]}/${file.split("/").map(encodeURIComponent).join("/")}`, start: st, thumb: `https://archive.org/services/img/${ia[1]}` };
     }
-    const u = safeLink(clipFile(link));
+    const u = safeLink(clipLink(link));
     return u ? { kind: "file", url: u, start: st, thumb: "" } : null;
   }
   // the window while a segment has no guide video set: the owner's placeholder picture (5 Dec 2026)
@@ -3897,7 +3898,7 @@ ol.steps a { color: var(--accent) }
   const mediaP = Promise.all(mediaSources()).then(all => {
     const ok = all.filter(d => d && typeof d === "object" && d.media);
     if (!ok.length) { $("media-note").textContent = "Videos didn't load. Reload the page to try again."; return; }
-    const d = clipLinks(ok.reduce((best, x) => (x.saved || "") > (best.saved || "") ? x : best));   // newest publish (copies without a stamp count as oldest); old clip links moved to the one "clips" release
+    const d = clipLinks(ok.reduce((best, x) => (x.saved || "") > (best.saved || "") ? x : best));   // newest publish (copies without a stamp count as oldest); GitHub clip links moved to Cloudflare
     published = { media: d.media || {}, merges: d.merges || {}, edits: d.edits || {}, includes: d.includes || {}, settings: d.settings || {}, intros: d.intros || {}, charts: d.charts || {}, guides: d.guides || {}, archived: d.archived || {}, guestIntros: d.guestIntros || {}, channels: d.channels || {}, chanSongs: d.chanSongs || {}, chanIntros: d.chanIntros || {}, extras: d.extras || {} };
   });
   const songsP = fetch("songs.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
