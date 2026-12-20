@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-20T10:53:44.000Z",
+ "saved": "2026-12-20T12:05:45.851Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6885,6 +6885,15 @@
    "video": "https://archive.org/download/rage-conceptually-speaking-special-2026-12-19/Rage%20-%20Conceptually%20Speaking%20Special%20-%202026-12-19.mp4",
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true
+  },
+  "2f8ca234ccb5": {
+   "artist": "Spinal Tap",
+   "title": "The Majesty Of Rock",
+   "yt": "RsOxgwF9LlM",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a5/d3/a0/a5d3a08b-d9c5-c1ad-9fea-9e4c6a0c1cb1/25UM1IM21813.rgb.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -11241,6 +11250,12 @@
   "xmxv26kgerht": {
    "a": "rage Conceptually Speaking Special",
    "t": "Sat night 19 Dec 2026"
+  },
+  "2f8ca234ccb5": {
+   "yr": 1992,
+   "g": [
+    "Metal"
+   ]
   }
  },
  "includes": {
@@ -15871,6 +15886,10 @@
   ],
   "xmxv26kgerht": [
    "cfullrageeps/All Episodes"
+  ],
+  "2f8ca234ccb5": [
+   "cmxe8300iybg/The Best Of 1992",
+   "cmxe8300iybg/90s Metal Tracks"
   ]
  },
  "chanIntros": {},
