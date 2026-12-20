@@ -29,6 +29,10 @@ jobs:
         working-directory: tools
         run: python update.py
 
+      - name: Refresh the Feature Video and Wild One picks
+        working-directory: tools
+        run: python picks.py || echo "picks check failed, will try next run"
+
       - name: Add new recordings from the owner's archive.org account as full broadcasts
         working-directory: tools
         run: python archive_sync.py || echo "archive.org check failed, will try next run"

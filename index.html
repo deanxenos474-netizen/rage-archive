@@ -105,6 +105,7 @@ label.f { display: flex; align-items: center; gap: 8px; font: 500 12px var(--mon
 .tag { font: 500 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--hot); border: 1px solid currentColor; border-radius: 4px; padding: 2px 4px; margin-left: 6px; vertical-align: 2px }
 .tag.new, .tag.debut { color: var(--accent) }
 .rank { font: 600 13px var(--mono); color: var(--hot); margin-right: 6px }
+.tag.pick { color: var(--accent) }
 .tag.live { color: var(--ok) }
 .tag.special, .tag.other { color: var(--muted) }
 .empty, .loading { padding: 40px 6px; color: var(--muted) }
@@ -433,6 +434,7 @@ ol.steps a { color: var(--accent) }
           <button class="chip" id="t-misc" aria-pressed="false">Interviews &amp; clips</button>
           <button class="chip" id="t-media" aria-pressed="false">With video</button>
           <button class="chip" id="t-need" aria-pressed="false">Needs a video</button>
+          <button class="chip" id="t-picks" aria-pressed="false">Features &amp; Wild Ones</button>
           <button class="chip" id="t-unconf" aria-pressed="false" hidden>Unconfirmed video</button>   <!-- hidden for good (owner, 12 Dec 2026) -->
           <!-- admin only (owner, 17 Dec 2026): songs rage never played, and full broadcasts, kept ready for the channels; never in All -->
           <button class="chip" id="t-xsong" aria-pressed="false" hidden>Not played on rage</button>
@@ -832,6 +834,10 @@ ol.steps a { color: var(--accent) }
   addEventListener("pageshow", e => { if (e.persisted) { resetBoxes(); if (S.length) apply(); } });
   const KINDS = { song: "", live: "live", clip: "clip", special: "special", other: "other" };   // type -> tag shown
   const isMisc = k => k === "clip" || k === "special" || k === "other";                          // "Interviews & clips" filter
+  // rage's weekly picks (picks.json from tools/picks.py, 2026 on; owner, 21 Dec 2026): song id -> "f" Feature Video / "w" Wild One
+  let picks = { cards: {}, songs: {} };
+  const PICK = { f: "Feature", w: "Wild One" }, pickMap = new Map();
+  const pickTag = id => pickMap.has(id) ? `<span class="tag pick" title="One of rage's weekly picks">${PICK[pickMap.get(id)]}</span>` : "";
   const tagHTML = k => KINDS[k] ? `<span class="tag ${k}">${KINDS[k]}</span>` : "";
   // clips have no square, so the square's "has a video" dot becomes a small tag
   const vidTag = sid => { if (!isClipId(sid)) return ""; const m = mediaFor(sid); return m && (m.yt || m.video) ? '<span class="tag vid">video</span>' : ""; };
@@ -1243,6 +1249,7 @@ ol.steps a { color: var(--accent) }
       const vid = media.get(s.id) && (media.get(s.id).yt || media.get(s.id).video);
       if (type === "media" && !vid) continue;
       if (type === "need" && vid) continue;
+      if (type === "picks" && !pickMap.has(s.id)) continue;
       if (type === "unconf" && !(vid && !media.get(s.id).verified)) continue;
       if (terms.length && !terms.every(t => s.hay.includes(t))) continue;
       if (tagKey === "genre" && (s.kind === "clip" || !(s.g || []).some(g => fold(g) === tagVal))) continue;
@@ -1260,7 +1267,7 @@ ol.steps a { color: var(--accent) }
     // Full broadcasts: always in date order, oldest first (owner, 17 Dec 2026)
     view.sort(type === "xep" ? (a, b) => airCmp(S[a].id, S[b].id) || (S[a].ak < S[b].ak ? -1 : 1) : by);
     const total = view.reduce((t, i) => t + S[i].n, 0);
-    $("count").textContent = `${fmt(view.length)} ${view.length === 1 ? "entry" : "entries"} · ${fmt(total)} plays`;
+    $("count").textContent = `${fmt(view.length)} ${view.length === 1 ? "entry" : "entries"} · ${fmt(total)} plays${type === "picks" ? " · rage's weekly picks, 2026 only for now" : ""}`;
     listEl.style.height = Math.max(view.length * ROW, 120) + "px";
     const emptyMsg = type === "media" ? "No music videos added yet."
       : `Nothing matches “${esc($("q").value)}”. Try fewer words, or just the artist's name.`;
@@ -1284,7 +1291,7 @@ ol.steps a { color: var(--accent) }
       el.className = "item" + (s.kind === "clip" ? " noart" : ""); el.setAttribute("role", "listitem"); el.style.top = (k * ROW) + "px"; el.dataset.i = view[k];
       const y1 = Math.floor(s.first / 1e4), y2 = Math.floor(s.last / 1e4);
       const yrs = y1 === y2 ? String(y1) : `${y1}–${String(y2).slice(2)}`;
-      el.innerHTML = `${thumbHTML(s.id, s.a)}<span class="t"><span class="a">${esc(s.a)}${tagHTML(s.kind)}${vidTag(s.id)}</span><span class="s">${esc(s.t)}${s.note ? ` <small class="note">(${esc(s.note)})</small>` : ""}${s.l ? ` <i>${esc(s.l)}</i>` : ""}</span></span>${s.x ? (s.yr ? `<span class="n"><small>${s.yr}</small></span>` : "") : `<span class="n">${fmt(s.n)}×<small>${yrs}</small></span>`}`;   // Not played on rage / Full broadcasts: no play count
+      el.innerHTML = `${thumbHTML(s.id, s.a)}<span class="t"><span class="a">${esc(s.a)}${tagHTML(s.kind)}${pickTag(s.id)}${vidTag(s.id)}</span><span class="s">${esc(s.t)}${s.note ? ` <small class="note">(${esc(s.note)})</small>` : ""}${s.l ? ` <i>${esc(s.l)}</i>` : ""}</span></span>${s.x ? (s.yr ? `<span class="n"><small>${s.yr}</small></span>` : "") : `<span class="n">${fmt(s.n)}×<small>${yrs}</small></span>`}`;   // Not played on rage / Full broadcasts: no play count
       listEl.appendChild(el); pool.set(k, el);
     }
   }
@@ -1432,7 +1439,7 @@ ol.steps a { color: var(--accent) }
       : !up && !isGuest && !arV ? `<p class="ginote">This episode hasn't been archived. If you have the full broadcast of this episode, <button class="alink" type="button" data-gi-send="${linkOf(b, false)}" data-gi-arch="1">let us know</button>.</p>` : "";
     const watch = `<div class="bwatch"><button class="btn primary" data-watch="${key}"${nv ? "" : " disabled"}>▶ Watch this broadcast</button><button class="btn" data-copy="${linkOf(b, up)}">Copy link</button><span>${nv ? `${nv} of ${items.length} have music videos` : "No music videos added for these songs yet"}</span></div>`;
     const lis = items.map(it => {
-      const inner = `${thumbHTML(it.sid, it.a)}<span class="t"><span class="a">${it.rank ? `<span class="rank">${it.rank}.</span>` : ""}${esc(it.a)}${tagHTML(it.kind)}${it.i == null ? "" : vidTag(it.sid)}${isDebut(it) ? '<span class="tag debut">debut</span>' : ""}</span><span class="s">${esc(it.t)}${it.note ? ` <small class="note">(${esc(it.note)})</small>` : ""}${it.l ? ` <i>${esc(it.l)}</i>` : ""}</span></span><span class="n">${it.i == null ? "" : fmt(it.n) + "×"}</span>`;
+      const inner = `${thumbHTML(it.sid, it.a)}<span class="t"><span class="a">${it.rank ? `<span class="rank">${it.rank}.</span>` : ""}${esc(it.a)}${tagHTML(it.kind)}${pickTag(it.sid)}${it.i == null ? "" : vidTag(it.sid)}${isDebut(it) ? '<span class="tag debut">debut</span>' : ""}</span><span class="s">${esc(it.t)}${it.note ? ` <small class="note">(${esc(it.note)})</small>` : ""}${it.l ? ` <i>${esc(it.l)}</i>` : ""}</span></span><span class="n">${it.i == null ? "" : fmt(it.n) + "×"}</span>`;
       const cls = "tr" + (it.kind === "clip" ? " noart" : "");
       return it.i == null ? `<li><div class="${cls}">${inner}</div></li>` : `<li><button class="${cls}" data-s="${it.i}">${inner}</button></li>`;
     }).join("");
@@ -2489,6 +2496,7 @@ ol.steps a { color: var(--accent) }
     { const meta = $("d-meta"), parts = [];
       if (s.yr && s.kind !== "clip") parts.push(`<button type="button" class="alink" data-year="${s.yr}" aria-label="${s.yr}: show every song from this year">${s.yr}</button>`);
       for (const g of s.kind === "clip" ? [] : s.g || []) parts.push(`<button type="button" class="alink" data-genre="${esc(g)}" aria-label="${esc(g)}: show every song in this genre">${esc(g)}</button>`);
+      if (pickMap.has(s.id)) parts.push(`<button type="button" class="alink" data-pick aria-label="${PICK[pickMap.get(s.id)]}: show all of rage's weekly picks">${PICK[pickMap.get(s.id)]}</button>`);
       meta.innerHTML = parts.join(" · "); meta.hidden = !parts.length; }
     $("d-n").textContent = fmt(s.n);
     $("d-first").textContent = fmtDate(s.first);
@@ -2504,7 +2512,8 @@ ol.steps a { color: var(--accent) }
       $("d-help").hidden = ok;
       $("d-help").textContent = has ? "Wrong video? Send us the right one" : "Got a recording of this on rage? Let us know";
       $("d-help").onclick = () => openFootage(`${s.a} – ${s.t}${s.l ? ` (${s.l})` : ""}`, has); }
-    $("d-meta").onclick = ev => { const b = ev.target.closest("[data-genre],[data-year]"); if (!b) return;
+    $("d-meta").onclick = ev => { if (ev.target.closest("[data-pick]")) { qTouched = true; $("q").value = ""; $("dlg").close(); setType("picks"); setMode("songs"); apply(); window.scrollTo({ top: 0 }); return; }
+      const b = ev.target.closest("[data-genre],[data-year]"); if (!b) return;
       qTouched = true; $("q").value = b.dataset.genre ? "genre: " + b.dataset.genre : "year: " + b.dataset.year; $("dlg").close(); setType("all"); setMode("songs"); apply(); window.scrollTo({ top: 0 }); };
     $("d-artist").onclick = () => { qTouched = true; $("q").value = "artist: " + s.a; $("dlg").close(); setType("all"); setMode("songs"); apply(); window.scrollTo({ top: 0 }); };
     $("d-copy").textContent = "Copy";
@@ -2596,6 +2605,7 @@ ol.steps a { color: var(--accent) }
   const chartCard = (b, it) => { const ch = effective("charts")[linkOf(b, false)]; if (ch && ch.type === "fifty") return fiftyCard(b, it);   // never the Charts 10..1 cards on a FIFTY night
     const n = +it.rank; return n >= 1 && n <= 10 && b.date >= 20180101 && !(b.rg && b.rg.size)
     ? `${CLIP_HOST}rage-chart-${String(n).padStart(2, "0")}.mp4` : null; };
+  const PICK_CARDS = { f: CLIP_HOST + "rage-feature-card.mp4", w: CLIP_HOST + "rage-wild-one-card.mp4" };
   function segmentEnds(b, songs) {
     const out = [], ch = effective("charts")[linkOf(b, false)];
     if (ch && ch.type === "fifty" && ch.to < songs.length) out.push(ch.to);   // after No. 1 (song ch.to = items[ch.to])
@@ -2909,7 +2919,7 @@ ol.steps a { color: var(--accent) }
   function nnlFinish() {
     if (!G || !G.on) return;
     const g = G.g; nnlStop();
-    if (tv && tv.guide === g) { tv.guide = null; step(1); }
+    if (tv && tv.guide === g) { tv.guide = null; const nk = tv.playable[tv.pos + 1], c = PICK_CARDS[tv.pickAt[nk]]; if (c) playSting(tv.items[nk], c); else step(1); }   // a FEATURE / WILD ONE card comes after the guide
   }
   function nnlDraw(G, t, force) {
     const T = G.T; t = Math.min(Math.max(t, 0), T.last); G.t = t;
@@ -3006,13 +3016,16 @@ ol.steps a { color: var(--accent) }
     for (const c of tribs) if (c.at > 0 && !intros[c.at + 1]) intros[c.at + 1] = { video: c.video, card: true, t: c.t };
     const vc = up ? null : vaultCard(b);
     if (vc && vc.at > 0 && !intros[vc.at + 1]) intros[vc.at + 1] = { video: VAULT_CARD, card: true, t: "The VAULT" };
+    // FEATURE / WILD ONE: rage's card straight before each of the week's picks on Saturday mornings (picks.json; place in the ABC list -> items index)
+    const pickAt = {}; if (!up) { const map = nnlItemIndex(b); for (const [n, sid, kind] of picks.cards[linkOf(b, false)] || []) {
+      const k = map[n] + 1, i = idIndex.get(sid); if (items[k] && i != null && items[k].i === canon(i)) pickAt[k] = kind; } }
     const playable = items.map((it, k) => canPlay(it) || intros[k] ? k : -1).filter(k => k >= 0);
     $("tv-title").textContent = b.sp || b.title || "Playlist";
     $("tv-sub").textContent = `${up ? "Upcoming · " : ""}${dow(b.date)} ${fmtDate(b.date)} · ${nv} of ${songs.length} songs have videos`;
-    $("tv-queue").innerHTML = items.map((it, k) => `<li><button data-k="${k}"${!it.bumper && it.kind === "clip" ? ' class="noart"' : ""}${canPlay(it) || intros[k] ? "" : " disabled"}>${tvThumb(it)}<span class="t"><span class="a">${esc(it.a)}</span><span class="s">${esc(it.t)}${intros[k] ? (intros[k].card ? (intros[k].t === "The VAULT" ? " · after the VAULT card" : " · after the In Memory Of card") : " · with intro") : ""}${canPlay(it) ? "" : " · no video yet"}</span></span></button></li>`).join("");
+    $("tv-queue").innerHTML = items.map((it, k) => `<li><button data-k="${k}"${!it.bumper && it.kind === "clip" ? ' class="noart"' : ""}${canPlay(it) || intros[k] ? "" : " disabled"}>${tvThumb(it)}<span class="t"><span class="a">${esc(it.a)}</span><span class="s">${esc(it.t)}${intros[k] ? (intros[k].card ? (intros[k].t === "The VAULT" ? " · after the VAULT card" : " · after the In Memory Of card") : " · with intro") : ""}${pickAt[k] && canPlay(it) ? ` · after the ${PICK[pickAt[k]].toUpperCase()} card` : ""}${canPlay(it) ? "" : " · no video yet"}</span></span></button></li>`).join("");
     if (tv) tv.player.pause();
     nnlStop();
-    tv = { items, cards: [isSpecialNight(b) && CARDS.special, (isCharts(b) || hasPart(b, "charts")) && CARDS.charts, vc && vc.at === 0 && CARDS.vault,   /* also Saturday mornings: "Charts, The VAULT…, … guest programs rage" (owner, 5 Dec 2026) */ ...tribs.filter(c => c.at === 0)].filter(Boolean), card: 0, playable, nsongs: songs.length, nv, pos: 0, sting: false, nSting: 0, segEnds: segmentEnds(b, songs), intros, inIntro: false, player: tvPlayerGet(), b, guide: null,
+    tv = { items, cards: [isSpecialNight(b) && CARDS.special, (isCharts(b) || hasPart(b, "charts")) && CARDS.charts, vc && vc.at === 0 && CARDS.vault,   /* also Saturday mornings: "Charts, The VAULT…, … guest programs rage" (owner, 5 Dec 2026) */ ...tribs.filter(c => c.at === 0)].filter(Boolean), card: 0, playable, nsongs: songs.length, nv, pos: 0, sting: false, nSting: 0, segEnds: segmentEnds(b, songs), intros, pickAt, inIntro: false, player: tvPlayerGet(), b, guide: null,
       guides: up ? [] : (() => { const map = nnlItemIndex(b); return nnlGuides(b).map(g => ({ ...g, item: map[g.at] + 1 })); })() };
     { const first = tv.items[tv.playable[1]], f = !up && first && !first.bumper && fiftyCard(b, first);   // rage FIFTY: the first song's number card after the titles
       if (f) tv.cards.push({ video: f, t: `rage FIFTY No. ${first.rank}` }); }
@@ -3045,7 +3058,7 @@ ol.steps a { color: var(--accent) }
     // the every-3rd count starts again after a long bumper, so a short one never follows it a song or two later
     const last = Math.max(-1, ...tv.segEnds.filter(e => e < k), ...tv.guides.map(g => g.item - 1).filter(e => e < k));   // also counts again after a guide
     const vidNo = tv.playable.slice(0, tv.pos + 1).filter(j => j > last && !tv.items[j].bumper).length;
-    const card = !it.bumper && nx && !nx.bumper && chartCard(tv.b, nx);
+    const card = !it.bumper && nx && !nx.bumper && (PICK_CARDS[tv.pickAt[nk]] || chartCard(tv.b, nx));
     if (card) playSting(nx, card);
     else if (!it.bumper && nx && !nx.bumper && seam) playSting(nx, SEGMENT_BUMPER);
     else if (!it.bumper && nx && !nx.bumper && vidNo % STING_EVERY === 0) playSting(nx); else step(1);
@@ -3142,6 +3155,8 @@ ol.steps a { color: var(--accent) }
   }
   function refreshAll() {
     applyMerges();
+    pickMap.clear();   // on the song it's merged into, too
+    for (const [id, k] of Object.entries(picks.songs)) { const i = idIndex.get(id); if (i != null) pickMap.set(S[canon(i)].id, k); }
     updateVideoCount();
     if (S.length) {
       apply(); refreshOpenBroadcasts();
@@ -3864,10 +3879,10 @@ ol.steps a { color: var(--accent) }
     type = t;
     $("x-add").hidden = !(admin && (t === "xsong" || t === "xep"));
     $("x-add").textContent = t === "xep" ? "+ Add a full broadcast" : "+ Add a song";
-    for (const [id, v] of [["t-all", "all"], ["t-songs", "songs"], ["t-misc", "misc"], ["t-media", "media"], ["t-need", "need"], ["t-unconf", "unconf"], ["t-xsong", "xsong"], ["t-xep", "xep"]]) $(id).setAttribute("aria-pressed", String(v === t));
+    for (const [id, v] of [["t-all", "all"], ["t-songs", "songs"], ["t-misc", "misc"], ["t-media", "media"], ["t-need", "need"], ["t-picks", "picks"], ["t-unconf", "unconf"], ["t-xsong", "xsong"], ["t-xep", "xep"]]) $(id).setAttribute("aria-pressed", String(v === t));
     showWanted();
   }
-  for (const [id, v] of [["t-all", "all"], ["t-songs", "songs"], ["t-misc", "misc"], ["t-media", "media"], ["t-need", "need"], ["t-unconf", "unconf"], ["t-xsong", "xsong"], ["t-xep", "xep"]]) $(id).onclick = () => { setType(v); apply(); setHash(v === "need" ? "wanted" : v === "unconf" ? "unconfirmed" : "songs"); };
+  for (const [id, v] of [["t-all", "all"], ["t-songs", "songs"], ["t-misc", "misc"], ["t-media", "media"], ["t-need", "need"], ["t-picks", "picks"], ["t-unconf", "unconf"], ["t-xsong", "xsong"], ["t-xep", "xep"]]) $(id).onclick = () => { setType(v); apply(); setHash(v === "need" ? "wanted" : v === "unconf" ? "unconfirmed" : "songs"); };
   $("sort").addEventListener("change", e => { sort = e.target.value; try { localStorage.setItem("rage-sort", sort); } catch {} apply(); window.scrollTo({ top: 0 }); });
   let deb; $("q").addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(apply, 140); });
   // browser autofill sometimes drops a saved value into the search right after loading; clear anything not typed by the visitor
@@ -3922,7 +3937,8 @@ ol.steps a { color: var(--accent) }
     let mine = null; try { mine = localStorage.getItem(ADMIN_KEY); } catch {}
     admin = !!(adminCfg && mine === adminCfg.hash);
   });
-  Promise.all([songsP, mediaP, adminP]).then(() => { refreshAll();
+  const picksP = getJSON("picks.json", { cache: "no-cache" }).then(d => { if (d && d.cards && d.songs) picks = d; });
+  Promise.all([songsP, mediaP, adminP, picksP]).then(() => { refreshAll();
     /* get YouTube's player ready before anyone presses play */ if ([...media.values()].some(m => m.yt)) loadYT().catch(() => {});
     if (wantLogin && !admin) openAdmin(false); routeHash(); loadBroadcasts().catch(() => {}); })
     .catch(err => { listEl.innerHTML = `<div class="empty">The song list didn't load (${esc(String(err.message || err))}). Reload the page to try again.</div>`; $("count").textContent = ""; });
