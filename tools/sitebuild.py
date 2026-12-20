@@ -213,6 +213,7 @@ def clean_row(r):
     artist = re.sub(r"\s*[,;:]+$", "", artist)   # "The WEEKND," (a stray comma left after the name)
     artist, title = unglue_word(artist, title)   # "TYLER, THE CREATOR I" / "Think" -> "TYLER, THE CREATOR" / "I Think"
     artist = re.sub(r"(?i)\bBeyonc(?=\s|$)", "Beyoncé", artist)   # a listing that cut off the "é"
+    artist = re.sub(r"(?i)^humankind(?= ft\. kalmi\b)", "HANUMANKIND", artist)   # the ABC's typo, Aug 2024
     return artist, title, (label or "").strip()
 
 
