@@ -56,10 +56,11 @@ def main():
     for i, x in enumerate(S):
         by_title.setdefault(norm(x[1]), []).append(i)
     # every playlist with its link key (date + 1st/2nd... that day, as the site numbers them) and airing dates per song
-    ordn, sat, airs = {}, {}, {}
+    ordn, sat, airs, tracks = {}, {}, {}, {}
     for l in b["lists"]:
         ordn[l[0]] = ordn.get(l[0], 0) + 1
         key = f"b-{l[0]}-{ordn[l[0]]}"
+        tracks[key] = l[3]
         for i in l[3]:
             airs.setdefault(i, []).append(l[0])
         if re.match(r"(?i)saturday morning", l[1]):
@@ -96,6 +97,15 @@ def main():
         if d < FROM:
             continue
         out.setdefault(key, []).append([n, S[i][8], kind])   # n = place in that playlist (0 = first song), in case a song plays twice
+    # cards seen in a recording for songs the ABC never listed
+    for x in json.load(open(os.path.join(ROOT, "data", "picks_seen.json"), encoding="utf-8")):
+        tr, n = tracks.get(x["b"], []), x["song"] - 1
+        if n >= len(tr) or norm(S[tr[n]][1]) != norm(x["title"]) or lead(A[S[tr[n]][0]]) != lead(x["artist"]):
+            miss.append((f"{x['artist']} - {x['title']}", f"picks_seen.json: not song {x['song']} of {x['b']} any more")); continue
+        sid = S[tr[n]][8]
+        songs[sid] = x["kind"]
+        if not any(c[0] == n for c in out.get(x["b"], [])):
+            out.setdefault(x["b"], []).append([n, sid, x["kind"]])
     res = {"cards": {k: sorted(v) for k, v in sorted(out.items())}, "songs": dict(sorted(songs.items()))}
     json.dump(res, open(os.path.join(ROOT, "picks.json"), "w", encoding="utf-8", newline="\n"), separators=(",", ":"))
     print(f"{sum(len(v) for v in out.values())} cards on {len(out)} Saturday mornings, {len(songs)} songs labelled; {len(miss)} picks without a card:")
