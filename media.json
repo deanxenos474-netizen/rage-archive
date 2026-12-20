@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-20T15:03:44.073Z",
+ "saved": "2026-12-20T15:09:50.251Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6930,6 +6930,15 @@
    "aspect": "4:3-in-16:9",
    "burned": true,
    "verified": true
+  },
+  "f13c41d75f0f": {
+   "artist": "Frank Black",
+   "title": "Los Angeles",
+   "yt": "fuLllNyfiHs",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4d/f9/76/4df9765c-5821-0004-680c-0f4019e9fa1b/5014436300486.png/4000x4000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -11315,6 +11324,12 @@
    "yr": 1978,
    "g": [
     "Rock"
+   ]
+  },
+  "f13c41d75f0f": {
+   "yr": 1993,
+   "g": [
+    "Indie"
    ]
   }
  },
@@ -15977,6 +15992,10 @@
   "fd423f956d7d": [
    "cmxe82ta9upr/70s Rock Tracks",
    "cmxe82ta9upr/The Best Of 1978"
+  ],
+  "f13c41d75f0f": [
+   "cmxe8300iybg/90s Indie Tracks",
+   "cmxe8300iybg/The Best Of 1993"
   ]
  },
  "chanIntros": {},
