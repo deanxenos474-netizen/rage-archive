@@ -35,7 +35,19 @@ def norm(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
+# "(clean version)", "(censored)", "(rage clean version)", "(extra censored version)", "(uncensored)", "(PG version)", and one cut
+# off as "(Clean V": always the same song as the plain title, and the label is never shown (owner, 21 Dec 2026)
+CLEAN = re.compile(r"(?i)\s*[\(\[]\s*(?:(?:rage|extra)\s+)?(?:clean|censored|censorship|uncensored|explicit|dirty version|pg version)"
+                   r"(?:\s+no credits)?(?:\s+(?:version|edit|v))?(?:\s*-\s*director'?s cut)?\s*(?:[\)\]]|$)")
+
+
+def unclean(t):
+    t = re.sub(r"(?i)([\(\[]\s*short),\s*clean(?=\s+version)", r"\1", t)   # "[short, clean version]" is still the short one
+    return CLEAN.sub("", t).strip() or t
+
+
 def norm_title(s):
+    s = unclean(s)
     s = re.sub(r"\s*\[[^\]]*\]\s*$", "", s)
     s = re.sub(r"(?i)\s*[\(\[]\s*(censored|clean|explicit|edited|radio edit)( version| edit)?\s*[\)\]]", "", s)
     return norm(s)
@@ -723,7 +735,7 @@ def build(d, out_dir=ROOT):
         a = unmark(a)
         clean = collections.Counter({k: v for k, v in g["t"].items() if not MARK.search(k)})
         t = (clean or g["t"]).most_common(1)[0][0]
-        t = unmark(t.replace("\xa0", " "))
+        t = unclean(unmark(t.replace("\xa0", " ")))
         l = unmark(pick(g["l"]), amp=True) if g["l"] else ""
         rows.append((a, t, l, g["n"], g["first"], g["last"], g["y"], gk))
     rows.sort(key=lambda r: (fold(r[0]).lower(), fold(r[1]).lower()))
@@ -786,7 +798,7 @@ def build(d, out_dir=ROOT):
                 rank, a = split_rank(c[0])
                 trank, title = split_title_rank(c[1])
                 rank = rank or trank
-                rr.append([styled(smart_case(a)), unmark(title), c[2], song_id(a, title)] + ([rank] if rank else []))
+                rr.append([styled(smart_case(a)), unclean(unmark(title)), c[2], song_id(a, title)] + ([rank] if rank else []))
         if rr:
             sp = p.get("sp")
             upcoming.append([int(p["date"].replace("-", "")), p.get("title") or "", p.get("url") or "", rr,
