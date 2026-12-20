@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-20T15:12:46.000Z",
+ "saved": "2026-12-20T15:19:05.694Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6946,6 +6946,16 @@
    "video": "https://archive.org/download/rage-aussie-songwriters-special-2026-12-20/Rage%20-%20Aussie%20Songwriters%20Special%20-%202026-12-20.mp4",
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true
+  },
+  "cd5fa7c8f4d1": {
+   "artist": "Aphex Twin",
+   "title": "Come To Daddy",
+   "yt": "TZ827lkktYs",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bf/0b/a5/bf0ba54c-1c9b-d812-2ccf-54d137dc81ae/ticket.qknfmwov.png/1400x1400bb-100.jpg",
+   "aspect": "16:9-in-4:3",
+   "logoAt": 8,
+   "end": 351,
+   "verified": true
   }
  },
  "merges": {
@@ -11342,6 +11352,12 @@
   "xmxvzjao9fob": {
    "a": "Aussie Songwriter Special",
    "t": "Sat night 19 Dec 2026"
+  },
+  "cd5fa7c8f4d1": {
+   "yr": 1997,
+   "g": [
+    "Electronic"
+   ]
   }
  },
  "includes": {
@@ -16010,6 +16026,10 @@
   ],
   "xmxvzjao9fob": [
    "cfullrageeps/All Episodes"
+  ],
+  "cd5fa7c8f4d1": [
+   "cmxe8300iybg/The Best Of 1997",
+   "cmxe8300iybg/90s Electronic Tracks"
   ]
  },
  "chanIntros": {},
