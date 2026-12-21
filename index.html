@@ -1346,7 +1346,7 @@ ol.steps a { color: var(--accent) }
   const SEG = /special|tribute|vault|on rage|charts|guest[- ]?program|programs? rage|best of|retro|hottest|month|countdown|live at|\bfifty\b/i;
   // the ABC's regular parts of a night ("Charts", "The VAULT", "Best New Music Videos", "New Music Show"): titles keep
   // them (owner, 5 Dec 2026); they are shown as plain words, without a Special / Guest programmer badge
-  const REGULAR = /^\s*(the\s+)?(best\s+)?(new\s+(music|releases?)(\s+(show|videos?))?|music\s+videos|charts?|vault|playlist)\s*$/i;
+  const REGULAR = /^\s*(rage\s+)?(the\s+)?(year'?s\s+)?(best\s+)?(of\s+the\s+)?(new\s+(music|releases?)(\s+(show|videos?))?|music\s+videos|charts?|vault|playlist)(\s+(of\s+)?\d{4})?\s*$/i;   // also "Best New Music Videos of 2020", "Best of the Charts 2026" 
   const spParts = b => {
     if (!b.kind) return [];
     const all = b.sp.split(/,\s*/);
@@ -2726,7 +2726,7 @@ ol.steps a { color: var(--accent) }
     const parts = (b.sp || "").split(/\s*,\s*/).filter(Boolean), find = re => parts.find(x => re.test(x)) || "";
     if (name === "lav") return ["Classic", "Like A Version"];
     if (name === "new") return ["The Best New", "Music Videos"];
-    if (name === "charts") return ["The Charts"];
+    if (name === "charts") { const bc = find(/best of the charts/i); return bc ? nnlWrap(bc.replace(/^\s*rage\s+/i, "")) : ["The Charts"]; }
     if (name === "vault") { const v = find(/\bvault\b/i), sub = (/:\s*(.+)$/.exec(v) || [])[1]; return sub ? ["The Vault:", ...nnlWrap(sub)] : ["The Vault"]; }
     if (name === "guest") {
       const g = find(/guest|programs? rage/i), m = /^(.*?)\s+(?:guest[- ]?)?(programs?)\b/i.exec(g);
@@ -3039,7 +3039,7 @@ ol.steps a { color: var(--accent) }
     $("tv-queue").innerHTML = items.map((it, k) => `<li><button data-k="${k}"${!it.bumper && it.kind === "clip" ? ' class="noart"' : ""}${canPlay(it) || intros[k] ? "" : " disabled"}>${tvThumb(it)}<span class="t"><span class="a">${esc(it.a)}</span><span class="s">${esc(it.t)}${intros[k] ? (intros[k].card ? (intros[k].t === "The VAULT" ? " · after the VAULT card" : " · after the In Memory Of card") : " · with intro") : ""}${pickAt[k] && canPlay(it) ? ` · after the ${PICK[pickAt[k]].toUpperCase()} card` : ""}${canPlay(it) ? "" : " · no video yet"}</span></span></button></li>`).join("");
     if (tv) tv.player.pause();
     nnlStop();
-    tv = { items, cards: [isSpecialNight(b) && CARDS.special, (isCharts(b) || hasPart(b, "charts")) && CARDS.charts, vc && vc.at === 0 && CARDS.vault,   /* also Saturday mornings: "Charts, The VAULT…, … guest programs rage" (owner, 5 Dec 2026) */ ...tribs.filter(c => c.at === 0)].filter(Boolean), card: 0, playable, nsongs: songs.length, nv, pos: 0, sting: false, nSting: 0, segEnds: segmentEnds(b, songs), intros, pickAt, inIntro: false, player: tvPlayerGet(), b, guide: null,
+    tv = { items, cards: [isSpecialNight(b) && CARDS.special, (isCharts(b) || spParts(b).some(([k, t]) => !k && (regTag(t) || [])[0] === "charts" && !/best of the charts/i.test(t))) && CARDS.charts   /* no Charts card on Best of the Charts (owner, 21 Dec 2026) */, vc && vc.at === 0 && CARDS.vault,   /* also Saturday mornings: "Charts, The VAULT…, … guest programs rage" (owner, 5 Dec 2026) */ ...tribs.filter(c => c.at === 0)].filter(Boolean), card: 0, playable, nsongs: songs.length, nv, pos: 0, sting: false, nSting: 0, segEnds: segmentEnds(b, songs), intros, pickAt, inIntro: false, player: tvPlayerGet(), b, guide: null,
       guides: up ? [] : (() => { const map = nnlItemIndex(b); return nnlGuides(b).map(g => ({ ...g, item: map[g.at] + 1 })); })() };
     { const first = tv.items[tv.playable[1]], f = !up && first && !first.bumper && fiftyCard(b, first);   // rage FIFTY: the first song's number card after the titles
       if (f) tv.cards.push({ video: f, t: `rage FIFTY No. ${first.rank}` }); }
