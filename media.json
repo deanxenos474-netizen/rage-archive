@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-21T05:31:33.787Z",
+ "saved": "2026-12-21T06:17:10.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7124,6 +7124,24 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/63/9e/1e/639e1e97-d369-31d4-74ee-f1d812bf6b3e/56296.jpg/3000x3000bb-100.jpg",
    "logoAt": 10,
    "verified": true
+  },
+  "xmxwvudy82o3": {
+   "artist": "The VAULT: Stranger Things",
+   "title": "Sun 1 Nov 2026",
+   "video": "https://archive.org/download/rage-vault-stranger-things-01-11-2026-abc-tv/Rage%20Vault%20-%20Stranger%20Things%20%2801-11-2026%29%28ABC%20TV%29.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true,
+   "start": 2.279,
+   "end": 11125.281
+  },
+  "xmxwvudylxrj": {
+   "artist": "The VAULT: Stranger Things",
+   "title": "Wed 4 Nov 2026",
+   "video": "https://archive.org/download/rage-vault-stranger-things-04-11-2026-abc-entertains/Rage%20Vault%20-%20Stranger%20Things%20%2804-11-2026%29%28ABC%20Entertains%29.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true,
+   "start": 6.176,
+   "end": 3610.139
   }
  },
  "merges": {
@@ -11642,6 +11660,14 @@
    "g": [
     "Indie"
    ]
+  },
+  "xmxwvudy82o3": {
+   "a": "The VAULT: Stranger Things",
+   "t": "Sun 1 Nov 2026"
+  },
+  "xmxwvudylxrj": {
+   "a": "The VAULT: Stranger Things",
+   "t": "Wed 4 Nov 2026"
   }
  },
  "includes": {
@@ -16457,6 +16483,12 @@
    "cmxe82ofe17r/Local Artists",
    "cmxe82ofe17r/The Best Of 2025",
    "cmxe82ofe17r/Latest Indie Tracks"
+  ],
+  "xmxwvudy82o3": [
+   "cfullrageeps/All Episodes"
+  ],
+  "xmxwvudylxrj": [
+   "cfullrageeps/All Episodes"
   ]
  },
  "chanIntros": {},
@@ -17216,6 +17248,20 @@
    "t": "The VAULT: 1985 Movie Soundtracks",
    "b": "b-20261220-2",
    "o": 11
+  },
+  "xmxwvudy82o3": {
+   "kind": "ep",
+   "date": "2026-11-01",
+   "t": "The VAULT: Stranger Things",
+   "b": "b-20261101-2",
+   "o": 23
+  },
+  "xmxwvudylxrj": {
+   "kind": "ep",
+   "date": "2026-11-04",
+   "t": "The VAULT: Stranger Things",
+   "b": "b-20261104-1",
+   "o": 7
   }
  }
 }
