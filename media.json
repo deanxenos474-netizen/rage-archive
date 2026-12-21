@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-20T17:12:13.000Z",
+ "saved": "2026-12-21T00:02:22.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6990,6 +6990,13 @@
    "video": "https://archive.org/download/rage-best-music-videos-of-2026-2026-12-20/Rage%20-%20Best%20Music%20Videos%20Of%202026%20-%202026-12-20.mp4",
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true
+  },
+  "xmxwigcvbksc": {
+   "artist": "The VAULT: 1985 Movie Soundtracks",
+   "title": "Sun 20 Dec 2026",
+   "video": "https://archive.org/download/rage-the-vault-1985-movie-soundtracks-2026-12-21/Rage%20-%20The%20VAULT%201985%20Movie%20Soundtracks%20-%202026-12-21.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true
   }
  },
  "merges": {
@@ -11414,6 +11421,10 @@
   "xmxw3sx2p7ic": {
    "a": "Best Music Videos of 2026",
    "t": "Sun 20 Dec 2026"
+  },
+  "xmxwigcvbksc": {
+   "a": "The VAULT: 1985 Movie Soundtracks",
+   "t": "Sun 20 Dec 2026"
   }
  },
  "includes": {
@@ -12228,7 +12239,8 @@
   "b-20261219-1": "Rage AUS Archive",
   "b-20261219-2": "Rage AUS Archive",
   "b-20261219-3": "Rage AUS Archive",
-  "b-20261220-1": "Rage AUS Archive"
+  "b-20261220-1": "Rage AUS Archive",
+  "b-20261220-2": "Rage AUS Archive"
  },
  "guestIntros": {
   "b-20261114-3": "have",
@@ -16150,6 +16162,9 @@
   ],
   "xmxw3sx2p7ic": [
    "cfullrageeps/All Episodes"
+  ],
+  "xmxwigcvbksc": [
+   "cfullrageeps/All Episodes"
   ]
  },
  "chanIntros": {},
@@ -16902,6 +16917,13 @@
    "t": "Best Music Videos of 2026",
    "b": "b-20261220-1",
    "o": 7
+  },
+  "xmxwigcvbksc": {
+   "kind": "ep",
+   "date": "2026-12-20",
+   "t": "The VAULT: 1985 Movie Soundtracks",
+   "b": "b-20261220-2",
+   "o": 11
   }
  }
 }
