@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-21T06:17:10.000Z",
+ "saved": "2026-12-21T13:48:01.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7128,20 +7128,16 @@
   "xmxwvudy82o3": {
    "artist": "The VAULT: Stranger Things",
    "title": "Sun 1 Nov 2026",
-   "video": "https://archive.org/download/rage-vault-stranger-things-01-11-2026-abc-tv/Rage%20Vault%20-%20Stranger%20Things%20%2801-11-2026%29%28ABC%20TV%29.mp4",
+   "video": "https://archive.org/download/rage-the-vault-stranger-things-2026-11-01/Rage%20-%20The%20VAULT%20Stranger%20Things%20-%202026-11-01.mp4",
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
-   "burned": true,
-   "start": 2.279,
-   "end": 11125.281
+   "burned": true
   },
   "xmxwvudylxrj": {
    "artist": "The VAULT: Stranger Things",
    "title": "Wed 4 Nov 2026",
-   "video": "https://archive.org/download/rage-vault-stranger-things-04-11-2026-abc-entertains/Rage%20Vault%20-%20Stranger%20Things%20%2804-11-2026%29%28ABC%20Entertains%29.mp4",
+   "video": "https://archive.org/download/rage-the-vault-stranger-things-2026-11-04/Rage%20-%20The%20VAULT%20Stranger%20Things%20-%202026-11-04.mp4",
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
-   "burned": true,
-   "start": 6.176,
-   "end": 3610.139
+   "burned": true
   }
  },
  "merges": {
