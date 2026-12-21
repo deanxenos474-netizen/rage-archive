@@ -1801,8 +1801,12 @@ ol.steps a { color: var(--accent) }
     /* archive.org files: "direct" (the server that holds the file, saved by tools/archive_sync.py) skips the 3-5 s
        archive.org/download spends finding that server (owner, 22 Dec 2026: "everything has to be instant"). Used only
        while it still ends in the same item/file as "video"; noDirect = the fallback when that server doesn't answer */
-    const directOf = m => { const d = /^https:\/\/archive\.org\/download\/(.+)$/.exec(m.video || "");
-      return d && typeof m.direct === "string" && /^https:\/\/[\w.-]+\.archive\.org\//.test(m.direct) && m.direct.endsWith("/items/" + d[1]) ? m.direct : ""; };
+    // an unpublished admin edit saved before 22 Dec has no "direct": take it from the published entry with the same link
+    let dirMap = null, dirFrom = null;
+    const publishedDirect = u => { const pm = published.media || {}; if (dirFrom !== pm) { dirFrom = pm; dirMap = new Map(Object.values(pm).filter(x => x && x.direct).map(x => [x.video, x.direct])); } return dirMap.get(u); };
+    const directOf = m => { const d = /^https:\/\/archive\.org\/download\/(.+)$/.exec(m.video || ""); if (!d) return "";
+      const x = typeof m.direct === "string" && m.direct ? m.direct : publishedDirect(m.video);
+      return typeof x === "string" && /^https:\/\/[\w.-]+\.archive\.org\//.test(x) && x.endsWith("/items/" + d[1]) ? x : ""; };
     const fileUrl = (m, link = clipLink, noDirect) => ((!noDirect && directOf(m)) || link(m.video)) + (+m.start > 0 && !m.video.includes("#") ? "#t=" + +m.start : "");
     const img = svg.querySelector("image"), capg = svg.querySelector(".capg"), l1 = svg.querySelector(".l1"), l2 = svg.querySelector(".l2"), l0 = svg.querySelector(".l0"), tfa = svg.querySelector(".tf"), tfg = svg.querySelector(".tfg"), tfp = tfa.querySelector("path"), tfi = tfa.querySelector(".tfi");
     const P = { stop: false, raf: 0, iv: 0, yt: null, ytReady: false, kind: null, m: {}, L: 8.2, pending: null, noSpare: new Set() };
