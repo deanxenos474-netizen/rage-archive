@@ -8,7 +8,8 @@ For each new upload it:
 Plain "Rage (date)" uploads are blocks: named "Rage <Day> Block" ("Saturday Morning Block" for the Saturday morning show).
 Blocks with no ABC playlist are dated to the night before (they air after midnight) and left unlinked.
 Uploads whose playlist isn't out yet are left for the next run.
-Owner's rules, 17-18 Dec 2026.  Run by hand:  python tools/archive_sync.py [--dry]
+Also saves each archive.org video's direct server link (fill_direct), so full broadcasts start without archive.org's lookup.
+Owner's rules, 17-18 Dec 2026.  Run by hand:  python tools/archive_sync.py [--dry] [--refresh]
 """
 import datetime as dt, hashlib, json, random, re, string, sys, time, urllib.parse, urllib.request
 from pathlib import Path
@@ -81,7 +82,7 @@ def day_title(d, show=""):
     return f"{d:%a}{part} {d.day} {d:%b %Y}"
 
 
-def main(dry=False):
+def main(dry=False, refresh=False):
     media = json.loads(MEDIA.read_text(encoding="utf-8"))
     bc = json.loads(BROADCASTS.read_text(encoding="utf-8"))
     s = json.loads((ROOT / "songs.json").read_text(encoding="utf-8"))
@@ -206,10 +207,50 @@ def main(dry=False):
         print(f"{ident}: added '{t}' {rd} {b or ''}")
         time.sleep(1)
 
-    if added and not dry:
+    fixed = fill_direct(media, refresh or dt.date.today().weekday() == 0)   # all of them again on Mondays
+    if (added or fixed) and not dry:
         media["saved"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.") + "000Z"
         MEDIA.write_text(json.dumps(media, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{added} new recording(s){' (dry run, nothing saved)' if dry else ''}")
+
+
+DL = re.compile(r"^https://archive\.org/download/([^/]+)/(.+)$")
+
+
+def fill_direct(media, refresh=False):
+    """Save each archive.org video's direct server link as "direct" beside "video" (owner, 22 Dec 2026: "everything has to
+    be instant"). archive.org/download/... first spends 3-5 s finding which server holds the file, then redirects; the
+    direct link answers in about 0.6 s. The site plays "direct" only while it still matches "video" (so a link changed
+    in admin never plays a stale file) and falls back to "video" if the server stops answering. Missing ones are looked
+    up every run; --refresh looks them all up again (archive.org moves items between servers now and then)."""
+    todo = []
+    for e in media.get("media", {}).values():
+        m = DL.match(str(e.get("video", "")))
+        if m and not (e.get("direct") and not refresh and e["direct"].endswith(f"/items/{m[1]}/{m[2]}")):
+            todo.append((e, m))
+
+    def server(ident):
+        try:
+            d = get(f"https://archive.org/metadata/{ident}", tries=2)
+            host = (d.get("workable_servers") or [d.get("d1") or d.get("server")])[0]
+            return ident, f"https://{host}{d['dir']}" if host and d.get("dir") else None
+        except Exception as ex:
+            print(f"{ident}: no server info ({ex})")
+            return ident, None
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(8) as pool:   # one lookup takes 2-5 s, so a few at once
+        servers = dict(pool.map(server, sorted({m[1] for _, m in todo})))
+    n = 0
+    for e, m in todo:
+        ident = m[1]
+        if servers.get(ident):
+            url = f"{servers[ident]}/{m[2]}"
+            if e.get("direct") != url:
+                e["direct"] = url
+                n += 1
+    print(f"{n} direct link(s) saved")
+    return n
 
 
 def base36(n):
@@ -221,4 +262,4 @@ def base36(n):
 
 
 if __name__ == "__main__":
-    main(dry="--dry" in sys.argv)
+    main(dry="--dry" in sys.argv, refresh="--refresh" in sys.argv)
