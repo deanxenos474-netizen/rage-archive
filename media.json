@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-21T00:02:22.000Z",
+ "saved": "2026-12-21T04:52:28.768Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6997,6 +6997,14 @@
    "video": "https://archive.org/download/rage-the-vault-1985-movie-soundtracks-2026-12-21/Rage%20-%20The%20VAULT%201985%20Movie%20Soundtracks%20-%202026-12-21.mp4",
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true
+  },
+  "4853ffcb253e": {
+   "artist": "Frenzee",
+   "title": "KEEP COMIN' MY WAY",
+   "yt": "wsvwxi-DalI",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e6/c3/c6/e6c3c635-2cc9-364e-2216-2945d6f28b6c/885288167153.jpg/3000x3000bb-100.jpg",
+   "logoAt": 22,
+   "verified": true
   }
  },
  "merges": {
@@ -11425,6 +11433,12 @@
   "xmxwigcvbksc": {
    "a": "The VAULT: 1985 Movie Soundtracks",
    "t": "Sun 20 Dec 2026"
+  },
+  "4853ffcb253e": {
+   "yr": 2026,
+   "g": [
+    "Rock"
+   ]
   }
  },
  "includes": {
@@ -16165,6 +16179,11 @@
   ],
   "xmxwigcvbksc": [
    "cfullrageeps/All Episodes"
+  ],
+  "4853ffcb253e": [
+   "cmxe82ofe17r/The Best Of 2026",
+   "cmxe82ofe17r/Local Artists",
+   "cmxe82ofe17r/Latest Rock Tracks"
   ]
  },
  "chanIntros": {},
