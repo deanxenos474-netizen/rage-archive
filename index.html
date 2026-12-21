@@ -434,7 +434,7 @@ ol.steps a { color: var(--accent) }
           <button class="chip" id="t-misc" aria-pressed="false">Interviews &amp; clips</button>
           <button class="chip" id="t-media" aria-pressed="false">With video</button>
           <button class="chip" id="t-need" aria-pressed="false">Needs a video</button>
-          <button class="chip" id="t-picks" aria-pressed="false">Features &amp; Wild Ones</button>
+          <button class="chip" id="t-picks" aria-pressed="false" hidden>Features &amp; Wild Ones</button>
           <button class="chip" id="t-unconf" aria-pressed="false" hidden>Unconfirmed video</button>   <!-- hidden for good (owner, 12 Dec 2026) -->
           <!-- admin only (owner, 17 Dec 2026): songs rage never played, and full broadcasts, kept ready for the channels; never in All -->
           <button class="chip" id="t-xsong" aria-pressed="false" hidden>Not played on rage</button>
@@ -836,6 +836,8 @@ ol.steps a { color: var(--accent) }
   const isMisc = k => k === "clip" || k === "special" || k === "other";                          // "Interviews & clips" filter
   // rage's weekly picks (picks.json from tools/picks.py, 2026 on; owner, 21 Dec 2026): song id -> "f" Feature Video / "w" Wild One
   let picks = { cards: {}, songs: {} };
+  // FEATURE / WILD ONE cards and labels: off until more research is done (owner, 21 Dec 2026). true brings them back.
+  const PICKS_ON = false;
   const PICK = { f: "Feature", w: "Wild One" }, pickMap = new Map();
   const pickTag = id => pickMap.has(id) ? `<span class="tag pick" title="One of rage's weekly picks">${PICK[pickMap.get(id)]}</span>` : "";
   const tagHTML = k => KINDS[k] ? `<span class="tag ${k}">${KINDS[k]}</span>` : "";
@@ -3889,7 +3891,7 @@ ol.steps a { color: var(--accent) }
 
   /* ---------- filters ---------- */
   function setType(t) {
-    if ((t === "xsong" || t === "xep") && !admin) t = "all";
+    if (((t === "xsong" || t === "xep") && !admin) || (t === "picks" && !PICKS_ON)) t = "all";
     type = t;
     $("x-add").hidden = !(admin && (t === "xsong" || t === "xep"));
     $("x-add").textContent = t === "xep" ? "+ Add a full broadcast" : "+ Add a song";
@@ -3951,7 +3953,7 @@ ol.steps a { color: var(--accent) }
     let mine = null; try { mine = localStorage.getItem(ADMIN_KEY); } catch {}
     admin = !!(adminCfg && mine === adminCfg.hash);
   });
-  const picksP = getJSON("picks.json", { cache: "no-cache" }).then(d => { if (d && d.cards && d.songs) picks = d; });
+  const picksP = PICKS_ON ? getJSON("picks.json", { cache: "no-cache" }).then(d => { if (d && d.cards && d.songs) picks = d; }) : Promise.resolve();
   Promise.all([songsP, mediaP, adminP, picksP]).then(() => { refreshAll();
     /* get YouTube's player ready before anyone presses play */ if ([...media.values()].some(m => m.yt)) loadYT().catch(() => {});
     if (wantLogin && !admin) openAdmin(false); routeHash(); loadBroadcasts().catch(() => {}); })
