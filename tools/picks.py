@@ -1,6 +1,7 @@
 """rage's weekly picks: the ABC's "Feature Video" / "Wild One" pages (abc.net.au/rage/featured-videos, from Apr 2025)
 matched to the song and to the Saturday morning where rage played its FEATURE / WILD ONE card before it
-(the first Saturday morning New Music airing after the song's debut; owner's finding, checked 9/9 on 2026 recordings).
+(the first Saturday morning New Music airing after the song's debut; owner's finding). Only mornings checked against a
+recording (data/picks_proven.json) get cards: the rule missed once (15 Aug 2026).
 Writes picks.json: {"cards": {"b-YYYYMMDD-N": [[place in playlist, "<song id>", "f" | "w"], ...]}, "songs": {"<song id>": "f" | "w"}}.
 Only from FROM on: no 2025 Saturday morning recording exists to check the cards against (owner, 21 Dec 2026).
 Every pick ever listed is kept in data/picks_list.json, in case the ABC drops old ones. Unmatched picks are printed, never guessed.
@@ -97,6 +98,12 @@ def main():
         if d < FROM:
             continue
         out.setdefault(key, []).append([n, S[i][8], kind])   # n = place in that playlist (0 = first song), in case a song plays twice
+    # only cards a recording has shown (owner, 21 Dec 2026: 15 Aug's card came before a different song than the ABC's pick);
+    # data/picks_proven.json lists the Saturday mornings checked against a recording
+    proven = json.load(open(os.path.join(ROOT, "data", "picks_proven.json"), encoding="utf-8"))
+    dropped = sum(len(v) for k, v in out.items() if k not in proven)
+    out = {k: v for k, v in out.items() if k in proven}
+    print(f"{dropped} predicted cards left out until a recording shows them")
     # cards seen in a recording for songs the ABC never listed
     for x in json.load(open(os.path.join(ROOT, "data", "picks_seen.json"), encoding="utf-8")):
         tr, n = tracks.get(x["b"], []), x["song"] - 1
