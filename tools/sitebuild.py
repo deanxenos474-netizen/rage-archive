@@ -579,6 +579,11 @@ def saturday_segments(lists, songs, artists):
         # where the music after the charts starts (no charts that morning: from the first song, when the title names the VAULT)
         sp = l[4] or ""
         c0 = lastc + 1 if lastc >= -1 else 0 if re.search(r"(?i)\bvault\b", sp) else -1
+        # "Best of the Charts 2026, The VAULT: ..." (19 Dec 2026): the year's chart songs first, the VAULT from the first old song
+        if sat and c0 == 0 and re.match(r"(?i)\s*best of the charts", sp):
+            k = next((k for k, i in enumerate(tr) if (D - day(songs[i][4])).days > 730), -1)
+            if k > 0:
+                segs, c0 = [[0, "charts"]], k
         # a tribute straight after the charts (Dolly Parton, 29 Aug 2026): the run of that artist's songs
         trib = None
         tw = re.search(r"(?i)([^,]+?)\s+(?:tribute|vale)\b", sp)

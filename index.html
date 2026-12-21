@@ -1358,7 +1358,18 @@ ol.steps a { color: var(--accent) }
     return out;
   };
   const spPartsOf = (kind, sp) => {
-    if (kind !== 2) return [[1, sp]];
+    if (kind !== 2) {   // a special with The VAULT or Best of the Charts in it (19 Dec 2026): each part gets its own tag
+      const bits = sp.split(/,\s*/);
+      if (!bits.some(x => isVaultText(x) || /^\s*best of the charts/i.test(x))) return [[1, sp]];
+      const out = [];
+      for (const x of bits) {
+        const reg = /^\s*best of the charts|music videos/i.test(x);
+        if (out.length && !reg && !SEG.test(x) && isVaultText(out[out.length - 1][1])) out[out.length - 1][1] += ", " + x;   // "The VAULT: Punk, Rock"
+        else if (out.length && !reg && !SEG.test(x) && !isVaultText(x)) out[out.length - 1][1] += ", " + x;
+        else out.push([reg ? 0 : 1, x]);
+      }
+      return out;
+    }
     // "Rage FIFTY 2019 + Best of the 2019 Guest Programmers": a "+" between two segments splits them like a comma (owner, 14 Dec 2026: that night is both)
     sp = sp.replace(/\s+\+\s+/g, (m, i, all) => SEG.test(all.slice(0, i).split(/,\s*/).pop()) && SEG.test(all.slice(i + m.length).split(/,\s*/)[0]) ? ", " : m);
     const tok = sp.split(/(,?\s+followed by\s+|,\s*)/), out = [];
