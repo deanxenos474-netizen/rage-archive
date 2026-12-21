@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-21T05:15:59.625Z",
+ "saved": "2026-12-21T05:17:09.710Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7064,6 +7064,15 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/22/2f/40/222f40f2-f7a7-1f35-e94d-7664af85b481/859740595945_cover.jpg/2400x2400bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "eafb88247bef": {
+   "artist": "Kurralta Park",
+   "title": "Host",
+   "yt": "gOhcbYgHpFw",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/28/73/1f/28731f60-7e27-2a7f-f2c3-dacb71b25aad/348406.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -11539,6 +11548,12 @@
    "yr": 2020,
    "g": [
     "Rock"
+   ]
+  },
+  "eafb88247bef": {
+   "yr": 2025,
+   "g": [
+    "Indie"
    ]
   }
  },
@@ -16320,6 +16335,11 @@
    "cmxe82ofe17r/Local Artists",
    "cmxe82ofe17r/The Best Of 2020",
    "cmxe82ofe17r/Latest Rock Tracks"
+  ],
+  "eafb88247bef": [
+   "cmxe82ofe17r/Local Artists",
+   "cmxe82ofe17r/The Best Of 2025",
+   "cmxe82ofe17r/Latest Indie Tracks"
   ]
  },
  "chanIntros": {},
