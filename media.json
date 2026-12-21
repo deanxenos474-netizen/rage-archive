@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-21T05:20:48.898Z",
+ "saved": "2026-12-21T05:23:18.334Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7081,6 +7081,15 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/c9/77/ef/c977ef7f-e972-5486-e032-e05adcaacb86/5063268054883_cover.jpg/3000x3000bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "3f375c1180b2": {
+   "artist": "Spooky Eyes",
+   "title": "Psychotic Reaction",
+   "yt": "hDgf7WFwkc0",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/6d/f1/ee/6df1ee93-ca6d-f3fb-c639-2141def81b77/477169.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 10,
+   "verified": true
   }
  },
  "merges": {
@@ -11566,6 +11575,12 @@
   },
   "e712891ed161": {
    "yr": 2023,
+   "g": [
+    "Rock"
+   ]
+  },
+  "3f375c1180b2": {
+   "yr": 2026,
    "g": [
     "Rock"
    ]
@@ -16358,6 +16373,11 @@
   "e712891ed161": [
    "cmxe82ofe17r/Local Artists",
    "cmxe82ofe17r/The Best Of 2023",
+   "cmxe82ofe17r/Latest Rock Tracks"
+  ],
+  "3f375c1180b2": [
+   "cmxe82ofe17r/Local Artists",
+   "cmxe82ofe17r/The Best Of 2026",
    "cmxe82ofe17r/Latest Rock Tracks"
   ]
  },
