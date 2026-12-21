@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-21T05:28:00.473Z",
+ "saved": "2026-12-21T05:29:44.781Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7107,6 +7107,15 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/95/79/6e/95796e43-39c6-676a-96e3-b1c1ae980eca/859728895180_cover.jpg/2361x2361bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "977788b366a8": {
+   "artist": "Downgirl",
+   "title": "Manic",
+   "yt": "aj_Ra4fMvNY",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/4e/aa/4a/4eaa4a70-3c2f-cd89-eaee-ac3d84779cf4/07555672-d9b3-4504-ba4f-6e306ace9a9f.jpg/3000x3000bb-100.jpg",
+   "aspect": "2:1",
+   "logoAt": 12,
+   "verified": true
   }
  },
  "merges": {
@@ -11612,6 +11621,12 @@
    "yr": 2018,
    "g": [
     "Indie"
+   ]
+  },
+  "977788b366a8": {
+   "yr": 2023,
+   "g": [
+    "Rock"
    ]
   }
  },
@@ -16418,6 +16433,11 @@
    "cmxe834sj3zc/2010s Local Artists",
    "cmxe834sj3zc/2010s Indie Tracks",
    "cmxe834sj3zc/The Best Of 2018"
+  ],
+  "977788b366a8": [
+   "cmxe82ofe17r/Local Artists",
+   "cmxe82ofe17r/The Best Of 2023",
+   "cmxe82ofe17r/Latest Rock Tracks"
   ]
  },
  "chanIntros": {},
