@@ -1438,8 +1438,11 @@ ol.steps a { color: var(--accent) }
     const giNote = isGuest && !giHave ? `<p class="ginote">The guest programmer segment of this broadcast is missing its intros. If you have the full broadcast of this episode, <button class="alink" type="button" data-gi-send="${linkOf(b, false)}">let us know</button>.</p>`
       : !up && !isGuest && !arV ? `<p class="ginote">This episode hasn't been archived. If you have the full broadcast of this episode, <button class="alink" type="button" data-gi-send="${linkOf(b, false)}" data-gi-arch="1">let us know</button>.</p>` : "";
     const watch = `<div class="bwatch"><button class="btn primary" data-watch="${key}"${nv ? "" : " disabled"}>▶ Watch this broadcast</button><button class="btn" data-copy="${linkOf(b, up)}">Copy link</button><span>${nv ? `${nv} of ${items.length} have music videos` : "No music videos added for these songs yet"}</span></div>`;
-    const lis = items.map(it => {
-      const inner = `${thumbHTML(it.sid, it.a)}<span class="t"><span class="a">${it.rank ? `<span class="rank">${it.rank}.</span>` : ""}${esc(it.a)}${tagHTML(it.kind)}${pickTag(it.sid)}${it.i == null ? "" : vidTag(it.sid)}${isDebut(it) ? '<span class="tag debut">debut</span>' : ""}</span><span class="s">${esc(it.t)}${it.note ? ` <small class="note">(${esc(it.note)})</small>` : ""}${it.l ? ` <i>${esc(it.l)}</i>` : ""}</span></span><span class="n">${it.i == null ? "" : fmt(it.n) + "×"}</span>`;
+    // FEATURE / WILD ONE label only on the airing that had the card (owner, 21 Dec 2026), not every night the song played
+    const pickHere = {}; if (!up) { const map = nnlItemIndex(b); for (const [n, sid, kind] of picks.cards[linkOf(b, false)] || []) {
+      const k = map[n], i = idIndex.get(sid); if (items[k] && i != null && items[k].i === canon(i)) pickHere[k] = kind; } }
+    const lis = items.map((it, k) => {
+      const inner = `${thumbHTML(it.sid, it.a)}<span class="t"><span class="a">${it.rank ? `<span class="rank">${it.rank}.</span>` : ""}${esc(it.a)}${tagHTML(it.kind)}${pickHere[k] ? `<span class="tag pick" title="rage played its ${PICK[pickHere[k]].toUpperCase()} card before this song">${PICK[pickHere[k]]}</span>` : ""}${it.i == null ? "" : vidTag(it.sid)}${isDebut(it) ? '<span class="tag debut">debut</span>' : ""}</span><span class="s">${esc(it.t)}${it.note ? ` <small class="note">(${esc(it.note)})</small>` : ""}${it.l ? ` <i>${esc(it.l)}</i>` : ""}</span></span><span class="n">${it.i == null ? "" : fmt(it.n) + "×"}</span>`;
       const cls = "tr" + (it.kind === "clip" ? " noart" : "");
       return it.i == null ? `<li><div class="${cls}">${inner}</div></li>` : `<li><button class="${cls}" data-s="${it.i}">${inner}</button></li>`;
     }).join("");
