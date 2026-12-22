@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-22T15:04:51.168Z",
+ "saved": "2026-12-22T15:08:51.114Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7361,6 +7361,14 @@
    "aspect": "4:3",
    "logoAt": 15,
    "verified": true
+  },
+  "c1f59136c5d8": {
+   "artist": "Elektronik Girl Epic ft. Fareevader",
+   "title": "Squatters Rights",
+   "yt": "fWkcRCpthKA",
+   "cover": "https://i.scdn.co/image/ab67616d0000b273d8399208127d88a9e8ef7f9b",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -11948,6 +11956,12 @@
    "yr": 2026,
    "g": [
     "Hip-Hop"
+   ]
+  },
+  "c1f59136c5d8": {
+   "yr": 2026,
+   "g": [
+    "Electronic"
    ]
   }
  },
@@ -16822,6 +16836,11 @@
    "cmxe82ofe17r/Local Artists",
    "cmxe82ofe17r/The Best Of 2026",
    "cmxe82ofe17r/Latest Hip-Hop Tracks"
+  ],
+  "c1f59136c5d8": [
+   "cmxe82ofe17r/The Best Of 2026",
+   "cmxe82ofe17r/Latest Electronic Tracks",
+   "cmxe82ofe17r/Local Artists"
   ]
  },
  "chanIntros": {},
