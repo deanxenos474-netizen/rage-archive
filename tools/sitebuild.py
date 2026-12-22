@@ -215,6 +215,24 @@ def styled(a):
     return a
 
 
+def unlabel(title, label):
+    """A label with brackets in it broke the ABC's own split: "About A Girl (Universal" / "MCA)", "Kool Thing (Universal (MCA))" / "",
+    "In Bloom" / "Universal (MCA", "The Void (Epitath / Resist" / "", "No Surprises" / "RADIOHEAD) Warner" (owner, 23 Dec 2026)."""
+    label = (label or "").strip()
+    m = re.match(r"(?i)^(.+?)\s*\(Universal(?:\s*\(MCA\)*)?$", title)
+    if m and label.strip(")").upper() in ("", "MCA"):
+        return m.group(1), "Universal (MCA)"
+    m = re.match(r"(?i)^(.+?)\s*\(Epitath / Resist\)?$", title)
+    if m and not label:
+        return m.group(1), "Epitaph / Resist"
+    if label.count("(") > label.count(")"):
+        label += ")"
+    elif label.count(")") > label.count("("):
+        label = {"doom)": "p(doom)", "MCA)": "Universal (MCA)", "Australia) Limited": "Sony Music Entertainment (Australia) Limited"}.get(label) \
+            or re.sub(r"^[^()]*\)\s+(?=\S)", "", label).rstrip(")").strip()
+    return title, label
+
+
 def clean_row(r):
     artist, title, label = (r + ["", "", ""])[:3]
     artist, title = (artist or "").strip(" -"), (title or "").strip(" -\"“”")
@@ -227,7 +245,8 @@ def clean_row(r):
     artist, title = unglue_word(artist, title)   # "TYLER, THE CREATOR I" / "Think" -> "TYLER, THE CREATOR" / "I Think"
     artist = re.sub(r"(?i)\bBeyonc(?=\s|$)", "Beyoncé", artist)   # a listing that cut off the "é"
     artist = re.sub(r"(?i)^humankind(?= ft\. kalmi\b)", "HANUMANKIND", artist)   # the ABC's typo, Aug 2024
-    return artist, title, (label or "").strip()
+    title, label = unlabel(title, label)
+    return artist, title, label
 
 
 # data/typos.json: the ABC's typos in artist names and titles (owner, 21 Dec 2026)

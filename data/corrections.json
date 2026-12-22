@@ -3389,6 +3389,20 @@
     "Etc Etc"
    ],
    "why": "The ABC split '_and_ EBENEZER' off the artist into the title; the other 7 plays of this song are listed as DUKE DUMONT & EBENEZER - Inhale (2 Dec 2026)"
+  },
+  {
+   "date": "2018-05-21",
+   "from": [
+    "DEVO (I",
+    "Can't Get No) Satisfaction",
+    "Warner"
+   ],
+   "to": [
+    "DEVO",
+    "(I Can't Get No) Satisfaction",
+    "Warner"
+   ],
+   "why": "title split at its own bracket"
   }
  ],
  "names": [
