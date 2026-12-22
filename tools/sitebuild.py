@@ -149,6 +149,7 @@ STYLED = [(re.compile(p, re.I), r) for p, r in [
     (r"\borbrose\b", "ORBROSE"),     # the band's own YouTube channel uses capitals (owner, 23 Dec 2026)
     (r"^sir & sol$", "Sir&Sol"),     # no spaces in rage's caption (owner, 23 Dec 2026)
     (r"\bfriday\*", "FRIDAY*"),     # written in capitals on Apple Music (owner, 23 Dec 2026)
+    (r"^dylan atlantis ft\. friday$", "Dylan Atlantis ft. FRIDAY*"),     # the same FRIDAY*; the ABC left the star off
     (r"\bmac demarco\b", "Mac DeMarco"),   # "HAAi & JON HOPKINS": HAAi's small i stops the case fixer seeing the name as capitals
     # band names written in capitals (the listings often have them in capitals, so the case fixer lowered them)
     (r"\binxs\b", "INXS"),
