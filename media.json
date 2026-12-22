@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-22T14:58:24.617Z",
+ "saved": "2026-12-22T15:04:51.168Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7268,16 +7268,6 @@
    "burned": true,
    "direct": "https://ia800405.us.archive.org/3/items/rage-the-vault-stranger-things-2026-11-04/Rage%20-%20The%20VAULT%20Stranger%20Things%20-%202026-11-04.mp4"
   },
-  "xmxxheihlczk": {
-   "artist": "Jackson 5",
-   "title": "Dancing Machine",
-   "yt": "V2G4jADfxPI",
-   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/a2/52/99/a25299d0-40f5-bd8a-5ea8-40870208d036/00602547026224.rgb.jpg/1500x1500bb-100.jpg",
-   "aspect": "4:3-stretched",
-   "logoAt": 8,
-   "start": 15,
-   "bw": true
-  },
   "xmxxmssa4q1o": {
    "artist": "Aussie Songwriter Special",
    "title": "Mon 21 Dec 2026",
@@ -11897,14 +11887,6 @@
   "xmxwvudylxrj": {
    "a": "The VAULT: Stranger Things",
    "t": "Wed 4 Nov 2026"
-  },
-  "xmxxheihlczk": {
-   "a": "Jackson 5",
-   "l": "EMI",
-   "yr": 1973,
-   "g": [
-    "R&B"
-   ]
   },
   "xmxxmssa4q1o": {
    "a": "Aussie Songwriter Special",
@@ -17613,11 +17595,6 @@
    "t": "The VAULT: Stranger Things",
    "b": "b-20261104-1",
    "o": 7
-  },
-  "xmxxheihlczk": {
-   "kind": "song",
-   "a": "Jackson 5",
-   "t": "Dancing Machine"
   },
   "xmxxmssa4q1o": {
    "kind": "ep",
