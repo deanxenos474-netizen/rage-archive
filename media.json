@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-22T13:44:14.698Z",
+ "saved": "2026-12-22T13:47:40.164Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7318,6 +7318,15 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ed/92/9c/ed929c4b-5167-7d2d-af66-fc67a430cd6d/823375558309_Cover.jpg/1400x1400bb-100.jpg",
    "logoAt": 13,
    "verified": true
+  },
+  "1aff9694644c": {
+   "artist": "Dadlore",
+   "title": "Pocket Deuces",
+   "yt": "sXLx5wajkfI",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1e/2e/87/1e2e877f-9c41-c25c-e81c-d51e81aa35ad/artwork.jpg/3000x3000bb-100.jpg",
+   "aspect": "5:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -11875,6 +11884,12 @@
   },
   "006e5346e42f": {
    "yr": 2027,
+   "g": [
+    "Indie"
+   ]
+  },
+  "1aff9694644c": {
+   "yr": 2026,
    "g": [
     "Indie"
    ]
@@ -16720,6 +16735,10 @@
   "006e5346e42f": [
    "cmxe82ofe17r/Local Artists",
    "cmxe82ofe17r/The Best Of 2027",
+   "cmxe82ofe17r/Latest Indie Tracks"
+  ],
+  "1aff9694644c": [
+   "cmxe82ofe17r/The Best Of 2026",
    "cmxe82ofe17r/Latest Indie Tracks"
   ]
  },
