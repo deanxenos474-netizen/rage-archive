@@ -574,6 +574,7 @@ ol.steps a { color: var(--accent) }
           <option value="16:9-in-4:3">16:9 inside a 4:3 video (black bars top &amp; bottom: zoomed to fill)</option>
           <option value="zoom-4:3-in-16:9">4:3 inside a 16:9 video, zoomed to fill (top &amp; bottom cut, as rage sometimes showed old clips)</option>
           <option value="zoom-4:3-in-16:9-low">4:3 inside a 16:9 video, zoomed further to cut off a caption bar at the bottom</option>
+          <option value="zoom-inset">Black bars at the sides of a slightly wide video, as rage showed it (fills top to bottom, thin bars at the sides)</option>
           <option value="2:1">Wide 2:1 (thin black bars top &amp; bottom)</option>
           <option value="2.20:1">Wide film 2.20:1 or 2.35:1 (black bars top &amp; bottom)</option>
           <option value="2.39:1">Widescreen film 2.39:1 (black bars top &amp; bottom; rage&#39;s usual logo size)</option>
@@ -1949,10 +1950,13 @@ ol.steps a { color: var(--accent) }
       const zoom = shape === "16:9-in-4:3" && !wrap.classList.contains("admode");
       // a 4:3 picture with bars at the sides of a 16:9 video, zoomed by 4/3 to fill 16:9 (bars and the top and bottom cut off),
       // the way rage showed some old 4:3 clips in recent years (Patti Smith on the Old Grey Whistle Test, 2026)
-      const zoom43 = shape.startsWith("zoom-4:3-in-16:9") && !wrap.classList.contains("admode");
+      const zoom43 = (shape.startsWith("zoom-4:3-in-16:9") || shape === "zoom-inset") && !wrap.classList.contains("admode");
       // the part of the 4:3 picture's height that shows: zt from the top, zh tall. Plain zoom: the middle 75%. "-low": 10% to
       // 75%, measured off air (Patti Smith, Horses/Hey Joe): rage cut the Old Grey Whistle Test's caption bar off the bottom
-      const zt = shape === "zoom-4:3-in-16:9-low" ? 0.10 : 0.125, zh = shape === "zoom-4:3-in-16:9-low" ? 0.65 : 0.75;
+      // "zoom-inset": a 1.63:1 picture with black sides in a 1.9:1 file, whole frame 8% bigger so the picture fills top to
+      // bottom; bars of 3.6% left at the sides. Measured off air on two frames (Sir&Sol, Steel Claw, 2026)
+      const zh = shape === "zoom-inset" ? 1 / 1.08 : shape === "zoom-4:3-in-16:9-low" ? 0.65 : 0.75;
+      const zt = shape === "zoom-4:3-in-16:9-low" ? 0.10 : (1 - zh) / 2;
       const fileAR = zoom || shape === "2:1" || shape === "2.20:1" || shape === "2.39:1" || shape === "2.76:1" ? 16 / 9 : P.kind === "yt" || P.kind === "vimeo" ? (shape === "4:3" || shape === "16:9-in-4:3" ? 4 / 3 : shape === "3:2" ? 1.47 : shape === "5:3" ? 1.65 : shape === "16:10" ? 1.6 : 16 / 9) : (v.videoWidth && v.videoHeight ? v.videoWidth / v.videoHeight : 16 / 9);
       const cw = Math.min(bw, bh * fileAR), ch = cw / fileAR;
       const ifr = P.kind === "yt" ? ytbox.querySelector(".yslot:not(.spare) iframe") : P.kind === "vimeo" && vmbox.querySelector("iframe");
@@ -1974,7 +1978,9 @@ ol.steps a { color: var(--accent) }
       // width of each blurred strip, plus 1.25% of the frame: the sharp picture in these uploads is a little narrower
       // than true 4:3 (938-950 of 960 px, measured on all six), which left a sliver of blur showing at its edges
       const side = (cw - ch * 4 / 3) / 2 + cw * 0.0125;
-      if (ifr) ifr.style.clipPath = blur ? `inset(0 ${side}px 0 ${side}px)` : "";
+      // zoom-inset: the uploader's own logo can sit in the black sides, so they are blacked out too
+      const barIn = zoom43 && shape === "zoom-inset" ? cw * (1.08 - 0.928) / 2 : 0;
+      if (ifr) ifr.style.clipPath = blur ? `inset(0 ${side}px 0 ${side}px)` : barIn ? `inset(0 ${barIn}px 0 ${barIn}px)` : "";
       v.style.clipPath = P.kind === "video" && blur ? `inset(0 ${(bw - cw) / 2 + side}px 0 ${(bw - cw) / 2 + side}px)` : "";
       let x = el.offsetLeft + (bw - cw) / 2, y = el.offsetTop + (bh - ch) / 2, w = cw, h = ch;
       if (shape === "4:3-in-16:9" || shape === "4:3-stretched" || shape === "4:3-blur") { w = h * 4 / 3; x += (cw - w) / 2; }
