@@ -237,6 +237,9 @@ dialog::backdrop { background: rgb(5 6 14 / .6) }
    pixels and a hairline of YouTube's frame showed through above it */
 .player .ytbox { clip-path: inset(1px) }
 .ytbox iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; border: 0; background: #000 }
+/* "sides-cut": the player itself takes the picture's shape (1.62:1, as tall as usual), so the black sides fall outside it */
+.player.sidescut:not(:fullscreen):not(.fakefs) { width: 91.1%; margin-left: auto; margin-right: auto }
+.player.sidescut:not(:fullscreen):not(.fakefs) .ytbox:not(.behind) { aspect-ratio: 1.62 }
 .player:fullscreen, .player.fakefs { border-radius: 0; display: grid; place-items: center; width: 100vw; height: 100vh }
 .player.fakefs { position: fixed; inset: 0; z-index: 1000; height: 100dvh }   /* phones without real fullscreen (iPhone) */
 .player:fullscreen video, .player.fakefs video { max-height: none; height: 100%; width: 100% }
@@ -574,6 +577,7 @@ ol.steps a { color: var(--accent) }
           <option value="16:9-in-4:3">16:9 inside a 4:3 video (black bars top &amp; bottom: zoomed to fill)</option>
           <option value="zoom-4:3-in-16:9">4:3 inside a 16:9 video, zoomed to fill (top &amp; bottom cut, as rage sometimes showed old clips)</option>
           <option value="zoom-4:3-in-16:9-low">4:3 inside a 16:9 video, zoomed further to cut off a caption bar at the bottom</option>
+          <option value="sides-cut">Black bars at the sides of a slightly wide YouTube video: sides cut off, player narrowed to fit the picture</option>
           <option value="2:1">Wide 2:1 (thin black bars top &amp; bottom)</option>
           <option value="2.20:1">Wide film 2.20:1 or 2.35:1 (black bars top &amp; bottom)</option>
           <option value="2.39:1">Widescreen film 2.39:1 (black bars top &amp; bottom; rage&#39;s usual logo size)</option>
@@ -1953,12 +1957,14 @@ ol.steps a { color: var(--accent) }
       // the part of the 4:3 picture's height that shows: zt from the top, zh tall. Plain zoom: the middle 75%. "-low": 10% to
       // 75%, measured off air (Patti Smith, Horses/Hey Joe): rage cut the Old Grey Whistle Test's caption bar off the bottom
       const zt = shape === "zoom-4:3-in-16:9-low" ? 0.10 : 0.125, zh = shape === "zoom-4:3-in-16:9-low" ? 0.65 : 0.75;
-      const fileAR = zoom || shape === "2:1" || shape === "2.20:1" || shape === "2.39:1" || shape === "2.76:1" ? 16 / 9 : P.kind === "yt" || P.kind === "vimeo" ? (shape === "4:3" || shape === "16:9-in-4:3" ? 4 / 3 : shape === "3:2" ? 1.47 : shape === "5:3" ? 1.65 : shape === "16:10" ? 1.6 : 16 / 9) : (v.videoWidth && v.videoHeight ? v.videoWidth / v.videoHeight : 16 / 9);
+      // a 1.63:1 picture with black sides in a 1.9:1 YouTube file (Sir&Sol, Steel Claw, 3840x2026): whole picture shown, sides cut off
+      const cut = shape === "sides-cut" && !wrap.classList.contains("admode");
+      const fileAR = zoom || shape === "2:1" || shape === "2.20:1" || shape === "2.39:1" || shape === "2.76:1" ? 16 / 9 : P.kind === "yt" || P.kind === "vimeo" ? (shape === "4:3" || shape === "16:9-in-4:3" ? 4 / 3 : shape === "3:2" ? 1.47 : shape === "5:3" ? 1.65 : shape === "16:10" ? 1.6 : shape === "sides-cut" ? 1.62 : 16 / 9) : (v.videoWidth && v.videoHeight ? v.videoWidth / v.videoHeight : 16 / 9);
       const cw = Math.min(bw, bh * fileAR), ch = cw / fileAR;
       const ifr = P.kind === "yt" ? ytbox.querySelector(".yslot:not(.spare) iframe") : P.kind === "vimeo" && vmbox.querySelector("iframe");
       if (ifr && wrap.classList.contains("admode")) Object.assign(ifr.style, { width: bw + "px", height: bh + "px", left: "0px", top: "0px" });   // an ad: shown whole
       else if (ifr) {   // exactly the picture's width, with an extra strip above and below for YouTube's overlays to fall into
-        const iw = zoom43 ? cw / zh : cw;
+        const iw = zoom43 ? cw / zh : cut ? ch * 1.9 : cw;
         const ih = zoom ? cw * 3 / 4 : zoom43 ? ch / zh : ch;   // zoomed: the whole frame, bigger than the box, its bars cut off by the box
         const pad = Math.round(Math.max(90, ih * 0.22));
         const top = zoom43 ? (bh - ch) / 2 - zt * ih : (bh - ih) / 2;
@@ -1974,7 +1980,8 @@ ol.steps a { color: var(--accent) }
       // width of each blurred strip, plus 1.25% of the frame: the sharp picture in these uploads is a little narrower
       // than true 4:3 (938-950 of 960 px, measured on all six), which left a sliver of blur showing at its edges
       const side = (cw - ch * 4 / 3) / 2 + cw * 0.0125;
-      if (ifr) ifr.style.clipPath = blur ? `inset(0 ${side}px 0 ${side}px)` : "";
+      const cutSide = (ch * 1.9 - cw) / 2;
+      if (ifr) ifr.style.clipPath = blur ? `inset(0 ${side}px 0 ${side}px)` : cut ? `inset(0 ${cutSide}px 0 ${cutSide}px)` : "";
       v.style.clipPath = P.kind === "video" && blur ? `inset(0 ${(bw - cw) / 2 + side}px 0 ${(bw - cw) / 2 + side}px)` : "";
       let x = el.offsetLeft + (bw - cw) / 2, y = el.offsetTop + (bh - ch) / 2, w = cw, h = ch;
       if (shape === "4:3-in-16:9" || shape === "4:3-stretched" || shape === "4:3-blur") { w = h * 4 / 3; x += (cw - w) / 2; }
@@ -1988,7 +1995,7 @@ ol.steps a { color: var(--accent) }
         Object.assign(d.style, { left: l + "px", top: y + "px", width: Math.max(0, sw) + "px", height: h + "px", backgroundImage: `url("${P.m.sides.replace(/"/g, "%22")}")`, backgroundSize: `${W}px ${h}px`, backgroundPosition: k ? "right top" : "left top" });
       });
       // a 3:2 file: rage showed it with bars at the sides of a 16:9 picture, so the logo goes where it does for 3:2-in-16:9
-      if (shape === "3:2" || shape === "5:3" || shape === "16:10") { w = h * 16 / 9; x -= (w - cw) / 2; }
+      if (shape === "3:2" || shape === "5:3" || shape === "16:10" || shape === "sides-cut") { w = h * 16 / 9; x -= (w - cw) / 2; }
       const G = shape.startsWith("4:3") ? GEO["4:3"] : GEO[shape === "3:2" ? "3:2-in-16:9" : shape] || GEO["16:9"];
       Object.assign(svg.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
       svg.setAttribute("viewBox", `0 0 ${G.W} 1080`);
@@ -2202,7 +2209,7 @@ ol.steps a { color: var(--accent) }
       }
       fitCap();   // new words: squeeze a long line to fit (layout() does it again when the picture's shape is known)
       img.setAttribute("opacity", "0"); capg.setAttribute("opacity", "0"); tfg.setAttribute("opacity", "0");
-      P.reveal = null; setPlaying(false); setLoading(!!autoplay); showPoster(false); problem(""); wrap.classList.remove("paused"); wrap.classList.toggle("yt", !!P.m.yt); wrap.classList.toggle("bw", !!P.m.bw); wrap.classList.toggle("hue", !!+P.m.hue); wrap.style.setProperty("--hue", `${+P.m.hue || 0}deg`);
+      P.reveal = null; setPlaying(false); setLoading(!!autoplay); showPoster(false); problem(""); wrap.classList.remove("paused"); wrap.classList.toggle("yt", !!P.m.yt); wrap.classList.toggle("sidescut", !!P.m.yt && P.m.aspect === "sides-cut"); wrap.classList.toggle("bw", !!P.m.bw); wrap.classList.toggle("hue", !!+P.m.hue); wrap.style.setProperty("--hue", `${+P.m.hue || 0}deg`);
       P.want = !!autoplay; P.endFired = false; P.dragging = false; P.begun = false; P.vdur = 0; P.seekGrace = 0; P.lastT = null; P.movN = 0; P.realT = null; P.vol = null; P.fresh = true; P.sawBuf = false; P.started = false; P.negAt = null; P.askAt = performance.now(); P.nudges = 0; P.nudgeAt = 0; P.loadNo = (P.loadNo || 0) + 1; setAd(false);   // fresh: ignore "ended" until this video has started loading
       const vm = !P.m.yt && vmId(P.m.video);
       if (P.sp && !spareSame(P.sp, P.m) && P.m.yt) spareDrop();
