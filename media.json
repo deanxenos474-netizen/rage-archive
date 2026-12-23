@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-23T16:21:34.185Z",
+ "saved": "2026-12-23T16:30:11.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7429,6 +7429,22 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d9/ea/46/d9ea464d-3e30-e722-7ad5-caaec0adfec9/artwork.jpg/3000x3000bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "xmy0cmaurfpd": {
+   "artist": "The More The Merrier Special",
+   "title": "Wed 23 Dec 2026",
+   "video": "https://archive.org/download/rage-the-more-the-merrier-special-2026-12-23/Rage%20-%20The%20More%20The%20Merrier%20Special%20-%202026-12-23.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true,
+   "direct": "https://ia801403.us.archive.org/8/items/rage-the-more-the-merrier-special-2026-12-23/Rage%20-%20The%20More%20The%20Merrier%20Special%20-%202026-12-23.mp4"
+  },
+  "xmy0cmdf5c8s": {
+   "artist": "Rage Tuesday Block",
+   "title": "Tue 22 Dec 2026",
+   "video": "https://archive.org/download/rage-2026-12-23/Rage%20-%202026-12-23.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true,
+   "direct": "https://ia801409.us.archive.org/6/items/rage-2026-12-23/Rage%20-%202026-12-23.mp4"
   }
  },
  "merges": {
@@ -12066,6 +12082,14 @@
   },
   "4558011b1413": {
    "t": "Armageddon (You're A Gettin', We're All A Gettin')"
+  },
+  "xmy0cmaurfpd": {
+   "a": "The More The Merrier Special",
+   "t": "Wed 23 Dec 2026"
+  },
+  "xmy0cmdf5c8s": {
+   "a": "Rage Tuesday Block",
+   "t": "Tue 22 Dec 2026"
   }
  },
  "includes": {
@@ -17140,6 +17164,12 @@
    "cmxe82ofe17r/The Best Of 2026",
    "cmxe82ofe17r/Local Artists",
    "cmxe82ofe17r/Latest R&B Tracks"
+  ],
+  "xmy0cmaurfpd": [
+   "cfullrageeps/All Episodes"
+  ],
+  "xmy0cmdf5c8s": [
+   "cfullrageeps/All Episodes"
   ]
  },
  "chanIntros": {},
@@ -17927,6 +17957,16 @@
    "t": "Best Music Videos of 2026",
    "b": "b-20261221-2",
    "o": 13
+  },
+  "xmy0cmaurfpd": {
+   "kind": "ep",
+   "date": "2026-12-23",
+   "t": "The More The Merrier Special"
+  },
+  "xmy0cmdf5c8s": {
+   "kind": "ep",
+   "date": "2026-12-22",
+   "t": "Rage Tuesday Block"
   }
  }
 }
