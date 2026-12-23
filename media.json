@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-23T15:42:59.059Z",
+ "saved": "2026-12-23T15:48:21.722Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -4801,6 +4801,8 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/80/54/11/80541122-c1c4-50ad-a673-ff79f4cf8aa7/196873555331.jpg/3000x3000bb-100.jpg",
    "aspect": "3:2",
    "logoAt": 17,
+   "end": 205,
+   "fade": 2,
    "verified": true
   },
   "010008f4e88f": {
