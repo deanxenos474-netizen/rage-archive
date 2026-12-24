@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-24T06:38:34.248Z",
+ "saved": "2026-12-24T16:20:13.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7445,6 +7445,22 @@
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true,
    "direct": "https://ia801409.us.archive.org/6/items/rage-2026-12-23/Rage%20-%202026-12-23.mp4"
+  },
+  "xmy1rpbxhfub": {
+   "artist": "Rage Wednesday Block",
+   "title": "Wed 23 Dec 2026",
+   "video": "https://archive.org/download/rage-2026-12-24/Rage%20-%202026-12-24.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true,
+   "direct": "https://ia800106.us.archive.org/6/items/rage-2026-12-24/Rage%20-%202026-12-24.mp4"
+  },
+  "xmy1rpe7fssz": {
+   "artist": "Charts",
+   "title": "Thu 24 Dec 2026",
+   "video": "https://archive.org/download/rage-charts-2026-12-24/Rage%20Charts%20-%202026-12-24.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true,
+   "direct": "https://ia600708.us.archive.org/29/items/rage-charts-2026-12-24/Rage%20Charts%20-%202026-12-24.mp4"
   }
  },
  "merges": {
@@ -12091,6 +12107,14 @@
   "xmy0cmdf5c8s": {
    "a": "Rage Tuesday Block",
    "t": "Tue 22 Dec 2026"
+  },
+  "xmy1rpbxhfub": {
+   "a": "Rage Wednesday Block",
+   "t": "Wed 23 Dec 2026"
+  },
+  "xmy1rpe7fssz": {
+   "a": "Charts",
+   "t": "Thu 24 Dec 2026"
   }
  },
  "includes": {
@@ -13076,7 +13100,8 @@
   "b-20261220-1": "Rage AUS Archive",
   "b-20261220-2": "Rage AUS Archive",
   "b-20261221-1": "Rage AUS Archive",
-  "b-20261221-2": "Rage AUS Archive"
+  "b-20261221-2": "Rage AUS Archive",
+  "b-20261224-1": "Rage AUS Archive"
  },
  "guestIntros": {
   "b-20261114-3": "have",
@@ -17174,6 +17199,12 @@
   ],
   "xmy0cmdf5c8s": [
    "cfullrageeps/All Episodes"
+  ],
+  "xmy1rpbxhfub": [
+   "cfullrageeps/All Episodes"
+  ],
+  "xmy1rpe7fssz": [
+   "cfullrageeps/All Episodes"
   ]
  },
  "chanIntros": {},
@@ -17971,6 +18002,18 @@
    "kind": "ep",
    "date": "2026-12-22",
    "t": "Rage Tuesday Block"
+  },
+  "xmy1rpbxhfub": {
+   "kind": "ep",
+   "date": "2026-12-23",
+   "t": "Rage Wednesday Block"
+  },
+  "xmy1rpe7fssz": {
+   "kind": "ep",
+   "date": "2026-12-24",
+   "t": "Charts",
+   "b": "b-20261224-1",
+   "o": 8
   }
  }
 }
