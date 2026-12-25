@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-25T01:08:10.000Z",
+ "saved": "2026-12-25T16:28:35.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7469,6 +7469,14 @@
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true,
    "direct": "https://ia800804.us.archive.org/7/items/rage-the-vault-1985-movie-soundtracks-2026-12-24/Rage%20-%20The%20VAULT%201985%20Movie%20Soundtracks%20-%202026-12-24.mp4"
+  },
+  "xmy37g1savf2": {
+   "artist": "Rage Thursday Block",
+   "title": "Thu 24 Dec 2026",
+   "video": "https://archive.org/download/rage-2026-12-25/Rage%20-%202026-12-25.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true,
+   "direct": "https://ia800606.us.archive.org/2/items/rage-2026-12-25/Rage%20-%202026-12-25.mp4"
   }
  },
  "merges": {
@@ -12127,6 +12135,10 @@
   "xmy29h2a6yzq": {
    "a": "The VAULT: 1985 Movie Soundtracks",
    "t": "Wed 23 Dec 2026"
+  },
+  "xmy37g1savf2": {
+   "a": "Rage Thursday Block",
+   "t": "Thu 24 Dec 2026"
   }
  },
  "includes": {
@@ -17222,6 +17234,9 @@
   ],
   "xmy29h2a6yzq": [
    "cfullrageeps/All Episodes"
+  ],
+  "xmy37g1savf2": [
+   "cfullrageeps/All Episodes"
   ]
  },
  "chanIntros": {},
@@ -18040,6 +18055,11 @@
    "t": "The VAULT: 1985 Movie Soundtracks",
    "b": "b-20261223-1",
    "o": 7
+  },
+  "xmy37g1savf2": {
+   "kind": "ep",
+   "date": "2026-12-24",
+   "t": "Rage Thursday Block"
   }
  }
 }
