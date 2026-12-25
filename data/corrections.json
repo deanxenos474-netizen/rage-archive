@@ -306,6 +306,12 @@
    "url": "http://www.abc.net.au/rage/archive/s4676011.htm",
    "title": "Sunday night 28 May 2017, ABC",
    "why": "duplicate: old-format copy of the same playlist on the ABC's newer page (identical songs)"
+  },
+  {
+   "date": "2026-12-25",
+   "url": "https://www.abc.net.au/rage/playlist/friday-night-25-december-2026-on-abc-tv/107497856",
+   "title": "Friday night 25 December 2026 on ABC TV",
+   "why": "the ABC put Christmas morning's 50 songs on top of the night's page and left the morning page blank (owner, 25 Dec 2026); songs 1-50 = morning (censored Fairytale), 51-130 = night"
   }
  ],
  "redate": [
@@ -1954,6 +1960,686 @@
    ],
    "why": "missing from the ABC's playlist archive; running order taken by the owner from their recording (E:\\RAGE FULL\\Full Episodes\\Rage - International Day Of People With Disability Special - 2026-12-03.mp4), 4 Dec 2026",
    "credit": "Rage AUS Archive"
+  },
+  {
+   "date": "2026-12-25",
+   "title": "Friday morning 25 December 2026 on ABC TV",
+   "url": "https://www.abc.net.au/rage/playlist/friday-morning-25-december-2026-on-abc-tv/107497892",
+   "src": "abc",
+   "abc_id": 107497892,
+   "sp": [
+    "Special",
+    "rage Christmas Special",
+    ""
+   ],
+   "rows": [
+    [
+     "TAYLOR SWIFT",
+     "Christmas Tree Farm",
+     "Universal"
+    ],
+    [
+     "KEITH URBAN",
+     "I'll Be Your Santa Tonight",
+     "EMI"
+    ],
+    [
+     "SABRINA CARPENTER",
+     "Santa Doesn't Know You Like I Do",
+     "Island Records"
+    ],
+    [
+     "CARLY RAE JEPSEN",
+     "It's Not Christmas Until Somebody Cries",
+     "Universal"
+    ],
+    [
+     "HANSON",
+     "Finally It's Christmas",
+     "Liberator"
+    ],
+    [
+     "JUSTIN BIEBER",
+     "Mistletoe",
+     "Universal"
+    ],
+    [
+     "KATY PERRY",
+     "Cosy Little Christmas",
+     "EMI"
+    ],
+    [
+     "OLIVIA RODRIGO",
+     "Take Me Home (4 Christmas)",
+     "Interscope Records"
+    ],
+    [
+     "SIA",
+     "Santa's Coming For Us",
+     "Atlantic"
+    ],
+    [
+     "THE LINDA LINDAS",
+     "Groovy Xmas",
+     "Epitaph"
+    ],
+    [
+     "TLC",
+     "Sleigh Ride",
+     "La Face Records"
+    ],
+    [
+     "DESTINY'S CHILD",
+     "8 Days Of Christmas",
+     "Sony"
+    ],
+    [
+     "*NSYNC",
+     "Merry Christmas, Happy Holidays",
+     "BMG"
+    ],
+    [
+     "RUN DMC",
+     "Christmas In Hollis",
+     "Arista"
+    ],
+    [
+     "THE TESKEY BROTHERS",
+     "Highway Home For Christmas",
+     "Ivy League"
+    ],
+    [
+     "PAVEMENT",
+     "Gold Soundz",
+     "Shock"
+    ],
+    [
+     "POND",
+     "All I Want For Christmas (Is A Tascam 388)",
+     "EMI"
+    ],
+    [
+     "POLISH CLUB",
+     "All I Want For Christmas Is You",
+     "Universal"
+    ],
+    [
+     "BAKERS EDDY",
+     "A Very Merry Christmas",
+     "Ivy League"
+    ],
+    [
+     "WHAM",
+     "Last Christmas",
+     "Sony"
+    ],
+    [
+     "SPECIAL FEATURES ft. CHARLOTTE MEADE",
+     "Pelican",
+     "Independent"
+    ],
+    [
+     "THE FLAMING LIPS",
+     "Christmas At The Zoo",
+     "Warner"
+    ],
+    [
+     "MAC DEMARCO",
+     "I'll Be Home For Christmas",
+     "Mac's Record Label"
+    ],
+    [
+     "DROPKICK MURPHYS",
+     "The Season's Upon Us",
+     "Dew Process/UMA"
+    ],
+    [
+     "BOB DYLAN",
+     "Must Be Santa",
+     "Columbia"
+    ],
+    [
+     "KASEY CHAMBERS, POPPA BILL...",
+     "Christmas Time",
+     "Liberation"
+    ],
+    [
+     "NO DOUBT",
+     "Oi To The World",
+     "Interscope Records"
+    ],
+    [
+     "THE OFFSPRING",
+     "Christmas (Baby Please Come Home)",
+     "Caroline"
+    ],
+    [
+     "THE DARKNESS",
+     "Christmas Time (Don't Let The Bells End)",
+     "Warner"
+    ],
+    [
+     "TWISTED SISTER",
+     "Oh Come All Ye Faithful",
+     "Demolition Records"
+    ],
+    [
+     "BJORN AGAIN",
+     "Santa Claus Is Coming To Town",
+     "Fest/Mush"
+    ],
+    [
+     "WIZZARD",
+     "I Wish It Could Be Christmas Everyday",
+     "Harvest"
+    ],
+    [
+     "JONA LEWIE",
+     "Stop the Cavalry (missing label)",
+     ""
+    ],
+    [
+     "GREG LAKE",
+     "I Believe In Father Christmas",
+     "Atlantic"
+    ],
+    [
+     "MENTAL AS ANYTHING",
+     "Apocalypso",
+     "Festival"
+    ],
+    [
+     "ELTON JOHN",
+     "Step Into Christmas",
+     "DJM Records"
+    ],
+    [
+     "VIKA & LINDA",
+     "Gee Whiz, It's Christmas!",
+     "Bloodlines"
+    ],
+    [
+     "SHARON JONES & THE DAP-KINGS",
+     "Please Come Home For Christmas",
+     "Daptone"
+    ],
+    [
+     "SLADE",
+     "Merry Xmas Everybody",
+     "Warner"
+    ],
+    [
+     "AUSTRALIAN CRAWL",
+     "Santa Claus Is Back In Town (with Countdown intro)",
+     "EMI"
+    ],
+    [
+     "THE BEACH BOYS",
+     "Little Saint Nick",
+     "Capital Records"
+    ],
+    [
+     "DARYL HALL & JOHN OATES",
+     "Jingle Bell Rock (Daryl's Version)",
+     "Sony"
+    ],
+    [
+     "COLDPLAY",
+     "Christmas Lights",
+     "EMI"
+    ],
+    [
+     "THE PRETENDERS",
+     "2000 Miles",
+     "WEA"
+    ],
+    [
+     "GANG OF YOUTHS",
+     "Have Yourself A Merry Little Christmas",
+     ""
+    ],
+    [
+     "PAUL MCCARTNEY",
+     "Wonderful Christmastime",
+     "EMI"
+    ],
+    [
+     "POGUES, THE ft. KIRSTY MacCOLL",
+     "Fairytale of New York (censored version)",
+     "Pogue Mahone Records"
+    ],
+    [
+     "PAUL KELLY",
+     "How To Make Gravy",
+     "Mushroom"
+    ],
+    [
+     "ELVIS PRESLEY with MARTINA McBRIDE",
+     "Blue Christmas",
+     "SBME"
+    ],
+    [
+     "DAVID BOWIE & BING CROSBY",
+     "Little Drummer Boy",
+     "EMI"
+    ]
+   ],
+   "why": "the ABC put Christmas morning's 50 songs on top of the night's page and left the morning page blank (owner, 25 Dec 2026); songs 1-50 = morning (censored Fairytale), 51-130 = night"
+  },
+  {
+   "date": "2026-12-25",
+   "title": "Friday night 25 December 2026 on ABC TV",
+   "url": "https://www.abc.net.au/rage/playlist/friday-night-25-december-2026-on-abc-tv/107497856",
+   "src": "abc",
+   "abc_id": 107497856,
+   "sp": [
+    "Special",
+    "rage Christmas Special",
+    ""
+   ],
+   "rows": [
+    [
+     "POGUES, THE ft. KIRSTY MacCOLL",
+     "Fairytale Of New York (edited version)",
+     "Pogue Mahone Records"
+    ],
+    [
+     "PAUL KELLY",
+     "How To Make Gravy (Live on Recovery)",
+     "Mushroom"
+    ],
+    [
+     "PAUL MCCARTNEY",
+     "Wonderful Christmastime",
+     "EMI"
+    ],
+    [
+     "THE PRETENDERS",
+     "2000 Miles",
+     "WEA"
+    ],
+    [
+     "THE BEACH BOYS",
+     "Little Saint Nick",
+     "Capital Records"
+    ],
+    [
+     "SHAKIN' STEVENS",
+     "Merry Christmas Everyone",
+     "BMG"
+    ],
+    [
+     "COLDPLAY",
+     "Christmas Lights",
+     "EMI"
+    ],
+    [
+     "GANG OF YOUTHS",
+     "Have Yourself A Merry Little Christmas",
+     ""
+    ],
+    [
+     "AUSTRALIAN CRAWL",
+     "Santa Claus Is Back In Town (with Countdown intro)",
+     "EMI"
+    ],
+    [
+     "DARYL HALL & JOHN OATES",
+     "Jingle Bell Rock (Daryl's Version)",
+     "Sony"
+    ],
+    [
+     "WIZZARD",
+     "I Wish It Could Be Christmas Everyday",
+     "Harvest"
+    ],
+    [
+     "THE DARKNESS",
+     "Christmas Time (Don't Let The Bells End)",
+     "Warner"
+    ],
+    [
+     "THE DARKNESS",
+     "I Am Santa",
+     "Canary Dwarf"
+    ],
+    [
+     "THE KINKS",
+     "Father Christmas",
+     "Arista"
+    ],
+    [
+     "SLADE",
+     "Merry Xmas Everybody",
+     "Warner"
+    ],
+    [
+     "THE RAMONES",
+     "Merry Christmas (I Dont Want To Fight Tonight)",
+     "Sire Records"
+    ],
+    [
+     "BAKERS EDDY",
+     "A Very Merry Christmas",
+     "Ivy League"
+    ],
+    [
+     "POLISH CLUB",
+     "All I Want For Christmas Is You",
+     "Universal"
+    ],
+    [
+     "DROPKICK MURPHYS",
+     "The Season's Upon Us",
+     "Dew Process/UMA"
+    ],
+    [
+     "BOB DYLAN",
+     "Must Be Santa",
+     "Columbia"
+    ],
+    [
+     "NO DOUBT",
+     "Oi To The World",
+     "Interscope Records"
+    ],
+    [
+     "THE OFFSPRING",
+     "Christmas (Baby Please Come Home)",
+     "Caroline"
+    ],
+    [
+     "THE KILLERS",
+     "Don't Shoot Me Santa",
+     "Universal"
+    ],
+    [
+     "TWISTED SISTER",
+     "Oh Come All Ye Faithful",
+     "Demolition Records"
+    ],
+    [
+     "WHAM",
+     "Last Christmas",
+     "Sony"
+    ],
+    [
+     "POND",
+     "All I Want For Christmas (Is A Tascam 388)",
+     "EMI"
+    ],
+    [
+     "THE TESKEY BROTHERS",
+     "Highway Home For Christmas",
+     "Ivy League"
+    ],
+    [
+     "JULIA JACKLIN",
+     "Baby Jesus Is Nobody's Baby Now",
+     "Liberation"
+    ],
+    [
+     "MOGWAI",
+     "Xmas Steps",
+     "Independent"
+    ],
+    [
+     "PAVEMENT",
+     "Gold Soundz",
+     "Shock"
+    ],
+    [
+     "STELLA DONNELLY",
+     "Seasons Greetings",
+     "Independent"
+    ],
+    [
+     "THE BEDROOM PHILOSOPHER",
+     "12 Days Of Christmas",
+     "Riot"
+    ],
+    [
+     "YIDCORE",
+     "Punk Rock Chanukah Song",
+     "Independent"
+    ],
+    [
+     "CRAPULOUS GEE GAW",
+     "Merry Fucking Christmas",
+     "Independent"
+    ],
+    [
+     "FROM ASHES TO NEW",
+     "All I Want For Christmas Is You",
+     "Better Noise Music"
+    ],
+    [
+     "SPECIAL FEATURES ft. CHARLOTTE MEADE",
+     "Pelican",
+     "Independent"
+    ],
+    [
+     "THE FLAMING LIPS",
+     "Christmas At The Zoo",
+     "Warner"
+    ],
+    [
+     "STREET DRUM CORPS featuring BERT McCRACKEN",
+     "Happy Xmas (War Is Over)",
+     "Shock"
+    ],
+    [
+     "ALEX THE ASTRONAUT",
+     "Christmas In July",
+     "Independent"
+    ],
+    [
+     "MAC DEMARCO",
+     "I'll Be Home For Christmas",
+     "Mac's Record Label"
+    ],
+    [
+     "SUFJAN STEVENS",
+     "Put The Lights On The Tree",
+     "Spunk"
+    ],
+    [
+     "THE BETHS",
+     "Have Yourself A Merry Little Christmas",
+     "Carpark Records"
+    ],
+    [
+     "THE WOMBATS",
+     "Is This Christmas?",
+     "Warner"
+    ],
+    [
+     "THE LINDA LINDAS",
+     "Groovy Xmas",
+     "Epitaph"
+    ],
+    [
+     "SIA",
+     "Ho Ho Ho",
+     "Inertia"
+    ],
+    [
+     "BILLY MACK",
+     "Christmas Is All Around",
+     "Universal"
+    ],
+    [
+     "LIL NAS X",
+     "Holiday",
+     "Sony"
+    ],
+    [
+     "SNOOP DOGGY DOGG",
+     "Santa Claus Goes Straight To The Ghetto",
+     "Interscope Records"
+    ],
+    [
+     "TLC",
+     "Sleigh Ride",
+     "La Face Records"
+    ],
+    [
+     "JIM JONES",
+     "Bad Santa Intro",
+     "Shock"
+    ],
+    [
+     "RUN THE JEWELS",
+     "A Christmas F**king Miracle",
+     "Fool's Gold Records"
+    ],
+    [
+     "RUN DMC",
+     "Christmas In Hollis",
+     "Arista"
+    ],
+    [
+     "DESTINY'S CHILD",
+     "8 Days Of Christmas",
+     "Sony"
+    ],
+    [
+     "*NSYNC",
+     "Merry Christmas, Happy Holidays",
+     "BMG"
+    ],
+    [
+     "BJORN AGAIN",
+     "Santa Claus Is Coming To Town",
+     "Fest/Mush"
+    ],
+    [
+     "MEL SMITH & KIM WILDE",
+     "Rockin' Around The Christmas Tree",
+     "10 Records"
+    ],
+    [
+     "ELTON JOHN",
+     "Step Into Christmas",
+     "DJM Records"
+    ],
+    [
+     "JONA LEWIE",
+     "Stop the Cavalry (missing label)",
+     ""
+    ],
+    [
+     "MENTAL AS ANYTHING",
+     "Apocalypso",
+     "Festival"
+    ],
+    [
+     "DAVID BOWIE & BING CROSBY",
+     "Little Drummer Boy",
+     "EMI"
+    ],
+    [
+     "ELVIS PRESLEY with MARTINA McBRIDE",
+     "Blue Christmas",
+     "SBME"
+    ],
+    [
+     "GREG LAKE",
+     "I Believe In Father Christmas",
+     "Atlantic"
+    ],
+    [
+     "GEORGE MICHAEL",
+     "December Song (I Dreamed of Christmas)",
+     "Universal"
+    ],
+    [
+     "VIKA & LINDA",
+     "Gee Whiz, It's Christmas!",
+     "Bloodlines"
+    ],
+    [
+     "SHARON JONES & THE DAP-KINGS",
+     "Please Come Home For Christmas",
+     "Daptone"
+    ],
+    [
+     "ROBBIE WILLIAMS",
+     "Can't Stop Christmas",
+     "Sony"
+    ],
+    [
+     "ROBBIE WILLIAMS",
+     "Merry Xmas Everybody",
+     "Sony"
+    ],
+    [
+     "CARLY RAE JEPSEN",
+     "It's Not Christmas Until Somebody Cries",
+     "Universal"
+    ],
+    [
+     "JIMMY BARNES",
+     "Have Yourself A Merry Little Christmas",
+     "Bloodlines"
+    ],
+    [
+     "KEITH URBAN",
+     "I'll Be Your Santa Tonight",
+     "EMI"
+    ],
+    [
+     "KASEY CHAMBERS, POPPA BILL...",
+     "Christmas Time",
+     "Liberation"
+    ],
+    [
+     "TAYLOR SWIFT",
+     "Christmas Tree Farm",
+     "Universal"
+    ],
+    [
+     "HANSON",
+     "Finally It's Christmas",
+     "Liberator"
+    ],
+    [
+     "SIA",
+     "Candy Cane Lane",
+     "RCA"
+    ],
+    [
+     "JUSTIN BIEBER",
+     "Mistletoe",
+     "Universal"
+    ],
+    [
+     "MEGHAN TRAINOR",
+     "I Believe In Santa",
+     "Sony"
+    ],
+    [
+     "SABRINA CARPENTER",
+     "Santa Doesn't Know You Like I Do",
+     "Island Records"
+    ],
+    [
+     "KATY PERRY",
+     "Cosy Little Christmas",
+     "EMI"
+    ],
+    [
+     "OLIVIA RODRIGO",
+     "Take Me Home (4 Christmas)",
+     "Interscope Records"
+    ],
+    [
+     "MARIAH CAREY",
+     "All I Want For Christmas Is You",
+     "Sony"
+    ]
+   ],
+   "why": "the ABC put Christmas morning's 50 songs on top of the night's page and left the morning page blank (owner, 25 Dec 2026); songs 1-50 = morning (censored Fairytale), 51-130 = night"
   }
  ],
  "rows": [
