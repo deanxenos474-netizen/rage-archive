@@ -246,6 +246,7 @@ def main():
     except Exception as e:   # never let the chart lookup stop the playlist update
         print("ARIA chart not read:", e); new_one = False
     today = sitebuild.today_au()
+    give_up = (datetime.date.fromisoformat(today) - datetime.timedelta(days=14)).isoformat()
     seen = set(d.get("abc_seen", []))
     upcoming = {p["abc_id"]: p for p in d.get("upcoming", [])}
     ids = latest_ids()
@@ -259,7 +260,8 @@ def main():
         p = fetch_playlist(pid)
         time.sleep(0.5)
         if p is None or not p["rows"]:
-            if p is not None and p["date"] > today:      # posted early but still empty: check again tomorrow
+            # posted but still empty: keep checking until two weeks after it aired (25 Dec 2026 morning went up blank)
+            if p is not None and p["date"] > give_up:
                 continue
             seen.add(pid); upcoming.pop(pid, None)
             continue
