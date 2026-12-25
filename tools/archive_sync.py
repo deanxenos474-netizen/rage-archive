@@ -56,7 +56,7 @@ def setlist(desc):
     if "Setlist:" not in desc:
         return []
     body = desc.split("Setlist:", 1)[1]
-    rows = [re.sub(r"<[^>]+>", "", x) for x in re.split(r"</div>|<br\s*/?>", body)]
+    rows = [re.sub(r"<[^>]+>", "", x) for x in re.split(r"</div>|</p>|<br\s*/?>|\r?\n", body)]   # some uploads are plain lines, no HTML
     out = []
     for r in rows:
         r = r.replace("&amp;", "&").replace("�", "").strip()

@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-25T00:37:41.000Z",
+ "saved": "2026-12-25T01:08:10.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7431,8 +7431,8 @@
    "verified": true
   },
   "xmy0cmaurfpd": {
-   "artist": "The More The Merrier Special",
-   "title": "Wed 23 Dec 2026",
+   "artist": "rage The More The Merrier Special",
+   "title": "Tue 22 Dec 2026",
    "video": "https://archive.org/download/rage-the-more-the-merrier-special-2026-12-23/Rage%20-%20The%20More%20The%20Merrier%20Special%20-%202026-12-23.mp4",
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true,
@@ -7464,7 +7464,7 @@
   },
   "xmy29h2a6yzq": {
    "artist": "The VAULT: 1985 Movie Soundtracks",
-   "title": "Thu 24 Dec 2026",
+   "title": "Wed 23 Dec 2026",
    "video": "https://archive.org/download/rage-the-vault-1985-movie-soundtracks-2026-12-24/Rage%20-%20The%20VAULT%201985%20Movie%20Soundtracks%20-%202026-12-24.mp4",
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true,
@@ -12109,8 +12109,8 @@
    "t": "Armageddon (You're A Gettin', We're All A Gettin')"
   },
   "xmy0cmaurfpd": {
-   "a": "The More The Merrier Special",
-   "t": "Wed 23 Dec 2026"
+   "a": "rage The More The Merrier Special",
+   "t": "Tue 22 Dec 2026"
   },
   "xmy0cmdf5c8s": {
    "a": "Rage Tuesday Block",
@@ -12126,7 +12126,7 @@
   },
   "xmy29h2a6yzq": {
    "a": "The VAULT: 1985 Movie Soundtracks",
-   "t": "Thu 24 Dec 2026"
+   "t": "Wed 23 Dec 2026"
   }
  },
  "includes": {
@@ -13113,7 +13113,9 @@
   "b-20261220-2": "Rage AUS Archive",
   "b-20261221-1": "Rage AUS Archive",
   "b-20261221-2": "Rage AUS Archive",
-  "b-20261224-1": "Rage AUS Archive"
+  "b-20261224-1": "Rage AUS Archive",
+  "b-20261222-1": "Rage AUS Archive",
+  "b-20261223-1": "Rage AUS Archive"
  },
  "guestIntros": {
   "b-20261114-3": "have",
@@ -18010,8 +18012,10 @@
   },
   "xmy0cmaurfpd": {
    "kind": "ep",
-   "date": "2026-12-23",
-   "t": "The More The Merrier Special"
+   "date": "2026-12-22",
+   "t": "rage The More The Merrier Special",
+   "b": "b-20261222-1",
+   "o": 8
   },
   "xmy0cmdf5c8s": {
    "kind": "ep",
@@ -18032,8 +18036,10 @@
   },
   "xmy29h2a6yzq": {
    "kind": "ep",
-   "date": "2026-12-24",
-   "t": "The VAULT: 1985 Movie Soundtracks"
+   "date": "2026-12-23",
+   "t": "The VAULT: 1985 Movie Soundtracks",
+   "b": "b-20261223-1",
+   "o": 7
   }
  }
 }
