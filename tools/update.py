@@ -254,9 +254,7 @@ def main():
         print("could not read the ABC playlist list; nothing changed")
         return 0
     todo = [i for i in ids if i not in seen] + [i for i in upcoming if i not in ids]
-    # a page is a copy only if the channel matches too: the same songs can air on both channels one night (18 Nov 2024)
-    sig_of = lambda p: (p["date"], "entertains" in (p.get("title") or "").lower(), json.dumps(p["rows"]))
-    sigs = {sig_of(p) for p in d["playlists"]}
+    sigs = {(p["date"], json.dumps(p["rows"])) for p in d["playlists"]}
     added, waiting = 0, 0
     for pid in todo:
         p = fetch_playlist(pid)
@@ -271,7 +269,7 @@ def main():
             upcoming[pid] = p; waiting += 1
             continue
         upcoming.pop(pid, None); seen.add(pid)
-        sig = sig_of(p)
+        sig = (p["date"], json.dumps(p["rows"]))
         if sig not in sigs:
             d["playlists"].append(p); sigs.add(sig); added += 1
     new_upcoming = sorted(upcoming.values(), key=lambda p: (p["date"], p["title"]))
