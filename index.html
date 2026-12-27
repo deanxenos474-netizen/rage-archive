@@ -303,7 +303,7 @@ ol.tracks .tr.noart { grid-template-columns: 34px minmax(0, 1fr) auto }
 .player .bigplay { width: 68px; height: 68px; border-radius: 50%; background: rgb(0 0 0 / .55); border: 2px solid rgb(255 255 255 / .8); position: relative; transition: opacity .2s }
 .player .bigplay::after { content: ""; position: absolute; left: 26px; top: 20px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent #fff }
 .player.playing .bigplay { opacity: 0 }
-.player.yt.paused .bigplay { background: #1b1b1b }   /* solid: YouTube's own pause button sits right behind it and showed through (owner, 27 Dec 2026) */
+.player.yt .poster[hidden] ~ .shield .bigplay { background: #1b1b1b; transition: none }   /* solid whenever the YouTube picture is on screen: YouTube's own pause button sits right behind it and showed through (owner, 27 Dec 2026) */
 /* pressed play, waiting for the first frame: the play button turns into a spinner */
 .player.loading .bigplay { opacity: 1; border-color: rgb(255 255 255 / .25); border-top-color: #fff; background: rgb(0 0 0 / .35); animation: spin .8s linear infinite }
 .player.loading .bigplay::after { display: none }
