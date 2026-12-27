@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-26T00:45:59.000Z",
+ "saved": "2026-12-27T16:01:18.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7485,6 +7485,30 @@
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true,
    "direct": "https://ia601803.us.archive.org/12/items/rage-vault-guest-programmer-tism-2026-12-25/Rage%20-%20Vault%20Guest%20Programmer%20-%20TISM%20-%202026-12-25.mp4"
+  },
+  "xmy61cmadvuq": {
+   "artist": "rage Christmas Special",
+   "title": "Fri 25 Dec 2026",
+   "video": "https://archive.org/download/rage-christmas-special-2026-12-26/Rage%20-%20Christmas%20Special%20-%202026-12-26.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true,
+   "direct": "https://ia600103.us.archive.org/0/items/rage-christmas-special-2026-12-26/Rage%20-%20Christmas%20Special%20-%202026-12-26.mp4"
+  },
+  "xmy61cn7ucsv": {
+   "artist": "Best of the Guests 2026",
+   "title": "Sat morning 26 Dec 2026",
+   "video": "https://archive.org/download/rage-best-of-the-charts-2026-2026-12-26/Rage%20-%20Best%20Of%20The%20Charts%202026%20-%202026-12-26.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true,
+   "direct": "https://ia600504.us.archive.org/17/items/rage-best-of-the-charts-2026-2026-12-26/Rage%20-%20Best%20Of%20The%20Charts%202026%20-%202026-12-26.mp4"
+  },
+  "xmy61co2us7p": {
+   "artist": "Rage Friday Block",
+   "title": "Fri 25 Dec 2026",
+   "video": "https://archive.org/download/rage-2026-12-26/Rage%20-%202026-12-26.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true,
+   "direct": "https://ia903207.us.archive.org/3/items/rage-2026-12-26/Rage%20-%202026-12-26.mp4"
   }
  },
  "merges": {
@@ -12151,6 +12175,18 @@
   "xmy3p7pjhjnd": {
    "a": "Vault Guest Programmer: TISM (1995)",
    "t": "Fri 25 Dec 2026"
+  },
+  "xmy61cmadvuq": {
+   "a": "rage Christmas Special",
+   "t": "Fri 25 Dec 2026"
+  },
+  "xmy61cn7ucsv": {
+   "a": "Best of the Guests 2026",
+   "t": "Sat morning 26 Dec 2026"
+  },
+  "xmy61co2us7p": {
+   "a": "Rage Friday Block",
+   "t": "Fri 25 Dec 2026"
   }
  },
  "includes": {
@@ -13140,7 +13176,9 @@
   "b-20261224-1": "Rage AUS Archive",
   "b-20261222-1": "Rage AUS Archive",
   "b-20261223-1": "Rage AUS Archive",
-  "b-20261225-2": "Rage AUS Archive"
+  "b-20261225-2": "Rage AUS Archive",
+  "b-20261225-3": "Rage AUS Archive",
+  "b-20261226-1": "Rage AUS Archive"
  },
  "guestIntros": {
   "b-20261114-3": "have",
@@ -17253,6 +17291,15 @@
   ],
   "xmy3p7pjhjnd": [
    "cfullrageeps/All Episodes"
+  ],
+  "xmy61cmadvuq": [
+   "cfullrageeps/All Episodes"
+  ],
+  "xmy61cn7ucsv": [
+   "cfullrageeps/All Episodes"
+  ],
+  "xmy61co2us7p": [
+   "cfullrageeps/All Episodes"
   ]
  },
  "chanIntros": {},
@@ -18083,6 +18130,25 @@
    "t": "Vault Guest Programmer: TISM (1995)",
    "b": "b-20261225-2",
    "o": 8
+  },
+  "xmy61cmadvuq": {
+   "kind": "ep",
+   "date": "2026-12-25",
+   "t": "rage Christmas Special",
+   "b": "b-20261225-3",
+   "o": 40
+  },
+  "xmy61cn7ucsv": {
+   "kind": "ep",
+   "date": "2026-12-26",
+   "t": "Best of the Guests 2026",
+   "b": "b-20261226-1",
+   "o": 7
+  },
+  "xmy61co2us7p": {
+   "kind": "ep",
+   "date": "2026-12-25",
+   "t": "Rage Friday Block"
   }
  }
 }
