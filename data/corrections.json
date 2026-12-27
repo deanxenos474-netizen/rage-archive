@@ -4612,6 +4612,28 @@
  ],
  "segments": {
   "note": "Saturday mornings no rule gets right: date -> [[position in the running order (0 = first song), segment]], replacing what tools/sitebuild.py works out (broadcasts.json list field 8)",
+  "20261226": [
+   [
+    0,
+    "charts"
+   ],
+   [
+    14,
+    "vault"
+   ],
+   [
+    20,
+    "lav"
+   ],
+   [
+    21,
+    "new"
+   ],
+   [
+    36,
+    "guest"
+   ]
+  ],
   "20260221": [
    [
     0,
