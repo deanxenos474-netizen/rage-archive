@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-28T15:11:59.219Z",
+ "saved": "2026-12-28T15:12:05.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7582,6 +7582,7 @@
    "title": "God Lead Your Soul",
    "yt": "8AUq6Y9GWR8",
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/bd/88/1b/bd881bcf-aaf4-c4a4-1574-5b27477678c6/00094636040257.jpg/1400x1400bb-100.jpg",
+   "aspect": "wide-squished",
    "logoAt": 8,
    "verified": true
   },
