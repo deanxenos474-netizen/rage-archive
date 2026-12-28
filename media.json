@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-28T14:43:08.886Z",
+ "saved": "2026-12-28T14:58:51.869Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7568,6 +7568,14 @@
    "aspect": "4:3-in-16:9",
    "logoAt": 8,
    "verified": true
+  },
+  "21bbcb3b5e7a": {
+   "artist": "Dappled Cities",
+   "title": "Fire Fire Fire",
+   "yt": "QhXQ8qdYMd8",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b0/0b/cb/b00bcb75-18fd-0164-bf42-7a9c172495a5/368921.jpg/3000x3000bb-100.jpg",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -12281,6 +12289,12 @@
    "yr": 2006,
    "g": [
     "Rock"
+   ]
+  },
+  "21bbcb3b5e7a": {
+   "yr": 2007,
+   "g": [
+    "Indie"
    ]
   }
  },
@@ -17421,6 +17435,11 @@
   "6d635b1c6f84": [
    "cmxe832tlbgn/The Best Of 2006",
    "cmxe832tlbgn/00s Rock Tracks"
+  ],
+  "21bbcb3b5e7a": [
+   "cmxe832tlbgn/The Best Of 2007",
+   "cmxe832tlbgn/00s Indie Tracks",
+   "cmxe832tlbgn/00s Local Artists"
   ]
  },
  "chanIntros": {},
