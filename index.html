@@ -2030,7 +2030,7 @@ ol.steps a { color: var(--accent) }
       /* Top 50 (1998, measured off air): "top fifty" sits right of the logo, and the caption's artist and title move
          right to make room for "NO.6", which takes the artist's usual place */
       const sh = P.chart ? 3.15 * G.l1.size : 0;   // room for "NO.6" (countdowns only)
-      l0.setAttribute("transform", `translate(${G.l1.x} ${G.l1.y}) scale(${G.l1.sx} 1)`); l0.setAttribute("font-size", G.l1.size);
+      l0.setAttribute("font-size", G.l1.size);
       P.G = G; P.sh = sh; fitCap();
       { const L = G.logo, vx = L.x + L.width * 17 / 552, vw = L.width * 526 / 552, vy = L.y + L.height * 10 / 203, k = vw / 371;
         Object.entries({ x: vx + vw + 93 * k, y: vy - 13 * k, width: 511 * k, height: 136 * k }).forEach(([a, v]) => tfa.setAttribute(a, v.toFixed(1))); }
@@ -2062,22 +2062,24 @@ ol.steps a { color: var(--accent) }
       bugEl.addEventListener("pointermove", move); bugEl.addEventListener("pointerup", up); bugEl.addEventListener("pointercancel", up);
     });
     function setBug(v) { P.bug = v || false; layout(); }
-    /* the caption lines, at rage's size; a line too long for the picture is made smaller so it stays inside it, ending about
-       40 of 1440 from the picture's right edge: GRANDMASTER FLASH & THE FURIOUS FIVE in a 4:3 clip (owner, 6 Dec 2026).
-       rage shrinks its whole caption more than this (11 Nov 2026: capitals 50 high, 1120 wide, title 316 wide), but the owner
-       tried that and wanted it as close to normal size as it can be (29 Dec 2026). The height goes down nearly as much as the
-       width: squeezing the width alone looks squashed next to other songs */
+    /* the caption lines, at rage's size. When a line is too long for the picture (GRANDMASTER FLASH & THE FURIOUS FIVE in a
+       4:3 clip, owner, 6 Dec 2026) the whole caption slides left, up to 54, so the gap is the same on both sides, and only
+       what still doesn't fit is taken off that line's size. rage shrinks its whole caption instead (11 Nov 2026: capitals 50
+       high, 1120 wide, title 316 wide), but the owner found that too small (29 Dec 2026). The height goes down nearly as much
+       as the width: squeezing the width alone looks squashed next to other songs */
     function fitCap() {
       const G = P.G; if (!G) return;
-      const sh = P.sh || 0;
-      for (const [el, L] of [[l1, G.l1], [l2, G.l2]]) {
+      const sh = P.sh || 0, lines = [[l1, G.l1], [l2, G.l2]].map(([el, L]) => {
         el.setAttribute("font-size", L.size);
-        let k = 1, len = 0;
-        try { len = el.textContent ? el.getComputedTextLength() : 0; } catch {}
-        const room = G.W - L.x - (L.x - 109) - sh;   // 109: how much further right than the left margin a line may go (inside the picture in every shape)
-        if (len * L.sx > room) k = room / (len * L.sx);
-        el.setAttribute("transform", `translate(${L.x + sh} ${L.y}) scale(${L.sx * k} ${Math.min(1, k * 1.045)})`);
+        let len = 0; try { len = el.textContent ? el.getComputedTextLength() : 0; } catch {}
+        return { el, L, w: len * L.sx, over: len * L.sx + sh - (G.W - 2 * L.x) };
+      });
+      const dx = Math.min(54, Math.max(0, ...lines.map(l => l.over)) / 2);
+      for (const { el, L, w, over } of lines) {
+        const k = over > 2 * dx ? (w - over + 2 * dx) / w : 1;
+        el.setAttribute("transform", `translate(${L.x - dx + sh} ${L.y}) scale(${L.sx * k} ${Math.min(1, k * 1.045)})`);
       }
+      l0.setAttribute("transform", `translate(${G.l1.x - dx} ${G.l1.y}) scale(${G.l1.sx} 1)`);   // a countdown's "NO.6" moves along
     }
     /* the logo's black outline and the shadow below-right of it, measured from an off-air frame: with the logo box
        202 high, the shadow reaches about 8 right and 12 down, the outline is about 2 wide (scaled to the logo's size here) */
