@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-28T13:16:04.544Z",
+ "saved": "2026-12-28T13:20:41.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -6032,7 +6032,7 @@
    "direct": "https://ia801403.us.archive.org/28/items/rage-2026-11-07-1/Rage%20-%202026-11-07%20%28%231%29.mp4"
   },
   "xmxraxfqv43c": {
-   "artist": "Rage Saturday Morning Block",
+   "artist": "The VAULT: New York! New York!, Best New Music Videos",
    "title": "Sat morning 7 Nov 2026",
    "video": "https://archive.org/download/rage-2026-11-07-2/Rage%20-%202026-11-07%20%28%232%29.mp4",
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
@@ -6160,7 +6160,7 @@
    "direct": "https://ia800904.us.archive.org/17/items/rage-2026-11-28-1/Rage%20-%202026-11-28%20%28%231%29.mp4"
   },
   "xmxraxfrby8b": {
-   "artist": "Rage Saturday Morning Block",
+   "artist": "The VAULT: Produced by Magoo, Best New Music Videos",
    "title": "Sat morning 28 Nov 2026",
    "video": "https://archive.org/download/rage-2026-11-28-2/Rage%20-%202026-11-28%20%28%232%29.mp4",
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
@@ -6208,7 +6208,7 @@
    "direct": "https://ia903109.us.archive.org/14/items/rage-2026-12-05-1/Rage%20-%202026-12-05%20%28%231%29.mp4"
   },
   "xmxraxfrh3ld": {
-   "artist": "Rage Saturday Morning Block",
+   "artist": "The VAULT: 80s Country & Western, Best New Music Videos",
    "title": "Sat morning 5 Dec 2026",
    "video": "https://archive.org/download/rage-2026-12-05-2/Rage%20-%202026-12-05%20%28%232%29.mp4",
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
@@ -6989,7 +6989,7 @@
    "direct": "https://ia903107.us.archive.org/4/items/rage-best-of-the-charts-2026-12-19/Rage%20-%20Best%20Of%20The%20Charts%202026%20-%202026-12-19.mp4"
   },
   "xmxujk1t24g7": {
-   "artist": "Rage Saturday Morning Block",
+   "artist": "The VAULT: 1985 Movie Soundtracks, Best Music Videos of 2026",
    "title": "Sat morning 19 Dec 2026",
    "video": "https://archive.org/download/rage-2026-12-19-2/Rage%20-%202026-12-19%20%28%232%29.mp4",
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
@@ -7502,14 +7502,6 @@
    "burned": true,
    "direct": "https://ia800504.us.archive.org/17/items/rage-best-of-the-charts-2026-2026-12-26/Rage%20-%20Best%20Of%20The%20Charts%202026%20-%202026-12-26.mp4"
   },
-  "xmy61co2us7p": {
-   "artist": "Rage Friday Block",
-   "title": "Fri 25 Dec 2026",
-   "video": "https://archive.org/download/rage-2026-12-26/Rage%20-%202026-12-26.mp4",
-   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
-   "burned": true,
-   "direct": "https://ia903207.us.archive.org/3/items/rage-2026-12-26/Rage%20-%202026-12-26.mp4"
-  },
   "xmy6jdfn7ury": {
    "artist": "Best of the Guests 2026",
    "title": "Sat morning 26 Dec 2026",
@@ -7517,6 +7509,30 @@
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true,
    "direct": "https://ia800603.us.archive.org/34/items/rage-best-of-the-guests-2026-2026-12-26/Rage%20-%20Best%20Of%20The%20Guests%202026%20-%202026-12-26.mp4"
+  },
+  "xmy7b0wmqjbc": {
+   "artist": "rage Best Music Videos of 2026",
+   "title": "Sun 27 Dec 2026",
+   "video": "https://archive.org/download/rage-best-music-videos-of-2026-2026-12-27/Rage%20-%20Best%20Music%20Videos%20Of%202026%20-%202026-12-27.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true,
+   "direct": "https://ia800609.us.archive.org/5/items/rage-best-music-videos-of-2026-2026-12-27/Rage%20-%20Best%20Music%20Videos%20Of%202026%20-%202026-12-27.mp4"
+  },
+  "xmy7b0yumxmm": {
+   "artist": "The VAULT: 1996 Electronica",
+   "title": "Sun 27 Dec 2026",
+   "video": "https://archive.org/download/rage-the-vault-1996-electronica-2026-12-28/Rage%20-%20The%20VAULT%201996%20Electronica%20-%202026-12-28.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true,
+   "direct": "https://ia800603.us.archive.org/20/items/rage-the-vault-1996-electronica-2026-12-28/Rage%20-%20The%20VAULT%201996%20Electronica%20-%202026-12-28.mp4"
+  },
+  "xmy61co2us7p": {
+   "artist": "The VAULT: 1996 Electronica, Best New Music Videos",
+   "title": "Sat morning 26 Dec 2026",
+   "video": "https://archive.org/download/rage-2026-12-26/Rage%20-%202026-12-26.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true,
+   "direct": "https://ia903207.us.archive.org/3/items/rage-2026-12-26/Rage%20-%202026-12-26.mp4"
   }
  },
  "merges": {
@@ -11367,7 +11383,7 @@
    "t": "Fri 6 Nov 2026"
   },
   "xmxraxfqv43c": {
-   "a": "Rage Saturday Morning Block",
+   "a": "The VAULT: New York! New York!, Best New Music Videos",
    "t": "Sat morning 7 Nov 2026"
   },
   "xmxraxfqwb3u": {
@@ -11431,7 +11447,7 @@
    "t": "Fri 27 Nov 2026"
   },
   "xmxraxfrby8b": {
-   "a": "Rage Saturday Morning Block",
+   "a": "The VAULT: Produced by Magoo, Best New Music Videos",
    "t": "Sat morning 28 Nov 2026"
   },
   "xmxraxfrcbte": {
@@ -11455,7 +11471,7 @@
    "t": "Fri 4 Dec 2026"
   },
   "xmxraxfrh3ld": {
-   "a": "Rage Saturday Morning Block",
+   "a": "The VAULT: 80s Country & Western, Best New Music Videos",
    "t": "Sat morning 5 Dec 2026"
   },
   "xmxraxfrildu": {
@@ -11865,7 +11881,7 @@
    "t": "Sat morning 19 Dec 2026"
   },
   "xmxujk1t24g7": {
-   "a": "Rage Saturday Morning Block",
+   "a": "The VAULT: 1985 Movie Soundtracks, Best Music Videos of 2026",
    "t": "Sat morning 19 Dec 2026"
   },
   "xmxujk3lphpa": {
@@ -12192,12 +12208,20 @@
    "a": "Charts",
    "t": "Sat morning 26 Dec 2026"
   },
-  "xmy61co2us7p": {
-   "a": "Rage Friday Block",
-   "t": "Fri 25 Dec 2026"
-  },
   "xmy6jdfn7ury": {
    "a": "Best of the Guests 2026",
+   "t": "Sat morning 26 Dec 2026"
+  },
+  "xmy7b0wmqjbc": {
+   "a": "rage Best Music Videos of 2026",
+   "t": "Sun 27 Dec 2026"
+  },
+  "xmy7b0yumxmm": {
+   "a": "The VAULT: 1996 Electronica",
+   "t": "Sun 27 Dec 2026"
+  },
+  "xmy61co2us7p": {
+   "a": "The VAULT: 1996 Electronica, Best New Music Videos",
    "t": "Sat morning 26 Dec 2026"
   }
  },
@@ -13190,7 +13214,9 @@
   "b-20261223-1": "Rage AUS Archive",
   "b-20261225-2": "Rage AUS Archive",
   "b-20261225-3": "Rage AUS Archive",
-  "b-20261226-1": "Rage AUS Archive"
+  "b-20261226-1": "Rage AUS Archive",
+  "b-20261227-1": "Rage AUS Archive",
+  "b-20261227-2": "Rage AUS Archive"
  },
  "guestIntros": {
   "b-20261114-3": "have",
@@ -17309,10 +17335,16 @@
   "xmy61cn7ucsv": [
    "cfullrageeps/All Episodes"
   ],
-  "xmy61co2us7p": [
+  "xmy6jdfn7ury": [
    "cfullrageeps/All Episodes"
   ],
-  "xmy6jdfn7ury": [
+  "xmy7b0wmqjbc": [
+   "cfullrageeps/All Episodes"
+  ],
+  "xmy7b0yumxmm": [
+   "cfullrageeps/All Episodes"
+  ],
+  "xmy61co2us7p": [
    "cfullrageeps/All Episodes"
   ]
  },
@@ -17353,7 +17385,7 @@
   "xmxraxfqv43c": {
    "kind": "ep",
    "date": "2026-11-07",
-   "t": "Rage Saturday Morning Block",
+   "t": "The VAULT: New York! New York!, Best New Music Videos",
    "b": "b-20261107-1",
    "o": 25
   },
@@ -17451,7 +17483,7 @@
   "xmxraxfrby8b": {
    "kind": "ep",
    "date": "2026-11-28",
-   "t": "Rage Saturday Morning Block",
+   "t": "The VAULT: Produced by Magoo, Best New Music Videos",
    "b": "b-20261128-1",
    "o": 26
   },
@@ -17487,7 +17519,7 @@
   "xmxraxfrh3ld": {
    "kind": "ep",
    "date": "2026-12-05",
-   "t": "Rage Saturday Morning Block",
+   "t": "The VAULT: 80s Country & Western, Best New Music Videos",
    "b": "b-20261205-1",
    "o": 25
   },
@@ -18035,7 +18067,7 @@
   "xmxujk1t24g7": {
    "kind": "ep",
    "date": "2026-12-19",
-   "t": "Rage Saturday Morning Block",
+   "t": "The VAULT: 1985 Movie Soundtracks, Best Music Videos of 2026",
    "b": "b-20261219-1",
    "o": 28
   },
@@ -18159,17 +18191,33 @@
    "b": "b-20261226-1",
    "o": 7
   },
-  "xmy61co2us7p": {
-   "kind": "ep",
-   "date": "2026-12-25",
-   "t": "Rage Friday Block"
-  },
   "xmy6jdfn7ury": {
    "kind": "ep",
    "date": "2026-12-26",
    "t": "Best of the Guests 2026",
    "b": "b-20261226-1",
    "o": 45
+  },
+  "xmy7b0wmqjbc": {
+   "kind": "ep",
+   "date": "2026-12-27",
+   "t": "rage Best Music Videos of 2026",
+   "b": "b-20261227-1",
+   "o": 8
+  },
+  "xmy7b0yumxmm": {
+   "kind": "ep",
+   "date": "2026-12-27",
+   "t": "The VAULT: 1996 Electronica",
+   "b": "b-20261227-2",
+   "o": 11
+  },
+  "xmy61co2us7p": {
+   "kind": "ep",
+   "date": "2026-12-26",
+   "t": "The VAULT: 1996 Electronica, Best New Music Videos",
+   "b": "b-20261226-1",
+   "o": 25
   }
  }
 }

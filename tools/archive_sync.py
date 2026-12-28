@@ -5,7 +5,8 @@ For each new upload it:
   - reads the setlist in the item description and finds the ABC playlist it belongs to (the archive date or the night before),
   - adds a "Full broadcasts" entry (media.json extras/media/edits) dated and named like that playlist, with the owner's cover,
   - links it to that broadcast, with its place in the running order ("o"), and marks the broadcast as archived by Rage AUS Archive.
-Plain "Rage (date)" uploads are blocks: named "Rage <Day> Block" ("Saturday Morning Block" for the Saturday morning show).
+Plain "Rage (date)" uploads are blocks: named "Rage <Day> Block" ("Saturday Morning Block" for the Saturday morning show),
+unless their setlist covers named parts of the playlist: then they get those names ("The VAULT: 1996 Electronica, Best New Music Videos").
 Blocks with no ABC playlist are dated to the night before (they air after midnight) and left unlinked.
 Uploads whose playlist isn't out yet are left for the next run.
 Also saves each archive.org video's direct server link (fill_direct), so full broadcasts start without archive.org's lookup.
@@ -52,6 +53,32 @@ def pick_part(parts, name):
         return len({w for w in both if w != "best" and not re.fullmatch(r"20[2-9]\d", w)}), len(both)
     pick = max(parts, key=shared, default="")
     return pick if pick and shared(pick)[1] else name
+
+
+SECTION = {"charts": r"\bcharts?\b", "vault": r"\bvault\b", "new": r"\b(new music|music videos|videos of)\b"}
+
+
+def sections(sl, r, names):
+    """ABC's names for the parts of a Saturday morning a setlist covers: "The VAULT: 1996 Electronica, Best New Music Videos"
+    (owner, 29 Dec 2026: name an unnamed recording by its tracklist). A part counts when at least half its songs are there."""
+    segs = r[8] if len(r) > 8 and isinstance(r[8], list) else []
+    parts = [p.strip() for p in str(r[4] or "").split(", ") if p.strip()]
+    if not segs or len(parts) < 2:
+        return ""
+    have, out = set(sl), []
+    for n, (pos, kind) in enumerate(segs):
+        end = segs[n + 1][0] if n + 1 < len(segs) else len(names)
+        songs = names[pos:end]
+        if not songs or sum(x in have for x in songs) * 2 < len(songs):
+            continue
+        if kind in SECTION:
+            hit = [p for p in parts if re.search(SECTION[kind], p, re.I)]
+        elif kind == "guest":
+            hit = [p for p in parts if not any(re.search(x, p, re.I) for x in SECTION.values())]
+        else:
+            hit = []   # Like A Version isn't in ABC's title
+        out += [p for p in hit[:1] if p not in out]
+    return ", ".join(out)
 
 
 def clean_name(title):
@@ -144,6 +171,13 @@ def main(dry=False, refresh=False):
             k = int(f"{day:%Y%m%d}")
             return [(i, r) for i, r in enumerate(lists) if r[0] == k]
 
+        if plain and sl and not num and d.weekday() == 5:
+            # a week with only one upload has no number: it's the morning show if its songs fit that list better than Friday night's
+            def top(day, am):
+                return max((score(r) for _, r in lists_on(day) if "ABC TV" in r[1] and ("morning" in r[1].lower()) == am), default=0)
+            am = top(d, True)
+            morning = am >= max(3, len(sl) // 2) and am > top(d - dt.timedelta(days=1), False)
+
         best = None   # (hits, i, date)
         if sl and plain:
             # blocks air after midnight on ABC TV: the night before, or the same day's night when the night before has none
@@ -173,7 +207,7 @@ def main(dry=False, refresh=False):
             ordn = sum(1 for x in lists[:i] if x[0] == r[0]) + 1
             b = f"b-{r[0]}-{ordn}"
             if plain:
-                t = f"Rage {rd:%A}{' Morning' if morning else ''} Block"
+                t = sections(sl, r, [norm(titles[j]) for j in r[3]]) or f"Rage {rd:%A}{' Morning' if morning else ''} Block"
             elif hits >= 0.6 * len(r[3]):
                 t = str(r[4] or "") or name          # the recording is the whole list: ABC's full title
             else:
