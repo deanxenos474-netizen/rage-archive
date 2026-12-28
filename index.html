@@ -157,6 +157,7 @@ details.bc > summary:hover { background: var(--raise) }
 .segsongs { flex-basis: 100% } .segsongs summary { cursor: pointer; font-size: 12px; color: var(--muted) }
 .smove { display: inline-flex; gap: 2px } .smove .btn { padding: 0 6px; font-size: 10px; line-height: 18px }
 .segsong { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; padding: 3px 0 3px 12px; font-size: 12px }
+.chhold, .edit p.chhold { color: var(--warn) }   /* low quality: skipped by the channels */
 .chsegadd { display: inline-flex; gap: 6px; align-items: center }
 .chsegadd input { width: 140px; padding: 3px 6px; font-size: 12px }
 .chsegadd .btn { padding: 3px 8px; font-size: 12px }
@@ -588,7 +589,7 @@ ol.steps a { color: var(--accent) }
       <label class="f" for="f-logo" id="f-logo-l">rage logo appears <input type="number" id="f-logo" autocomplete="off" min="0" max="600" step="0.1" value="8.2"> seconds into the clip</label>
       <label class="f" for="f-burned" style="text-transform:none;letter-spacing:0;font:13px/1.35 var(--body);align-items:flex-start"><input type="checkbox" id="f-burned" style="margin-top:2px"> The rage logo and caption are already in this video (recorded off air), so don't add them</label>
       <label class="f" for="f-verified" style="text-transform:none;letter-spacing:0;font:13px/1.35 var(--body);align-items:flex-start"><input type="checkbox" id="f-verified" style="margin-top:2px"> Confirmed: this is the exact clip rage showed (shows "✓ Verified" in the song window and hides the "Wrong video?" button)</label>
-      <label class="f" for="f-lowq" style="text-transform:none;letter-spacing:0;font:13px/1.35 var(--body);align-items:flex-start"><input type="checkbox" id="f-lowq" style="margin-top:2px"> Low quality: shows a note in the song window asking for a better copy</label>
+      <label class="f" for="f-lowq" style="text-transform:none;letter-spacing:0;font:13px/1.35 var(--body);align-items:flex-start"><input type="checkbox" id="f-lowq" style="margin-top:2px"> Low quality: shows a note in the song window asking for a better copy, and keeps it off the channels until there is one</label>
       <label class="f" for="f-bw" style="text-transform:none;letter-spacing:0;font:13px/1.35 var(--body);align-items:flex-start"><input type="checkbox" id="f-bw" style="margin-top:2px"> Black and white: rage showed this in black and white, so play this colour copy in black and white</label>
       <label class="f" for="f-hue" style="text-transform:none;letter-spacing:0;font:13px/1.35 var(--body);align-items:center;gap:8px">Colour fix: turn this copy's colours by <input type="number" id="f-hue" min="-180" max="360" step="1" placeholder="0" style="width:70px"> degrees to match the broadcast (e.g. 72 when red shows as purple)</label>
       <label class="f" for="f-bug" style="text-transform:none;letter-spacing:0;font:13px/1.35 var(--body);align-items:flex-start"><input type="checkbox" id="f-bug" style="margin-top:2px"> Blur the ABC TV logo (drag the yellow box in the video over the logo, and its yellow corner to resize it)</label>
@@ -612,6 +613,7 @@ ol.steps a { color: var(--accent) }
     <section class="edit" id="d-chan" hidden aria-label="Channels">
       <h3>Channels</h3>
       <p class="hint">Tick the channels and segments this plays on. Set up channels and their segments in the Channels page (top of the site).</p>
+      <p class="hint chhold" id="c-hold" hidden>On hold: this video is marked low quality, so the channels skip it until a better copy is added. Its ticks stay.</p>
       <div id="c-list"></div>
       <div class="actions" id="x-delrow" hidden><button class="btn danger" type="button" id="x-del">Remove this entry</button></div>   <!-- Not played on rage / Full broadcasts entries only -->
     </section>
@@ -3220,8 +3222,16 @@ ol.steps a { color: var(--accent) }
         openDetail(cur); $("ed-status").textContent = msg; $("ed-status").className = cls;
       }
     }
+    renderChAdmin();   // songs on hold (low quality) may have changed
     updateBar();
   }
+  // a different video in place of a low quality one: the mark comes off by itself (tick it again if the new one is low quality too)
+  $("f-link").addEventListener("change", () => {
+    const m = media.get(S[cur].id) || {}, raw = $("f-link").value.trim();
+    if (!m.lowq || !raw || !$("f-lowq").checked || (ytId(raw) || raw) === (m.yt || m.video)) return;
+    $("f-lowq").checked = false;
+    status("New video, so Low quality is unticked. Tick it again if this copy is low quality too.", "ok");
+  });
   $("ed-save").addEventListener("click", () => {
     const s = S[cur];
     const raw = $("f-link").value.trim(), coverRaw = $("f-cover").value.trim();
@@ -3574,10 +3584,14 @@ ol.steps a { color: var(--accent) }
     renderChAdmin();
     const row = [...document.querySelectorAll("#ch-list .segrow")].find(r => r.dataset.seg === g); if (row) row.querySelector("details.segsongs").open = true;
   }, true);
+  /* Channels never play a video marked low quality (owner, 29 Dec 2026): the song keeps its ticks and its place, and comes
+     back by itself once the mark is off. Whatever ends up playing the channels must take its songs from segQueue */
+  const chHeld = sid => { const s = S[canon(idIndex.get(sid))]; return !!(media.get(s ? s.id : sid) || {}).lowq; };
+  const segQueue = (id, g) => segOrder(id, g).filter(sid => !chHeld(sid));
   function segSongsHTML(id, g) {
-    const key = `${id}/${g}`, sids = segOrder(id, g);
-    return `<details class="segsongs"><summary>${sids.length} song${sids.length === 1 ? "" : "s"}</summary>${sids.map(sid => { const t = S[canon(idIndex.get(sid))];
-      return `<div class="segsong" data-ssid="${esc(sid)}"><span class="smove"><button class="btn" type="button" data-smove="-1" aria-label="Move up">▲</button><button class="btn" type="button" data-smove="1" aria-label="Move down">▼</button></span>${t ? `${esc(t.a)} – ${esc(t.t)}` : esc(sid)} ${introUI(sid, key)}</div>`; }).join("") || '<p class="hint">No songs yet.</p>'}</details>`;
+    const key = `${id}/${g}`, sids = segOrder(id, g), held = sids.length - segQueue(id, g).length;
+    return `<details class="segsongs"><summary>${sids.length} song${sids.length === 1 ? "" : "s"}${held ? ` <span class="chhold">(${held} on hold: low quality)</span>` : ""}</summary>${sids.map(sid => { const t = S[canon(idIndex.get(sid))];
+      return `<div class="segsong" data-ssid="${esc(sid)}"><span class="smove"><button class="btn" type="button" data-smove="-1" aria-label="Move up">▲</button><button class="btn" type="button" data-smove="1" aria-label="Move down">▼</button></span>${t ? `${esc(t.a)} – ${esc(t.t)}` : esc(sid)}${chHeld(sid) ? ' <span class="chhold">On hold: low quality</span>' : ""} ${introUI(sid, key)}</div>`; }).join("") || '<p class="hint">No songs yet.</p>'}</details>`;
   }
   function introEvt(e) {
     const w = e.target.closest(".chintro"); if (!w) return false;
@@ -3603,6 +3617,7 @@ ol.steps a { color: var(--accent) }
   function renderChanUI() {
     if (!admin || cur < 0) return;
     $("c-list").innerHTML = chanPickHTML(S[cur].id);
+    $("c-hold").hidden = !chHeld(S[cur].id);
     $("x-delrow").hidden = !S[cur].x;
   }
   // add a segment to a channel straight from a song's ticks; the song is ticked into it
