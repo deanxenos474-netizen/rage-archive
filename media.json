@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-28T15:30:15.425Z",
+ "saved": "2026-12-28T15:31:55.365Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7620,6 +7620,15 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "2a4ab3291227": {
+   "artist": "Charlotte Gainsbourg",
+   "title": "Songs That We Sing",
+   "yt": "P_yHfKfduoI",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/85/66/b3/mzi.lotwfgoc.jpg/864x864bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -12367,6 +12376,12 @@
    ]
   },
   "848fb7b1a97a": {
+   "yr": 2006,
+   "g": [
+    "Indie"
+   ]
+  },
+  "2a4ab3291227": {
    "yr": 2006,
    "g": [
     "Indie"
@@ -17534,6 +17549,10 @@
    "cmxe832tlbgn/00s Indie Tracks"
   ],
   "848fb7b1a97a": [
+   "cmxe832tlbgn/The Best Of 2006",
+   "cmxe832tlbgn/00s Indie Tracks"
+  ],
+  "2a4ab3291227": [
    "cmxe832tlbgn/The Best Of 2006",
    "cmxe832tlbgn/00s Indie Tracks"
   ]
