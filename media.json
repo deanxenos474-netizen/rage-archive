@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-28T15:31:55.365Z",
+ "saved": "2026-12-28T16:01:02.056Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7629,6 +7629,15 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "c145281980c2": {
+   "artist": "Beach House",
+   "title": "Master Of None",
+   "yt": "KYmWZv2n7oM",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/13/ca/b8/13cab847-b13e-1053-d934-c54bd1c96849/dj.evcgrean.jpg/1500x1500bb-100.jpg",
+   "aspect": "3:2",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -12382,6 +12391,12 @@
    ]
   },
   "2a4ab3291227": {
+   "yr": 2006,
+   "g": [
+    "Indie"
+   ]
+  },
+  "c145281980c2": {
    "yr": 2006,
    "g": [
     "Indie"
@@ -17553,6 +17568,10 @@
    "cmxe832tlbgn/00s Indie Tracks"
   ],
   "2a4ab3291227": [
+   "cmxe832tlbgn/The Best Of 2006",
+   "cmxe832tlbgn/00s Indie Tracks"
+  ],
+  "c145281980c2": [
    "cmxe832tlbgn/The Best Of 2006",
    "cmxe832tlbgn/00s Indie Tracks"
   ]
