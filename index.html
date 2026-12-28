@@ -2030,7 +2030,7 @@ ol.steps a { color: var(--accent) }
       /* Top 50 (1998, measured off air): "top fifty" sits right of the logo, and the caption's artist and title move
          right to make room for "NO.6", which takes the artist's usual place */
       const sh = P.chart ? 3.15 * G.l1.size : 0;   // room for "NO.6" (countdowns only)
-      l0.setAttribute("font-size", G.l1.size);
+      l0.setAttribute("transform", `translate(${G.l1.x} ${G.l1.y}) scale(${G.l1.sx} 1)`); l0.setAttribute("font-size", G.l1.size);
       P.G = G; P.sh = sh; fitCap();
       { const L = G.logo, vx = L.x + L.width * 17 / 552, vw = L.width * 526 / 552, vy = L.y + L.height * 10 / 203, k = vw / 371;
         Object.entries({ x: vx + vw + 93 * k, y: vy - 13 * k, width: 511 * k, height: 136 * k }).forEach(([a, v]) => tfa.setAttribute(a, v.toFixed(1))); }
@@ -2062,24 +2062,28 @@ ol.steps a { color: var(--accent) }
       bugEl.addEventListener("pointermove", move); bugEl.addEventListener("pointerup", up); bugEl.addEventListener("pointercancel", up);
     });
     function setBug(v) { P.bug = v || false; layout(); }
-    /* the caption lines, at rage's size. When a line is too long for the picture (GRANDMASTER FLASH & THE FURIOUS FIVE in a
-       4:3 clip, owner, 6 Dec 2026) the whole caption slides left, up to 54, so the gap is the same on both sides, and only
-       what still doesn't fit is taken off that line's size. rage shrinks its whole caption instead (11 Nov 2026: capitals 50
-       high, 1120 wide, title 316 wide), but the owner found that too small (29 Dec 2026). The height goes down nearly as much
-       as the width: squeezing the width alone looks squashed next to other songs */
+    /* the caption lines, at rage's size; a line too long for the picture is squeezed narrower (not smaller) so it ends as far
+       from the right edge as it starts from the left (owner, 6 Dec 2026). Two artists have their own way (owner, 29 Dec 2026):
+       "centre": GRANDMASTER FLASH & THE FURIOUS FIVE looked squashed. The caption slides 54 left, so the gap is the same on
+         both sides, and the artist is only made a little smaller, its height nearly as much as its width. (rage's own, 11 Nov
+         2026, is smaller: capitals 50 high, 1120 wide; the owner found that too small)
+       "split": rage puts the "ft." part on a line of its own, full size, 81 below the first (Fight!.mp3, 6 Nov 2026) */
+    const CAP_OWN = { "GRANDMASTER FLASH & THE FURIOUS FIVE": "centre", "THEREINCARNATIONOFAMBER ft. CASH HENDRIX": "split" };
     function fitCap() {
       const G = P.G; if (!G) return;
-      const sh = P.sh || 0, lines = [[l1, G.l1], [l2, G.l2]].map(([el, L]) => {
-        el.setAttribute("font-size", L.size);
-        let len = 0; try { len = el.textContent ? el.getComputedTextLength() : 0; } catch {}
-        return { el, L, w: len * L.sx, over: len * L.sx + sh - (G.W - 2 * L.x) };
-      });
-      const dx = Math.min(54, Math.max(0, ...lines.map(l => l.over)) / 2);
-      for (const { el, L, w, over } of lines) {
-        const k = over > 2 * dx ? (w - over + 2 * dx) / w : 1;
-        el.setAttribute("transform", `translate(${L.x - dx + sh} ${L.y}) scale(${L.sx * k} ${Math.min(1, k * 1.045)})`);
+      const sh = P.sh || 0, name = l1.textContent, len = el => { try { return el.textContent ? el.getComputedTextLength() : 0; } catch { return 0; } };
+      l1.textContent = name; l1.setAttribute("font-size", G.l1.size);   // one line again (it may have been split)
+      const long = len(l1) * G.l1.sx > G.W - 2 * G.l1.x - sh, own = long && !sh ? CAP_OWN[name] : "", dx = own === "centre" ? 54 : 0;
+      if (own === "split") {
+        const at = name.indexOf("ft. ");
+        l1.innerHTML = `<tspan x="0" dy="-81">${esc(name.slice(0, at))}</tspan><tspan x="0" dy="81">${esc(name.slice(at))}</tspan>`;
       }
-      l0.setAttribute("transform", `translate(${G.l1.x - dx} ${G.l1.y}) scale(${G.l1.sx} 1)`);   // a countdown's "NO.6" moves along
+      for (const [el, L] of [[l1, G.l1], [l2, G.l2]]) {
+        el.setAttribute("font-size", L.size);
+        const w = Math.max(...(el.children.length ? [...el.children] : [el]).map(len)) * L.sx, room = G.W - 2 * (L.x - dx) - sh;
+        const k = w > room ? room / w : 1;
+        el.setAttribute("transform", `translate(${L.x - dx + sh} ${L.y}) scale(${L.sx * k} ${dx ? Math.min(1, k * 1.045) : 1})`);
+      }
     }
     /* the logo's black outline and the shadow below-right of it, measured from an off-air frame: with the logo box
        202 high, the shadow reaches about 8 right and 12 down, the outline is about 2 wide (scaled to the logo's size here) */
