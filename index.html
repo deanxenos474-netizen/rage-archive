@@ -1316,8 +1316,21 @@ ol.steps a { color: var(--accent) }
   listEl.addEventListener("click", e => { const b = e.target.closest(".item"); if (b) openDetail(+b.dataset.i); });
 
   /* ---------- broadcasts ---------- */
+  /* broadcasts.json points at songs by their place in songs.json, so an old copy of one with a new copy of the other shows the
+     wrong songs. Both carry the same stamp ("v"). When they differ: get broadcasts.json again past every cache; if that isn't it,
+     songs.json is the old one, so reload once with both fetched fresh; still different = an error, never wrong songs. */
+  const FRESH_KEY = "rage-fresh";
+  let songsV, fresh = ""; try { fresh = sessionStorage.getItem(FRESH_KEY) || ""; } catch {}
+  const getData = (file, bust) => fetch(file + (bust ? `?f=${bust}` : ""), { cache: bust ? "reload" : "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const matched = async d => {
+    if (d.v !== songsV) d = await getData("broadcasts.json", Date.now());
+    if (d.v === songsV) { if (fresh) try { sessionStorage.removeItem(FRESH_KEY); } catch {} return d; }
+    if (!fresh) { let ok = false; try { sessionStorage.setItem(FRESH_KEY, Date.now()); ok = true; } catch {} if (ok) { location.reload(); return new Promise(() => {}); } }
+    try { sessionStorage.removeItem(FRESH_KEY); } catch {}
+    throw new Error("the playlists and songs are from different updates");
+  };
   function loadBroadcasts() {
-    if (!bLoading) bLoading = fetch("broadcasts.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+    if (!bLoading) bLoading = songsP.then(() => getData("broadcasts.json", fresh)).then(matched).then(d => {
       // rk: chart numbers in countdown playlists, [[position in the running order, number(, 1 = ARIA Top 50: gets the Top 50 look)], ...]
       // segs: Saturday morning segments [[position, "charts" | "vault" | "lav" | "new" | "guest" | ...]] (tools/sitebuild.py)
       B = d.lists.map(([date, title, url, tr, sp, kind, rk, credit, segs], i) => ({ i, date, title, url, tr, segs: Array.isArray(segs) && segs.length ? segs : null, credit: credit || "", sp: sp || "", kind: kind || 0, rk: rk ? new Map(rk.map(([p, n]) => [p, n])) : null, rg: rk ? new Set(rk.filter(r => r[2]).map(r => r[0])) : null, hay: fold(`${title} ${sp || ""}`) }));
@@ -3949,7 +3962,8 @@ ol.steps a { color: var(--accent) }
     const d = clipLinks(ok.reduce((best, x) => (x.saved || "") > (best.saved || "") ? x : best));   // newest publish (copies without a stamp count as oldest); GitHub clip links moved to Cloudflare
     published = { media: d.media || {}, merges: d.merges || {}, edits: d.edits || {}, includes: d.includes || {}, settings: d.settings || {}, intros: d.intros || {}, charts: d.charts || {}, guides: d.guides || {}, archived: d.archived || {}, guestIntros: d.guestIntros || {}, channels: d.channels || {}, chanSongs: d.chanSongs || {}, chanIntros: d.chanIntros || {}, extras: d.extras || {} };
   });
-  const songsP = fetch("songs.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  const songsP = getData("songs.json", fresh).then(d => {
+    songsV = d.v;
     const A = d.artists, L = d.labels;
     S = d.songs.map((r, i) => {
       const a = A[r[0]], t = r[1], l = L[r[2]] || "";

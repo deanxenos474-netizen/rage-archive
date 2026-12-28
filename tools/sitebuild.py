@@ -876,10 +876,13 @@ def build(d, out_dir=ROOT):
     meta = {"songs": len(rows), "plays": len(plays), "playlists": len(lists),
             "first": min(dt for *_, dt in plays), "last": max(dt for *_, dt in plays),
             "yearly": {y: yearly[y] for y in sorted(yearly)}, "updated": today, "upcoming": len(upcoming)}
+    # broadcasts.json points at songs by their place in songs.json: both carry the same stamp, so the page can tell when a
+    # browser has one old and one new copy (that put the wrong songs in playlists; owner, 29 Dec 2026)
+    stamp = hashlib.sha1("\n".join(r[8] for r in songs).encode("utf-8")).hexdigest()[:12]
     with open(os.path.join(out_dir, "songs.json"), "w", encoding="utf-8") as fh:
-        json.dump({"meta": meta, "artists": artists, "labels": labels, "songs": songs}, fh, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"v": stamp, "meta": meta, "artists": artists, "labels": labels, "songs": songs}, fh, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(out_dir, "broadcasts.json"), "w", encoding="utf-8") as fh:
-        json.dump({"lists": lists, "upcoming": upcoming}, fh, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"v": stamp, "lists": lists, "upcoming": upcoming}, fh, ensure_ascii=False, separators=(",", ":"))
     return meta
 
 
