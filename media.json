@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-28T16:19:00.325Z",
+ "saved": "2026-12-28T16:24:02.172Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7645,6 +7645,17 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "058e001e317e": {
+   "artist": "Cat Power",
+   "title": "Lived In Bars",
+   "yt": "MVGgGW1ZalY",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/a4/06/c0/a406c07e-2306-ff92-7ddd-0dc79eeea4c6/744861074366.png/4000x4000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "start": 12,
+   "verified": true,
+   "lowq": true
   }
  },
  "merges": {
@@ -12413,6 +12424,12 @@
    "yr": 2006,
    "g": [
     "Electronic"
+   ]
+  },
+  "058e001e317e": {
+   "yr": 2006,
+   "g": [
+    "Indie"
    ]
   }
  },
@@ -17591,6 +17608,10 @@
   "594f59f300d8": [
    "cmxe832tlbgn/The Best Of 2006",
    "cmxe832tlbgn/00s Electronic Tracks"
+  ],
+  "058e001e317e": [
+   "cmxe832tlbgn/The Best Of 2006",
+   "cmxe832tlbgn/00s Indie Tracks"
   ]
  },
  "chanIntros": {},
