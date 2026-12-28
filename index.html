@@ -2062,24 +2062,21 @@ ol.steps a { color: var(--accent) }
       bugEl.addEventListener("pointermove", move); bugEl.addEventListener("pointerup", up); bugEl.addEventListener("pointercancel", up);
     });
     function setBug(v) { P.bug = v || false; layout(); }
-    /* the caption lines, at rage's size; a line too long for the picture is squeezed narrower (not smaller) so it ends as far
-       from the right edge as it starts from the left, the way rage's caption does: GRANDMASTER FLASH & THE FURIOUS FIVE
-       in a 4:3 clip (owner, 6 Dec 2026) was 1143 of 1440 wide, exactly the picture less a margin each side.
-       29 Dec 2026, measured again (The VAULT: New York! New York!, 11 Nov 2026) against that night's normal caption (Joe
-       Jackson, Steppin' Out): when the artist is too long, rage shrinks the whole caption, not just that line: capitals 50
-       high (artist) and 41 (title), the title 316 wide. Both lines shrunk evenly, so the letters keep their usual shape
-       (owner: anything narrower looks squashed next to other songs), gives 49, 41 and 308. Shorter artists are untouched */
+    /* the caption lines, at rage's size; a line too long for the picture is made smaller so it stays inside it, ending about
+       40 of 1440 from the picture's right edge: GRANDMASTER FLASH & THE FURIOUS FIVE in a 4:3 clip (owner, 6 Dec 2026).
+       rage shrinks its whole caption more than this (11 Nov 2026: capitals 50 high, 1120 wide, title 316 wide), but the owner
+       tried that and wanted it as close to normal size as it can be (29 Dec 2026). The height goes down nearly as much as the
+       width: squeezing the width alone looks squashed next to other songs */
     function fitCap() {
       const G = P.G; if (!G) return;
       const sh = P.sh || 0;
-      let sq = 1;   // how far the artist line had to be squeezed (1 = not at all)
       for (const [el, L] of [[l1, G.l1], [l2, G.l2]]) {
         el.setAttribute("font-size", L.size);
-        let sx = el === l2 ? L.sx * sq : L.sx, len = 0;
+        let k = 1, len = 0;
         try { len = el.textContent ? el.getComputedTextLength() : 0; } catch {}
-        const room = G.W - 2 * L.x - sh;
-        if (len > 0 && len * sx > room) { sx = room / len; if (el === l1) sq = sx / L.sx; }
-        el.setAttribute("transform", `translate(${L.x + sh} ${L.y}) scale(${sx} ${sq})`);
+        const room = G.W - L.x - (L.x - 109) - sh;   // 109: how much further right than the left margin a line may go (inside the picture in every shape)
+        if (len * L.sx > room) k = room / (len * L.sx);
+        el.setAttribute("transform", `translate(${L.x + sh} ${L.y}) scale(${L.sx * k} ${Math.min(1, k * 1.045)})`);
       }
     }
     /* the logo's black outline and the shadow below-right of it, measured from an off-air frame: with the logo box
