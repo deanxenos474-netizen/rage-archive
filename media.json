@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-28T16:01:02.056Z",
+ "saved": "2026-12-28T16:05:09.355Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7638,6 +7638,15 @@
    "aspect": "3:2",
    "logoAt": 8,
    "verified": true
+  },
+  "594f59f300d8": {
+   "artist": "The Knife",
+   "title": "Silent Shout",
+   "yt": "mWzZnxPAQhs",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/dd/21/98/dd2198d3-7d38-f3ee-4801-efecfd25b024/5060236630209_1.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -12400,6 +12409,12 @@
    "yr": 2006,
    "g": [
     "Indie"
+   ]
+  },
+  "594f59f300d8": {
+   "yr": 2006,
+   "g": [
+    "Electronic"
    ]
   }
  },
@@ -17574,6 +17589,10 @@
   "c145281980c2": [
    "cmxe832tlbgn/The Best Of 2006",
    "cmxe832tlbgn/00s Indie Tracks"
+  ],
+  "594f59f300d8": [
+   "cmxe832tlbgn/The Best Of 2006",
+   "cmxe832tlbgn/00s Electronic Tracks"
   ]
  },
  "chanIntros": {},
