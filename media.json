@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-28T13:20:41.000Z",
+ "saved": "2026-12-28T13:32:03.649Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7533,6 +7533,15 @@
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true,
    "direct": "https://ia903207.us.archive.org/3/items/rage-2026-12-26/Rage%20-%202026-12-26.mp4"
+  },
+  "4e0ab60eb103": {
+   "artist": "Yeah Yeah Yeahs",
+   "title": "Turn Into",
+   "yt": "L2PQgFgj0Eo",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/4e/6f/b0/4e6fb019-7512-5871-bd00-461b9ae9f77e/00602498526507.rgb.jpg/1500x1500bb-100.jpg",
+   "aspect": "2:1",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -12223,6 +12232,12 @@
   "xmy61co2us7p": {
    "a": "The VAULT: 1996 Electronica, Best New Music Videos",
    "t": "Sat morning 26 Dec 2026"
+  },
+  "4e0ab60eb103": {
+   "yr": 2006,
+   "g": [
+    "Indie"
+   ]
   }
  },
  "includes": {
@@ -17346,6 +17361,10 @@
   ],
   "xmy61co2us7p": [
    "cfullrageeps/All Episodes"
+  ],
+  "4e0ab60eb103": [
+   "cmxe832tlbgn/The Best Of 2006",
+   "cmxe832tlbgn/00s Indie Tracks"
   ]
  },
  "chanIntros": {},
