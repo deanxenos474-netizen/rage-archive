@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-28T16:05:09.355Z",
+ "saved": "2026-12-28T16:05:57.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7635,7 +7635,7 @@
    "title": "Master Of None",
    "yt": "KYmWZv2n7oM",
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/13/ca/b8/13cab847-b13e-1053-d934-c54bd1c96849/dj.evcgrean.jpg/1500x1500bb-100.jpg",
-   "aspect": "3:2",
+   "aspect": "4:3-stretched-3:2",
    "logoAt": 8,
    "verified": true
   },

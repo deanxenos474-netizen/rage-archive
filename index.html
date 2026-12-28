@@ -567,6 +567,7 @@ ol.steps a { color: var(--accent) }
           <option value="4:3">4:3 (YouTube shows black bars at the sides)</option>
           <option value="4:3-in-16:9">4:3 inside a 16:9 video (bars built into the video)</option>
           <option value="4:3-stretched">4:3 stretched to fill a 16:9 video (people look too wide)</option>
+          <option value="4:3-stretched-3:2">4:3 stretched into a 3:2 video (people look a bit too wide: squeezed back to 4:3)</option>
           <option value="4:3-blur">4:3 inside a 16:9 video with blurry copies or a channel logo at the sides (sides blacked out)</option>
           <option value="5:3">5:3 (YouTube shows very narrow black bars at the sides)</option>
           <option value="16:10">16:10 (YouTube shows narrow black bars at the sides)</option>
@@ -1978,7 +1979,7 @@ ol.steps a { color: var(--accent) }
       // bottom; bars of 3.6% left at the sides. Measured off air on two frames (Sir&Sol, Steel Claw, 2026)
       const zh = shape === "zoom-inset" ? 1 / 1.08 : shape === "zoom-4:3-in-16:9-low" ? 0.65 : 0.75;
       const zt = shape === "zoom-4:3-in-16:9-low" ? 0.10 : (1 - zh) / 2;
-      const fileAR = zoom || shape === "2:1" || shape === "2.20:1" || shape === "2.39:1" || shape === "2.76:1" || shape === "wide-squished" ? 16 / 9 : P.kind === "yt" || P.kind === "vimeo" ? (shape === "4:3" || shape === "16:9-in-4:3" ? 4 / 3 : shape === "3:2" ? 1.47 : shape === "5:3" ? 1.65 : shape === "16:10" ? 1.6 : 16 / 9) : (v.videoWidth && v.videoHeight ? v.videoWidth / v.videoHeight : 16 / 9);
+      const fileAR = zoom || shape === "2:1" || shape === "2.20:1" || shape === "2.39:1" || shape === "2.76:1" || shape === "wide-squished" ? 16 / 9 : P.kind === "yt" || P.kind === "vimeo" ? (shape === "4:3" || shape === "16:9-in-4:3" ? 4 / 3 : shape === "3:2" ? 1.47 : shape === "4:3-stretched-3:2" ? 1.5 : shape === "5:3" ? 1.65 : shape === "16:10" ? 1.6 : 16 / 9) : (v.videoWidth && v.videoHeight ? v.videoWidth / v.videoHeight : 16 / 9);
       const cw = Math.min(bw, bh * fileAR), ch = cw / fileAR;
       // a 2.57:1 film squeezed sideways into a 1.9:1 file (The Sleepy Jackson, God Lead Your Soul): flattened by this much (not during an ad)
       const flat = shape === "wide-squished" && !wrap.classList.contains("admode") ? 1.9 / 2.567 : 1;
@@ -1991,8 +1992,8 @@ ol.steps a { color: var(--accent) }
         const top = zoom43 ? (bh - ch) / 2 - zt * ih : (bh - ih) / 2;
         Object.assign(ifr.style, { width: iw + "px", height: (ih + 2 * pad) + "px", left: ((bw - iw) / 2) + "px", top: (top - pad) + "px" });
       }
-      // a 4:3 picture someone stretched to fill 16:9: squeeze it back to 4:3 (not during an ad)
-      const squeeze = shape === "4:3-stretched" && !wrap.classList.contains("admode") ? "scaleX(0.75)" : flat < 1 ? `translateY(${(ch * 7.5 / 1080).toFixed(2)}px) scaleY(${flat})` : "";   // rage's picture sits 7.5 of 1080 below the middle
+      // a 4:3 picture someone stretched to fill 16:9 (or 3:2: Beach House, Master Of None, checked against rage's 4:3 airing): squeeze it back to 4:3 (not during an ad)
+      const squeeze = shape === "4:3-stretched" && !wrap.classList.contains("admode") ? "scaleX(0.75)" : shape === "4:3-stretched-3:2" && !wrap.classList.contains("admode") ? "scaleX(0.8889)" : flat < 1 ? `translateY(${(ch * 7.5 / 1080).toFixed(2)}px) scaleY(${flat})` : "";   // rage's picture sits 7.5 of 1080 below the middle
       if (ifr) ifr.style.transform = squeeze;
       v.style.transform = P.kind === "video" ? (zoom43 ? `translateY(${(0.5 - zt - zh / 2) * ch / zh}px) scale(${1 / zh})` : squeeze) : "";
       v.style.objectFit = P.kind === "video" && zoom ? "cover" : "";
@@ -2006,7 +2007,7 @@ ol.steps a { color: var(--accent) }
       if (ifr) ifr.style.clipPath = blur ? `inset(0 ${side}px 0 ${side}px)` : barIn ? `inset(0 ${barIn}px 0 ${barIn}px)` : "";
       v.style.clipPath = P.kind === "video" && blur ? `inset(0 ${(bw - cw) / 2 + side}px 0 ${(bw - cw) / 2 + side}px)` : "";
       let x = el.offsetLeft + (bw - cw) / 2, y = el.offsetTop + (bh - ch) / 2, w = cw, h = ch;
-      if (shape === "4:3-in-16:9" || shape === "4:3-stretched" || shape === "4:3-blur") { w = h * 4 / 3; x += (cw - w) / 2; }
+      if (shape === "4:3-in-16:9" || shape === "4:3-stretched" || shape === "4:3-stretched-3:2" || shape === "4:3-blur") { w = h * 4 / 3; x += (cw - w) / 2; }
       // side art (m.sides): one 16:9 image, shown only in the two strips beside the 4:3 picture
       const art = shape.startsWith("4:3") && P.m.sides && safeLink(P.m.sides), W = Math.min(bw, h * 16 / 9), L0 = el.offsetLeft + (bw - W) / 2;
       sides.forEach((d, k) => {
