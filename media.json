@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-28T15:08:23.279Z",
+ "saved": "2026-12-28T15:11:47.376Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7601,6 +7601,15 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "5b2cf0f68d88": {
+   "artist": "The Radio Dept",
+   "title": "The Worst Taste In Music",
+   "yt": "srReZdWikSM",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8d/88/02/8d8802e6-f0aa-4a03-e57b-3561cb39ecae/70081.jpg/3000x3000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -12335,6 +12344,12 @@
    ]
   },
   "174dbe713663": {
+   "yr": 2006,
+   "g": [
+    "Indie"
+   ]
+  },
+  "5b2cf0f68d88": {
    "yr": 2006,
    "g": [
     "Indie"
@@ -17494,6 +17509,10 @@
    "cmxe832tlbgn/00s Indie Tracks"
   ],
   "174dbe713663": [
+   "cmxe832tlbgn/The Best Of 2006",
+   "cmxe832tlbgn/00s Indie Tracks"
+  ],
+  "5b2cf0f68d88": [
    "cmxe832tlbgn/The Best Of 2006",
    "cmxe832tlbgn/00s Indie Tracks"
   ]
