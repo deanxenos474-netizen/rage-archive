@@ -756,7 +756,7 @@ def build(d, out_dir=ROOT):
                 out.append(lw[:1].upper() + lw[1:2] + ".")
             elif re.search(r"[0-9/.$]", w) or "!" in w.rstrip("!") or not re.search(r"[AEIOUY]", w) or len(w.rstrip("!")) <= 2 and w.rstrip("!") not in (
                     "OF", "IN", "ON", "TO", "MY", "ME", "WE", "BY", "AT", "IS", "IT", "OR", "NO", "SO", "DO", "GO",
-                    "UP", "US", "OH", "AN", "AS", "BE", "HE", "DJ", "AL", "ED", "BO", "JO"):   # AL Green, ED Sheeran: first names, not initials
+                    "UP", "US", "OH", "AN", "AS", "BE", "HE", "DJ", "AL", "ED", "BO", "JO", "EL"):   # AL Green, ED Sheeran: first names, not initials; EL Perro Del Mar: Spanish "the" (owner, 29 Dec 2026)
                 out.append(w)
             elif lw in mcmap:
                 out.append(mcmap[lw])
