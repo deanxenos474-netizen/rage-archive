@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-28T14:58:51.869Z",
+ "saved": "2026-12-28T15:01:45.256Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7576,6 +7576,14 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b0/0b/cb/b00bcb75-18fd-0164-bf42-7a9c172495a5/368921.jpg/3000x3000bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "5036ab42e9b2": {
+   "artist": "The Sleepy Jackson",
+   "title": "God Lead Your Soul",
+   "yt": "8AUq6Y9GWR8",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/bd/88/1b/bd881bcf-aaf4-c4a4-1574-5b27477678c6/00094636040257.jpg/1400x1400bb-100.jpg",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -12293,6 +12301,12 @@
   },
   "21bbcb3b5e7a": {
    "yr": 2007,
+   "g": [
+    "Indie"
+   ]
+  },
+  "5036ab42e9b2": {
+   "yr": 2006,
    "g": [
     "Indie"
    ]
@@ -17438,6 +17452,11 @@
   ],
   "21bbcb3b5e7a": [
    "cmxe832tlbgn/The Best Of 2007",
+   "cmxe832tlbgn/00s Indie Tracks",
+   "cmxe832tlbgn/00s Local Artists"
+  ],
+  "5036ab42e9b2": [
+   "cmxe832tlbgn/The Best Of 2006",
    "cmxe832tlbgn/00s Indie Tracks",
    "cmxe832tlbgn/00s Local Artists"
   ]
