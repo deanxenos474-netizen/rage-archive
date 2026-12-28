@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-28T13:40:58.508Z",
+ "saved": "2026-12-28T13:42:56.055Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7561,6 +7561,15 @@
    "aspect": "4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "6d635b1c6f84": {
+   "artist": "Sonic Youth",
+   "title": "Incinerate",
+   "yt": "rP3ovD8ZSS4",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/77/14/c3/7714c3c1-e61b-a743-7571-0e881a9e0646/00602547866653.rgb.jpg/3600x3600bb-100.jpg",
+   "aspect": "4:3-in-16:9",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -12268,6 +12277,12 @@
    "yr": 2006,
    "g": [
     "Indie"
+   ]
+  },
+  "6d635b1c6f84": {
+   "yr": 2006,
+   "g": [
+    "Rock"
    ]
   }
  },
@@ -17404,6 +17419,10 @@
   "a19ae2323904": [
    "cmxe832tlbgn/The Best Of 2006",
    "cmxe832tlbgn/00s Indie Tracks"
+  ],
+  "6d635b1c6f84": [
+   "cmxe832tlbgn/The Best Of 2006",
+   "cmxe832tlbgn/00s Rock Tracks"
   ]
  },
  "chanIntros": {},
