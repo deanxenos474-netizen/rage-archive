@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-28T13:39:05.655Z",
+ "saved": "2026-12-28T13:40:58.508Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7552,6 +7552,15 @@
    "logoAt": 8,
    "end": 205,
    "verified": true
+  },
+  "a19ae2323904": {
+   "artist": "The Strokes",
+   "title": "You Only Live Once",
+   "yt": "pT68FS3YbQ4",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/f4/c4/25/f4c42532-a348-27f5-1521-4783fdc52a55/888880789709.jpg/1416x1416bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -12250,6 +12259,12 @@
    ]
   },
   "47c7b7ac3766": {
+   "yr": 2006,
+   "g": [
+    "Indie"
+   ]
+  },
+  "a19ae2323904": {
    "yr": 2006,
    "g": [
     "Indie"
@@ -17383,6 +17398,10 @@
    "cmxe832tlbgn/00s Indie Tracks"
   ],
   "47c7b7ac3766": [
+   "cmxe832tlbgn/The Best Of 2006",
+   "cmxe832tlbgn/00s Indie Tracks"
+  ],
+  "a19ae2323904": [
    "cmxe832tlbgn/The Best Of 2006",
    "cmxe832tlbgn/00s Indie Tracks"
   ]
