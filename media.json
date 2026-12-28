@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-28T16:10:41.779Z",
+ "saved": "2026-12-28T16:19:00.325Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -81,10 +81,9 @@
    "title": "The Message",
    "yt": "PobrSpMwKk4",
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/c2/34/48/c234484e-a6f3-4355-6d41-24275da82c74/s06.kststhcn.jpg/1500x1500bb-100.jpg",
-   "aspect": "4:3",
+   "aspect": "4:3-in-16:9",
    "logoAt": 8,
-   "verified": true,
-   "lowq": true
+   "verified": true
   },
   "28c4529e6b59": {
    "artist": "Billy Joel",
