@@ -44,6 +44,16 @@ def words(s):
     return {w for w in re.findall(r"[a-z0-9']+", s.lower()) if w not in STOP}
 
 
+def pick_part(parts, name):
+    """The part of ABC's title a recording is. "Best" and the year only break ties: "Best Of The Charts 2026" is "Charts",
+    not "Best of the Guests 2026" (owner, 29 Dec 2026)."""
+    def shared(p):
+        both = words(p) & words(name)
+        return len({w for w in both if w != "best" and not re.fullmatch(r"20[2-9]\d", w)}), len(both)
+    pick = max(parts, key=shared, default="")
+    return pick if pick and shared(pick)[1] else name
+
+
 def clean_name(title):
     """'Rage - Guest Programmer: Daine (2026-11-22)' -> 'Guest Programmer: Daine'; 'Rage (2026-12-17) [#1]' -> ''"""
     t = re.sub(r"\(\d{4}-\d{2}-\d{2}\)|\[#\d+\]", "", title)
@@ -168,8 +178,7 @@ def main(dry=False, refresh=False):
                 t = str(r[4] or "") or name          # the recording is the whole list: ABC's full title
             else:
                 parts = [p.strip() for p in str(r[4] or "").split(", ") if p.strip()]
-                pick = max(parts, key=lambda p: len(words(p) & words(name)), default="")
-                t = pick if pick and words(pick) & words(name) else name
+                t = pick_part(parts, name)
         else:
             waiting = latest < int(f"{d:%Y%m%d}") if plain else latest <= int(f"{d:%Y%m%d}")
             if waiting:
