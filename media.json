@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-28T19:58:39.000Z",
+ "saved": "2026-12-29T04:21:49.326Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7661,6 +7661,14 @@
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true,
    "direct": "https://ia600403.us.archive.org/18/items/rage-best-of-the-guests-2026-2026-12-28/Rage%20-%20Best%20Of%20The%20Guests%202026%20-%202026-12-28.mp4"
+  },
+  "1f20265d7a3f": {
+   "artist": "Junior Boys",
+   "title": "In The Morning",
+   "yt": "3SsLYfZj-Ok",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/cb/ca/34/cbca3478-7191-9b69-0a93-bd159da27e60/mzi.aosquyzu.jpg/756x756bb-100.jpg",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -12440,6 +12448,12 @@
   "xmy7p9i757qz": {
    "a": "Best of the Guests 2026",
    "t": "Mon 28 Dec 2026"
+  },
+  "1f20265d7a3f": {
+   "yr": 2006,
+   "g": [
+    "Indie"
+   ]
   }
  },
  "includes": {
@@ -17625,6 +17639,10 @@
   ],
   "xmy7p9i757qz": [
    "cfullrageeps/All Episodes"
+  ],
+  "1f20265d7a3f": [
+   "cmxe832tlbgn/The Best Of 2006",
+   "cmxe832tlbgn/00s Indie Tracks"
   ]
  },
  "chanIntros": {},
