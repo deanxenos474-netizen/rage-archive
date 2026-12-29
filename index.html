@@ -2,7 +2,9 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">   <!-- no viewport-fit=cover: YouTube's player then left a notch-wide gap inside its frame on a phone held sideways, squashing the picture (29 Dec 2026) -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>ReRaged · Every song on rage</title>
 <meta name="description" content="ReRaged: every song, interview and clip played on ABC's rage since 1998, with play counts, every broadcast's playlist, and the music videos.">
 <link rel="icon" href="favicon.png?v=5" sizes="192x192">
@@ -241,10 +243,16 @@ dialog::backdrop { background: rgb(5 6 14 / .6) }
 .player:fullscreen, .player.fakefs { border-radius: 0; display: grid; place-items: center; width: 100vw; height: 100vh }
 .player.fakefs { position: fixed; inset: 0; z-index: 1000; height: 100dvh }   /* phones without real fullscreen (iPhone) */
 .player:fullscreen video, .player.fakefs video { max-height: none; height: 100%; width: 100% }
-.player:fullscreen .ytbox, .player.fakefs .ytbox { width: 100vw; height: 100%; max-height: none; aspect-ratio: auto }
-html.nofsscroll, html.nofsscroll body { overflow: hidden }
+.player:fullscreen .ytbox, .player.fakefs .ytbox { width: 100%; height: 100%; max-height: none; aspect-ratio: auto }
+/* an iPhone held upright: the player lies on its side, so the picture fills the screen; turning the phone puts it straight */
+@media (orientation: portrait) and (pointer: coarse) {
+  .player.fakefs { inset: 0 auto auto 0; width: 100dvh; height: 100vw; transform-origin: 0 0; transform: translateX(100vw) rotate(90deg) }
+}
+html.nofsscroll, html.nofsscroll body { background: #000 }   /* the strips beside the notch */
+@media (pointer: fine) { html.nofsscroll, html.nofsscroll body { overflow: hidden } }   /* a phone's page can still scroll: a swipe up is what tucks Safari's bars away */
+.fshint { position: absolute; left: 50%; bottom: 18%; transform: translateX(-50%); z-index: 4; padding: 8px 14px; border-radius: 999px; background: rgb(0 0 0 / .75); color: #fff; font: 500 14px var(--body); white-space: nowrap; pointer-events: none }
 /* ...and the window it's in fills the screen too: iPhone cuts the player off at the window's edges (owner, 29 Dec 2026) */
-dialog.fsdlg, dialog.wide.fsdlg, #dlg.fsdlg { inset: 0; margin: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; border: 0; border-radius: 0; background: #000; overflow: hidden }
+dialog.fsdlg, dialog.wide.fsdlg, #dlg.fsdlg { inset: 0; margin: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; border: 0; border-radius: 0; background: #000; overflow: hidden; overflow: clip }
 .ov { position: absolute; pointer-events: none; overflow: visible }
 .ov text { fill: #fff; font-family: "Eurostile Demi", "Eurostile", "Microgramma", "Arial Narrow", sans-serif; white-space: pre }
 .fsb { position: absolute; top: 8px; right: 8px; font: 500 12px var(--body); color: #fff; background: rgb(0 0 0 / .55); border: 1px solid rgb(255 255 255 / .35); border-radius: 6px; padding: 5px 8px; cursor: pointer; z-index: 2 }
@@ -2222,11 +2230,26 @@ ol.steps a { color: var(--accent) }
     const isFs = () => fsEl() === wrap || wrap.classList.contains("fakefs");
     function setFake(on) {
       const d = wrap.closest("dialog"), y = d ? d.scrollTop : 0;
-      if (on) { P.fsY = y; d?.addEventListener("close", () => { if (wrap.classList.contains("fakefs")) setFake(false); }, { once: true }); }   // closed while still fullscreen (a phone's back button)
+      if (on) { P.fsY = y; P.pageY = window.scrollY; d?.addEventListener("close", () => { if (wrap.classList.contains("fakefs")) setFake(false); }, { once: true }); }   // closed while still fullscreen (a phone's back button)
       wrap.classList.toggle("fakefs", on); document.documentElement.classList.toggle("nofsscroll", on);
       if (d) { d.classList.toggle("fsdlg", on); if (!on) d.scrollTop = P.fsY || 0; }   // back where the window was scrolled to
-      onFs();
+      if (!on) window.scrollTo({ top: P.pageY || 0, behavior: "instant" });
+      onFs(); fsHint();
     }
+    /* iPhones give websites no real fullscreen (only iPads do), and Safari only tucks its bars away when the viewer swipes:
+       say so for a few seconds when the bars are taking up room on a phone held sideways */
+    const phone = matchMedia("(pointer: coarse)"), upright = matchMedia("(orientation: portrait)");
+    function fsHint() {
+      clearTimeout(P.hintT); wrap.querySelector(".fshint")?.remove();
+      if (P.stop || !wrap.classList.contains("fakefs") || !phone.matches || upright.matches || navigator.standalone) return;
+      if (window.innerHeight > Math.min(screen.width, screen.height) - 40) return;   // no bars showing
+      const h = document.createElement("div"); h.className = "fshint"; h.textContent = "Swipe up to hide the bars"; wrap.append(h);
+      P.hintT = setTimeout(() => h.remove(), 4000);
+    }
+    const onTurn = () => { if (wrap.classList.contains("fakefs")) setTimeout(fsHint, 400); };
+    upright.addEventListener("change", onTurn);
+    // phones with real fullscreen (Android): turn the screen sideways too, and let go of it after
+    function fsTurn(on) { if (!phone.matches) return; try { on ? screen.orientation.lock("landscape").catch(() => {}) : screen.orientation.unlock(); } catch {} }
     function toggleFs() {
       if (wrap.classList.contains("fakefs")) return setFake(false);
       if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document)?.catch?.(() => {}); return; }
@@ -2238,7 +2261,7 @@ ol.steps a { color: var(--accent) }
     }
     wrap.querySelector(".fsb").onclick = toggleFs;
     shield.addEventListener("dblclick", toggleFs);
-    const onFs = () => { if (P.stop) return; if (fsEl() === wrap) P.fsSeen = true; const on = isFs(); wrap.querySelector(".fsb").textContent = on ? "Exit fullscreen" : "Fullscreen"; opts.onFs?.(on); layout(); requestAnimationFrame(layout); };
+    const onFs = () => { if (P.stop) return; if (fsEl() === wrap) { P.fsSeen = true; if (!P.turned) { P.turned = true; fsTurn(true); } } else if (P.turned) { P.turned = false; fsTurn(false); } const on = isFs(); wrap.querySelector(".fsb").textContent = on ? "Exit fullscreen" : "Fullscreen"; opts.onFs?.(on); layout(); requestAnimationFrame(layout); };
     const onKey = e => { if (e.key === "Escape" && wrap.classList.contains("fakefs")) { e.preventDefault(); setFake(false); } };
     document.addEventListener("fullscreenchange", onFs); document.addEventListener("webkitfullscreenchange", onFs);
     document.addEventListener("keydown", onKey, true);
@@ -2537,7 +2560,7 @@ ol.steps a { color: var(--accent) }
     function destroy() {
       P.stop = true; cancelAnimationFrame(P.raf); clearInterval(P.iv); ro.disconnect();
       document.removeEventListener("fullscreenchange", onFs); document.removeEventListener("webkitfullscreenchange", onFs);
-      document.removeEventListener("keydown", onKey, true);
+      document.removeEventListener("keydown", onKey, true); upright.removeEventListener("change", onTurn);
       if (wrap.classList.contains("fakefs")) { document.documentElement.classList.remove("nofsscroll"); wrap.closest("dialog")?.classList.remove("fsdlg"); }
       try { P.yt && P.yt.destroy(); } catch {}
       try { P.spare && P.spare.destroy(); } catch {}
