@@ -2109,27 +2109,46 @@ ol.steps a { color: var(--accent) }
       bugEl.addEventListener("pointermove", move); bugEl.addEventListener("pointerup", up); bugEl.addEventListener("pointercancel", up);
     });
     function setBug(v) { P.bug = v || false; layout(); }
-    /* the caption lines, at rage's size; a line too long for the picture is squeezed narrower (not smaller) so it ends as far
-       from the right edge as it starts from the left (owner, 6 Dec 2026). Two artists have their own way (owner, 29 Dec 2026):
-       "centre": GRANDMASTER FLASH & THE FURIOUS FIVE looked squashed. The caption slides 54 left, so the gap is the same on
-         both sides, and the artist is only made a little smaller, its height nearly as much as its width. (rage's own, 11 Nov
-         2026, is smaller: capitals 50 high, 1120 wide; the owner found that too small)
-       "split": rage puts the "ft." part on a line of its own, full size, 81 below the first (Fight!.mp3, 6 Nov 2026) */
-    const CAP_OWN = { "GRANDMASTER FLASH & THE FURIOUS FIVE": "centre", "THEREINCARNATIONOFAMBER ft. CASH HENDRIX": "split" };
+    /* the caption lines, at rage's size. rage doesn't squeeze a long line, it starts a second one (measured 30 Dec 2026 on ~30
+       off-air captions: Air Supply's medley, Dragon, The Johnnys, Kate Bush, Jon English...):
+       - in a 4:3 picture a line may run to 1386 of 1440; a title up to 1300 wide stays on one line, the whole caption slid left
+         to end there. In the wider shapes it still ends as far from the right as it starts from the left (not measured)
+       - longer: two lines, 75 apart (artist: 81). A title breaks before its last bracket, else after a comma, else near the
+         middle; an artist before "ft.", "from" or "&", else after a comma. Two title lines push the artist up 48
+       - squeezed only when even two lines are too long
+       GRANDMASTER FLASH & THE FURIOUS FIVE has its own way (owner, 29 Dec 2026): it slides 54 left, so the gap is the same on
+       both sides, and is only made a little smaller, its height nearly as much as its width */
+    const CAP_CENTRE = "GRANDMASTER FLASH & THE FURIOUS FIVE";
+    const CAP_TITLE = [/ (?=\()/g, /, /g, / /g], CAP_ARTIST = [/ (?=ft\. )/g, / (?=from )/gi, / (?=(?:&|AND) )/g, /, /g, / /g];
+    function capBreak(t, w, room, ways) {   // where the second line starts, 0 = nowhere to break
+      const all = w(0, t.length);
+      for (const re of ways) {
+        const last = !/^, $|^ $/.test(re.source), at = [...t.matchAll(re)].map(m => m.index + m[0].length)
+          .filter(i => i > 1 && w(0, i - 1) <= room && w(i, t.length) <= room && (last || w(i, t.length) >= all / 4));
+        if (at.length) return last ? at[at.length - 1] : at.reduce((p, i) => Math.abs(w(0, i) - all / 2) < Math.abs(w(0, p) - all / 2) ? i : p);
+      }
+      const sp = [...t.matchAll(/ /g)].map(m => m.index + 1);
+      return sp.length ? sp.reduce((p, i) => Math.abs(w(0, i) - all / 2) < Math.abs(w(0, p) - all / 2) ? i : p) : 0;
+    }
     function fitCap() {
       const G = P.G; if (!G) return;
-      const sh = P.sh || 0, name = l1.textContent, len = el => { try { return el.textContent ? el.getComputedTextLength() : 0; } catch { return 0; } };
-      l1.textContent = name; l1.setAttribute("font-size", G.l1.size);   // one line again (it may have been split)
-      const long = len(l1) * G.l1.sx > G.W - 2 * G.l1.x - sh, own = long && !sh ? CAP_OWN[name] : "", dx = own === "centre" ? 54 : 0;
-      if (own === "split") {
-        const at = name.indexOf("ft. ");
-        l1.innerHTML = `<tspan x="0" dy="-81">${esc(name.slice(0, at))}</tspan><tspan x="0" dy="81">${esc(name.slice(at))}</tspan>`;
-      }
-      for (const [el, L] of [[l1, G.l1], [l2, G.l2]]) {
-        el.setAttribute("font-size", L.size);
-        const w = Math.max(...(el.children.length ? [...el.children] : [el]).map(len)) * L.sx, room = G.W - 2 * (L.x - dx) - sh;
-        const k = w > room ? room / w : 1;
-        el.setAttribute("transform", `translate(${L.x - dx + sh} ${L.y}) scale(${L.sx * k} ${dx ? Math.min(1, k * 1.045) : 1})`);
+      const sh = P.sh || 0, narrow = G.W === 1440 && !sh, X = G.l1.x, room = narrow ? 1386 - X : G.W - 2 * X - sh;
+      const line = (el, L, ways) => {
+        const t = el.textContent; el.textContent = t; el.setAttribute("font-size", L.size);   // one line again (it may have been split)
+        const w = (a, b) => { try { return b > a ? el.getSubStringLength(a, b - a) * L.sx : 0; } catch { return 0; } };
+        return { el, L, t, w, ways, full: w(0, t.length), at: 0 };
+      };
+      const A = line(l1, G.l1, CAP_ARTIST), T = line(l2, G.l2, CAP_TITLE), centre = A.t === CAP_CENTRE && !sh && A.full > G.W - 2 * X;
+      const over = T.full - room, slide = centre ? 54 : narrow && over > 0 && T.full <= 1300 ? over : 0;
+      if (A.full > room && !centre) A.at = capBreak(A.t, A.w, room, A.ways);
+      if (over > slide) T.at = capBreak(T.t, T.w, room, T.ways);
+      for (const c of [A, T]) {
+        const { el, L, t, at } = c, gap = c === A ? 81 : 75, up = c === A ? (at ? 81 : 0) + (T.at ? 48 : 0) : at ? 38 : 0;
+        if (at) el.innerHTML = `<tspan x="0">${esc(t.slice(0, at))}</tspan><tspan x="0" dy="${gap}">${esc(t.slice(at))}</tspan>`;
+        const wide = at ? Math.max(c.w(0, at - 1), c.w(at, t.length)) : c.full, fits = centre && c === A ? G.W - 2 * (X - 54) : room + slide;
+        const k = wide > fits + 1 ? fits / wide : 1;
+        if (c === A && sh) l0.setAttribute("transform", `translate(${L.x} ${L.y - up}) scale(${L.sx} 1)`);   // "NO.6" goes up with the artist
+        el.setAttribute("transform", `translate(${L.x - slide + sh} ${L.y - up}) scale(${L.sx * k} ${centre ? Math.min(1, k * 1.045) : 1})`);
       }
     }
     /* the logo's black outline and the shadow below-right of it, measured from an off-air frame: with the logo box
@@ -2306,7 +2325,7 @@ ol.steps a { color: var(--accent) }
         if (LT.img) Object.entries(LT.img).forEach(([a, v]) => tfi.setAttribute(a, v));
         tfi.setAttribute("visibility", LT.img ? "visible" : "hidden");
       }
-      fitCap();   // new words: squeeze a long line to fit (layout() does it again when the picture's shape is known)
+      fitCap();   // new words: split a long line in two (layout() does it again when the picture's shape is known)
       img.setAttribute("opacity", "0"); capg.setAttribute("opacity", "0"); tfg.setAttribute("opacity", "0");
       P.reveal = null; setPlaying(false); setLoading(!!autoplay); showPoster(false); problem(""); wrap.classList.remove("paused"); wrap.classList.toggle("yt", !!P.m.yt); wrap.classList.toggle("bw", !!P.m.bw); wrap.classList.toggle("hue", !!+P.m.hue); wrap.style.setProperty("--hue", `${+P.m.hue || 0}deg`);
       P.want = !!autoplay; P.endFired = false; P.dragging = false; P.begun = false; P.vdur = 0; P.seekGrace = 0; P.lastT = null; P.movN = 0; P.realT = null; P.vol = null; P.fresh = true; P.sawBuf = false; P.started = false; P.negAt = null; P.askAt = performance.now(); P.nudges = 0; P.nudgeAt = 0; P.loadNo = (P.loadNo || 0) + 1; setAd(false);   // fresh: ignore "ended" until this video has started loading
