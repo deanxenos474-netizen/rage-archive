@@ -497,11 +497,35 @@ def undoubled(p):
     return p
 
 
+def chart_place(rows, want):
+    """Where a chart's numbered rows sit in the night's rows (same order). A chart song often aired earlier that night
+    too, so the tightest run wins. -> row indexes, or None"""
+    key = [tuple(x.lower() for x in (r + ["", ""])[:2]) for r in rows]
+    w = [tuple(x.lower() for x in r[:2]) for r in want]
+    best = None
+    for s in [i for i, k in enumerate(key) if k == w[0]]:
+        i = s
+        for x in w[1:]:
+            i = next((k for k in range(i + 1, len(key)) if key[k] == x), None)
+            if i is None:
+                break
+        if i is not None and (best is None or i - s < best[1] - best[0]):
+            best = (s, i)
+    if best is None:
+        return None
+    out = [best[1]]
+    for x in w[-2::-1]:
+        out.append(next(k for k in range(out[-1] - 1, -1, -1) if key[k] == x))
+    return out[::-1]
+
+
 def chart_numbers(pls):
     """data/chart_numbers.json: chart numbers read from the ABC's own archived playlist pages (Wayback copies), for
     countdowns whose stored rows lost their numbers. Each entry names a playlist (date + page link) and its numbered
     rows as stored ([artist, title, number]); they are matched in running order. "top50": true marks an ARIA Top 50,
     which gets the on-screen Top 50 look; Hottest 100s and end-of-year charts only get the numbers.
+    An ARIA Top 50 is numbered with NO GAPS (owner, 30 Dec 2026): only songs on the playlist count, the last one is 1
+    and the first is however many there are, so 47 songs run 47 to 1. The real chart numbers stay in the data file.
     Returns {playlist index: {row index: (number, top50)}}."""
     try:
         with open(CHART_NUMBERS, encoding="utf-8") as fh:
@@ -514,13 +538,27 @@ def chart_numbers(pls):
         pi = where.get((e["date"], e.get("url") or ""))
         if pi is None:
             print("chart_numbers.json: no playlist matched", e["date"], e.get("url")); continue
-        rows, want, j, got = pls[pi]["rows"], e["rows"], 0, {}
-        for ri, r in enumerate(rows):
-            if j < len(want) and (r + ["", ""])[:2] == want[j][:2]:
-                got[ri] = (want[j][2], bool(e.get("top50"))); j += 1
-        if j < len(want):
-            print("chart_numbers.json:", e["date"], "matched", j, "of", len(want), "rows")
-        out[pi] = got
+        rows, want = pls[pi]["rows"], e["rows"]
+        has = {tuple(x.lower() for x in (r + ["", ""])[:2]) for r in rows}
+        want = [r for r in want if (r[0].lower(), r[1].lower()) in has]
+        at = chart_place(rows, want) if want else None
+        if at is None:
+            print("chart_numbers.json: no match", e["date"], len(e["rows"]), "rows"); continue
+        if len(want) < len(e["rows"]):
+            print("chart_numbers.json:", e["date"], "matched", len(want), "of", len(e["rows"]), "rows")
+        if not e.get("top50"):
+            out[pi] = {i: (r[2], False) for i, r in zip(at, want)}; continue
+        # titles that start with a number ("2 Times", "3AM") lost theirs when the pages were read, also at either end
+        digit = lambda i: 0 <= i < len(rows) and re.match(r"\W*\d", (rows[i] + ["", ""])[1])
+        a, b, low, left = at[0], at[-1], want[-1][2], len(rows) - 1 - at[-1]
+        if want[0][2] < 50 and digit(a - 1):
+            a -= 1
+        if low > 1 and 0 < left < low and (left == 1 or low > 2):   # the page stopped numbering: the chart runs to the end
+            b = len(rows) - 1
+        elif low == 2 and digit(b + 1):
+            b += 1
+        block = [i for i in range(a, b + 1) if clean_row(rows[i])]
+        out[pi] = {i: (len(block) - k, True) for k, i in enumerate(block)}
     return out
 
 
