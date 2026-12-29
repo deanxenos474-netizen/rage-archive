@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-29T14:18:41.000Z",
+ "saved": "2026-12-29T16:53:21.200Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -3264,7 +3264,7 @@
    "title": "Madness (Live on Countdown, 1978)",
    "yt": "brtOa7-Nez0",
    "cover": "https://www.sanity.com.au/media/Images/fullimage/424152/SDC_2349847_2018-26-1--00-16-16.jpg",
-   "aspect": "4:3",
+   "aspect": "4:3-in-16:9",
    "burned": true,
    "verified": true
   },
