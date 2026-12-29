@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-29T16:54:38.761Z",
+ "saved": "2026-12-29T17:08:10.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7708,6 +7708,14 @@
    "logoAt": 8,
    "verified": true,
    "lowq": true
+  },
+  "xmy8ymcrn8vz": {
+   "artist": "Rage Monday Block",
+   "title": "Mon 28 Dec 2026",
+   "video": "https://archive.org/download/rage-2026-12-29/Rage%20-%202026-12-29.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true,
+   "direct": "https://ia600400.us.archive.org/25/items/rage-2026-12-29/Rage%20-%202026-12-29.mp4"
   }
  },
  "merges": {
@@ -12524,6 +12532,10 @@
    "g": [
     "Indie"
    ]
+  },
+  "xmy8ymcrn8vz": {
+   "a": "Rage Monday Block",
+   "t": "Mon 28 Dec 2026"
   }
  },
  "includes": {
@@ -17729,6 +17741,9 @@
   "f5eea8eed7a8": [
    "cmxe832tlbgn/The Best Of 2006",
    "cmxe832tlbgn/00s Indie Tracks"
+  ],
+  "xmy8ymcrn8vz": [
+   "cfullrageeps/All Episodes"
   ]
  },
  "chanIntros": {},
@@ -18608,6 +18623,11 @@
    "t": "Best of the Guests 2026",
    "b": "b-20261228-1",
    "o": 7
+  },
+  "xmy8ymcrn8vz": {
+   "kind": "ep",
+   "date": "2026-12-28",
+   "t": "Rage Monday Block"
   }
  }
 }
