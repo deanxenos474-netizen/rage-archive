@@ -41,7 +41,14 @@ CLEAN = re.compile(r"(?i)\s*[\(\[]\s*(?:(?:rage|extra)\s+)?(?:clean|censored|cen
                    r"(?:\s+no credits)?(?:\s+(?:version|edit|v))?(?:\s*-\s*director'?s cut)?\s*(?:[\)\]]|$)")
 
 
+# the one exception (owner, 30 Dec 2026): Metallica's clean version (live footage from the late '80s, 2022 on) stays a song of
+# its own, as nothing proves it's the video rage played as plain "Master Of Puppets" in 2004-2009
+KEEP_CLEAN = re.compile(r"(?i)^master of puppets \(rage clean version\)$")
+
+
 def unclean(t):
+    if KEEP_CLEAN.match(t.strip()):
+        return t.strip()
     t = re.sub(r"(?i)([\(\[]\s*short),\s*clean(?=\s+version)", r"\1", t)   # "[short, clean version]" is still the short one
     return CLEAN.sub("", t).strip() or t
 

@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-29T12:24:56.409Z",
+ "saved": "2026-12-29T14:18:41.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5394,9 +5394,9 @@
    "burned": true,
    "verified": true
   },
-  "3b998e452ded": {
+  "bd9c66b0b611": {
    "artist": "Metallica",
-   "title": "Master Of Puppets",
+   "title": "Master Of Puppets (rage clean version)",
    "yt": "eOUDnIAZDO8",
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/69/f9/05/69f905ed-ff04-58a2-8de2-1b5338745f19/858978005226.png/1425x1425bb-100.jpg",
    "aspect": "4:3-in-16:9",
@@ -11160,6 +11160,12 @@
    ]
   },
   "3b998e452ded": {
+   "yr": 1986,
+   "g": [
+    "Metal"
+   ]
+  },
+  "bd9c66b0b611": {
    "yr": 1986,
    "g": [
     "Metal"
@@ -16940,7 +16946,7 @@
   "0fb351757405": [
    "cmxe83euemr9/Live On Countdown"
   ],
-  "3b998e452ded": [
+  "bd9c66b0b611": [
    "cmxe82wd09vd/80s Metal Tracks",
    "cmxe82wd09vd/The Best Of 1986"
   ],
