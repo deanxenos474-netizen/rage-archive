@@ -1941,7 +1941,8 @@ ol.steps a { color: var(--accent) }
     wrap.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !P.dragging) hideUI(); });
     const isOn = () => P.kind === "video" ? !v.paused && !v.ended : !!P.want;
     shield.onclick = e => {
-      if (e.detail && P.mouse === false && P.begun && isOn() && pmsg.hidden) return wrap.classList.contains("ui") ? hideUI() : showUI();   // a tap
+      const r = wrap.getBoundingClientRect(), mid = Math.hypot(e.clientX - r.x - r.width / 2, e.clientY - r.y - r.height / 2) < Math.max(56, Math.min(r.width, r.height) * 0.25);   // the middle always pauses (owner, 30 Dec 2026)
+      if (e.detail && !mid && P.mouse === false && P.begun && isOn() && pmsg.hidden) return wrap.classList.contains("ui") ? hideUI() : showUI();   // a tap
       if (P.mouse === false) showUI();
       togglePlay();
     };
