@@ -244,10 +244,6 @@ dialog::backdrop { background: rgb(5 6 14 / .6) }
 .player.fakefs { position: fixed; inset: 0; z-index: 1000; height: 100dvh }   /* phones without real fullscreen (iPhone) */
 .player:fullscreen video, .player.fakefs video { max-height: none; height: 100%; width: 100% }
 .player:fullscreen .ytbox, .player.fakefs .ytbox { width: 100%; height: 100%; max-height: none; aspect-ratio: auto }
-/* an iPhone held upright: the player lies on its side, so the picture fills the screen; turning the phone puts it straight */
-@media (orientation: portrait) and (pointer: coarse) {
-  .player.fakefs { inset: 0 auto auto 0; width: 100dvh; height: 100vw; transform-origin: 0 0; transform: translateX(100vw) rotate(90deg) }
-}
 html.nofsscroll, html.nofsscroll body { background: #000 }   /* the strips beside the notch */
 @media (pointer: fine) { html.nofsscroll, html.nofsscroll body { overflow: hidden } }   /* a phone's page can still scroll: a swipe up is what tucks Safari's bars away */
 .fshint { position: absolute; left: 50%; bottom: 18%; transform: translateX(-50%); z-index: 4; padding: 8px 14px; border-radius: 999px; background: rgb(0 0 0 / .75); color: #fff; font: 500 14px var(--body); white-space: nowrap; pointer-events: none }
@@ -2248,8 +2244,6 @@ ol.steps a { color: var(--accent) }
     }
     const onTurn = () => { if (wrap.classList.contains("fakefs")) setTimeout(fsHint, 400); };
     upright.addEventListener("change", onTurn);
-    // phones with real fullscreen (Android): turn the screen sideways too, and let go of it after
-    function fsTurn(on) { if (!phone.matches) return; try { on ? screen.orientation.lock("landscape").catch(() => {}) : screen.orientation.unlock(); } catch {} }
     function toggleFs() {
       if (wrap.classList.contains("fakefs")) return setFake(false);
       if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document)?.catch?.(() => {}); return; }
@@ -2261,7 +2255,7 @@ ol.steps a { color: var(--accent) }
     }
     wrap.querySelector(".fsb").onclick = toggleFs;
     shield.addEventListener("dblclick", toggleFs);
-    const onFs = () => { if (P.stop) return; if (fsEl() === wrap) { P.fsSeen = true; if (!P.turned) { P.turned = true; fsTurn(true); } } else if (P.turned) { P.turned = false; fsTurn(false); } const on = isFs(); wrap.querySelector(".fsb").textContent = on ? "Exit fullscreen" : "Fullscreen"; opts.onFs?.(on); layout(); requestAnimationFrame(layout); };
+    const onFs = () => { if (P.stop) return; if (fsEl() === wrap) P.fsSeen = true; const on = isFs(); wrap.querySelector(".fsb").textContent = on ? "Exit fullscreen" : "Fullscreen"; opts.onFs?.(on); layout(); requestAnimationFrame(layout); };
     const onKey = e => { if (e.key === "Escape" && wrap.classList.contains("fakefs")) { e.preventDefault(); setFake(false); } };
     document.addEventListener("fullscreenchange", onFs); document.addEventListener("webkitfullscreenchange", onFs);
     document.addEventListener("keydown", onKey, true);
