@@ -240,7 +240,7 @@ dialog::backdrop { background: rgb(5 6 14 / .6) }
    pixels and a hairline of YouTube's frame showed through above it */
 .player .ytbox { clip-path: inset(1px) }
 .ytbox iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; border: 0; background: #000 }
-.player:fullscreen, .player.fakefs { border-radius: 0; display: grid; place-items: center; width: 100vw; height: 100vh }
+.player:fullscreen, .player.fakefs { border-radius: 0; display: grid; grid-template: 100% / 100%; place-items: center; width: 100vw; height: 100vh }   /* one screen-sized cell: a video file could come out taller than a sideways phone */
 .player.fakefs { position: fixed; inset: 0; z-index: 1000; height: 100dvh }   /* phones without real fullscreen (iPhone) */
 .player:fullscreen video, .player.fakefs video { max-height: none; height: 100%; width: 100% }
 .player:fullscreen .ytbox, .player.fakefs .ytbox { width: 100%; height: 100%; max-height: none; aspect-ratio: auto }
@@ -306,7 +306,7 @@ ol.tracks .tr.noart { grid-template-columns: 34px minmax(0, 1fr) auto }
 .player .bug .bugh { display: none }
 .player .bug.edit .bugh { display: block; position: absolute; right: -7px; bottom: -7px; width: 14px; height: 14px; background: #ffd400; border-radius: 3px; cursor: nwse-resize }   /* drag to resize */
 .player.admode .side { display: none }
-.player .shield { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; background: transparent; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent }
+.player .shield { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; background: transparent; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation }
 .player .bigplay { width: 68px; height: 68px; border-radius: 50%; background: rgb(0 0 0 / .55); border: 2px solid rgb(255 255 255 / .8); position: relative; transition: opacity .2s }
 .player .bigplay::after { content: ""; position: absolute; left: 26px; top: 20px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent #fff }
 .player.playing .bigplay { opacity: 0 }
@@ -320,13 +320,20 @@ ol.tracks .tr.noart { grid-template-columns: 34px minmax(0, 1fr) auto }
 .player.admode .shield { pointer-events: none } .player.admode .bigplay, .player.admode .ov { opacity: 0 }
 @keyframes spin { to { transform: rotate(360deg) } }
 .player .fsb { transition: opacity .2s }
-.player.playing .fsb { opacity: 0 }
-.player.playing:hover .fsb, .player .fsb:focus-visible { opacity: 1 }
+/* while it plays, the bar and the fullscreen button show for a few seconds (class "ui": a mouse move, or a tap on a phone),
+   then go. Hidden ones can't be pressed by accident. During an ad the taps go to YouTube, so the button stays */
+.player.playing:not(.ui) .fsb, .player.playing:not(.ui) .seek { opacity: 0; pointer-events: none }
+.player.playing .fsb:focus-visible, .player.admode .fsb { opacity: 1; pointer-events: auto }
+.player.playing .seek:has(:focus-visible) { opacity: 1; pointer-events: auto }
+.player.playing:fullscreen:not(.ui) .shield, .player.playing.fakefs:not(.ui) .shield { cursor: none }
 /* seek bar: only the part of the video that's the clip (its start to stop time), times counted from the clip's start */
 .player .seek { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 22px 12px 8px; background: linear-gradient(transparent, rgb(0 0 0 / .65)); color: #fff; font: 500 12px/1 var(--mono); font-variant-numeric: tabular-nums; transition: opacity .2s }
 .player .seek input { flex: 1; min-width: 0; margin: 0; accent-color: #fff; cursor: pointer; height: 18px }
-.player.playing .seek { opacity: 0 }
-.player.playing:hover .seek, .player .seek:focus-within { opacity: 1 }
+.player .seek.norange > :not(.pp) { display: none }   /* titles, bumpers and cards: just the pause button */
+.player .pp { flex: none; width: 34px; height: 34px; margin: -4px -4px -4px -8px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; display: grid; place-items: center; touch-action: manipulation }
+.player .pp svg { width: 20px; height: 20px; fill: currentColor; display: block }
+.player .pp .i-pause, .player.playing .pp .i-play { display: none } .player.playing .pp .i-pause { display: block }
+@media (pointer: coarse) { .player .pp { width: 44px; height: 44px; margin: -8px -6px -8px -10px } .player .pp svg { width: 24px; height: 24px } }
 .player .seek[hidden], .player.admode .seek { display: none }
 .player:fullscreen .seek, .player.fakefs .seek { padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)); padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)) }
 .pmsg { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; gap: 10px; padding: 20px; text-align: center; color: #fff; background: rgb(0 0 0 / .78); font: 500 14px/1.4 var(--body) }
@@ -1822,7 +1829,7 @@ ol.steps a { color: var(--accent) }
       <svg class="ov" aria-hidden="true"><defs><filter id="${fid}" x="-5%" y="-20%" width="120%" height="175%"><feMorphology in="SourceAlpha" operator="dilate" radius="0.7" result="o"/><feOffset in="o" dx="0.65" dy="1.02" result="s1"/><feOffset in="o" dx="1.30" dy="2.05" result="s2"/><feOffset in="o" dx="1.95" dy="3.07" result="s3"/><feOffset in="o" dx="2.60" dy="4.10" result="s4"/><feOffset in="o" dx="3.25" dy="5.12" result="s5"/><feOffset in="o" dx="3.90" dy="6.15" result="s6"/><feOffset in="o" dx="4.55" dy="7.17" result="s7"/><feOffset in="o" dx="5.20" dy="8.20" result="s8"/><feMerge result="m"><feMergeNode in="o"/><feMergeNode in="s1"/><feMergeNode in="s2"/><feMergeNode in="s3"/><feMergeNode in="s4"/><feMergeNode in="s5"/><feMergeNode in="s6"/><feMergeNode in="s7"/><feMergeNode in="s8"/></feMerge><feFlood flood-color="#000"/><feComposite in2="m" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
         <filter id="${fid}L" x="-5%" y="-5%" width="115%" height="125%"></filter><image href="rage-logo.png" opacity="0" preserveAspectRatio="none" filter="url(#${fid}L)"/><g class="tfg" opacity="0" filter="url(#${fid}L)"><svg class="tf" viewBox="69 21 1533 408" preserveAspectRatio="none" overflow="visible"><path d="" fill="#ebebeb"/><image class="tfi" visibility="hidden" preserveAspectRatio="none"/></svg></g><g class="capg" opacity="0" filter="url(#${fid})"><text class="l0"></text><text class="l1"></text><text class="l2"></text></g></svg>
       <button class="shield" type="button" aria-label="Play"><span class="bigplay"></span></button>
-      <button class="fsb" type="button">Fullscreen</button><div class="seek" hidden><span class="sk-t">0:00</span><input type="range" min="0" max="1" step="0.1" value="0" aria-label="Seek"><span class="sk-d">0:00</span></div><div class="pmsg" hidden></div></div>`;
+      <button class="fsb" type="button">Fullscreen</button><div class="seek" hidden><button class="pp" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><span class="sk-t">0:00</span><input type="range" min="0" max="1" step="0.1" value="0" aria-label="Seek"><span class="sk-d">0:00</span></div><div class="pmsg" hidden></div></div>`;
     const wrap = host.querySelector(".player"), svg = wrap.querySelector("svg"), ytbox = wrap.querySelector(".ytbox:not(.vmbox)"), vmbox = wrap.querySelector(".vmbox"), vids = [...wrap.querySelectorAll("video")], sides = wrap.querySelectorAll(".side"), bugEl = wrap.querySelector(".bug");
     /* two video elements: v plays, vs (spare) gets the next video file of a broadcast ready while the current song plays,
        then they swap, so a file from deep inside a long video (Soul Sacrifice at 2:23:07 of the 3-hour Woodstock film,
@@ -1842,7 +1849,7 @@ ol.steps a { color: var(--accent) }
     const fileUrl = (m, link = clipLink, noDirect) => ((!noDirect && directOf(m)) || link(m.video)) + (+m.start > 0 && !m.video.includes("#") ? "#t=" + +m.start : "");
     const img = svg.querySelector("image"), capg = svg.querySelector(".capg"), l1 = svg.querySelector(".l1"), l2 = svg.querySelector(".l2"), l0 = svg.querySelector(".l0"), tfa = svg.querySelector(".tf"), tfg = svg.querySelector(".tfg"), tfp = tfa.querySelector("path"), tfi = tfa.querySelector(".tfi");
     const P = { stop: false, raf: 0, iv: 0, yt: null, ytReady: false, kind: null, m: {}, L: 8.2, pending: null, noSpare: new Set() };
-    const shield = wrap.querySelector(".shield"), poster = wrap.querySelector(".poster");
+    const shield = wrap.querySelector(".shield"), ppBtn = wrap.querySelector(".pp"), poster = wrap.querySelector(".poster");
     if (DEBUG) wrap._P = P;   // ?debug: the player's state, for the browser console
     /* ?debug on the address: a status box over the video, to see what YouTube reports (e.g. in browsers we can't test) */
     let dbg = null; const dbgLog = [];
@@ -1855,7 +1862,7 @@ ol.steps a { color: var(--accent) }
       dbg.textContent = `dbg2  ${P.kind}  want ${!!P.want}  started ${!!P.started}\nstate ${st}  time ${ct}  loaded ${lf}\n${since}s since play  retried ${!!P.retried}\n` + dbgLog.join("\n");
     }
 
-    function setPlaying(on) { if (on) P.begun = true; wrap.classList.toggle("playing", on); if (on) wrap.classList.remove("loading"); shield.setAttribute("aria-label", on ? "Pause" : "Play"); }
+    function setPlaying(on) { if (on) P.begun = true; wrap.classList.toggle("playing", on); if (on) wrap.classList.remove("loading"); for (const b of [shield, ppBtn]) b.setAttribute("aria-label", on ? "Pause" : "Play"); }
     const setLoading = on => wrap.classList.toggle("loading", on);   // pressed play, video not moving yet: show a spinner
     // covers YouTube's own title/thumbnail screen before it starts and its suggestions screen after it ends
     function showPoster(on, black) {
@@ -1921,14 +1928,32 @@ ol.steps a { color: var(--accent) }
       P.cueWait = setTimeout(() => { if (P.playOnCue === no && !P.stop) { P.playOnCue = null; ytPlay(); } }, 2500);   // in case "cued" never arrives
     }
     function ytPause() { P.want = false; setLoading(false); clearTimeout(P.stall); if (P.yt && P.ytReady) P.yt.pauseVideo(); setPlaying(false); }
-    shield.onclick = () => {
+    /* the controls (the bar and the fullscreen button) come up for 3 seconds: when a mouse moves over the video, or a
+       finger taps it. A tap while they're up puts them away; pausing on a phone is the bar's own button, like the old
+       Rageaholic app (owner, 30 Dec 2026). A mouse click on the picture still pauses */
+    function showUI() {
+      wrap.classList.add("ui"); clearTimeout(P.uiT);
+      P.uiT = setTimeout(() => P.stop || (P.dragging || P.mouse && seekEl.matches(":hover") ? showUI() : hideUI()), 3000);
+    }
+    function hideUI() { clearTimeout(P.uiT); wrap.classList.remove("ui"); }
+    wrap.addEventListener("pointerdown", e => { P.mouse = e.pointerType === "mouse"; if (P.mouse || !shield.contains(e.target)) showUI(); }, true);
+    wrap.addEventListener("pointermove", e => { if (e.pointerType === "mouse") { P.mouse = true; showUI(); } });
+    wrap.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !P.dragging) hideUI(); });
+    const isOn = () => P.kind === "video" ? !v.paused && !v.ended : !!P.want;
+    shield.onclick = e => {
+      if (e.detail && P.mouse === false && P.begun && isOn() && pmsg.hidden) return wrap.classList.contains("ui") ? hideUI() : showUI();   // a tap
+      if (P.mouse === false) showUI();
+      togglePlay();
+    };
+    ppBtn.onclick = () => togglePlay();
+    function togglePlay() {
       if (!pmsg.hidden) { problem(""); if (P.kind === "yt") return ytPlay(); }   // the message is up: a click means try again
       // played to the end and pressed again: back to the clip's start time, not the video's 0:00
       const st = +P.m.start || 0;
       if (P.kind === "yt") { if (!P.want && P.endFired) { try { P.yt.seekTo(st, true); } catch {} P.lastT = st; P.realT = st; P.seekGrace = performance.now() + 2500; } P.want ? ytPause() : ytPlay(); }
       else if (P.kind === "vimeo") { if (!P.want && P.endFired && P.vm) { P.vt = st; P.vtAt = performance.now(); P.vm.setCurrentTime(st).catch(() => {}); P.endFired = false; } P.want ? vmPause() : vmPlay(); }
       else if (P.kind === "video") { if (v.ended || P.endFired) { v.currentTime = st; P.endFired = false; } v.paused || v.ended ? (setLoading(true), v.play().catch(() => setLoading(false))) : v.pause(); }
-    };
+    }
     /* a file that fails to load gets one fresh try before it counts as broken: GitHub sends release files from a
        signed link that runs out after a few minutes, so a file got ready in the spare during a long song (an intro,
        a card) can fail when its turn comes, then play fine on a fresh load (owner, 13 Dec 2026: "You And I" intro) */
@@ -1989,7 +2014,11 @@ ol.steps a { color: var(--accent) }
       const zh = shape === "zoom-inset" ? 1 / 1.08 : shape === "zoom-4:3-in-16:9-low" ? 0.65 : 0.75;
       const zt = shape === "zoom-4:3-in-16:9-low" ? 0.10 : (1 - zh) / 2;
       const fileAR = zoom || shape === "2:1" || shape === "2.20:1" || shape === "2.39:1" || shape === "2.76:1" || shape === "wide-squished" ? 16 / 9 : P.kind === "yt" || P.kind === "vimeo" ? (shape === "4:3" || shape === "16:9-in-4:3" ? 4 / 3 : shape === "3:2" ? 1.47 : shape === "4:3-stretched-3:2" ? 1.5 : shape === "5:3" ? 1.65 : shape === "16:10" ? 1.6 : 16 / 9) : (v.videoWidth && v.videoHeight ? v.videoWidth / v.videoHeight : 16 / 9);
-      const cw = Math.min(bw, bh * fileAR), ch = cw / fileAR;
+      /* fullscreen on a screen wider than 16:9 (a phone held sideways): a wide film goes out to the screen's edges, the black
+         above and below it in its 16:9 frame falling off the screen, like the old Rageaholic app (owner, 30 Dec 2026). A
+         little under each true shape, so nothing of the picture is lost; rage's logo and caption sit inside the picture */
+      const wideAR = isFs() && !wrap.classList.contains("admode") && { "2:1": 1.97, "2.20:1": 2.16, "2.39:1": 2.33, "2.76:1": 2.7, "wide-squished": 2.5 }[shape] || fileAR;
+      const cw = Math.min(bw, bh * wideAR), ch = cw / fileAR;
       // a 2.57:1 film squeezed sideways into a 1.9:1 file (The Sleepy Jackson, God Lead Your Soul): flattened by this much (not during an ad)
       const flat = shape === "wide-squished" && !wrap.classList.contains("admode") ? 1.9 / 2.567 : 1;
       const ifr = P.kind === "yt" ? ytbox.querySelector(".yslot:not(.spare) iframe") : P.kind === "vimeo" && vmbox.querySelector("iframe");
@@ -2008,7 +2037,7 @@ ol.steps a { color: var(--accent) }
       // a 4:3 picture someone stretched to fill 16:9 (or 3:2: Beach House, Master Of None, checked against rage's 4:3 airing): squeeze it back to 4:3 (not during an ad)
       const squeeze = shape === "4:3-stretched" && !wrap.classList.contains("admode") ? "scaleX(0.75)" : shape === "4:3-stretched-3:2" && !wrap.classList.contains("admode") ? "scaleX(0.8889)" : flat < 1 ? `translateY(${(ch * 7.5 / 1080).toFixed(2)}px) scaleY(${flat})` : "";   // rage's picture sits 7.5 of 1080 below the middle
       if (ifr) ifr.style.transform = squeeze;
-      v.style.transform = P.kind === "video" ? (zoom43 ? `translateY(${(0.5 - zt - zh / 2) * ch / zh}px) scale(${1 / zh})` : squeeze) : "";
+      v.style.transform = P.kind === "video" ? (zoom43 ? `translateY(${(0.5 - zt - zh / 2) * ch / zh}px) scale(${1 / zh})` : squeeze + (wideAR !== fileAR && v.videoWidth ? ` scale(${cw / Math.min(bw, bh * v.videoWidth / v.videoHeight)})` : "")) : "";
       v.style.objectFit = P.kind === "video" && zoom ? "cover" : "";
       // a 4:3 picture with blurred copies (or a channel logo, e.g. ABC TV) in the sides of a 16:9 video: black out the sides (the picture itself isn't cut)
       const blur = shape === "4:3-blur" && !wrap.classList.contains("admode");
@@ -2139,7 +2168,7 @@ ol.steps a { color: var(--accent) }
     }
     function seekSync() {
       const r = P.m.bare || !P.begun ? null : clipRange();   // not on the titles, bumpers and cards, nor over the cover before it first plays
-      seekEl.hidden = !r; if (!r) return;
+      seekEl.hidden = !P.begun; seekEl.classList.toggle("norange", !r); if (!r) return;
       const [lo, hi] = r; skD.textContent = mmss(hi - lo);
       if (P.dragging) return;
       const t = Math.max(lo, Math.min(hi, now()));
@@ -2242,7 +2271,7 @@ ol.steps a { color: var(--accent) }
       const h = document.createElement("div"); h.className = "fshint"; h.textContent = "Swipe up to hide the bars"; wrap.append(h);
       P.hintT = setTimeout(() => h.remove(), 4000);
     }
-    const onTurn = () => { if (wrap.classList.contains("fakefs")) setTimeout(fsHint, 400); };
+    const onTurn = () => { if (isFs()) hideUI(); if (wrap.classList.contains("fakefs")) setTimeout(fsHint, 400); };
     upright.addEventListener("change", onTurn);
     function toggleFs() {
       if (wrap.classList.contains("fakefs")) return setFake(false);
@@ -2254,7 +2283,7 @@ ol.steps a { color: var(--accent) }
       setTimeout(() => { if (!P.stop && P.fsTry === t && !P.fsSeen && !isFs()) setFake(true); }, 1200);   // some in-app browsers never answer the request
     }
     wrap.querySelector(".fsb").onclick = toggleFs;
-    shield.addEventListener("dblclick", toggleFs);
+    shield.addEventListener("dblclick", () => { if (P.mouse !== false) toggleFs(); });   // not two quick taps
     const onFs = () => { if (P.stop) return; if (fsEl() === wrap) P.fsSeen = true; const on = isFs(); wrap.querySelector(".fsb").textContent = on ? "Exit fullscreen" : "Fullscreen"; opts.onFs?.(on); layout(); requestAnimationFrame(layout); };
     const onKey = e => { if (e.key === "Escape" && wrap.classList.contains("fakefs")) { e.preventDefault(); setFake(false); } };
     document.addEventListener("fullscreenchange", onFs); document.addEventListener("webkitfullscreenchange", onFs);
@@ -2317,7 +2346,7 @@ ol.steps a { color: var(--accent) }
           if (+P.m.start > 0 && v.readyState >= 1 && Math.abs(v.currentTime - +P.m.start) > 1) v.currentTime = +P.m.start;
         } else v.src = want;
         v.hidden = false; if (autoplay) { showPoster(true, true); v.play().catch(() => { if (P.kind === "video" && v.paused) showPoster(true); }); } else showPoster(true);   // the album cover until play is pressed, like YouTube videos
-        if (P.m.start && v.readyState < 1) { const el = v; el.addEventListener("loadedmetadata", () => { if (P.kind === "video" && el === v) el.currentTime = +P.m.start; }, { once: true }); }
+        if (P.m.start && v.readyState < 1) { const el = v; el.addEventListener("loadedmetadata", () => { if (P.kind === "video" && el === v && +P.m.start > 0) el.currentTime = +P.m.start; }, { once: true }); }
       }
       requestAnimationFrame(layout);
     }
@@ -2552,7 +2581,7 @@ ol.steps a { color: var(--accent) }
       spareWant(m);   // the next one gets ready in the spare, whatever is on now (a YouTube video, the titles, a bumper)
     }
     function destroy() {
-      P.stop = true; cancelAnimationFrame(P.raf); clearInterval(P.iv); ro.disconnect();
+      P.stop = true; clearTimeout(P.uiT); cancelAnimationFrame(P.raf); clearInterval(P.iv); ro.disconnect();
       document.removeEventListener("fullscreenchange", onFs); document.removeEventListener("webkitfullscreenchange", onFs);
       document.removeEventListener("keydown", onKey, true); upright.removeEventListener("change", onTurn);
       if (wrap.classList.contains("fakefs")) { document.documentElement.classList.remove("nofsscroll"); wrap.closest("dialog")?.classList.remove("fsdlg"); }
