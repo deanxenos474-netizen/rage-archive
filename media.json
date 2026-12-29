@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-29T17:08:10.000Z",
+ "saved": "2026-12-29T17:49:47.631Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -5973,7 +5973,7 @@
    "title": "It's A Man's Man's World",
    "yt": "bvjUcyVjSUg",
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/53/ee/48/mzi.atrowoxb.jpg/1425x1425bb-100.jpg",
-   "aspect": "4:3",
+   "aspect": "4:3-in-16:9",
    "burned": true,
    "verified": true
   },
