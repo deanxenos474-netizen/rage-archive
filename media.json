@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-29T11:33:59.262Z",
+ "saved": "2026-12-29T12:06:32.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -1078,7 +1078,7 @@
    "yt": "LYYGD56CxTw",
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/46/b5/e3/46b5e301-fe48-3ef9-74f4-28f40e01bd14/25UM2IM08198.rgb.jpg/3000x3000bb-100.jpg",
    "aspect": "4:3-in-16:9",
-   "sides": "https://rageon.com.au/clips/sides/fruit-salad.jpg",
+   "sides": "https://raw.githubusercontent.com/deanxenos474-netizen/rage-archive/main/clips/sides/fruit-salad.jpg",
    "logoAt": 10,
    "end": 173,
    "verified": true
@@ -3143,7 +3143,7 @@
    "artist": "Weekend Magazine",
    "title": "Report on Countdown, 1976",
    "yt": "v6BiZhZSx4Q",
-   "cover": "https://rageon.com.au/clips/weekend-magazine-bg.png?v=2",
+   "cover": "https://raw.githubusercontent.com/deanxenos474-netizen/rage-archive/main/clips/weekend-magazine-bg.png?v=2",
    "aspect": "4:3",
    "burned": true,
    "verified": true
@@ -13849,7 +13849,7 @@
     "The Best Of 2002"
    ],
    "ord": 6,
-   "thumb": "https://reraged.com/clips/00s%20Logo.png",
+   "thumb": "https://raw.githubusercontent.com/deanxenos474-netizen/rage-archive/main/clips/00s%20Logo.png",
    "desc": "Head back to the noughties with some of the best videos of the decade!",
    "segOpts": {
     "The Best Of 2001": {
