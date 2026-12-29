@@ -109,6 +109,8 @@ def kind_of(sp, date):
     if not sp:
         return 0
     k = KIND.get(sp[0], 1)
+    if k == 1 and re.search(r"(?i)\bonly due to\b", sp[1] or ""):   # "ARIA Top 30 only due to short program": a cut-short night, not a special
+        return 0
     if k == 1 and 2006 <= int(date[:4]) <= 2018 and sp[1] and not NAME_ONLY_SP.search(sp[1]) \
             and sp[1].strip().lower() not in NOT_GUEST:
         return 2
@@ -838,7 +840,7 @@ def build(d, out_dir=ROOT):
             continue
         sp = p.get("sp")
         lists.append([int(p["date"].replace("-", "")), p.get("title") or "", p.get("url") or "", tracks[pi],
-                      sp[1] if sp else "", kind_of(sp, p["date"])]
+                      re.sub(r"\bAria\b", "ARIA", sp[1]) if sp and sp[1] else "", kind_of(sp, p["date"])]
                      + ([ranks[pi] or 0] if ranks[pi] or p.get("credit") else [])
                      + ([p["credit"]] if p.get("credit") else []))   # [7]: "Episode discovered by ..." for a recovered night
     lists.sort(key=lambda x: (x[0], x[1]))
