@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-29T17:49:47.631Z",
+ "saved": "2026-12-30T01:44:46.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7716,6 +7716,14 @@
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true,
    "direct": "https://ia600400.us.archive.org/25/items/rage-2026-12-29/Rage%20-%202026-12-29.mp4"
+  },
+  "xmy9h2pbt4hs": {
+   "artist": "rage This Sucks Special",
+   "title": "Tue 29 Dec 2026",
+   "video": "https://archive.org/download/rage-this-sucks-special-2026-12-29/Rage%20-%20This%20Sucks%20Special%20-%202026-12-29.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true,
+   "direct": "https://ia601501.us.archive.org/23/items/rage-this-sucks-special-2026-12-29/Rage%20-%20This%20Sucks%20Special%20-%202026-12-29.mp4"
   }
  },
  "merges": {
@@ -12536,6 +12544,10 @@
   "xmy8ymcrn8vz": {
    "a": "Rage Monday Block",
    "t": "Mon 28 Dec 2026"
+  },
+  "xmy9h2pbt4hs": {
+   "a": "rage This Sucks Special",
+   "t": "Tue 29 Dec 2026"
   }
  },
  "includes": {
@@ -13530,7 +13542,8 @@
   "b-20261226-1": "Rage AUS Archive",
   "b-20261227-1": "Rage AUS Archive",
   "b-20261227-2": "Rage AUS Archive",
-  "b-20261228-1": "Rage AUS Archive"
+  "b-20261228-1": "Rage AUS Archive",
+  "b-20261229-1": "Rage AUS Archive"
  },
  "guestIntros": {
   "b-20261114-3": "have",
@@ -17744,6 +17757,9 @@
   ],
   "xmy8ymcrn8vz": [
    "cfullrageeps/All Episodes"
+  ],
+  "xmy9h2pbt4hs": [
+   "cfullrageeps/All Episodes"
   ]
  },
  "chanIntros": {},
@@ -18628,6 +18644,13 @@
    "kind": "ep",
    "date": "2026-12-28",
    "t": "Rage Monday Block"
+  },
+  "xmy9h2pbt4hs": {
+   "kind": "ep",
+   "date": "2026-12-29",
+   "t": "rage This Sucks Special",
+   "b": "b-20261229-1",
+   "o": 8
   }
  }
 }
