@@ -879,6 +879,21 @@
    "match": "BEACH BOYS|MIKE LOVE",
    "card": "clips/memorial/mike-love.mp4",
    "title": "Mike Love"
+  },
+  {
+   "name": "RAGE ON ABC ENTERTAINS",
+   "born": 2024,
+   "died": 2026,
+   "sp": "This Is The End",
+   "match": "(?!)",
+   "card": "clips/memorial/rage-on-abc-entertains.mp4",
+   "title": "Rage On ABC Entertains",
+   "also": [
+    20261231
+   ],
+   "end": [
+    "20261231 Thursday night"
+   ]
   }
  ]
 }
