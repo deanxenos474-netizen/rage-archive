@@ -1,7 +1,7 @@
 name: Video lengths
 
-# Whenever a publish changes media.json, looks up how long any new channel videos run (the live channels are timed by it)
-# and saves lengths.json. Once a day too, for any it couldn't find.
+# Whenever a publish changes media.json, looks up how long any new channel videos that aren't on YouTube run (the live
+# channels are timed by it) and saves lengths.json. The YouTube ones are done by the owner's browser when publishing. Once a day too, for any it couldn't find.
 on:
   push:
     branches: [main]

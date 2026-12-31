@@ -1,8 +1,9 @@
 """How long every video on the channels runs: lengths.json {YouTube id or video link: seconds}. The live channels need it, as everyone's
 TV works out from the time alone what's on and how far in. Runs after every publish (.github/workflows/lengths.yml) and only looks up
-the ones it doesn't have. YouTube: 50 at a time through a throwaway playlist. A length that can't be found is tried again next time.
+the ones it doesn't have. YouTube refuses GitHub's computers, so there it leaves those to saveLengths() in index.html (the owner's browser, on
+publishing); run by hand on a PC it does them too, 50 at a time through a throwaway playlist. A length that can't be found is tried again next time.
    python tools/lengths.py        needs: pip install yt-dlp"""
-import json, pathlib, shutil, subprocess, time, urllib.parse, urllib.request
+import json, os, pathlib, shutil, subprocess, time, urllib.parse, urllib.request
 import yt_dlp
 HERE = pathlib.Path(__file__).resolve().parent.parent
 OUT = HERE / "lengths.json"
@@ -15,7 +16,7 @@ for sid, on in d["chanSongs"].items():
     if all(x.startswith("cfullrageeps/") for x in on): continue   # full episodes aren't on the live channels
     k = m.get("yt") or m.get("video")
     if k and k not in have: (yt if m.get("yt") else other).add(k)
-yt = sorted(yt); print(len(yt), "YouTube and", len(other), "other lengths to find", flush=True)
+yt = [] if os.environ.get("GITHUB_ACTIONS") else sorted(yt); print(len(yt), "YouTube and", len(other), "other lengths to find", flush=True)
 
 
 def seconds(u):

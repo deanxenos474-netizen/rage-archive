@@ -3891,12 +3891,31 @@ ol.steps a { color: var(--accent) }
     }
     throw new Error("someone else changed it at the same time; try again");
   }
+  /* how long each channel video runs (lengths.json): the live channels work out what's on from it. YouTube only tells a real browser, so after
+     a publish this one asks for any new ones: cued in a player off the screen, never played, about a third of a second each. Whatever's
+     missed (the page closed, a video that wouldn't load) is picked up on the next publish. Other videos: the bot (tools/lengths.py) */
+  let lengthsBusy = false;
+  async function saveLengths(token) {
+    if (lengthsBusy) return; lengthsBusy = true; let box, p;
+    try {
+      const { owner, repo } = repoInfo(), media = effective("media"), wait = t => new Promise(r => setTimeout(r, t));
+      const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/lengths.json?ref=main`, { cache: "no-store", headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github.raw+json" } });
+      if (!r.ok) return; const have = await r.json(), got = {};
+      const need = [...new Set(Object.entries(effective("chanSongs")).filter(([, l]) => l.some(x => !x.startsWith("cfullrageeps/"))).map(([id]) => media[id]?.yt).filter(id => id && !have[id]))].slice(0, 200);
+      if (!need.length) return;
+      const YT = await loadYT(); box = document.createElement("div"); box.style.cssText = "position:fixed;left:-400px;top:0;width:200px;height:200px"; box.setAttribute("aria-hidden", "true"); box.innerHTML = "<div></div>"; document.body.append(box);
+      await new Promise((ok, no) => { p = new YT.Player(box.firstChild, { width: 200, height: 200, host: "https://www.youtube-nocookie.com", events: { onReady: ok } }); setTimeout(no, 15000); });
+      for (const id of need) { p.mute(); p.cueVideoById(id); let was; for (let i = 0; i < 40; i++) { await wait(150); let v, n; try { v = p.getVideoData()?.video_id; n = p.getDuration(); } catch {} if (v !== id || n !== was) { was = v === id ? n : 0; continue; } /* said twice, so it isn't left over from the last video */ if (n > 0) { got[id] = Math.round(n * 100) / 100; break; } } }
+      if (Object.keys(got).length) await putFile(token, "lengths.json", now => { if (!now) throw new Error("lengths.json unreadable"); const all = { ...now, ...got }; return `{\n${Object.keys(all).sort().map(k => `${JSON.stringify(k)}: ${all[k]}`).join(",\n")}\n}\n`; }, "Video lengths");
+    } catch (e) { console.warn("video lengths:", e); }
+    finally { lengthsBusy = false; try { p?.destroy(); } catch {} box?.remove(); }
+  }
   async function doPublish(token) {
     $("edbar-pub").disabled = true; $("edbar-n").textContent = "Publishing…";
     try {
       await publish(token);
       published = Object.fromEntries(PUB_KINDS.map(k => [k, publishedNow[k]]));
-      drafts = emptyDrafts(); saveDrafts(); refreshAll();
+      drafts = emptyDrafts(); saveDrafts(); refreshAll(); setTimeout(saveLengths, 1500, token);
       $("edbar-n").textContent = "Published. Saved to GitHub; everyone sees it within a few minutes.";
       return true;
     } catch (e) {
