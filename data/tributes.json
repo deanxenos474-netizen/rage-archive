@@ -888,6 +888,7 @@
    "match": "(?!)",
    "card": "clips/memorial/rage-on-abc-entertains.mp4",
    "title": "Rage On ABC Entertains",
+   "endOnly": true,
    "also": [
     20261231
    ],

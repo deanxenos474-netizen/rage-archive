@@ -2858,9 +2858,9 @@ ol.steps a { color: var(--accent) }
       try {
         if (!new RegExp(p.sp, "i").test(sp) || !(TRIBUTE_WORD.test(sp) || (p.also || []).includes(+b.date))) continue;
         const re = new RegExp(p.match, "i"), at = alone ? 0 : songs.findIndex(it => re.test(it.a + " " + it.t));
-        if (at >= 0) out.push({ at, video: p.card, t: `In memory of ${p.title}` });
+        if (at >= 0 && !p.endOnly) out.push({ at, video: p.card, t: `In memory of ${p.title}` });
         // some nights rage played the card again at the end, before the closing credits (Molly Meldrum, Sat night
-        // 28 Nov 2026; not the re-run, and no other tribute checked so far): p.end lists them
+        // 28 Nov 2026; not the re-run, and no other tribute checked so far): p.end lists them (p.endOnly = just there, not at the start)
         if ((p.end || []).some(e => `${b.date} ${b.title || ""}`.startsWith(e))) out.push({ at: songs.length, video: p.card, t: `In memory of ${p.title}` });
       } catch {}
     }
