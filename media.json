@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-31T11:25:18.545Z",
+ "saved": "2026-12-31T17:06:15.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7735,6 +7735,14 @@
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true,
    "direct": "https://ia600603.us.archive.org/3/items/rage-2026-12-30/Rage%20-%202026-12-30.mp4"
+  },
+  "xmybtfkpilh4": {
+   "artist": "The VAULT: 1996 Electronica",
+   "title": "Wed 30 Dec 2026",
+   "video": "https://archive.org/download/rage-the-vault-1996-electronica-2026-12-31/Rage%20-%20The%20VAULT%201996%20Electronica%20-%202026-12-31.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true,
+   "direct": "https://ia801903.us.archive.org/33/items/rage-the-vault-1996-electronica-2026-12-31/Rage%20-%20The%20VAULT%201996%20Electronica%20-%202026-12-31.mp4"
   }
  },
  "merges": {
@@ -12563,6 +12571,10 @@
   "xmyaigzdgeep": {
    "a": "Rage Tuesday Block",
    "t": "Tue 29 Dec 2026"
+  },
+  "xmybtfkpilh4": {
+   "a": "The VAULT: 1996 Electronica",
+   "t": "Wed 30 Dec 2026"
   }
  },
  "includes": {
@@ -13558,7 +13570,8 @@
   "b-20261227-1": "Rage AUS Archive",
   "b-20261227-2": "Rage AUS Archive",
   "b-20261228-1": "Rage AUS Archive",
-  "b-20261229-1": "Rage AUS Archive"
+  "b-20261229-1": "Rage AUS Archive",
+  "b-20261230-1": "Rage AUS Archive"
  },
  "guestIntros": {
   "b-20261114-3": "have",
@@ -17773,6 +17786,9 @@
   ],
   "xmyaigzdgeep": [
    "cfullrageeps/All Episodes"
+  ],
+  "xmybtfkpilh4": [
+   "cfullrageeps/All Episodes"
   ]
  },
  "chanIntros": {},
@@ -18669,6 +18685,13 @@
    "kind": "ep",
    "date": "2026-12-29",
    "t": "Rage Tuesday Block"
+  },
+  "xmybtfkpilh4": {
+   "kind": "ep",
+   "date": "2026-12-30",
+   "t": "The VAULT: 1996 Electronica",
+   "b": "b-20261230-1",
+   "o": 7
   }
  }
 }
