@@ -1,5 +1,5 @@
 {
- "saved": "2027-01-01T16:21:23.110Z",
+ "saved": "2027-01-01T16:23:18.931Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7832,6 +7832,15 @@
    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/dd/af/3e/ddaf3e67-1c0a-aa23-816e-4cbf78c6f021/098787070361.png/1500x1500bb-100.jpg",
    "logoAt": 8,
    "verified": true
+  },
+  "07121dbe04d4": {
+   "artist": "Band Of Horses",
+   "title": "The Funeral",
+   "yt": "cMFWFhTFohk",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/de/90/fb/de90fb54-a087-6025-fb13-3334537688c2/098787173062.png/4000x4000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -12718,6 +12727,12 @@
    ]
   },
   "af388413d899": {
+   "yr": 2006,
+   "g": [
+    "Indie"
+   ]
+  },
+  "07121dbe04d4": {
    "yr": 2006,
    "g": [
     "Indie"
@@ -18127,6 +18142,10 @@
    "cmxe832tlbgn/00s Indie Tracks"
   ],
   "af388413d899": [
+   "cmxe832tlbgn/The Best Of 2006",
+   "cmxe832tlbgn/00s Indie Tracks"
+  ],
+  "07121dbe04d4": [
    "cmxe832tlbgn/The Best Of 2006",
    "cmxe832tlbgn/00s Indie Tracks"
   ]
