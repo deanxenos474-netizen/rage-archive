@@ -224,10 +224,15 @@ def styled(a):
     return a
 
 
+# slips in the ABC's listings; labels follow the latest one, so a slip there would show on the site
+LABEL_TYPOS = {"Isl& Records": "Island Records", "NLK Records": "NLV Records", "Virgin/I&gt;": "Virgin", "A and M Records": "A & M Records"}
+
+
 def unlabel(title, label):
     """A label with brackets in it broke the ABC's own split: "About A Girl (Universal" / "MCA)", "Kool Thing (Universal (MCA))" / "",
     "In Bloom" / "Universal (MCA", "The Void (Epitath / Resist" / "", "No Surprises" / "RADIOHEAD) Warner" (owner, 23 Dec 2026)."""
     label = (label or "").strip()
+    label = LABEL_TYPOS.get(label, label)
     m = re.match(r"(?i)^(.+?)\s*\(Universal(?:\s*\(MCA\)*)?$", title)
     if m and label.strip(")").upper() in ("", "MCA"):
         return m.group(1), "Universal (MCA)"
@@ -827,6 +832,8 @@ def build(d, out_dir=ROOT):
         g["t"][t] += 1
         if l:
             g["l"][l] += 1
+            if not MARK.search(l):
+                g["ll"] = l   # plays run oldest to newest, so this ends up as the label rage used last
         g["n"] += 1
         g["first"] = min(g["first"], dt)
         g["last"] = max(g["last"], dt)
@@ -850,7 +857,8 @@ def build(d, out_dir=ROOT):
         clean = collections.Counter({k: v for k, v in g["t"].items() if not MARK.search(k)})
         t = (clean or g["t"]).most_common(1)[0][0]
         t = unclean(unmark(t.replace("\xa0", " ")))
-        l = unmark(pick(g["l"]), amp=True) if g["l"] else ""
+        # the label follows rage's latest listing that has one; a label we added ourselves gives way once rage lists its own (owner, 1 Jan 2027)
+        l = unmark(g.get("ll") or pick(g["l"]), amp=True) if g["l"] else ""
         rows.append((a, t, l, g["n"], g["first"], g["last"], g["y"], gk))
     rows.sort(key=lambda r: (fold(r[0]).lower(), fold(r[1]).lower()))
 

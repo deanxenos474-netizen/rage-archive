@@ -312,6 +312,24 @@
    "url": "https://www.abc.net.au/rage/playlist/friday-night-25-december-2026-on-abc-tv/107497856",
    "title": "Friday night 25 December 2026 on ABC TV",
    "why": "the ABC put Christmas morning's 50 songs on top of the night's page and left the morning page blank (owner, 25 Dec 2026); songs 1-50 = morning (censored Fairytale), 51-130 = night"
+  },
+  {
+   "date": "2023-09-30",
+   "url": "https://www.abc.net.au/rage/playlist/saturday-night-30-september-2023-on-abc-tv/102918462",
+   "title": "Saturday night 30 September 2023 on ABC TV",
+   "why": "one ABC page with a list for the daylight savings states and one for the rest; split in two and named like the ABC's own 2019-2021 pages (owner, 1 Jan 2027)"
+  },
+  {
+   "date": "2024-10-05",
+   "url": "https://www.abc.net.au/rage/playlist/saturday-night-5-october-2024-on-abc-tv/104435034",
+   "title": "Saturday night 5 October 2024 on ABC TV",
+   "why": "one ABC page with a list for the daylight savings states and one for the rest; split in two and named like the ABC's own 2019-2021 pages (owner, 1 Jan 2027)"
+  },
+  {
+   "date": "2025-05-03",
+   "url": "https://www.abc.net.au/rage/playlist/saturday-morning-3-may-2025-on-abc-tv/105238322",
+   "title": "Saturday morning 3 May 2025 on ABC TV",
+   "why": "one ABC page with three lists for different states; split into one each (owner, 1 Jan 2027)"
   }
  ],
  "redate": [
@@ -2740,6 +2758,2584 @@
     ]
    ],
    "why": "a real second show: same 17 songs as Entertains that night, but the ABC's pages have different times (ABC TV 2:30am, Entertains 11:30pm); the updater had skipped it as a copy (25 Dec 2026)"
+  },
+  {
+   "date": "2023-09-30",
+   "title": "Saturday night 30 September 2023 on ABC TV (ACT, NSW, SA, TAS, VIC)",
+   "url": "https://www.abc.net.au/rage/playlist/saturday-night-30-september-2023-on-abc-tv/102918462",
+   "src": "ra",
+   "abc_id": null,
+   "sp": [
+    "Guest programmer",
+    "Fatman Scoop guest programs rage",
+    "Fatman Scoop"
+   ],
+   "rows": [
+    [
+     "MISSY ELLIOTT ft CIARA and FATMAN SCOOP",
+     "Lose Control",
+     "Warner"
+    ],
+    [
+     "TIMBALAND featuring KERI HILSON and D.O.E.",
+     "The Way I Are",
+     "Universal"
+    ],
+    [
+     "JUSTIN TIMBERLAKE",
+     "Sexy Back",
+     "SBME"
+    ],
+    [
+     "MARIAH CAREY ft. FATMAN SCOOP and JERMAINE DUPRI",
+     "It's Like That",
+     "Universal"
+    ],
+    [
+     "SWV",
+     "Right Here (Human Nature Mix)",
+     "RCA"
+    ],
+    [
+     "ZHANE",
+     "Hey Mr DJ",
+     "Sony"
+    ],
+    [
+     "A TRIBE CALLED QUEST",
+     "Can I Kick It?",
+     "BMG"
+    ],
+    [
+     "ERIC B and RAKIM",
+     "Paid In Full",
+     "Universal (MCA)"
+    ],
+    [
+     "VANITY 6",
+     "Nasty Girl",
+     "Warner Bros Records"
+    ],
+    [
+     "WOMACK and WOMACK",
+     "Teardrops",
+     "Universal"
+    ],
+    [
+     "Z-TRIP featuring LYRICS BORN and SOUP",
+     "The Get Down/Listen To The DJ",
+     "Fest/Mush"
+    ],
+    [
+     "THE WHITE STRIPES",
+     "7 Nation Army",
+     "Remote Control"
+    ],
+    [
+     "PUFF DADDY and FAITH EVANS",
+     "I'll Be Missing You",
+     "BMG"
+    ],
+    [
+     "YOUSSOU N'DOUR and NENEH CHERRY",
+     "7 Seconds",
+     "Sony"
+    ],
+    [
+     "TOTO",
+     "Africa",
+     "Sony"
+    ],
+    [
+     "SNOOP DOGG featuring PHARRELL",
+     "Drop It Like It's Hot",
+     "Universal"
+    ],
+    [
+     "WRECKX-N-EFFECT",
+     "Rump Shaker",
+     "Future/MCA"
+    ],
+    [
+     "TONE LOC",
+     "Funky Cold Medina",
+     "Festival"
+    ],
+    [
+     "BEYONCE featuring JAY-Z",
+     "Crazy In Love",
+     "Sony"
+    ],
+    [
+     "EMINEM",
+     "Lose Yourself",
+     "Universal"
+    ],
+    [
+     "TERROR SQUAD featuring FAT JOE and REMY",
+     "Lean Back",
+     "Universal"
+    ],
+    [
+     "XZIBIT ft. DR DRE and SNOOP DOGG",
+     "X",
+     "Sony"
+    ],
+    [
+     "MOBB DEEP",
+     "Shook Ones",
+     "RCA"
+    ],
+    [
+     "THE WU-TANG CLAN",
+     "Method Man",
+     "BMG"
+    ],
+    [
+     "THE WU-TANG CLAN",
+     "Protect Ya Neck (The Jump Off)",
+     "Sony"
+    ],
+    [
+     "NOTORIOUS B.I.G.",
+     "Hypnotize",
+     "BMG"
+    ],
+    [
+     "N.W.A.",
+     "Straight Outta Compton",
+     "EMI"
+    ],
+    [
+     "BUSTA RHYMES",
+     "Woo-Hah!! (Got You All In Check)",
+     "Warner"
+    ],
+    [
+     "BUSTA RHYMES",
+     "Touch It",
+     "Universal"
+    ],
+    [
+     "TLC",
+     "Ain't 2 Proud 2 Beg",
+     "BMG"
+    ],
+    [
+     "MISSY ELLIOTT",
+     "Get Ur Freak On",
+     "Warner"
+    ],
+    [
+     "CIARA",
+     "Level Up",
+     "WMG"
+    ],
+    [
+     "USHER",
+     "You Make Me Wanna",
+     "BMG"
+    ],
+    [
+     "FOXY BROWN",
+     "I'll Be",
+     "Mercury"
+    ],
+    [
+     "ONYX",
+     "Slam",
+     ""
+    ],
+    [
+     "TALIB KWELI",
+     "Hot Thing/In The Mood",
+     "Warner"
+    ],
+    [
+     "THE FUGEES",
+     "Killing Me Softly",
+     "Sony"
+    ],
+    [
+     "WYCLEF JEAN",
+     "Gone 'Til November (Remix)",
+     "Sony"
+    ],
+    [
+     "WILL SMITH",
+     "Just The Two Of Us",
+     "Sony"
+    ],
+    [
+     "BOYZ II MEN",
+     "End Of The Road",
+     "Universal"
+    ],
+    [
+     "TONI BRAXTON",
+     "Breathe Again",
+     ""
+    ],
+    [
+     "MARIAH CAREY ft. O.D.B.",
+     "Fantasy (Remix)",
+     "Island Records"
+    ],
+    [
+     "PUFF DADDY",
+     "It's All About The Benjamins",
+     "BMG"
+    ],
+    [
+     "YOUNG BLACK TEENAGERS",
+     "Tap The Bottle",
+     "BMG"
+    ],
+    [
+     "WIZ KHALIFA",
+     "Black And Yellow",
+     "Warner"
+    ],
+    [
+     "LUDACRIS",
+     "Act A Fool",
+     "Universal"
+    ],
+    [
+     "TRAVIE McCOY featuring BRUNO MARS",
+     "Billionaire",
+     "Warner"
+    ],
+    [
+     "TREY SONGZ",
+     "Na Na",
+     "Warner"
+    ],
+    [
+     "TEARS FOR FEARS",
+     "Everybody Wants To Rule The World",
+     "Polydor"
+    ],
+    [
+     "FATMAN SCOOP featuring THE CROOKLYN CLAN",
+     "Be Faithful",
+     "Universal"
+    ],
+    [
+     "GOLEO VI presents LUMIDEE VS FATMAN SCOOP",
+     "Dance!",
+     "Universal"
+    ],
+    [
+     "BOB SINCLAR featuring PITBULL, DRAGONFLY and...",
+     "Rock The Boat",
+     "MOS"
+    ],
+    [
+     "FATMAN SCOOP featuring THE CROOKLYN CLAN",
+     "It Takes Scoop",
+     "Universal"
+    ],
+    [
+     "USHER featuring LUDACRIS and LIL' JON",
+     "Yeah",
+     "BMG"
+    ],
+    [
+     "112",
+     "Dance With Me",
+     "BMG"
+    ],
+    [
+     "NINA SKY",
+     "Move Ya Body",
+     "Universal"
+    ],
+    [
+     "SISQO",
+     "Thong Song",
+     "Universal"
+    ],
+    [
+     "DESTINY'S CHILD",
+     "Bootylicious",
+     "Sony"
+    ],
+    [
+     "RIHANNA",
+     "Don't Stop The Music",
+     "Universal"
+    ],
+    [
+     "SHAKIRA featuring WYCLEF JEAN",
+     "Hips Don't Lie",
+     "SBME"
+    ],
+    [
+     "JAMIROQUAI",
+     "Little L",
+     "Sony"
+    ],
+    [
+     "M.I.A.",
+     "Paper Planes",
+     "Remote Control"
+    ],
+    [
+     "CIARA featuring MISSY ELLIOTT",
+     "1,2 Step",
+     "SBME"
+    ],
+    [
+     "B2K and P DIDDY",
+     "Bump, Bump, Bump",
+     "Sony"
+    ],
+    [
+     "50 CENT",
+     "P.I.M.P. (Remix)",
+     "Universal"
+    ],
+    [
+     "MARY J BLIGE",
+     "Family Affair",
+     "Universal"
+    ],
+    [
+     "BLACK EYED PEAS",
+     "Hey Mama",
+     "Universal"
+    ],
+    [
+     "JUSTIN TIMBERLAKE",
+     "Rock Your Body",
+     "Jive/Zomba"
+    ],
+    [
+     "JEBEDIAH",
+     "Gum Up The Bearings",
+     "Independent"
+    ],
+    [
+     "ANGIE McMAHON",
+     "Exploding",
+     "AWAL"
+    ],
+    [
+     "THE TERRYS",
+     "Silent Disco",
+     "Domestic La La"
+    ],
+    [
+     "THE CHEMICAL BROTHERS ft. BECK",
+     "Skipping Like A Stone",
+     "Universal"
+    ],
+    [
+     "ASHWARYA",
+     "Why's It Gotta Hurt?",
+     "Independent"
+    ],
+    [
+     "DJ SHADOW",
+     "You Played Me",
+     "Mass Appeal / Liquid Amber"
+    ],
+    [
+     "TAJ RALPH",
+     "Down On King",
+     "Independent"
+    ],
+    [
+     "G FLIP",
+     "Australia",
+     "Independent"
+    ],
+    [
+     "CAT and CALMELL",
+     "How Do You Feel?",
+     "EMI"
+    ],
+    [
+     "LE SHIV",
+     "Where's My Money",
+     "Independent"
+    ],
+    [
+     "WEYES BLOOD",
+     "Twin Flame",
+     "Sub Pop"
+    ],
+    [
+     "BLINK-182",
+     "One More Time (censored version)",
+     "Columbia"
+    ],
+    [
+     "ARLO PARKS",
+     "Purple Phase",
+     "Transgressive"
+    ],
+    [
+     "HOLY HOLY ft. TASMAN KEITH",
+     "This Time",
+     "Wonderlick"
+    ],
+    [
+     "UNI BOYS",
+     "Let's Watch A Movie",
+     ""
+    ]
+   ]
+  },
+  {
+   "date": "2023-09-30",
+   "title": "Saturday night 30 September 2023 on ABC TV (NT, QLD, WA)",
+   "url": "https://www.abc.net.au/rage/playlist/saturday-night-30-september-2023-on-abc-tv/102918462",
+   "src": "ra",
+   "abc_id": null,
+   "sp": [
+    "Guest programmer",
+    "Fatman Scoop guest programs rage",
+    "Fatman Scoop"
+   ],
+   "rows": [
+    [
+     "MISSY ELLIOTT ft CIARA and FATMAN SCOOP",
+     "Lose Control",
+     "Warner"
+    ],
+    [
+     "TIMBALAND featuring KERI HILSON and D.O.E.",
+     "The Way I Are",
+     "Universal"
+    ],
+    [
+     "JUSTIN TIMBERLAKE",
+     "Sexy Back",
+     "SBME"
+    ],
+    [
+     "MARIAH CAREY ft. FATMAN SCOOP and JERMAINE DUPRI",
+     "It's Like That",
+     "Universal"
+    ],
+    [
+     "SWV",
+     "Right Here (Human Nature Mix)",
+     "RCA"
+    ],
+    [
+     "ZHANE",
+     "Hey Mr DJ",
+     "Sony"
+    ],
+    [
+     "A TRIBE CALLED QUEST",
+     "Can I Kick It?",
+     "BMG"
+    ],
+    [
+     "ERIC B and RAKIM",
+     "Paid In Full",
+     "Universal (MCA)"
+    ],
+    [
+     "VANITY 6",
+     "Nasty Girl",
+     "Warner Bros Records"
+    ],
+    [
+     "WOMACK and WOMACK",
+     "Teardrops",
+     "Universal"
+    ],
+    [
+     "Z-TRIP featuring LYRICS BORN and SOUP",
+     "The Get Down/Listen To The DJ",
+     "Fest/Mush"
+    ],
+    [
+     "THE WHITE STRIPES",
+     "7 Nation Army",
+     "Remote Control"
+    ],
+    [
+     "PUFF DADDY and FAITH EVANS",
+     "I'll Be Missing You",
+     "BMG"
+    ],
+    [
+     "YOUSSOU N'DOUR and NENEH CHERRY",
+     "7 Seconds",
+     "Sony"
+    ],
+    [
+     "TOTO",
+     "Africa",
+     "Sony"
+    ],
+    [
+     "SNOOP DOGG featuring PHARRELL",
+     "Drop It Like It's Hot",
+     "Universal"
+    ],
+    [
+     "WRECKX-N-EFFECT",
+     "Rump Shaker",
+     "Future/MCA"
+    ],
+    [
+     "TONE LOC",
+     "Funky Cold Medina",
+     "Festival"
+    ],
+    [
+     "BEYONCE featuring JAY-Z",
+     "Crazy In Love",
+     "Sony"
+    ],
+    [
+     "EMINEM",
+     "Lose Yourself",
+     "Universal"
+    ],
+    [
+     "TERROR SQUAD featuring FAT JOE and REMY",
+     "Lean Back",
+     "Universal"
+    ],
+    [
+     "XZIBIT ft. DR DRE and SNOOP DOGG",
+     "X",
+     "Sony"
+    ],
+    [
+     "MOBB DEEP",
+     "Shook Ones",
+     "RCA"
+    ],
+    [
+     "THE WU-TANG CLAN",
+     "Method Man",
+     "BMG"
+    ],
+    [
+     "THE WU-TANG CLAN",
+     "Protect Ya Neck (The Jump Off)",
+     "Sony"
+    ],
+    [
+     "NOTORIOUS B.I.G.",
+     "Hypnotize",
+     "BMG"
+    ],
+    [
+     "N.W.A.",
+     "Straight Outta Compton",
+     "EMI"
+    ],
+    [
+     "BUSTA RHYMES",
+     "Woo-Hah!! (Got You All In Check)",
+     "Warner"
+    ],
+    [
+     "BUSTA RHYMES",
+     "Touch It",
+     "Universal"
+    ],
+    [
+     "TLC",
+     "Ain't 2 Proud 2 Beg",
+     "BMG"
+    ],
+    [
+     "MISSY ELLIOTT",
+     "Get Ur Freak On",
+     "Warner"
+    ],
+    [
+     "CIARA",
+     "Level Up",
+     "WMG"
+    ],
+    [
+     "USHER",
+     "You Make Me Wanna",
+     "BMG"
+    ],
+    [
+     "FOXY BROWN",
+     "I'll Be",
+     "Mercury"
+    ],
+    [
+     "ONYX",
+     "Slam",
+     ""
+    ],
+    [
+     "TALIB KWELI",
+     "Hot Thing/In The Mood",
+     "Warner"
+    ],
+    [
+     "THE FUGEES",
+     "Killing Me Softly",
+     "Sony"
+    ],
+    [
+     "WYCLEF JEAN",
+     "Gone 'Til November (Remix)",
+     "Sony"
+    ],
+    [
+     "WILL SMITH",
+     "Just The Two Of Us",
+     "Sony"
+    ],
+    [
+     "BOYZ II MEN",
+     "End Of The Road",
+     "Universal"
+    ],
+    [
+     "TONI BRAXTON",
+     "Breathe Again",
+     ""
+    ],
+    [
+     "MARIAH CAREY ft. O.D.B.",
+     "Fantasy (Remix)",
+     "Island Records"
+    ],
+    [
+     "PUFF DADDY",
+     "It's All About The Benjamins",
+     "BMG"
+    ],
+    [
+     "YOUNG BLACK TEENAGERS",
+     "Tap The Bottle",
+     "BMG"
+    ],
+    [
+     "WIZ KHALIFA",
+     "Black And Yellow",
+     "Warner"
+    ],
+    [
+     "LUDACRIS",
+     "Act A Fool",
+     "Universal"
+    ],
+    [
+     "TRAVIE McCOY featuring BRUNO MARS",
+     "Billionaire",
+     "Warner"
+    ],
+    [
+     "TREY SONGZ",
+     "Na Na",
+     "Warner"
+    ],
+    [
+     "TEARS FOR FEARS",
+     "Everybody Wants To Rule The World",
+     "Polydor"
+    ],
+    [
+     "FATMAN SCOOP featuring THE CROOKLYN CLAN",
+     "Be Faithful",
+     "Universal"
+    ],
+    [
+     "GOLEO VI presents LUMIDEE VS FATMAN SCOOP",
+     "Dance!",
+     "Universal"
+    ],
+    [
+     "BOB SINCLAR featuring PITBULL, DRAGONFLY and...",
+     "Rock The Boat",
+     "MOS"
+    ],
+    [
+     "FATMAN SCOOP featuring THE CROOKLYN CLAN",
+     "It Takes Scoop",
+     "Universal"
+    ],
+    [
+     "MONTELL JORDAN",
+     "This Is How We Do It",
+     "Mercury"
+    ],
+    [
+     "HOUSE OF PAIN",
+     "Jump Around",
+     "Mushroom"
+    ],
+    [
+     "2 PAC ft. DR DRE",
+     "California Love",
+     "Mercury"
+    ],
+    [
+     "CYPRESS HILL",
+     "Insane In The Brain",
+     "Sony"
+    ],
+    [
+     "PUBLIC ENEMY",
+     "Fight The Power",
+     "Sony"
+    ],
+    [
+     "CHINGY",
+     "Right Thurr",
+     "EMI"
+    ],
+    [
+     "KELIS",
+     "Trick Me",
+     "Virgin"
+    ],
+    [
+     "MARIAH CAREY",
+     "Dreamlover",
+     "Sony"
+    ],
+    [
+     "SNOOP DOGG featuring PHARRELL",
+     "Beautiful",
+     "EMI"
+    ],
+    [
+     "TLC",
+     "No Scrubs",
+     "BMG"
+    ],
+    [
+     "JA RULE",
+     "Always On Time",
+     "Universal"
+    ],
+    [
+     "BEASTIE BOYS",
+     "Three MC's and One DJ",
+     "EMI"
+    ],
+    [
+     "SALT 'N' PEPA",
+     "Whatta Man",
+     "Polydor"
+    ],
+    [
+     "JAY-Z",
+     "Izzo (H.O.V.A.)",
+     "Universal"
+    ],
+    [
+     "EVE featuring GWEN STEFANI",
+     "Let Me Blow Ya Mind",
+     "Universal"
+    ],
+    [
+     "USHER featuring LUDACRIS and LIL' JON",
+     "Yeah",
+     "BMG"
+    ],
+    [
+     "112",
+     "Dance With Me",
+     "BMG"
+    ],
+    [
+     "NINA SKY",
+     "Move Ya Body",
+     "Universal"
+    ],
+    [
+     "SISQO",
+     "Thong Song",
+     "Universal"
+    ],
+    [
+     "DESTINY'S CHILD",
+     "Bootylicious",
+     "Sony"
+    ],
+    [
+     "RIHANNA",
+     "Don't Stop The Music",
+     "Universal"
+    ],
+    [
+     "SHAKIRA featuring WYCLEF JEAN",
+     "Hips Don't Lie",
+     "SBME"
+    ],
+    [
+     "JAMIROQUAI",
+     "Little L",
+     "Sony"
+    ],
+    [
+     "M.I.A.",
+     "Paper Planes",
+     "Remote Control"
+    ],
+    [
+     "CIARA featuring MISSY ELLIOTT",
+     "1,2 Step",
+     "SBME"
+    ],
+    [
+     "B2K and P DIDDY",
+     "Bump, Bump, Bump",
+     "Sony"
+    ],
+    [
+     "50 CENT",
+     "P.I.M.P. (Remix)",
+     "Universal"
+    ],
+    [
+     "MARY J BLIGE",
+     "Family Affair",
+     "Universal"
+    ],
+    [
+     "BLACK EYED PEAS",
+     "Hey Mama",
+     "Universal"
+    ],
+    [
+     "JUSTIN TIMBERLAKE",
+     "Rock Your Body",
+     "Jive/Zomba"
+    ],
+    [
+     "JEBEDIAH",
+     "Gum Up The Bearings",
+     "Independent"
+    ],
+    [
+     "ANGIE McMAHON",
+     "Exploding",
+     "AWAL"
+    ],
+    [
+     "THE TERRYS",
+     "Silent Disco",
+     "Domestic La La"
+    ],
+    [
+     "THE CHEMICAL BROTHERS ft. BECK",
+     "Skipping Like A Stone",
+     "Universal"
+    ],
+    [
+     "ASHWARYA",
+     "Why's It Gotta Hurt?",
+     "Independent"
+    ],
+    [
+     "DJ SHADOW",
+     "You Played Me",
+     "Mass Appeal / Liquid Amber"
+    ],
+    [
+     "TAJ RALPH",
+     "Down On King",
+     "Independent"
+    ],
+    [
+     "G FLIP",
+     "Australia",
+     "Independent"
+    ],
+    [
+     "CAT and CALMELL",
+     "How Do You Feel?",
+     "EMI"
+    ],
+    [
+     "LE SHIV",
+     "Where's My Money",
+     "Independent"
+    ],
+    [
+     "WEYES BLOOD",
+     "Twin Flame",
+     "Sub Pop"
+    ],
+    [
+     "BLINK-182",
+     "One More Time (censored version)",
+     "Columbia"
+    ],
+    [
+     "ARLO PARKS",
+     "Purple Phase",
+     "Transgressive"
+    ],
+    [
+     "HOLY HOLY ft. TASMAN KEITH",
+     "This Time",
+     "Wonderlick"
+    ],
+    [
+     "UNI BOYS",
+     "Let's Watch A Movie",
+     ""
+    ]
+   ]
+  },
+  {
+   "date": "2024-10-05",
+   "title": "Saturday night 5 October 2024 on ABC TV (ACT, NSW, SA, TAS, VIC)",
+   "url": "https://www.abc.net.au/rage/playlist/saturday-night-5-october-2024-on-abc-tv/104435034",
+   "src": "abc",
+   "abc_id": 104435034,
+   "sp": [
+    "Guest programmer",
+    "Sofi Tukker guest programs rage",
+    "Sofi Tukker"
+   ],
+   "rows": [
+    [
+     "SOFI TUKKER",
+     "Batshit",
+     "Ultra"
+    ],
+    [
+     "ERIC PRYDZ",
+     "Call On Me",
+     "MOS/EMI"
+    ],
+    [
+     "BENNY BENASSI",
+     "Satisfaction",
+     "MOS/EMI"
+    ],
+    [
+     "TROYE SIVAN",
+     "Rush",
+     "EMI"
+    ],
+    [
+     "MADONNA",
+     "Vogue",
+     "Warner"
+    ],
+    [
+     "FATBOY SLIM",
+     "Weapon Of Choice",
+     "Sony"
+    ],
+    [
+     "DAFT PUNK",
+     "Around The World",
+     "Virgin"
+    ],
+    [
+     "DAVID BOWIE",
+     "Let's Dance",
+     "Warner"
+    ],
+    [
+     "TALKING HEADS",
+     "Once In A Lifetime",
+     "Warner"
+    ],
+    [
+     "A-HA",
+     "Take On Me",
+     "Sony"
+    ],
+    [
+     "BUSTA RHYMES",
+     "Break Ya Neck",
+     "BMG"
+    ],
+    [
+     "MISSY ELLIOTT",
+     "The Rain (Supa Dupa Fly)",
+     "Warner"
+    ],
+    [
+     "KYLIE MINOGUE",
+     "Come Into My World",
+     "Fest/Mush"
+    ],
+    [
+     "EMINEM",
+     "The Way I Am",
+     "Universal"
+    ],
+    [
+     "THE BLAZE",
+     "Territory",
+     "Animal63"
+    ],
+    [
+     "LITTLE DRAGON",
+     "Lover Chanting",
+     "Ninja Tune"
+    ],
+    [
+     "SUM41",
+     "Fat Lip",
+     "Universal"
+    ],
+    [
+     "THE WHITE STRIPES",
+     "The Hardest Button To Button",
+     "Remote Control"
+    ],
+    [
+     "AZEALIA BANKS feat LAZY JAY",
+     "212",
+     "Universal"
+    ],
+    [
+     "AVRIL LAVIGNE",
+     "Complicated",
+     "BMG"
+    ],
+    [
+     "BRITNEY SPEARS",
+     "Toxic",
+     "BMG"
+    ],
+    [
+     "VENGABOYS",
+     "We Like To Party",
+     "Central Station"
+    ],
+    [
+     "50 CENT",
+     "In Da Club",
+     "Universal"
+    ],
+    [
+     "SNOOP DOGG featuring PHARRELL",
+     "Beautiful",
+     "EMI"
+    ],
+    [
+     "TLC",
+     "No Scrubs",
+     "BMG"
+    ],
+    [
+     "SPICE GIRLS",
+     "Wannabe",
+     "Virgin"
+    ],
+    [
+     "AQUA",
+     "Barbie Girl",
+     ""
+    ],
+    [
+     "PSY",
+     "Gangnam Style",
+     "Universal"
+    ],
+    [
+     "SHAKIRA",
+     "Whenever, Wherever",
+     "Sony"
+    ],
+    [
+     "DUA LIPA",
+     "Houdini",
+     "Warner Records UK"
+    ],
+    [
+     "ROSALIA",
+     "Despecha",
+     "Columbia"
+    ],
+    [
+     "KYLIE MINOGUE",
+     "Padam Padam",
+     "Liberator"
+    ],
+    [
+     "KENDRICK LAMAR",
+     "Humble",
+     "Universal"
+    ],
+    [
+     "JAMIE XX",
+     "Gosh",
+     "XL / Remote Control"
+    ],
+    [
+     "BLACK EYED PEAS",
+     "Where Is The Love?",
+     "Universal"
+    ],
+    [
+     "STROMAE",
+     "Papaoutai",
+     "Universal"
+    ],
+    [
+     "SIA",
+     "Elastic Heart",
+     "Inertia Recordings / Monkey Puzzle"
+    ],
+    [
+     "GRIMES",
+     "Oblivion",
+     "Independent"
+    ],
+    [
+     "GRIMES",
+     "Genesis",
+     "Relapse"
+    ],
+    [
+     "LITTLE SIMZ",
+     "Gorilla",
+     "AWAL"
+    ],
+    [
+     "TAME IMPALA",
+     "The Less I Know The Better",
+     "Universal"
+    ],
+    [
+     "BJORK",
+     "Big Time Sensuality",
+     "Polydor"
+    ],
+    [
+     "GOTYE featuring KIMBRA",
+     "Somebody That I Used To Know",
+     "Eleven"
+    ],
+    [
+     "M.I.A.",
+     "Bad Girls",
+     "Universal"
+    ],
+    [
+     "STEVE LACY ft. FOUSHEE",
+     "Sunshine",
+     "Sony"
+    ],
+    [
+     "JANELLE MONAE",
+     "Pynk",
+     "Warner"
+    ],
+    [
+     "CHRISTINA AGUILERA",
+     "Genie In A Bottle",
+     "BMG"
+    ],
+    [
+     "CHARLI XCX ft. BILLIE EILISH",
+     "Guess",
+     "Atlantic"
+    ],
+    [
+     "REMA and SELENA GOMEZ",
+     "Calm Down",
+     "Mavin Records"
+    ],
+    [
+     "BEYONCE",
+     "Love On Top",
+     "Sony"
+    ],
+    [
+     "TOVE LO and SG LEWIS",
+     "Heat",
+     "Rage"
+    ],
+    [
+     "TATE McRAE",
+     "Greedy",
+     "RCA"
+    ],
+    [
+     "JUNGLE",
+     "Back On 74",
+     ""
+    ],
+    [
+     "DOM DOLLA",
+     "Pump The Brakes",
+     "Sweat It Out"
+    ],
+    [
+     "CONFIDENCE MAN",
+     "I Can't Lose You",
+     "I OH YOU"
+    ],
+    [
+     "SOFI TUKKER",
+     "Throw Some Ass",
+     "Virgin"
+    ],
+    [
+     "SOFI TUKKER",
+     "Spiral",
+     "Virgin"
+    ],
+    [
+     "SOFI TUKKER ft. KAH-LO",
+     "Woof",
+     "Independent"
+    ],
+    [
+     "SOFI TUKKER",
+     "Jacare",
+     "Ultra"
+    ],
+    [
+     "SOFI TUKKER",
+     "Hey Homie",
+     "Ultra"
+    ],
+    [
+     "SOFI TUKKER",
+     "Purple Hat",
+     "Ultra"
+    ],
+    [
+     "SOFI TUKKER",
+     "Fantasy",
+     "Ultra"
+    ],
+    [
+     "THE KID LAROI",
+     "Bleed",
+     "Columbia"
+    ],
+    [
+     "JORJA SMITH",
+     "Feelings (feat. J Hus) (censored version)",
+     "FAMM"
+    ],
+    [
+     "DOLORRES and PEI",
+     "Allora Chi?",
+     "Ditto Music"
+    ],
+    [
+     "IVORIS, ZHULI, HOLLY HEBE",
+     "Supervillain (censored version)",
+     "Capitol"
+    ],
+    [
+     "J-MILLA",
+     "My People",
+     "Independent"
+    ],
+    [
+     "MAINA DOE",
+     "Let Her Be",
+     "Valve"
+    ],
+    [
+     "NGAIIRE",
+     "Around",
+     ""
+    ],
+    [
+     "DON WEST",
+     "Friends",
+     "Independent"
+    ],
+    [
+     "BECKAH AMANI",
+     "Waiting On You",
+     "Independent"
+    ],
+    [
+     "FULL FLOWER MOON BAND",
+     "Street Love",
+     "Independent"
+    ],
+    [
+     "COLDWAVE",
+     "Buster",
+     "Independent"
+    ],
+    [
+     "A. SWAYZE and THE GHOSTS",
+     "Cool Cucumber",
+     "Look Here! Records"
+    ],
+    [
+     "THE BUOYS",
+     "Ahead Of Myself",
+     "Arcadia Music"
+    ],
+    [
+     "DOGWORLD",
+     "777",
+     "Independent"
+    ],
+    [
+     "RINSE",
+     "the Br",
+     "Cohort"
+    ],
+    [
+     "CLEWS",
+     "Everything Is Heavy",
+     "Sony"
+    ],
+    [
+     "NICK WARD",
+     "Control",
+     "EMI"
+    ],
+    [
+     "KAITLYN AURELIA SMITH and JOE GODDARD",
+     "Neptunes",
+     "Domino / Smugglers Way"
+    ],
+    [
+     "TIERRA WHACK",
+     "MOOVIES",
+     "Interscope Records"
+    ],
+    [
+     "Y.O.G.A. ft. KAYLEE BELL and BLAKE O'CONNOR",
+     "Down In Boots",
+     "Hoedown Records"
+    ],
+    [
+     "BILLY STRINGS",
+     "Seven Weeks In County (censored version)",
+     "Reprise"
+    ],
+    [
+     "CUSTARD ft. SERENA RYDER",
+     "Someday",
+     "ABC Music"
+    ],
+    [
+     "MAYBE HUGO",
+     "Fall In Line",
+     "Independent"
+    ],
+    [
+     "HACHIKU",
+     "Tell Your Friends You Love Them",
+     "Marathon"
+    ],
+    [
+     "ROYEL OTIS",
+     "If Our Love Is Dead",
+     "Ourness"
+    ],
+    [
+     "AMYL AND THE SNIFFERS",
+     "Big Dreams",
+     "Virgin"
+    ],
+    [
+     "GLASS ANIMALS",
+     "Show Pony",
+     "Polydor"
+    ],
+    [
+     "BILLIE EILISH",
+     "Birds Of A Feather",
+     "Darkroom/Interscope Records"
+    ],
+    [
+     "CHASING GHOSTS",
+     "Ten Feet Tall",
+     "Believe Music"
+    ],
+    [
+     "PEKING DUK ft. FEYI",
+     "Stop The Music",
+     "Independent"
+    ],
+    [
+     "JUSTICE and TAME IMPALA",
+     "Neverender",
+     "Ed Banger / Because"
+    ],
+    [
+     "KYLIE MINOGUE",
+     "Lights Camera Action",
+     "BMG"
+    ],
+    [
+     "RAHIM C REDCAR",
+     "DEEP HOLES",
+     "Because Music"
+    ]
+   ]
+  },
+  {
+   "date": "2024-10-05",
+   "title": "Saturday night 5 October 2024 on ABC TV (NT, QLD, WA)",
+   "url": "https://www.abc.net.au/rage/playlist/saturday-night-5-october-2024-on-abc-tv/104435034",
+   "src": "abc",
+   "abc_id": 104435034,
+   "sp": [
+    "Guest programmer",
+    "Sofi Tukker guest programs rage",
+    "Sofi Tukker"
+   ],
+   "rows": [
+    [
+     "SOFI TUKKER",
+     "Batshit",
+     "Ultra"
+    ],
+    [
+     "ERIC PRYDZ",
+     "Call On Me",
+     "MOS/EMI"
+    ],
+    [
+     "BENNY BENASSI",
+     "Satisfaction",
+     "MOS/EMI"
+    ],
+    [
+     "TROYE SIVAN",
+     "Rush",
+     "EMI"
+    ],
+    [
+     "MADONNA",
+     "Vogue",
+     "Warner"
+    ],
+    [
+     "FATBOY SLIM",
+     "Weapon Of Choice",
+     "Sony"
+    ],
+    [
+     "DAFT PUNK",
+     "Around The World",
+     "Virgin"
+    ],
+    [
+     "DAVID BOWIE",
+     "Let's Dance",
+     "Warner"
+    ],
+    [
+     "TALKING HEADS",
+     "Once In A Lifetime",
+     "Warner"
+    ],
+    [
+     "A-HA",
+     "Take On Me",
+     "Sony"
+    ],
+    [
+     "BUSTA RHYMES",
+     "Break Ya Neck",
+     "BMG"
+    ],
+    [
+     "MISSY ELLIOTT",
+     "The Rain (Supa Dupa Fly)",
+     "Warner"
+    ],
+    [
+     "KYLIE MINOGUE",
+     "Come Into My World",
+     "Fest/Mush"
+    ],
+    [
+     "EMINEM",
+     "The Way I Am",
+     "Universal"
+    ],
+    [
+     "THE BLAZE",
+     "Territory",
+     "Animal63"
+    ],
+    [
+     "LITTLE DRAGON",
+     "Lover Chanting",
+     "Ninja Tune"
+    ],
+    [
+     "SUM41",
+     "Fat Lip",
+     "Universal"
+    ],
+    [
+     "THE WHITE STRIPES",
+     "The Hardest Button To Button",
+     "Remote Control"
+    ],
+    [
+     "AZEALIA BANKS feat LAZY JAY",
+     "212",
+     "Universal"
+    ],
+    [
+     "AVRIL LAVIGNE",
+     "Complicated",
+     "BMG"
+    ],
+    [
+     "BRITNEY SPEARS",
+     "Toxic",
+     "BMG"
+    ],
+    [
+     "VENGABOYS",
+     "We Like To Party",
+     "Central Station"
+    ],
+    [
+     "50 CENT",
+     "In Da Club",
+     "Universal"
+    ],
+    [
+     "SNOOP DOGG featuring PHARRELL",
+     "Beautiful",
+     "EMI"
+    ],
+    [
+     "TLC",
+     "No Scrubs",
+     "BMG"
+    ],
+    [
+     "SPICE GIRLS",
+     "Wannabe",
+     "Virgin"
+    ],
+    [
+     "AQUA",
+     "Barbie Girl",
+     ""
+    ],
+    [
+     "PSY",
+     "Gangnam Style",
+     "Universal"
+    ],
+    [
+     "SHAKIRA",
+     "Whenever, Wherever",
+     "Sony"
+    ],
+    [
+     "DUA LIPA",
+     "Houdini",
+     "Warner Records UK"
+    ],
+    [
+     "PEGGY GOU",
+     "(It Goes Like) Nanana",
+     "XL"
+    ],
+    [
+     "ROSALIA",
+     "Despecha",
+     "Columbia"
+    ],
+    [
+     "KYLIE MINOGUE",
+     "Padam Padam",
+     "Liberator"
+    ],
+    [
+     "KENDRICK LAMAR",
+     "Humble",
+     "Universal"
+    ],
+    [
+     "JAMIE XX",
+     "Gosh",
+     "XL / Remote Control"
+    ],
+    [
+     "BLACK EYED PEAS",
+     "Where Is The Love?",
+     "Universal"
+    ],
+    [
+     "STROMAE",
+     "Papaoutai",
+     "Universal"
+    ],
+    [
+     "SIA",
+     "Elastic Heart",
+     "Inertia Recordings / Monkey Puzzle"
+    ],
+    [
+     "GRIMES",
+     "Oblivion",
+     "Independent"
+    ],
+    [
+     "GRIMES",
+     "Genesis",
+     "Relapse"
+    ],
+    [
+     "LITTLE SIMZ",
+     "Gorilla",
+     "AWAL"
+    ],
+    [
+     "TAME IMPALA",
+     "The Less I Know The Better",
+     "Universal"
+    ],
+    [
+     "BJORK",
+     "Big Time Sensuality",
+     "Polydor"
+    ],
+    [
+     "GOTYE featuring KIMBRA",
+     "Somebody That I Used To Know",
+     "Eleven"
+    ],
+    [
+     "M.I.A.",
+     "Bad Girls",
+     "Universal"
+    ],
+    [
+     "STEVE LACY ft. FOUSHEE",
+     "Sunshine",
+     "Sony"
+    ],
+    [
+     "JANELLE MONAE",
+     "Pynk",
+     "Warner"
+    ],
+    [
+     "CHRISTINA AGUILERA",
+     "Genie In A Bottle",
+     "BMG"
+    ],
+    [
+     "CHARLI XCX ft. BILLIE EILISH",
+     "Guess",
+     "Atlantic"
+    ],
+    [
+     "REMA and SELENA GOMEZ",
+     "Calm Down",
+     "Mavin Records"
+    ],
+    [
+     "YVES TUMOR",
+     "Kerosene!",
+     "Warp"
+    ],
+    [
+     "BEYONCE",
+     "Love On Top",
+     "Sony"
+    ],
+    [
+     "TOVE LO and SG LEWIS",
+     "Heat",
+     "Rage"
+    ],
+    [
+     "TATE McRAE",
+     "Greedy",
+     "RCA"
+    ],
+    [
+     "DISCLOSURE",
+     "She's Gone, Dance On",
+     "Capitol"
+    ],
+    [
+     "JUNGLE",
+     "Back On 74",
+     ""
+    ],
+    [
+     "DOM DOLLA",
+     "Pump The Brakes",
+     "Sweat It Out"
+    ],
+    [
+     "CONFIDENCE MAN",
+     "I Can't Lose You",
+     "I OH YOU"
+    ],
+    [
+     "SOFI TUKKER",
+     "Throw Some Ass",
+     "Virgin"
+    ],
+    [
+     "SOFI TUKKER",
+     "Spiral",
+     "Virgin"
+    ],
+    [
+     "SOFI TUKKER ft. KAH-LO",
+     "Woof",
+     "Independent"
+    ],
+    [
+     "SOFI TUKKER",
+     "Jacare",
+     "Ultra"
+    ],
+    [
+     "SOFI TUKKER",
+     "Hey Homie",
+     "Ultra"
+    ],
+    [
+     "ICONA POP x SOFI TUKKER",
+     "Spa",
+     "Ultra"
+    ],
+    [
+     "THE KNOCKS and SOFI TUKKER",
+     "One On One",
+     "Virgin"
+    ],
+    [
+     "Kx5 and SOFI TUKKER",
+     "Sacrifice",
+     "mau5trap Recordings"
+    ],
+    [
+     "SOFI TUKKER and JON SUMMIT",
+     "Sun Came Up",
+     "Ultra"
+    ],
+    [
+     "SOFI TUKKER",
+     "Kakee",
+     "Ultra"
+    ],
+    [
+     "SOFI TUKKER",
+     "Original Sin",
+     "Ultra Music"
+    ],
+    [
+     "HAIKU HANDS ft. SOFI TUKKER",
+     "Fashion Model Art",
+     "Spinning Top"
+    ],
+    [
+     "SOFI TUKKER",
+     "House Arrest",
+     "Independent"
+    ],
+    [
+     "SOFI TUKKER",
+     "Purple Hat",
+     "Ultra"
+    ],
+    [
+     "SOFI TUKKER",
+     "Swing",
+     "Ultra Music / Sony"
+    ],
+    [
+     "SOFI TUKKER",
+     "Benadryl",
+     "Ultra"
+    ],
+    [
+     "SOFI TUKKER",
+     "Fantasy",
+     "Ultra"
+    ],
+    [
+     "SOFI TUKKER",
+     "Baby I'm A Queen",
+     "Ultra"
+    ],
+    [
+     "SOFI TUKKER ft. NERVO",
+     "Best Friend",
+     "Sony"
+    ],
+    [
+     "SOFI TUKKER",
+     "Johny",
+     "Sony"
+    ],
+    [
+     "SOFI TUKKER ft. BETTER LEMME",
+     "Awoo",
+     "Sony"
+    ],
+    [
+     "SOFI TUKKER",
+     "Drinkee",
+     "HeavyRoc Records"
+    ],
+    [
+     "THE KID LAROI",
+     "Bleed",
+     "Columbia"
+    ],
+    [
+     "JORJA SMITH",
+     "Feelings (feat. J Hus) (censored version)",
+     "FAMM"
+    ],
+    [
+     "DOLORRES and PEI",
+     "Allora Chi?",
+     "Ditto Music"
+    ],
+    [
+     "IVORIS, ZHULI, HOLLY HEBE",
+     "Supervillain (censored version)",
+     "Capitol"
+    ],
+    [
+     "J-MILLA",
+     "My People",
+     "Independent"
+    ],
+    [
+     "MAINA DOE",
+     "Let Her Be",
+     "Valve"
+    ],
+    [
+     "NGAIIRE",
+     "Around",
+     ""
+    ],
+    [
+     "DON WEST",
+     "Friends",
+     "Independent"
+    ],
+    [
+     "BECKAH AMANI",
+     "Waiting On You",
+     "Independent"
+    ],
+    [
+     "FULL FLOWER MOON BAND",
+     "Street Love",
+     "Independent"
+    ],
+    [
+     "COLDWAVE",
+     "Buster",
+     "Independent"
+    ],
+    [
+     "A. SWAYZE and THE GHOSTS",
+     "Cool Cucumber",
+     "Look Here! Records"
+    ],
+    [
+     "THE BUOYS",
+     "Ahead Of Myself",
+     "Arcadia Music"
+    ],
+    [
+     "DOGWORLD",
+     "777",
+     "Independent"
+    ],
+    [
+     "RINSE",
+     "the Br",
+     "Cohort"
+    ],
+    [
+     "CLEWS",
+     "Everything Is Heavy",
+     "Sony"
+    ],
+    [
+     "NICK WARD",
+     "Control",
+     "EMI"
+    ],
+    [
+     "KAITLYN AURELIA SMITH and JOE GODDARD",
+     "Neptunes",
+     "Domino / Smugglers Way"
+    ],
+    [
+     "TIERRA WHACK",
+     "MOOVIES",
+     "Interscope Records"
+    ],
+    [
+     "Y.O.G.A. ft. KAYLEE BELL and BLAKE O'CONNOR",
+     "Down In Boots",
+     "Hoedown Records"
+    ],
+    [
+     "BILLY STRINGS",
+     "Seven Weeks In County (censored version)",
+     "Reprise"
+    ],
+    [
+     "CUSTARD ft. SERENA RYDER",
+     "Someday",
+     "ABC Music"
+    ],
+    [
+     "MAYBE HUGO",
+     "Fall In Line",
+     "Independent"
+    ],
+    [
+     "HACHIKU",
+     "Tell Your Friends You Love Them",
+     "Marathon"
+    ],
+    [
+     "ROYEL OTIS",
+     "If Our Love Is Dead",
+     "Ourness"
+    ],
+    [
+     "AMYL AND THE SNIFFERS",
+     "Big Dreams",
+     "Virgin"
+    ],
+    [
+     "GLASS ANIMALS",
+     "Show Pony",
+     "Polydor"
+    ],
+    [
+     "BILLIE EILISH",
+     "Birds Of A Feather",
+     "Darkroom/Interscope Records"
+    ],
+    [
+     "CHASING GHOSTS",
+     "Ten Feet Tall",
+     "Believe Music"
+    ],
+    [
+     "PEKING DUK ft. FEYI",
+     "Stop The Music",
+     "Independent"
+    ],
+    [
+     "JUSTICE and TAME IMPALA",
+     "Neverender",
+     "Ed Banger / Because"
+    ],
+    [
+     "KYLIE MINOGUE",
+     "Lights Camera Action",
+     "BMG"
+    ],
+    [
+     "RAHIM C REDCAR",
+     "DEEP HOLES",
+     "Because Music"
+    ]
+   ]
+  },
+  {
+   "date": "2025-05-03",
+   "title": "Saturday morning 3 May 2025 on ABC TV (NSW, QLD, ACT, VIC)",
+   "url": "https://www.abc.net.au/rage/playlist/saturday-morning-3-may-2025-on-abc-tv/105238322",
+   "src": "abc",
+   "abc_id": 105238322,
+   "sp": [
+    "Guest programmer",
+    "Charts, The VAULT, Best New Music Videos, The Offspring guest program rage, rage 90's Skate Punk special",
+    "The Offspring"
+   ],
+   "rows": [
+    [
+     "SABRINA CARPENTER",
+     "Espresso (clean version)",
+     "Island Records"
+    ],
+    [
+     "ZARA LARSSON",
+     "Pretty Ugly (clean version)",
+     "Epic"
+    ],
+    [
+     "SOMBR",
+     "Back To Friends",
+     "SMB Music / WMG"
+    ],
+    [
+     "WEEKND, THE ft. PLAYBOI CARTI",
+     "Timeless (censored version)",
+     "Republic Records"
+    ],
+    [
+     "MYLES SMITH",
+     "My First Heartbreak",
+     "Sony"
+    ],
+    [
+     "KENDRICK LAMAR and SZA",
+     "Luther",
+     "Interscope Records"
+    ],
+    [
+     "DOECHII",
+     "Anxiety",
+     "Top Dawg / Capitol Records"
+    ],
+    [
+     "BILLIE EILISH",
+     "Birds Of A Feather",
+     "Darkroom/Interscope Records"
+    ],
+    [
+     "LOLA YOUNG",
+     "Messy (clean version)",
+     "Day One/Island Records"
+    ],
+    [
+     "GRACIE ABRAMS",
+     "That's So True (Live) (clean version)",
+     "Interscope Records"
+    ],
+    [
+     "LADY GAGA and BRUNO MARS",
+     "Die With A Smile",
+     "Interscope Records"
+    ],
+    [
+     "BENSON BOONE",
+     "Beautiful Things",
+     "Night Street Records"
+    ],
+    [
+     "ROSE and BRUNO MARS",
+     "APT.",
+     "Atlantic"
+    ],
+    [
+     "CHAPPELL ROAN",
+     "Pink Pony Club",
+     "Island Records"
+    ],
+    [
+     "ALEX WARREN",
+     "Ordinary",
+     "Atlantic"
+    ],
+    [
+     "THE OFFSPRING",
+     "Self Esteem",
+     "Shock"
+    ],
+    [
+     "AC/DC",
+     "It's A Long Way To The Top",
+     "EMI"
+    ],
+    [
+     "DIVINYLS",
+     "Boys In Town",
+     "Warner"
+    ],
+    [
+     "AMYL AND THE SNIFFERS",
+     "Chewing Gum (censored version)",
+     "Virgin"
+    ],
+    [
+     "RADIO BIRDMAN",
+     "Aloha Steve and Danno",
+     "WEA"
+    ],
+    [
+     "CREEDENCE CLEARWATER REVIVAL",
+     "Fortunate Son (Live at the Royal Albert Hall, 1970)",
+     "Concord Records"
+    ],
+    [
+     "LED ZEPPELIN - LIVE AT SYDNEY SHOWGROUND 1972",
+     "Immigrant Song",
+     "Warner"
+    ],
+    [
+     "OASIS",
+     "Lyla",
+     "SBME"
+    ],
+    [
+     "SUPERGRASS",
+     "Alright",
+     "EMI"
+    ],
+    [
+     "JIMMY EAT WORLD",
+     "Bleed American",
+     "Universal"
+    ],
+    [
+     "MY CHEMICAL ROMANCE",
+     "Helena",
+     "Warner"
+    ],
+    [
+     "THE DAMNED",
+     "New Rose",
+     "Stiff Records"
+    ],
+    [
+     "BAD RELIGION",
+     "Los Angeles Is Burning",
+     "Shock"
+    ],
+    [
+     "THE OFFSPRING",
+     "The Kids Aren't Alright",
+     "Sony"
+    ],
+    [
+     "THE OFFSPRING",
+     "Pretty Fly (For A White Guy)",
+     "Sony"
+    ]
+   ]
+  },
+  {
+   "date": "2025-05-03",
+   "title": "Saturday morning 3 May 2025 on ABC TV (SA, NT)",
+   "url": "https://www.abc.net.au/rage/playlist/saturday-morning-3-may-2025-on-abc-tv/105238322",
+   "src": "abc",
+   "abc_id": 105238322,
+   "sp": [
+    "Guest programmer",
+    "Charts, The VAULT, Best New Music Videos, The Offspring guest program rage, rage 90's Skate Punk special",
+    "The Offspring"
+   ],
+   "rows": [
+    [
+     "ZARA LARSSON",
+     "Pretty Ugly (clean version)",
+     "Epic"
+    ],
+    [
+     "SOMBR",
+     "Back To Friends",
+     "SMB Music / WMG"
+    ],
+    [
+     "GRACIE ABRAMS",
+     "That's So True (Live) (clean version)",
+     "Interscope Records"
+    ],
+    [
+     "LADY GAGA and BRUNO MARS",
+     "Die With A Smile",
+     "Interscope Records"
+    ],
+    [
+     "BENSON BOONE",
+     "Beautiful Things",
+     "Night Street Records"
+    ],
+    [
+     "ROSE and BRUNO MARS",
+     "APT.",
+     "Atlantic"
+    ],
+    [
+     "CHAPPELL ROAN",
+     "Pink Pony Club",
+     "Island Records"
+    ],
+    [
+     "ALEX WARREN",
+     "Ordinary",
+     "Atlantic"
+    ],
+    [
+     "THE OFFSPRING",
+     "Self Esteem",
+     "Shock"
+    ],
+    [
+     "AC/DC",
+     "It's A Long Way To The Top",
+     "EMI"
+    ],
+    [
+     "DIVINYLS",
+     "Boys In Town",
+     "Warner"
+    ],
+    [
+     "AMYL AND THE SNIFFERS",
+     "Chewing Gum (censored version)",
+     "Virgin"
+    ],
+    [
+     "RADIO BIRDMAN",
+     "Aloha Steve and Danno",
+     "WEA"
+    ],
+    [
+     "CREEDENCE CLEARWATER REVIVAL",
+     "Fortunate Son (Live at the Royal Albert Hall, 1970)",
+     "Concord Records"
+    ],
+    [
+     "LED ZEPPELIN - LIVE AT SYDNEY SHOWGROUND 1972",
+     "Immigrant Song",
+     "Warner"
+    ],
+    [
+     "OASIS",
+     "Lyla",
+     "SBME"
+    ],
+    [
+     "SUPERGRASS",
+     "Alright",
+     "EMI"
+    ],
+    [
+     "JIMMY EAT WORLD",
+     "Bleed American",
+     "Universal"
+    ],
+    [
+     "MY CHEMICAL ROMANCE",
+     "Helena",
+     "Warner"
+    ],
+    [
+     "THE DAMNED",
+     "New Rose",
+     "Stiff Records"
+    ],
+    [
+     "BAD RELIGION",
+     "Los Angeles Is Burning",
+     "Shock"
+    ],
+    [
+     "THE OFFSPRING",
+     "The Kids Aren't Alright",
+     "Sony"
+    ],
+    [
+     "THE OFFSPRING",
+     "Pretty Fly (For A White Guy)",
+     "Sony"
+    ],
+    [
+     "COUNTDOWN REVOLUTION",
+     "Skateboarding Segment, 1989",
+     "ABC"
+    ],
+    [
+     "SKEGSS",
+     "Got On My Skateboard",
+     "Ratbag Records"
+    ],
+    [
+     "FIDLAR",
+     "No Waves (censored)",
+     "Mom and Pop"
+    ],
+    [
+     "SUICIDAL TENDENCIES",
+     "Institutionalized",
+     "Sony"
+    ],
+    [
+     "SUICIDAL TENDENCIES",
+     "Possessed To Skate",
+     "Virgin"
+    ],
+    [
+     "BLINK 182",
+     "Josie (Everything's Gonna Be Fine)",
+     "MDS"
+    ],
+    [
+     "THE DESCENDENTS",
+     "I'm The One",
+     "Shock"
+    ],
+    [
+     "BODYJAR",
+     "Not The Same",
+     "EMI"
+    ]
+   ]
+  },
+  {
+   "date": "2025-05-03",
+   "title": "Saturday morning 3 May 2025 on ABC TV (WA)",
+   "url": "https://www.abc.net.au/rage/playlist/saturday-morning-3-may-2025-on-abc-tv/105238322",
+   "src": "abc",
+   "abc_id": 105238322,
+   "sp": [
+    "Guest programmer",
+    "Charts, The VAULT, Best New Music Videos, The Offspring guest program rage, rage 90's Skate Punk special",
+    "The Offspring"
+   ],
+   "rows": [
+    [
+     "P.I.L.",
+     "Rise",
+     "Virgin"
+    ],
+    [
+     "PETE SHELLEY",
+     "Homosapien",
+     ""
+    ],
+    [
+     "CAPTAIN SENSIBLE",
+     "Glad It's All Over",
+     ""
+    ],
+    [
+     "BIG AUDIO DYNAMITE",
+     "The Bottom Line",
+     "Sony"
+    ],
+    [
+     "THE STYLE COUNCIL",
+     "Shout To The Top",
+     "Polydor"
+    ],
+    [
+     "FEARGAL SHARKEY",
+     "A Good Heart",
+     "Virgin"
+    ],
+    [
+     "POWER STATION",
+     "Some Like It Hot",
+     "Independent"
+    ],
+    [
+     "BEC SANDRIDGE",
+     "You're The Voice (On triple j's Like A Version)",
+     "Inertia"
+    ],
+    [
+     "OK GO",
+     "Love",
+     "Paracadute"
+    ],
+    [
+     "POLISH CLUB ft. DOBBY",
+     "Something On The Side",
+     "Independent"
+    ],
+    [
+     "BEDDY RAYS",
+     "Pocket Rocket",
+     "Warner"
+    ],
+    [
+     "VV PETE ft. UTILITY, BRODINSKI",
+     "GO DUMB",
+     "Trackwork"
+    ],
+    [
+     "THE SMITH STREET BAND",
+     "This Is It",
+     "Pool House Records"
+    ],
+    [
+     "HILLTOP HOODS",
+     "Don't Happy, Be Worry",
+     "Island Records"
+    ],
+    [
+     "JEM CASSAR-DALEY",
+     "Kiss Me Like You're Leaving",
+     "Independent"
+    ],
+    [
+     "THE MOONLANDINGZ",
+     "It's Where I'm From",
+     "Transgressive Records"
+    ],
+    [
+     "PRIVATE FUNCTION",
+     "Koala",
+     "Independent"
+    ],
+    [
+     "PUBLIC FIGURES",
+     "Onto Something",
+     "Independent"
+    ],
+    [
+     "WET LEG",
+     "Catch These Fists",
+     "Domino"
+    ],
+    [
+     "DOECHII",
+     "Anxiety",
+     "Top Dawg / Capitol Records"
+    ],
+    [
+     "FLUME and JPEGMAFIA",
+     "Track 1 (clean version)",
+     "Bossy Music"
+    ],
+    [
+     "KING GIZZARD and THE LIZARD WIZARD",
+     "Deadstick",
+     ""
+    ],
+    [
+     "RHYSICS",
+     "Legless (Live)",
+     "Headbob Enterprises"
+    ],
+    [
+     "THE OFFSPRING",
+     "Self Esteem",
+     "Shock"
+    ],
+    [
+     "AC/DC",
+     "It's A Long Way To The Top",
+     "EMI"
+    ],
+    [
+     "DIVINYLS",
+     "Boys In Town",
+     "Warner"
+    ],
+    [
+     "AMYL AND THE SNIFFERS",
+     "Chewing Gum (censored version)",
+     "Virgin"
+    ],
+    [
+     "RADIO BIRDMAN",
+     "Aloha Steve and Danno",
+     "WEA"
+    ],
+    [
+     "CREEDENCE CLEARWATER REVIVAL",
+     "Fortunate Son (Live at the Royal Albert Hall, 1970)",
+     "Concord Records"
+    ],
+    [
+     "LED ZEPPELIN - LIVE AT SYDNEY SHOWGROUND 1972",
+     "Immigrant Song",
+     "Warner"
+    ],
+    [
+     "OASIS",
+     "Lyla",
+     "SBME"
+    ],
+    [
+     "SUPERGRASS",
+     "Alright",
+     "EMI"
+    ],
+    [
+     "JIMMY EAT WORLD",
+     "Bleed American",
+     "Universal"
+    ],
+    [
+     "MY CHEMICAL ROMANCE",
+     "Helena",
+     "Warner"
+    ],
+    [
+     "THE DAMNED",
+     "New Rose",
+     "Stiff Records"
+    ],
+    [
+     "BAD RELIGION",
+     "Los Angeles Is Burning",
+     "Shock"
+    ],
+    [
+     "THE OFFSPRING",
+     "The Kids Aren't Alright",
+     "Sony"
+    ],
+    [
+     "THE OFFSPRING",
+     "Pretty Fly (For A White Guy)",
+     "Sony"
+    ],
+    [
+     "COUNTDOWN REVOLUTION",
+     "Skateboarding Segment, 1989",
+     "ABC"
+    ],
+    [
+     "SKEGSS",
+     "Got On My Skateboard",
+     "Ratbag Records"
+    ],
+    [
+     "FIDLAR",
+     "No Waves (censored)",
+     "Mom and Pop"
+    ],
+    [
+     "SUICIDAL TENDENCIES",
+     "Institutionalized",
+     "Sony"
+    ],
+    [
+     "SUICIDAL TENDENCIES",
+     "Possessed To Skate",
+     "Virgin"
+    ],
+    [
+     "BLINK 182",
+     "Josie (Everything's Gonna Be Fine)",
+     "MDS"
+    ],
+    [
+     "THE DESCENDENTS",
+     "I'm The One",
+     "Shock"
+    ],
+    [
+     "BODYJAR",
+     "Not The Same",
+     "EMI"
+    ]
+   ]
   }
  ],
  "rows": [
