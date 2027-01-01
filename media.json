@@ -1,5 +1,5 @@
 {
- "saved": "2027-01-01T14:01:43.525Z",
+ "saved": "2027-01-01T14:17:01.300Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -14026,6 +14026,9 @@
     },
     "The Best Of 2002": {
      "shuffle": true
+    },
+    "The Best Of 2005": {
+     "shuffle": true
     }
    }
   },
@@ -14227,7 +14230,7 @@
     "The Factory",
     "Eyeforce"
    ],
-   "ord": 13,
+   "ord": 12,
    "desc": "Other classic ABC shows featuring the greatest hits!",
    "thumb": "https://live-production.wcms.abc-cdn.net.au/01de1fd649eae47669507f38e8e3148b?impolicy=wcms_crop_resize&cropH=485&cropW=862&xPos=0&yPos=0&width=862&height=485",
    "segOpts": {
@@ -14247,7 +14250,20 @@
    "segs": [
     "All Episodes"
    ],
-   "ord": 14
+   "ord": 13
+  },
+  "cmyd2hw3nf5x": {
+   "name": "Rage Jr.",
+   "segs": [
+    "Rage Jr. Hits"
+   ],
+   "ord": 14,
+   "segOpts": {
+    "Rage Jr. Hits": {
+     "shuffle": true
+    }
+   },
+   "desc": "Hits for the kids! It's Rage Jr. (Will anyone even watch this tbh?)"
   }
  },
  "chanSongs": {
