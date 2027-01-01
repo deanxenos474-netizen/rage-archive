@@ -258,7 +258,9 @@ def clean_row(r):
     artist, title = (artist or "").strip(" -"), (title or "").strip(" -\"“”")
     if not artist or not title or len(title) > 150:
         return None
-    artist, title = unsplit(artist, title)
+    artist, title = artist.replace("&&", "&"), re.sub(r"^\.\s+", "", title.replace("&&", "&"))   # "Echo && The Bunnymen", ". Something Special"
+    artist, title = SPLITS.get((squeeze(artist), squeeze(title))) or unsplit(artist, title)
+    artist = re.sub(r"(?i)(?<=\w)- (?=(?:live|like a version|lord of the lobsters)\b)", " - ", artist)   # "LAMB- Live at ..."
     artist, title = NOTE.sub(" ", artist).strip(), NOTE.sub(" ", title).strip()   # "Shaggy   ***Please Note: ...***"
     artist = unthe(artist)   # "POGUES, THE ft. KIRSTY MacCOLL" -> "THE POGUES ft. KIRSTY MacCOLL"
     artist = re.sub(r"\s*[,;:]+$", "", artist)   # "The WEEKND," (a stray comma left after the name)
@@ -267,6 +269,12 @@ def clean_row(r):
     artist = re.sub(r"(?i)^humankind(?= ft\. kalmi\b)", "HANUMANKIND", artist)   # the ABC's typo, Aug 2024
     title, label = unlabel(title, label)
     return artist, title, label
+
+
+# data/splits.json: rows cut at the wrong dash ("Heart" by "Shaped Box - Nirvana") or with artist and title swapped (owner, 2 Jan 2027)
+squeeze = lambda s: re.sub(r"\s+", " ", s).strip().lower()
+with open(os.path.join(ROOT, "data", "splits.json"), encoding="utf-8") as _fh:
+    SPLITS = {(squeeze(a), squeeze(t)): (a2, t2) for a, t, a2, t2 in json.load(_fh)["rows"]}
 
 
 # data/typos.json: the ABC's typos in artist names and titles (owner, 21 Dec 2026)

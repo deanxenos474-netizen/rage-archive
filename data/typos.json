@@ -2,6 +2,14 @@
  "note": "The ABC's typos, fixed on every rebuild (owner, 21 Dec 2026). artists: [wrong, right], found anywhere in the name as whole words, any capitals; ^ = only at the start, $ = only at the end. titles: [artist as fixed, wrong title, right title].",
  "artists": [
   [
+   "^NO FX",
+   "NOFX"
+  ],
+  [
+   "Bangledesh",
+   "Bangladesh"
+  ],
+  [
    "Kayne West",
    "Kanye West"
   ],

@@ -1,0 +1,695 @@
+{
+ "note": "Listings cut at the wrong dash, or with the artist and title swapped (owner, 2 Jan 2027: \"we need to fix that and others\"). [artist as listed, title as listed, right artist, right title]; any capitals.",
+ "rows": [
+  [
+   "1 - The Vandals",
+   "43210",
+   "The Vandals",
+   "43210-1"
+  ],
+  [
+   "11 - Sigue Sigue Sputnik",
+   "Love Missile F1",
+   "Sigue Sigue Sputnik",
+   "Love Missile F1-11"
+  ],
+  [
+   "1971 - The Bee Gees",
+   "Live at Festival Hall",
+   "The Bee Gees",
+   "Live at Festival Hall - 1971"
+  ],
+  [
+   "1987 - Butthole Surfers",
+   "Interview",
+   "Butthole Surfers",
+   "Interview - 1987"
+  ],
+  [
+   "20-20 - The Grates",
+   "19",
+   "The Grates",
+   "19-20-20"
+  ],
+  [
+   "3-4 - Rammstein",
+   "Links 2",
+   "Rammstein",
+   "Links 2-3-4"
+  ],
+  [
+   "4-3-2-1 - Thursday",
+   "5",
+   "Thursday",
+   "5-4-3-2-1"
+  ],
+  [
+   "7 - Cleveland Street High School Project",
+   "24",
+   "Cleveland Street High School Project",
+   "24-7"
+  ],
+  [
+   "A-Boo! - DEVO",
+   "Peek",
+   "Devo",
+   "Peek-A-Boo!"
+  ],
+  [
+   "A-Leek - Petey Pablo",
+   "Freek",
+   "Petey Pablo",
+   "Freek-A-Leek"
+  ],
+  [
+   "A-Long - Shanks & Bigfoot",
+   "Sing",
+   "Shanks & Bigfoot",
+   "Sing-A-Long"
+  ],
+  [
+   "A-Round - Phats & Small",
+   "Turn",
+   "Phats & Small",
+   "Turn-A-Round"
+  ],
+  [
+   "Air - JANUARY",
+   "In Mid",
+   "January",
+   "In Mid-Air"
+  ],
+  [
+   "American - NO FX",
+   "Franco Un",
+   "NOFX",
+   "Franco Un-American"
+  ],
+  [
+   "Ass - Beck",
+   "Jack",
+   "Beck",
+   "Jack-Ass"
+  ],
+  [
+   "Attack - HARDWICK",
+   "Iraq",
+   "Hardwick",
+   "Iraq-Attack"
+  ],
+  [
+   "Behind The Scenes - Alanis Morissette",
+   "Hands Clean",
+   "Alanis Morissette",
+   "Hands Clean - Behind The Scenes"
+  ],
+  [
+   "Behind The Scenes - EMINEM",
+   "Without Me",
+   "Eminem",
+   "Without Me - Behind The Scenes"
+  ],
+  [
+   "The Making Of - Velvet Revolver",
+   "Slither",
+   "Velvet Revolver",
+   "Slither - The Making Of"
+  ],
+  [
+   "Boyfriend - David McCormack & The Polaroids",
+   "I'm Going To Execute Your Ex",
+   "David McCormack and The Polaroids",
+   "I'm Going To Execute Your Ex-Boyfriend"
+  ],
+  [
+   "By - Dollar Bar",
+   "Queen Slipper/Slave Lay",
+   "Dollar Bar",
+   "Queen Slipper/Slave Lay-By"
+  ],
+  [
+   "Charmed Life - Third Eye Blind",
+   "Semi",
+   "Third Eye Blind",
+   "Semi-Charmed Life"
+  ],
+  [
+   "Christ - Sonic Youth",
+   "Mary",
+   "Sonic Youth",
+   "Mary-Christ"
+  ],
+  [
+   "Dee-Da-Dee (We Like 2 Party) - Park Slope featuring LOU$TAR & The Hoodstars",
+   "La",
+   "Park Slope featuring LOU$TAR & The Hoodstars",
+   "La-Dee-Da-Dee (We Like 2 Party)"
+  ],
+  [
+   "Del II - Dimmu Borgir",
+   "Sorgens Kammer",
+   "Dimmu Borgir",
+   "Sorgens Kammer - Del II"
+  ],
+  [
+   "Do's & Whoa-Oh's - KISSCHASY",
+   "Do",
+   "Kisschasy",
+   "Do-Do's & Whoa-Oh's"
+  ],
+  [
+   "Dog - Stephen Malkmus",
+   "Jenny & The Ess",
+   "Stephen Malkmus",
+   "Jenny & The Ess-Dog"
+  ],
+  [
+   "E - Paul Oakenfold & Andy Gray",
+   "Tast",
+   "Paul Oakenfold & Andy Gray",
+   "Tast-E"
+  ],
+  [
+   "Eck - Stereo Total",
+   "Wir Tanzen Im 4",
+   "Stereo Total",
+   "Wir Tanzen Im 4-Eck"
+  ],
+  [
+   "Electric - STEREOLAB",
+   "Super",
+   "Stereolab",
+   "Super-Electric"
+  ],
+  [
+   "Eyed Bruiser - Stevie Wright",
+   "Black",
+   "Stevie Wright",
+   "Black-Eyed Bruiser"
+  ],
+  [
+   "Four Circles Of Life - Oliver Shanti",
+   "Water",
+   "Oliver Shanti",
+   "Water - Four Circles Of Life"
+  ],
+  [
+   "Four Equals Two Hundred - Iron On",
+   "Fifty",
+   "Iron On",
+   "Fifty-Four Equals Two Hundred"
+  ],
+  [
+   "from the film Halber Mensche - Einsturzende Neubauten",
+   "Halber Mensche",
+   "Einsturzende Neubauten",
+   "Halber Mensche - from the film Halber Mensche"
+  ],
+  [
+   "Frost - SENTENCED",
+   "Ever",
+   "Sentenced",
+   "Ever-Frost"
+  ],
+  [
+   "G-Englar - Sigur Ros",
+   "Svefn",
+   "Sigur Ros",
+   "Svefn-G-Englar"
+  ],
+  [
+   "G-Englar - Sigur Ros - Live",
+   "Svefn",
+   "Sigur Ros - Live",
+   "Svefn-G-Englar"
+  ],
+  [
+   "Gee-La - The Fugees",
+   "Fu",
+   "The Fugees",
+   "Fu-Gee-La"
+  ],
+  [
+   "Go-Round - Constant Sound Of Birth",
+   "Merry",
+   "Constant Sound Of Birth",
+   "Merry-Go-Round"
+  ],
+  [
+   "Hoo - The Seedy Three",
+   "Scru",
+   "The Seedy Three",
+   "Scru-Hoo"
+  ],
+  [
+   "La - The Blackeyed Susans",
+   "Shangri",
+   "The Blackeyed Susans",
+   "Shangri-La"
+  ],
+  [
+   "Land - The Fiery Furnaces",
+   "Tropical Ice",
+   "The Fiery Furnaces",
+   "Tropical Ice-Land"
+  ],
+  [
+   "Life - DISIPLIN",
+   "Anti",
+   "Disiplin",
+   "Anti-Life"
+  ],
+  [
+   "Matter - TRICKY",
+   "Anti",
+   "Tricky",
+   "Anti-Matter"
+  ],
+  [
+   "Moi - Les Nubians",
+   "Embrasse",
+   "Les Nubians",
+   "Embrasse-Moi"
+  ],
+  [
+   "Motel - SUVOME",
+   "Hotel",
+   "Suvome",
+   "Hotel-Motel"
+  ],
+  [
+   "Na Ma-Na - The Muppets",
+   "Ma",
+   "The Muppets",
+   "Ma-Na Ma-Na"
+  ],
+  [
+   "Na-Gig - PJ Harvey",
+   "Sheela",
+   "PJ Harvey",
+   "Sheela-Na-Gig"
+  ],
+  [
+   "Na-Mi-Tee - Ms. Dynamite",
+   "Dy",
+   "Ms. Dynamite",
+   "Dy-Na-Mi-Tee"
+  ],
+  [
+   "No Breath - Steve Charles",
+   "No Air",
+   "Steve Charles",
+   "No Air - No Breath"
+  ],
+  [
+   "Obscene - Breakbeat Era",
+   "Ultra",
+   "Breakbeat Era",
+   "Ultra-Obscene"
+  ],
+  [
+   "one - LUMP",
+   "We Wait 4 No",
+   "Lump",
+   "We Wait 4 No-One"
+  ],
+  [
+   "One Ever Knows - Brand New",
+   "The Quiet Things That No",
+   "Brand New",
+   "The Quiet Things That No-One Ever Knows"
+  ],
+  [
+   "Operated Boy - The Dresden Dolls",
+   "Coin",
+   "The Dresden Dolls",
+   "Coin-Operated Boy"
+  ],
+  [
+   "Part 1 - EELS",
+   "Souljacker",
+   "Eels",
+   "Souljacker - Part 1"
+  ],
+  [
+   "Part 1 - P. DIDDY & USHER featuring LOON",
+   "I Need A Girl",
+   "P. Diddy & Usher featuring Loon",
+   "I Need A Girl - Part 1"
+  ],
+  [
+   "Part 2 - De La Soul",
+   "Ego Trippin'",
+   "De La Soul",
+   "Ego Trippin' - Part 2"
+  ],
+  [
+   "Part 2 - No Idea",
+   "Punk Girl",
+   "No Idea",
+   "Punk Girl - Part 2"
+  ],
+  [
+   "Pimpin' Ain't Easy - WEAPON-X & Ken Hell",
+   "Sneaker",
+   "Weapon-X & Ken Hell",
+   "Sneaker-Pimpin' Ain't Easy"
+  ],
+  [
+   "Pl-Please - The Stuff",
+   "Pl",
+   "The Stuff",
+   "Pl-Pl-Please"
+  ],
+  [
+   "Red - PLACEBO",
+   "Infra",
+   "Placebo",
+   "Infra-Red"
+  ],
+  [
+   "Remember The Days - Nelly Furtado",
+   "On The Radio",
+   "Nelly Furtado",
+   "On The Radio - Remember The Days"
+  ],
+  [
+   "Remix - Whitney Houston",
+   "Heartbreak Hotel",
+   "Whitney Houston",
+   "Heartbreak Hotel - Remix"
+  ],
+  [
+   "Rewind - The Crowd Say Bo Selector - The Artful Dodger",
+   "Re",
+   "The Artful Dodger",
+   "Re-Rewind - The Crowd Say Bo Selector"
+  ],
+  [
+   "San - KINEMATIC",
+   "Tripitaka",
+   "Kinematic",
+   "Tripitaka-San"
+  ],
+  [
+   "Shaped Box - Nirvana",
+   "Heart",
+   "Nirvana",
+   "Heart-Shaped Box"
+  ],
+  [
+   "Six Rocktober DJs - COUNTDOWN",
+   "1st October, 1978",
+   "Countdown",
+   "1st October, 1978 - Six Rocktober DJs"
+  ],
+  [
+   "Sketches For My Sweetheart The Drunk - Jeff Buckley",
+   "EPK",
+   "Jeff Buckley",
+   "EPK - Sketches For My Sweetheart The Drunk"
+  ],
+  [
+   "T-A-Y - Sekiden",
+   "S",
+   "Sekiden",
+   "S-T-A-Y"
+  ],
+  [
+   "The 1980-1990 Album - U2",
+   "Interviews",
+   "U2",
+   "Interviews - The 1980-1990 Album"
+  ],
+  [
+   "The Auditions - Moby",
+   "Bodyrock",
+   "Moby",
+   "Bodyrock - The Auditions"
+  ],
+  [
+   "The Tang - Clan",
+   "Triumph Wu",
+   "The Wu-Tang Clan",
+   "Triumph"
+  ],
+  [
+   "Thursday's Child - David Bowie",
+   "Intro",
+   "David Bowie",
+   "Intro - Thursday's Child"
+  ],
+  [
+   "Time - The Constantines",
+   "Working Full",
+   "The Constantines",
+   "Working Full-Time"
+  ],
+  [
+   "Version 2.0 - Garbage",
+   "Interview",
+   "Garbage",
+   "Interview - Version 2.0"
+  ],
+  [
+   "Vu - Basement Jaxx",
+   "Rendez",
+   "Basement Jaxx",
+   "Rendez-Vu"
+  ],
+  [
+   "Way-Love - Wishing Well",
+   "One",
+   "Wishing Well",
+   "One-Way-Love"
+  ],
+  [
+   "We Are The Earth - The Soul Singers",
+   "Reworking Tomorrow",
+   "The Soul Singers",
+   "Reworking Tomorrow - We Are The Earth"
+  ],
+  [
+   "Word - Babybird",
+   "The F",
+   "Babybird",
+   "The F-Word"
+  ],
+  [
+   "X-The Rocking M - The Melvins",
+   "Bar",
+   "The Melvins",
+   "Bar-X-The Rocking M"
+  ],
+  [
+   "e-x-x-y - They Might Be Giants - Live on Recovery",
+   "S",
+   "They Might Be Giants",
+   "Sexxy - Live On Recovery"
+  ],
+  [
+   "Interview #1 - SKYHOOKS",
+   "In Bed",
+   "Skyhooks",
+   "In Bed - Interview #1"
+  ],
+  [
+   "Interview #2 - SKYHOOKS",
+   "In Bed",
+   "Skyhooks",
+   "In Bed - Interview #2"
+  ],
+  [
+   "Interview & Performance - Henry Rollins",
+   "Get Some Go Again",
+   "Henry Rollins",
+   "Get Some Go Again - Interview & Performance"
+  ],
+  [
+   "Interview & Songs - GARBAGE",
+   "Beautiful Garbage",
+   "Garbage",
+   "Beautiful Garbage - Interview & Songs"
+  ],
+  [
+   "Interview & Songs - Missy Higgins",
+   "The Sound Of White",
+   "Missy Higgins",
+   "The Sound Of White - Interview & Songs"
+  ],
+  [
+   "Interview - The Hives",
+   "Tyrannosauras Hives",
+   "The Hives",
+   "Tyrannosaurus Hives - Interview"
+  ],
+  [
+   "Interviews & Performance - GEORGE",
+   "Polyserena",
+   "George",
+   "Polyserena - Interviews & Performance"
+  ],
+  [
+   "Interviews & Performance - Rage Against The Machine",
+   "Renegades",
+   "Rage Against The Machine",
+   "Renegades - Interviews & Performance"
+  ],
+  [
+   "Interviews & Songs - Alien Ant Farm",
+   "Anthology",
+   "Alien Ant Farm",
+   "Anthology - Interviews & Songs"
+  ],
+  [
+   "Interviews & Songs - De La Soul",
+   "3 Feet High And Rising",
+   "De La Soul",
+   "3 Feet High And Rising - Interviews & Songs"
+  ],
+  [
+   "Interviews - A Perfect Circle",
+   "Mer De Noms",
+   "A Perfect Circle",
+   "Mer De Noms - Interviews"
+  ],
+  [
+   "Interviews - Foo Fighters",
+   "In Your Honor",
+   "Foo Fighters",
+   "In Your Honor - Interviews"
+  ],
+  [
+   "Track By Track Interview - Lily Allen",
+   "'Alright Still'",
+   "Lily Allen",
+   "'Alright Still' - Track By Track Interview"
+  ],
+  [
+   "Ben Harper and Relentless 7- Triple J TV Like A",
+   "Under Pressure",
+   "Ben Harper and Relentless 7 - Triple J TV Like A Version",
+   "Under Pressure"
+  ],
+  [
+   "Diddy- Dirty Money featuring T.I. and Rick Ross",
+   "Hello Good Morning",
+   "Diddy-Dirty Money featuring T.I. and Rick Ross",
+   "Hello Good Morning"
+  ],
+  [
+   "The Brian Jonestown Massacre",
+   "Golden - Frost",
+   "The Brian Jonestown Massacre",
+   "Golden-Frost"
+  ],
+  [
+   "DJ Culture",
+   "Blank & Jones",
+   "Blank & Jones",
+   "DJ Culture"
+  ],
+  [
+   "Choy Lin",
+   "Fishing",
+   "Fishing",
+   "Choy Lin"
+  ],
+  [
+   "Chay Lin",
+   "Fishing",
+   "Fishing",
+   "Choy Lin"
+  ],
+  [
+   "New Testament",
+   "Dialect And Despair",
+   "Dialect & Despair",
+   "New Testament"
+  ],
+  [
+   "Live at The Forum",
+   "JET",
+   "Jet",
+   "Live At The Forum"
+  ],
+  [
+   "Live at the Enmore Theatre",
+   "THE DISSOCIATIVES",
+   "The Dissociatives",
+   "Live at the Enmore Theatre"
+  ],
+  [
+   "Trick Me",
+   "Kelis",
+   "Kelis",
+   "Trick Me"
+  ],
+  [
+   "Little Darlings",
+   "Sekiden",
+   "Sekiden",
+   "Little Darlings"
+  ],
+  [
+   "Neato",
+   "Three Loco",
+   "Three Loco",
+   "Neato"
+  ],
+  [
+   "Space Invaders",
+   "Player One",
+   "Player One",
+   "Space Invaders"
+  ],
+  [
+   "Part 1 - Pink Floyd - from the video 'Live At Pompeii'",
+   "Echoes",
+   "Pink Floyd - from the video 'Live At Pompeii'",
+   "Echoes - Part 1"
+  ],
+  [
+   "from video 'Pleasure Heads Must Burn' - The Birthday Party",
+   "Junkyard",
+   "The Birthday Party",
+   "Junkyard - from video 'Pleasure Heads Must Burn'"
+  ],
+  [
+   "ft video \"Pleasure Heads Must Burn\" - The Birthday Party",
+   "Junkyard",
+   "The Birthday Party",
+   "Junkyard - from video 'Pleasure Heads Must Burn'"
+  ],
+  [
+   "ftv \"Pleasure Heads Must Bur - The Birthday Party",
+   "Deep In The Woods",
+   "The Birthday Party",
+   "Deep In The Woods - from video 'Pleasure Heads Must Burn'"
+  ],
+  [
+   "ftv 'P Heads Must Bur - The Birthday Party",
+   "Pleasure Heads Must Burn",
+   "The Birthday Party",
+   "Pleasure Heads Must Burn"
+  ],
+  [
+   "Bob DYLAN/GEORGE Harrison - Concert For Bangledesh",
+   "Just Like A Woman",
+   "Bob Dylan/George Harrison - Concert For Bangladesh",
+   "Just Like A Woman"
+  ],
+  [
+   "Interviews & Songs - Pearl Jam including the videos for I Am Mine, Love Boat Captain & ? Full",
+   "Riot Act",
+   "Pearl Jam",
+   "Riot Act - Interviews & Songs"
+  ],
+  [
+   "Tang - Clan, The",
+   "Triumph Wu",
+   "The Wu-Tang Clan",
+   "Triumph"
+  ]
+ ]
+}
