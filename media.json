@@ -1,5 +1,5 @@
 {
- "saved": "2027-01-01T15:52:25.216Z",
+ "saved": "2027-01-01T16:12:39.189Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7796,6 +7796,15 @@
    "aspect": "16:9-in-4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "c73425976c7e": {
+   "artist": "Grandaddy",
+   "title": "Elevate Myself",
+   "yt": "ihzU5r7gAmc",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/42/2a/ae/mzi.ubbwedmz.jpg/1425x1415bb-100.jpg",
+   "aspect": "4:3-in-16:9",
+   "burned": true,
+   "verified": true
   }
  },
  "merges": {
@@ -12658,6 +12667,12 @@
    ]
   },
   "f1e61004b7b2": {
+   "yr": 2006,
+   "g": [
+    "Indie"
+   ]
+  },
+  "c73425976c7e": {
    "yr": 2006,
    "g": [
     "Indie"
@@ -18051,6 +18066,10 @@
    "cmxe832tlbgn/The Best Of 2005"
   ],
   "f1e61004b7b2": [
+   "cmxe832tlbgn/The Best Of 2006",
+   "cmxe832tlbgn/00s Indie Tracks"
+  ],
+  "c73425976c7e": [
    "cmxe832tlbgn/The Best Of 2006",
    "cmxe832tlbgn/00s Indie Tracks"
   ]
