@@ -1,5 +1,5 @@
 {
- "saved": "2027-01-01T16:44:40.000Z",
+ "saved": "2027-01-01T17:18:07.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7875,6 +7875,22 @@
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true,
    "direct": "https://ia801603.us.archive.org/22/items/rage-saturday-morning-block-20-11-2026-abc-tv/Rage%20-%20Saturday%20Morning%20Block%20%2820-11-2026%29%28ABC%20TV%29%201.mp4"
+  },
+  "xmyd9ao37x7r": {
+   "artist": "rage This Is The End special",
+   "title": "Thu 31 Dec 2026",
+   "video": "https://archive.org/download/rage-this-is-the-end-special-2026-12-31/Rage%20-%20This%20Is%20The%20End%20Special%20-%202026-12-31.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true,
+   "direct": "https://ia601505.us.archive.org/16/items/rage-this-is-the-end-special-2026-12-31/Rage%20-%20This%20Is%20The%20End%20Special%20-%202026-12-31.mp4"
+  },
+  "xmyd9ap1sjfa": {
+   "artist": "NYE Special",
+   "title": "Fri 1 Jan 2027",
+   "video": "https://archive.org/download/rage-nye-special-2027-01-01/Rage%20-%20NYE%20Special%20-%202027-01-01.mp4",
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true,
+   "direct": "https://ia600108.us.archive.org/9/items/rage-nye-special-2027-01-01/Rage%20-%20NYE%20Special%20-%202027-01-01.mp4"
   }
  },
  "merges": {
@@ -12787,6 +12803,14 @@
   "xmxsatdaine1": {
    "a": "The VAULT: Indie '06, Daine guest programs rage",
    "t": "Sat morning 21 Nov 2026"
+  },
+  "xmyd9ao37x7r": {
+   "a": "rage This Is The End special",
+   "t": "Thu 31 Dec 2026"
+  },
+  "xmyd9ap1sjfa": {
+   "a": "NYE Special",
+   "t": "Fri 1 Jan 2027"
   }
  },
  "includes": {
@@ -13784,7 +13808,8 @@
   "b-20261228-1": "Rage AUS Archive",
   "b-20261229-1": "Rage AUS Archive",
   "b-20261230-1": "Rage AUS Archive",
-  "b-20261121-1": "ssanotherpersonal"
+  "b-20261121-1": "ssanotherpersonal",
+  "b-20261231-1": "Rage AUS Archive"
  },
  "guestIntros": {
   "b-20261114-3": "have",
@@ -18210,6 +18235,12 @@
   ],
   "xmxsatdaine1": [
    "cfullrageeps/All Episodes"
+  ],
+  "xmyd9ao37x7r": [
+   "cfullrageeps/All Episodes"
+  ],
+  "xmyd9ap1sjfa": [
+   "cfullrageeps/All Episodes"
   ]
  },
  "chanIntros": {
@@ -19295,6 +19326,18 @@
    "t": "The VAULT: Indie '06, Daine guest programs rage",
    "b": "b-20261121-1",
    "o": 37
+  },
+  "xmyd9ao37x7r": {
+   "kind": "ep",
+   "date": "2026-12-31",
+   "t": "rage This Is The End special",
+   "b": "b-20261231-1",
+   "o": 5
+  },
+  "xmyd9ap1sjfa": {
+   "kind": "ep",
+   "date": "2027-01-01",
+   "t": "NYE Special"
   }
  }
 }
