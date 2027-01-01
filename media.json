@@ -1,5 +1,5 @@
 {
- "saved": "2027-01-01T14:42:52.820Z",
+ "saved": "2027-01-01T14:43:26.996Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -14156,7 +14156,8 @@
     "Party Dozen (2026)",
     "Kasey Chambers (2002)",
     "Bluejuice (2010)",
-    "Vika & Linda (2026)"
+    "Vika & Linda (2026)",
+    "Foo Fighters (1998)"
    ],
    "ord": 8,
    "thumb": "https://www.nme.com/wp-content/uploads/2020/04/Rage-Program-ABC.jpg",
@@ -17219,7 +17220,8 @@
   ],
   "f4d1eb5a8c38": [
    "cmxe8300iybg/The Best Of 1997",
-   "cmxe8300iybg/90s Rock Tracks"
+   "cmxe8300iybg/90s Rock Tracks",
+   "cmxeicd7w13s/Foo Fighters (1998)"
   ],
   "xmxraebuhhqw": [
    "cfullrageeps/All Episodes"
@@ -18040,6 +18042,9 @@
   },
   "a7a2b11869b3": {
    "cmxeicd7w13s/Vika & Linda (2026)": "https://rageaholic-media.pages.dev/vika-linda-goodbye.mp4"
+  },
+  "f4d1eb5a8c38": {
+   "cmxeicd7w13s/Foo Fighters (1998)": "https://rageaholic-media.pages.dev/foo-fighters-intro.mp4"
   }
  },
  "extras": {
