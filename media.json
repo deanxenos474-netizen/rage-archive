@@ -1,5 +1,5 @@
 {
- "saved": "2027-01-01T14:23:39.618Z",
+ "saved": "2027-01-01T14:26:30.737Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -14152,7 +14152,9 @@
   },
   "cmxeicd7w13s": {
    "name": "Guest Programmers",
-   "segs": [],
+   "segs": [
+    "Party Dozen (2026)"
+   ],
    "ord": 8,
    "thumb": "https://www.nme.com/wp-content/uploads/2020/04/Rage-Program-ABC.jpg",
    "desc": "Relax on the red couch with the best guest programmers of the show!",
@@ -15708,7 +15710,8 @@
   "86d6f0328ddb": [
    "cmxe82ofe17r/The Best Of 2022",
    "cmxe82ofe17r/Latest Indie Tracks",
-   "cmxe82ofe17r/Local Artists"
+   "cmxe82ofe17r/Local Artists",
+   "cmxeicd7w13s/Party Dozen (2026)"
   ],
   "9784f353f72f": [
    "cmxe82wd09vd/The Best Of 1983",
@@ -17858,7 +17861,11 @@
    "cmxe832tlbgn/The Best Of 2005"
   ]
  },
- "chanIntros": {},
+ "chanIntros": {
+  "86d6f0328ddb": {
+   "cmxeicd7w13s/Party Dozen (2026)": "https://rageaholic-media.pages.dev/party-dozen-were-party-dozen-intro.mp4"
+  }
+ },
  "extras": {
   "xmxraebuhhqw": {
    "kind": "ep",
