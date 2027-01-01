@@ -1,5 +1,5 @@
 {
- "saved": "2027-01-01T16:14:49.491Z",
+ "saved": "2027-01-01T16:16:15.100Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7805,6 +7805,15 @@
    "aspect": "4:3-in-16:9",
    "burned": true,
    "verified": true
+  },
+  "313e1dc99226": {
+   "artist": "Camera Obscura",
+   "title": "Lloyd, I'm Ready To Be Heartbroken",
+   "yt": "9gnsWamIB4s",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/2e/ac/aa/2eacaa44-dc46-f925-45b7-5b5dc05427ed/dj.xksrngqp.jpg/2000x2000bb-100.jpg",
+   "aspect": "4:3",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -12673,6 +12682,12 @@
    ]
   },
   "c73425976c7e": {
+   "yr": 2006,
+   "g": [
+    "Indie"
+   ]
+  },
+  "313e1dc99226": {
    "yr": 2006,
    "g": [
     "Indie"
@@ -18070,6 +18085,10 @@
    "cmxe832tlbgn/00s Indie Tracks"
   ],
   "c73425976c7e": [
+   "cmxe832tlbgn/The Best Of 2006",
+   "cmxe832tlbgn/00s Indie Tracks"
+  ],
+  "313e1dc99226": [
    "cmxe832tlbgn/The Best Of 2006",
    "cmxe832tlbgn/00s Indie Tracks"
   ]
