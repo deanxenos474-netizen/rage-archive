@@ -122,6 +122,7 @@ def kind_of(sp, date):
 STYLED = [(re.compile(p, re.I), r) for p, r in [
     (r"\bmali jo[s$]e\b", "MALI JO$E"),
     (r"\bla de da(h?)s\b", r"La De Da\1s"),
+    (r"\berlend øye\b", "Erlend Øye"),
     (r"\bde la (?=[a-z])", "De La "),
     (r"(?<![\w'.])de (?=[a-z])", "De "),   # little words, not initials; the site capitalises them (owner, 2 Jan 2027)
     (r"(?<![\w'.])da (?=[a-z0-9])", "Da "),
@@ -231,7 +232,7 @@ def styled(a):
 
 
 # slips in the ABC's listings; labels follow the latest one, so a slip there would show on the site
-LABEL_TYPOS = {"Isl& Records": "Island Records", "NLK Records": "NLV Records", "Virgin/I&gt;": "Virgin", "A and M Records": "A & M Records"}
+LABEL_TYPOS = {"Isl& Records": "Island Records", "NLK Records": "NLV Records", "Virgin/I&gt;": "Virgin", "A and M Records": "A & M Records", "Jajaguwar / Inertia": "Jagjaguwar / Inertia"}
 
 
 def unlabel(title, label):
@@ -421,6 +422,27 @@ def save(d):
 
 
 CORRECTIONS = os.path.join(ROOT, "data", "corrections.json")
+ABC_LISTS = os.path.join(ROOT, "data", "abc_lists.json.gz")
+
+
+def abc_lists(pls):
+    """data/abc_lists.json.gz: the ABC's own lists for 2007 to June 2017 (labels, whole names, missing openers), used instead of
+    RageAgain's copies (owner, 2 Jan 2027). A night is found by date + the old page link + title. Songs only the old copy had are
+    already in these rows, lists the ABC pasted twice are already single, and "new" is a night the old copies missed."""
+    try:
+        with gzip.open(ABC_LISTS, "rt", encoding="utf-8") as fh:
+            a = json.load(fh)
+    except FileNotFoundError:
+        return pls
+    lists, out, used = {(n["date"], n["old"], n["title"]): n for n in a["nights"]}, [], set()
+    for p in pls:
+        k = (p["date"], p.get("url") or "", p.get("title") or "")
+        if k in lists:
+            used.add(k); p = dict(p, url=lists[k]["url"], rows=lists[k]["rows"])
+        out.append(p)
+    for k in set(lists) - used:
+        print("abc_lists.json.gz: no playlist matched", k)
+    return out + a["new"]
 
 
 def corrected(playlists):
@@ -451,6 +473,7 @@ def corrected(playlists):
             named.add(key(p)); out[i] = dict(p, sp=names[key(p)])
     for k in set(names) - named:
         print("corrections.json: no playlist matched", k)
+    out = abc_lists(out)
     # rows: single rows the ABC's page got wrong (e.g. the label glued to the artist), matched by date + exact row;
     # "to" is one row, or a list of rows to put in its place (to add songs the owner chose to add)
     fixes = {}
