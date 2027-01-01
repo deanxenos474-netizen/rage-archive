@@ -466,6 +466,16 @@ def corrected(playlists):
         p = {f: e.get(f) for f in ("date", "title", "url", "src", "abc_id", "sp", "rows", "credit")}   # credit: who found a night the ABC never published
         if key(p) not in have:
             out.append(p)
+    # cut: songs listed again by mistake (the same time slot twice on ABC's page, or a saved copy that read a slot plus everything
+    # after it). "from" is the first row to drop (counted from 1), "count" how many. Only cut when every dropped song is still in the list
+    for e in c.get("cut", []):
+        i = next((i for i, p in enumerate(out) if key(p) == key(e)), None)
+        r = out[i]["rows"] if i is not None else []
+        a, b = e["from"] - 1, e["from"] - 1 + e["count"]
+        kept = r[:a] + r[b:]
+        if b > len(r) or not {tuple(x[:2]) for x in r[a:b]} <= {tuple(x[:2]) for x in kept}:
+            print("corrections.json: cut doesn't match", key(e)); continue
+        out[i] = dict(out[i], rows=kept)
     return [undoubled(p) for p in out]
 
 
