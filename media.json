@@ -14162,7 +14162,86 @@
    "ord": 8,
    "thumb": "https://www.nme.com/wp-content/uploads/2020/04/Rage-Program-ABC.jpg",
    "desc": "Relax on the red couch with the best guest programmers of the show!",
-   "segOpts": {}
+   "segOpts": {
+    "Party Dozen (2026)": {
+     "order": [
+      "86d6f0328ddb",
+      "da1749961519",
+      "098a41e7408e",
+      "600f1a235009",
+      "968aa64976fe",
+      "5e5d70703ec8",
+      "6e73f2c017d4",
+      "15bc5ab81005",
+      "d48b42683975",
+      "165bd592c770",
+      "8d0ab51d9801",
+      "2ac5919c0591",
+      "e94484981d08"
+     ]
+    },
+    "Kasey Chambers (2002)": {
+     "order": [
+      "0d2aee3af4a1",
+      "41f6d8a42750",
+      "5ddd182fee92",
+      "df9d65c372ee",
+      "d61e353c6864",
+      "b96b3f394222",
+      "28a19e66f921",
+      "7ff726031ef3",
+      "c33796a59164",
+      "c8247ef514cf",
+      "e94d20aa52d0",
+      "3ec5efe3ab50"
+     ]
+    },
+    "Bluejuice (2010)": {
+     "order": [
+      "97df36b833c9",
+      "c5c86dc7d4c2",
+      "2ef6f381816a",
+      "e0f4805f1e03",
+      "dc37d1cec4c2",
+      "0e38759d7bf0",
+      "000590a29447",
+      "0aa32d3d7c47",
+      "4b36100fe6d3"
+     ]
+    },
+    "Vika & Linda (2026)": {
+     "order": [
+      "d42bfb4633cc",
+      "8c37b5f006d9",
+      "067aca830646",
+      "be7c0728a555",
+      "43be137f7117",
+      "2af2f80c3e80",
+      "e43ea836bb0a",
+      "79f87d023dcf",
+      "08eadc99d7dd",
+      "6847bd1df1a5",
+      "a7a2b11869b3"
+     ]
+    },
+    "Foo Fighters (1998)": {
+     "order": [
+      "f4d1eb5a8c38",
+      "2f8ca234ccb5",
+      "ba1439ae9222",
+      "ba666d63e86c",
+      "617da01d8212",
+      "da1749961519",
+      "d77847034a06",
+      "fd423f956d7d",
+      "f13c41d75f0f",
+      "a1746eb54024",
+      "cd5fa7c8f4d1",
+      "b67361dcd54e",
+      "7c824b66cf26"
+     ]
+    }
+   }
   },
   "cmxepn8nswpb": {
    "name": "GTK",

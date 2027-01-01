@@ -3759,6 +3759,14 @@ ol.steps a { color: var(--accent) }
     $("c-hold").hidden = !chHeld(S[cur].id);
     $("x-delrow").hidden = !S[cur].x;
   }
+  /* A song just ticked into a segment goes to the end of its running order. Without this the order came from where the song
+     already sat in media.json, so songs that were on another channel first jumped ahead. Shuffled segments don't need one,
+     and full broadcasts line up by air date */
+  function joinOrder(sid, id, g) {
+    const c = effective("channels")[id], o = c && ((c.segOpts || {})[g] || {});
+    if (!c || o.shuffle || (effective("extras")[sid] || {}).kind === "ep") return;
+    setDraft("channels", id, { ...c, segOpts: { ...(c.segOpts || {}), [g]: { ...o, order: [...segOrder(id, g).filter(x => x !== sid), sid] } } });
+  }
   // add a segment to a channel straight from a song's ticks; the song is ticked into it
   function songSegAdd(sid, id, box) {
     const c = effective("channels")[id], inp = box.querySelector(`[data-csegnew="${CSS.escape(id)}"]`);
@@ -3766,6 +3774,7 @@ ol.steps a { color: var(--accent) }
     const g = inp.value.trim(); if (!g || g.includes("/")) return;
     const segs = c.segs || [], have = segs.find(x => x.toLowerCase() === g.toLowerCase()), name = have || g;
     if (!have) setDraft("channels", id, { ...c, segs: [...segs, g] });
+    joinOrder(sid, id, name);
     const list = (effective("chanSongs")[sid] || []).filter(x => x !== `${id}/` && x !== `${id}/${name}`);
     setDraft("chanSongs", sid, [...list, `${id}/${name}`]);
     renderChanUI(); renderChAdmin();
@@ -3776,6 +3785,7 @@ ol.steps a { color: var(--accent) }
     if (ch != null) list = t.checked ? [...list.filter(x => x.split("/")[0] !== ch), `${ch}/`] : list.filter(x => x.split("/")[0] !== ch);
     else if (seg != null) {
       const id = seg.split("/")[0];
+      if (t.checked && !list.includes(seg)) joinOrder(sid, id, seg.slice(id.length + 1));
       list = t.checked ? [...list.filter(x => x !== `${id}/` && x !== seg), seg] : list.filter(x => x !== seg);
       if (!t.checked && !list.some(x => x.split("/")[0] === id)) list.push(`${id}/`);   // still on the channel, no segment
     } else return false;
