@@ -1,5 +1,5 @@
 {
- "saved": "2027-01-01T15:46:28.059Z",
+ "saved": "2027-01-01T15:49:43.445Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7778,6 +7778,15 @@
    "aspect": "16:9-in-4:3",
    "logoAt": 8,
    "verified": true
+  },
+  "526251bcccb2": {
+   "artist": "Phoenix",
+   "title": "Consolation Prizes",
+   "yt": "gnkVUReUVpQ",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/32/ff/88/32ff88b7-23d2-4eab-d4cf-9f2e08941497/0094635571653_1400x1400_300dpi.jpg/1400x1400bb-100.jpg",
+   "logoAt": 8,
+   "verified": true,
+   "lowq": true
   }
  },
  "merges": {
@@ -12629,6 +12638,12 @@
   },
   "cd692623299e": {
    "yr": 2005,
+   "g": [
+    "Indie"
+   ]
+  },
+  "526251bcccb2": {
+   "yr": 2006,
    "g": [
     "Indie"
    ]
