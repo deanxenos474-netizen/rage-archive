@@ -1,5 +1,5 @@
 {
- "saved": "2027-01-01T01:46:27.000Z",
+ "saved": "2027-01-01T13:58:38.170Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7751,6 +7751,15 @@
    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
    "burned": true,
    "direct": "https://ia800708.us.archive.org/3/items/rage-2026-12-31/Rage%20-%202026-12-31.mp4"
+  },
+  "12c5d7206860": {
+   "artist": "The Gossip",
+   "title": "Standing In The Way Of Control",
+   "yt": "RIOmX14M054",
+   "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5a/a3/33/5aa3335c-e670-d315-18ad-e26814c3e2c0/109995.jpg/1410x1410bb-100.jpg",
+   "aspect": "4:3-stretched-3:2",
+   "logoAt": 8,
+   "verified": true
   }
  },
  "merges": {
@@ -12587,6 +12596,12 @@
   "xmycc0l6b12i": {
    "a": "Rage Wednesday Block",
    "t": "Wed 30 Dec 2026"
+  },
+  "12c5d7206860": {
+   "yr": 2006,
+   "g": [
+    "Indie"
+   ]
   }
  },
  "includes": {
@@ -17804,6 +17819,10 @@
   ],
   "xmycc0l6b12i": [
    "cfullrageeps/All Episodes"
+  ],
+  "12c5d7206860": [
+   "cmxe832tlbgn/The Best Of 2006",
+   "cmxe832tlbgn/00s Indie Tracks"
   ]
  },
  "chanIntros": {},
