@@ -1,5 +1,5 @@
 {
- "saved": "2027-01-01T14:35:20.282Z",
+ "saved": "2027-01-01T14:35:59.117Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -14154,7 +14154,8 @@
    "name": "Guest Programmers",
    "segs": [
     "Party Dozen (2026)",
-    "Kasey Chambers (2002)"
+    "Kasey Chambers (2002)",
+    "Bluejuice (2010)"
    ],
    "ord": 8,
    "thumb": "https://www.nme.com/wp-content/uploads/2020/04/Rage-Program-ABC.jpg",
@@ -14542,7 +14543,8 @@
   "97df36b833c9": [
    "cmxe832tlbgn/The Best Of 2007",
    "cmxe832tlbgn/00s Indie Tracks",
-   "cmxe832tlbgn/00s Local Artists"
+   "cmxe832tlbgn/00s Local Artists",
+   "cmxeicd7w13s/Bluejuice (2010)"
   ],
   "05ef5ee92002": [
    "cmxe82ofe17r/The Best Of 2026",
@@ -17958,6 +17960,9 @@
   },
   "3ec5efe3ab50": {
    "cmxeicd7w13s/Kasey Chambers (2002)": "https://rageaholic-media.pages.dev/kasey-screaming-rage.mp4"
+  },
+  "97df36b833c9": {
+   "cmxeicd7w13s/Bluejuice (2010)": "https://rageaholic-media.pages.dev/bluejuice-intro.mp4"
   }
  },
  "extras": {
