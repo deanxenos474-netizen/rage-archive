@@ -267,7 +267,7 @@ def fill_direct(media, refresh=False):
     in admin never plays a stale file) and falls back to "video" if the server stops answering. Missing ones are looked
     up every run; --refresh looks them all up again (archive.org moves items between servers now and then)."""
     todo = []
-    for e in media.get("media", {}).values():
+    for e in [x for m in media.get("media", {}).values() for x in (m, m.get("then")) if x]:   # "then": the second file of a recording in two
         m = DL.match(str(e.get("video", "")))
         if m and not (e.get("direct") and not refresh and e["direct"].endswith(f"/items/{m[1]}/{m[2]}")):
             todo.append((e, m))

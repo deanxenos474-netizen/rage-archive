@@ -1,5 +1,5 @@
 {
- "saved": "2027-01-01T16:42:31.170Z",
+ "saved": "2027-01-01T16:44:40.000Z",
  "media": {
   "0d5c6361563f": {
    "artist": "Michael Jackson - 1977",
@@ -7861,6 +7861,20 @@
    "end": 260,
    "verified": true,
    "lowq": true
+  },
+  "xmxsatdaine1": {
+   "artist": "The VAULT: Indie '06, Daine guest programs rage",
+   "title": "Sat morning 21 Nov 2026",
+   "video": "https://archive.org/download/rage-saturday-morning-block-20-11-2026-abc-tv/Rage%20-%20Saturday%20Morning%20Block%20%2820-11-2026%29%28ABC%20TV%29%201.mp4",
+   "then": {
+    "video": "https://archive.org/download/rage-saturday-morning-block-20-11-2026-abc-tv/Rage%20-%20Saturday%20Morning%20Block%20%2820-11-2026%29%28ABC%20TV%29%202.mp4",
+    "direct": "https://ia801603.us.archive.org/22/items/rage-saturday-morning-block-20-11-2026-abc-tv/Rage%20-%20Saturday%20Morning%20Block%20%2820-11-2026%29%28ABC%20TV%29%202.mp4",
+    "at": 2258.08,
+    "len": 4855.71
+   },
+   "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIPmgfPLvymzauAjZ0HEGK3vNJcEagRDwcm2HW7B44yW0y3rInXozLqws&s=10",
+   "burned": true,
+   "direct": "https://ia801603.us.archive.org/22/items/rage-saturday-morning-block-20-11-2026-abc-tv/Rage%20-%20Saturday%20Morning%20Block%20%2820-11-2026%29%28ABC%20TV%29%201.mp4"
   }
  },
  "merges": {
@@ -12769,6 +12783,10 @@
    "g": [
     "Indie"
    ]
+  },
+  "xmxsatdaine1": {
+   "a": "The VAULT: Indie '06, Daine guest programs rage",
+   "t": "Sat morning 21 Nov 2026"
   }
  },
  "includes": {
@@ -18189,6 +18207,9 @@
   "f63cb579ec71": [
    "cmxe832tlbgn/00s Indie Tracks",
    "cmxe832tlbgn/The Best Of 2005"
+  ],
+  "xmxsatdaine1": [
+   "cfullrageeps/All Episodes"
   ]
  },
  "chanIntros": {
@@ -19267,6 +19288,13 @@
    "kind": "ep",
    "date": "2026-12-30",
    "t": "Rage Wednesday Block"
+  },
+  "xmxsatdaine1": {
+   "kind": "ep",
+   "date": "2026-11-21",
+   "t": "The VAULT: Indie '06, Daine guest programs rage",
+   "b": "b-20261121-1",
+   "o": 37
   }
  }
 }
