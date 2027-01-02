@@ -895,6 +895,195 @@
    "end": [
     "20261231 Thursday night"
    ]
+  },
+  {
+   "name": "KEVIN GODLEY",
+   "born": 1945,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "10CC\\b|GODLEY",
+   "card": "clips/memorial/kevin-godley.mp4",
+   "title": "Kevin Godley"
+  },
+  {
+   "name": "BOB WEIR",
+   "born": 1947,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "GRATEFUL DEAD|BOB WEIR",
+   "card": "clips/memorial/bob-weir.mp4",
+   "title": "Bob Weir"
+  },
+  {
+   "name": "KENNY MORRIS",
+   "born": 1957,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "SIOUXSIE",
+   "card": "clips/memorial/kenny-morris.mp4",
+   "title": "Kenny Morris"
+  },
+  {
+   "name": "GARY WALKER",
+   "born": 1942,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "WALKER BROTHERS",
+   "card": "clips/memorial/gary-walker.mp4",
+   "title": "Gary Walker"
+  },
+  {
+   "name": "TAYLOR KIRK",
+   "born": 1981,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "TIMBER TIMBRE",
+   "card": "clips/memorial/taylor-kirk.mp4",
+   "title": "Taylor Kirk"
+  },
+  {
+   "name": "DAVE MASON",
+   "born": 1946,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "^DAVE MASON",
+   "card": "clips/memorial/dave-mason.mp4",
+   "title": "Dave Mason"
+  },
+  {
+   "name": "KIM BOWERS",
+   "born": 1976,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "SPDFGH",
+   "card": "clips/memorial/kim-bowers.mp4",
+   "title": "Kim Bowers"
+  },
+  {
+   "name": "TONY WILSON",
+   "born": 1936,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "HOT CHOCOLATE",
+   "card": "clips/memorial/tony-wilson.mp4",
+   "title": "Tony Wilson"
+  },
+  {
+   "name": "NEDRA TALLEY ROSS",
+   "born": 1946,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "RONETTES",
+   "card": "clips/memorial/nedra-talley-ross.mp4",
+   "title": "Nedra Talley Ross"
+  },
+  {
+   "name": "KAVINSKY",
+   "born": 1975,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "KAVINSKY",
+   "card": "clips/memorial/kavinsky.mp4",
+   "title": "Kavinsky"
+  },
+  {
+   "name": "GLEN HANSARD",
+   "born": 1970,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "GLEN HANSARD|^THE FRAMES",
+   "card": "clips/memorial/glen-hansard.mp4",
+   "title": "Glen Hansard"
+  },
+  {
+   "name": "GARY JOHNSON",
+   "born": 1965,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "CHINA CRISIS",
+   "card": "clips/memorial/gary-johnson.mp4",
+   "title": "Gary Johnson"
+  },
+  {
+   "name": "FRANK BEARD",
+   "born": 1949,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "ZZ TOP",
+   "card": "clips/memorial/frank-beard.mp4",
+   "title": "Frank Beard"
+  },
+  {
+   "name": "TIM CURRY",
+   "born": 1946,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "TIM CURRY|ROCKY HORROR",
+   "card": "clips/memorial/tim-curry.mp4",
+   "title": "Tim Curry"
+  },
+  {
+   "name": "ANDY WILLIAMS",
+   "born": 1977,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "EVERY TIME I DIE",
+   "card": "clips/memorial/andy-williams.mp4",
+   "title": "Andy Williams"
+  },
+  {
+   "name": "CATHERINE RINGER",
+   "born": 1957,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "RITA MITSOUKO",
+   "card": "clips/memorial/catherine-ringer.mp4",
+   "title": "Catherine Ringer"
+  },
+  {
+   "name": "CHAD GILBERT",
+   "born": 1980,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "NEW FOUND GLORY",
+   "card": "clips/memorial/chad-gilbert.mp4",
+   "title": "Chad Gilbert"
+  },
+  {
+   "name": "STEPHEN JONES",
+   "born": 1951,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "SEVERED HEADS",
+   "card": "clips/memorial/stephen-jones.mp4",
+   "title": "Stephen Jones"
+  },
+  {
+   "name": "CHRIS WELSH",
+   "born": 1962,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "DIED PRETTY",
+   "card": "clips/memorial/chris-welsh.mp4",
+   "title": "Chris Welsh"
+  },
+  {
+   "name": "RICHARD DRUMMIE",
+   "born": 1959,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "^GO WEST\\b",
+   "card": "clips/memorial/richard-drummie.mp4",
+   "title": "Richard Drummie"
+  },
+  {
+   "name": "DON MCLEAN",
+   "born": 1945,
+   "died": 2026,
+   "sp": "^In Memoriam 2026",
+   "match": "DON MCLEAN",
+   "card": "clips/memorial/don-mclean.mp4",
+   "title": "Don McLean"
   }
  ]
 }

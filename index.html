@@ -2868,10 +2868,11 @@ ol.steps a { color: var(--accent) }
   const TRIBUTE_WORD = /tribute|\bvale\b|remembers/i;
   function tributeCards(b, songs) {   // [{ at: song position, video, t }]
     // titles keep the ABC's regular parts ("New Music Show, Liam Payne tribute"): they don't count as other parts here
-    const sp = b.sp || "", alone = sp.split(/,|&|\+|\band\b/i).filter(x => !REGULAR.test(x)).length === 1, out = [];
+    // "In Memoriam 2026" is one part but many people: each card plays before that person's first clip (1 Jan 2027, as aired)
+    const sp = b.sp || "", yearly = /in memoriam/i.test(sp), alone = !yearly && sp.split(/,|&|\+|\band\b/i).filter(x => !REGULAR.test(x)).length === 1, out = [];
     for (const p of TRIBUTES) {
       try {
-        if (!new RegExp(p.sp, "i").test(sp) || !(TRIBUTE_WORD.test(sp) || (p.also || []).includes(+b.date))) continue;
+        if (!new RegExp(p.sp, "i").test(sp) || !(yearly || TRIBUTE_WORD.test(sp) || (p.also || []).includes(+b.date))) continue;
         const re = new RegExp(p.match, "i"), at = alone ? 0 : songs.findIndex(it => re.test(it.a + " " + it.t));
         if (at >= 0 && !p.endOnly) out.push({ at, video: p.card, t: `In memory of ${p.title}` });
         // some nights rage played the card again at the end, before the closing credits (Molly Meldrum, Sat night
